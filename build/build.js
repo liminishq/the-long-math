@@ -64,6 +64,8 @@ const ARTICLE_SLUGS = [
   "asset-location-canada",
   "asset-classes-for-investing",
   "capital-gains-vs-dividends-vs-interest-tax-canada",
+  "capital-gains-tax-in-canada",
+  "tax-loss-harvesting-canada",
   "compound-interest",
   "dollar-cost-averaging",
   "fixed-vs-variable-mortgage-in-canada",
