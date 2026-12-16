@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": "1.0.0",
+  "indexId": "sp500",
+  "displayName": "S&P 500",
+  "fullName": "S&P 500 Total Return",
+  "indexOwner": "S&P Dow Jones Indices",
+  "market": "United States",
+  "country": "United States",
+  "countryCode": "US",
+  "currency": "USD",
+  "returnType": "total_return",
+  "totalReturnConfirmed": true,
+  "dividendsDistributionsReinvested": true,
+  "officialIndexLaunchDate": "1957-03-04",
+  "officialUsableStartMonth": "1957-03",
+  "firstUsableObservation": "1988-03",
+  "lastUsableObservation": "2026-01",
+  "inflationSeries": "us-cpi",
+  "supportsRealReturns": true,
+  "source": {
+    "provider": "User-supplied monthly S&P 500 total-return index levels",
+    "type": "monthly_total_return_index_levels",
+    "url": null,
+    "reference": "User-provided CSV of monthly S&P 500 total-return index levels with first-of-month calendar labels (YYYY-MM-01). Index owner: S&P Dow Jones Indices. Source levels are retained privately and are not published.",
+    "retrievalDate": "2026-08-26",
+    "fileName": "sp500-total-return-index-levels.csv",
+    "identifier": "sp500-tr-monthly-levels-1988-02-to-2026-01",
+    "valuesRepresent": "total_return_index_levels",
+    "sha256": "fa59e9ac378db67e0cf9ca759b8d4c22b9699a792bd37e5527ab82c70ea6789a",
+    "totalReturnConfirmed": true
+  },
+  "transformation": {
+    "canonicalStoredValues": "monthly_total_returns",
+    "formula": "r_t = (I_t / I_(t-1)) - 1 when source values are total-return index levels; verified monthly total returns pass through unchanged",
+    "monthEndPolicy": "Source dates are first-of-month calendar labels (YYYY-MM-01) assigned to that YYYY-MM. One observation exists per calendar month, so that observation is used as the month's total-return index level. Missing months are not invented.",
+    "roundingPolicy": "No deliberate rounding during transformation; JSON numbers retain JavaScript double precision and at least 8 decimal places of source precision",
+    "note": "The Long Math stores derived monthly returns calculated from source total-return index levels. Raw provider index levels are not published in the public data asset. The first stored return is 1988-03 because a prior month-end level is required. 1988 and 2026 are partial years and are omitted from annual-total-returns.json."
+  },
+  "validation": {
+    "status": "validated",
+    "date": "2026-08-26",
+    "notes": [
+      "Automated structural, continuity, derivation, compounding, and benchmark checks passed.",
+      "Coverage is March 1988 through January 2026 monthly returns, with complete calendar-year returns for 1989 through 2025.",
+      "No external published annual-return benchmarks were entered; do not add unverified comparison values."
+    ]
+  },
+  "licensingProvenanceNotes": [
+    "Source observations were supplied as monthly S&P 500 total-return index levels and are stored privately under scripts/market-data/. They are not copied to dist or published as a public asset.",
+    "The Long Math publishes only derived monthly and annual total returns calculated from those levels.",
+    "S&P 500 is a product of S&P Dow Jones Indices. Redistribution of provider index levels may be restricted; review licence terms before sharing source files.",
+    "This ingested series begins February 1988. The named S&P 500 index launched in March 1957; earlier history is omitted because it was not in the supplied source.",
+    "Do not add synthetic, estimated, predecessor-index, or back-tested observations."
+  ],
+  "updatedAt": "2026-08-26T04:36:53.212Z"
+}

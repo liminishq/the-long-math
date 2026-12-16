@@ -1,0 +1,669 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-ff-us-broad-market-annual",
+  "parentCanonicalDatasetId": "ff-us-broad-market-monthly",
+  "parentContentFingerprint": "e77d14fa1fb2437bbe912b14a64a45ca3d39675f5eb9c9bed52f5ac0ec4c8db2",
+  "nameEn": "US broad-market annual total return (geometric from monthly, complete years)",
+  "category": "equities",
+  "frequency": "annual",
+  "units": "decimal_total_return",
+  "currency": "USD",
+  "classification": "research_total_return",
+  "researchNotCommercial": true,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": false,
+  "usageLimitations": [
+    "Research portfolio from Kenneth French data; not a commercial benchmark."
+  ],
+  "coverage": {
+    "firstObservation": "1927",
+    "lastObservation": "2025",
+    "lastCompletedObservation": "2025",
+    "observationCount": 99,
+    "partialCalendarYears": [
+      "1926",
+      "2026"
+    ]
+  },
+  "partialCalendarYears": [
+    {
+      "year": "1926",
+      "return": 0.09630227060257712,
+      "completeness": "partial_calendar_year",
+      "monthCount": 6,
+      "firstMonth": "1926-07",
+      "lastMonth": "1926-12"
+    },
+    {
+      "year": "2026",
+      "return": 0.10734842759715946,
+      "completeness": "partial_calendar_year",
+      "monthCount": 10,
+      "firstMonth": "2026-01",
+      "lastMonth": "2026-10"
+    }
+  ],
+  "provenance": {
+    "source": "derived_french",
+    "sourceHistory": null,
+    "sourceFileChecksum": null,
+    "retrievalTimestamp": "2026-12-16T07:49:15.604Z",
+    "orientation": null,
+    "notCommercialIndex": "Not the S&P 500",
+    "fxTransitionMonth": null,
+    "mixedFrequencyCanonical": null,
+    "dataFrequencyProfile": null,
+    "parentTransition": "Phase 2C: parent switched from ff-us-factors-5-2x3-monthly to ff-us-factors-3-monthly for extended history from 1926-07; dataset id unchanged.",
+    "derivedFromDataset": {
+      "id": "ff-us-factors-3-monthly",
+      "contentFingerprint": "7b7c4b7387e5a0437a15a516510f51bd6e0e848e3a917cc6d1204f5dbb3a9274",
+      "retrievalTimestamp": "2026-12-16T07:49:11.284Z",
+      "sourceFileChecksum": "f1a8f8fbe751f733e5d4382744cbf0732160a288f10af8aba400867d8fa029ba"
+    }
+  },
+  "data": [
+    {
+      "year": "1927",
+      "return": 0.3258372260927358,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1928",
+      "return": 0.3907859670535343,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1929",
+      "return": -0.14852300199243662,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1930",
+      "return": -0.2872601404747539,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1931",
+      "return": -0.43763388655877067,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1932",
+      "return": -0.08658574309335187,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1933",
+      "return": 0.5679565173050356,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1934",
+      "return": 0.03263777211935426,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1935",
+      "return": 0.4500465652631138,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1936",
+      "return": 0.32153305958967215,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1937",
+      "return": -0.34728916228237716,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1938",
+      "return": 0.28167847492774034,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1939",
+      "return": 0.025054688210840892,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1940",
+      "return": -0.07206559093168263,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1941",
+      "return": -0.1055018394556686,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1942",
+      "return": 0.1649378017045231,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1943",
+      "return": 0.2831996487499311,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1944",
+      "return": 0.2134477108795263,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1945",
+      "return": 0.3873569957118941,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1946",
+      "return": -0.06396093599835906,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1947",
+      "return": 0.03433766682547623,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1948",
+      "return": 0.018551882838878875,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1949",
+      "return": 0.2019866413495468,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1950",
+      "return": 0.3006678408427548,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1951",
+      "return": 0.20694463164474208,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1952",
+      "return": 0.13474905746088894,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1953",
+      "return": 0.007186150650095646,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1954",
+      "return": 0.503056319732156,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1955",
+      "return": 0.2535560147425555,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1956",
+      "return": 0.08337524461505508,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1957",
+      "return": -0.10004075784085154,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1958",
+      "return": 0.44980999895087326,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1959",
+      "return": 0.12760655494675555,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1960",
+      "return": 0.012009681750978496,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1961",
+      "return": 0.2693875395017462,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1962",
+      "return": -0.10187043095191539,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1963",
+      "return": 0.20958714314537952,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1964",
+      "return": 0.16073359896318462,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1965",
+      "return": 0.14435287244712702,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1966",
+      "return": -0.08806073452750751,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1967",
+      "return": 0.2869571477452084,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1968",
+      "return": 0.14135085333978736,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1969",
+      "return": -0.10954186503304253,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1970",
+      "return": 0.0008993764352729361,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1971",
+      "return": 0.16162776793677347,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1972",
+      "return": 0.16916061329614118,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1973",
+      "return": -0.19312021529983925,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1974",
+      "return": -0.27819933333199076,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1975",
+      "return": 0.3832883780080145,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1976",
+      "return": 0.2698032315995844,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1977",
+      "return": -0.031175019766813694,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1978",
+      "return": 0.0825592496706018,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1979",
+      "return": 0.23453244657925776,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1980",
+      "return": 0.3322600426648219,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1981",
+      "return": -0.032594921103087704,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1982",
+      "return": 0.2145543582405749,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1983",
+      "return": 0.22550771908568623,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1984",
+      "return": 0.038505269102835804,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1985",
+      "return": 0.3262386133802919,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1986",
+      "return": 0.16417506145248506,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1987",
+      "return": 0.0164476560239466,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1988",
+      "return": 0.1799273043809233,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1989",
+      "return": 0.2885742032222949,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1990",
+      "return": -0.06023993422837426,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1991",
+      "return": 0.3481643112451338,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1992",
+      "return": 0.09779174543548419,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1993",
+      "return": 0.11160181432651473,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1994",
+      "return": -0.0014820664936638916,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1995",
+      "return": 0.3685177368764043,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1996",
+      "return": 0.21206785537948458,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1997",
+      "return": 0.31247057540482936,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1998",
+      "return": 0.24260682903123332,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "1999",
+      "return": 0.2524240515544416,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2000",
+      "return": -0.11592112460980508,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2001",
+      "return": -0.11201399904333342,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2002",
+      "return": -0.21138775004858723,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2003",
+      "return": 0.31692914402461336,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2004",
+      "return": 0.11931461886376016,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2005",
+      "return": 0.0610078353075616,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2006",
+      "return": 0.15398439680005693,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2007",
+      "return": 0.057378903196549924,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2008",
+      "return": -0.3665607845119463,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2009",
+      "return": 0.2862788266190115,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2010",
+      "return": 0.17411855921775832,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2011",
+      "return": 0.005010313959058044,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2012",
+      "return": 0.16347588259673107,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2013",
+      "return": 0.3515298465112644,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2014",
+      "return": 0.11753162166207454,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2015",
+      "return": 0.002119934405037549,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2016",
+      "return": 0.13572779994399564,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2017",
+      "return": 0.22317962485576381,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2018",
+      "return": -0.050150541769656054,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2019",
+      "return": 0.3059081352678614,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2020",
+      "return": 0.24055160923791252,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2021",
+      "return": 0.23934550717660774,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2022",
+      "return": -0.1986972900047066,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2023",
+      "return": 0.26729891330373934,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2024",
+      "return": 0.25092547102848317,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    },
+    {
+      "year": "2025",
+      "return": 0.17588530433584992,
+      "completeness": "complete_calendar_year",
+      "monthCount": 12
+    }
+  ],
+  "generatedAt": "2026-12-16T09:13:46.559Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "fb055d79f7799e1dd5be26e47b51d2d9f5111bd89d74319d115739ba68abb552",
+    "validatedAt": "2026-12-16T09:13:46.559Z"
+  }
+}

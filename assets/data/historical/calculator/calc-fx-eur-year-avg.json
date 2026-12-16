@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-fx-eur-year-avg",
+  "parentCanonicalDatasetId": "fx-eur-cad-daily",
+  "parentContentFingerprint": "d75e2cc6ad2653d264d7b3fd3335dd2d7185a8cabc13adcc2c56c522b99f5572",
+  "nameEn": "EUR/CAD completed calendar-year average spot",
+  "category": "foreign_exchange",
+  "frequency": "annual",
+  "units": "cad_per_unit_foreign",
+  "currency": "CAD",
+  "classification": "exchange_rate_annual_average",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": false,
+  "usageLimitations": [],
+  "coverage": {
+    "firstObservation": "1999",
+    "lastObservation": "2025",
+    "lastCompletedObservation": "2025",
+    "observationCount": 27,
+    "incompletePeriodsRetainedSeparately": [
+      {
+        "period": "2026",
+        "completeness": "year_to_date",
+        "lastObservationDay": "2026-12-15"
+      }
+    ]
+  },
+  "incompletePeriods": [
+    {
+      "year": "2026",
+      "observationCount": 239,
+      "firstObservationDay": "2026-01-02",
+      "lastObservationDay": "2026-12-15",
+      "orientation": "CAD_per_unit_foreign",
+      "value": 1.6001138075313812,
+      "completeness": "year_to_date",
+      "includeInHistoricalBacktests": false,
+      "aggregateKind": "year_to_date_average",
+      "method": "arithmetic_mean_of_daily_observations",
+      "weighting": "daily_observations"
+    }
+  ],
+  "provenance": {
+    "source": "bank_of_canada_valet",
+    "sourceHistory": [
+      {
+        "segment": "statcan_10100009",
+        "organization": "Statistics Canada",
+        "tableId": "10100009",
+        "survey": "Bank of Canada (table 10-10-0009-01 / CANSIM 176-0064)",
+        "url": "https://www150.statcan.gc.ca/n1/tbl/csv/10100009-eng.zip",
+        "archivedEnd": "2017-04",
+        "orientation": "CAD_per_unit_foreign",
+        "note": "Monthly Bank of Canada noon/closing rates as published by Statistics Canada; archived after March 2017 methodology change.",
+        "currencyCode": "EUR",
+        "coverageThrough": "2017-04"
+      },
+      {
+        "segment": "bank_of_canada_valet",
+        "organization": "Bank of Canada",
+        "url": "https://www.bankofcanada.ca/valet/",
+        "preferredFromDay": "2017-01-03",
+        "note": "Indicative daily spot rates; preferred over StatCan for months with Valet observations."
+      }
+    ],
+    "sourceFileChecksum": "8dd33ccb579aa208cba71bf4692d3c9d8e91e0b0388e64a165a80a26f43010d0",
+    "retrievalTimestamp": "2026-12-16T09:13:11.158Z",
+    "orientation": "CAD_per_unit_foreign",
+    "notCommercialIndex": null,
+    "fxTransitionMonth": "2017-01",
+    "mixedFrequencyCanonical": true,
+    "dataFrequencyProfile": {
+      "canonicalDatasetIdSuffix": "daily",
+      "storedDailyRowCount": 2641,
+      "trueDailyObservationCount": 2483,
+      "monthlyDerivedDailyPlaceholderCount": 158,
+      "note": "Identifier ends in -daily but rows include StatCan monthly month-end placeholders before BoC Valet daily coverage. Use calculator fx_* exports for frequency-specific series."
+    },
+    "parentTransition": null,
+    "derivedFromDataset": null
+  },
+  "data": [
+    {
+      "year": "1999",
+      "value": 1.5853429524999998,
+      "method": "equal_weighted_average_of_twelve_completed_monthly_averages"
+    },
+    {
+      "year": "2000",
+      "value": 1.3703670183333336,
+      "method": "equal_weighted_average_of_twelve_completed_monthly_averages"
+    },
+    {
+      "year": "2001",
+      "value": 1.3872014016666665,
+      "method": "equal_weighted_average_of_twelve_completed_monthly_averages"
+    },
+    {
+      "year": "2002",
+      "value": 1.4837631199999999,
+      "method": "equal_weighted_average_of_twelve_completed_monthly_averages"
+    },
+    {
+      "year": "2003",
+      "value": 1.5822795033333332,
+      "method": "equal_weighted_average_of_twelve_completed_monthly_averages"
+    },
+    {
+      "year": "2004",
+      "value": 1.61687296,
+      "method": "equal_weighted_average_of_twelve_completed_monthly_averages"
+    },
+    {
+      "year": "2005",
+      "value": 1.5084860966666669,
+      "method": "equal_weighted_average_of_twelve_completed_monthly_averages"
+    },
+    {
+      "year": "2006",
+      "value": 1.4244478233333335,
+      "method": "equal_weighted_average_of_twelve_completed_monthly_averages"
+    },
+    {
+      "year": "2007",
+      "value": 1.4690136475,
+      "method": "equal_weighted_average_of_twelve_completed_monthly_averages"
+    },
+    {
+      "year": "2008",
+      "value": 1.5602484991666667,
+      "method": "equal_weighted_average_of_twelve_completed_monthly_averages"
+    },
+    {
+      "year": "2009",
+      "value": 1.5851314716666665,
+      "method": "equal_weighted_average_of_twelve_completed_monthly_averages"
+    },
+    {
+      "year": "2010",
+      "value": 1.3670537158333333,
+      "method": "equal_weighted_average_of_twelve_completed_monthly_averages"
+    },
+    {
+      "year": "2011",
+      "value": 1.3761244149999998,
+      "method": "equal_weighted_average_of_twelve_completed_monthly_averages"
+    },
+    {
+      "year": "2012",
+      "value": 1.2850461733333332,
+      "method": "equal_weighted_average_of_twelve_completed_monthly_averages"
+    },
+    {
+      "year": "2013",
+      "value": 1.3687598275,
+      "method": "equal_weighted_average_of_twelve_completed_monthly_averages"
+    },
+    {
+      "year": "2014",
+      "value": 1.4670861025,
+      "method": "equal_weighted_average_of_twelve_completed_monthly_averages"
+    },
+    {
+      "year": "2015",
+      "value": 1.4184819466666667,
+      "method": "equal_weighted_average_of_twelve_completed_monthly_averages"
+    },
+    {
+      "year": "2016",
+      "value": 1.4663273808333335,
+      "method": "equal_weighted_average_of_twelve_completed_monthly_averages"
+    },
+    {
+      "year": "2017",
+      "value": 1.4649546184738955,
+      "method": "arithmetic_mean_of_daily_observations"
+    },
+    {
+      "year": "2018",
+      "value": 1.5301567999999988,
+      "method": "arithmetic_mean_of_daily_observations"
+    },
+    {
+      "year": "2019",
+      "value": 1.4856344000000001,
+      "method": "arithmetic_mean_of_daily_observations"
+    },
+    {
+      "year": "2020",
+      "value": 1.529822709163346,
+      "method": "arithmetic_mean_of_daily_observations"
+    },
+    {
+      "year": "2021",
+      "value": 1.4828385542168678,
+      "method": "arithmetic_mean_of_daily_observations"
+    },
+    {
+      "year": "2022",
+      "value": 1.3696270161290314,
+      "method": "arithmetic_mean_of_daily_observations"
+    },
+    {
+      "year": "2023",
+      "value": 1.4596540322580644,
+      "method": "arithmetic_mean_of_daily_observations"
+    },
+    {
+      "year": "2024",
+      "value": 1.4817683999999998,
+      "method": "arithmetic_mean_of_daily_observations"
+    },
+    {
+      "year": "2025",
+      "value": 1.5782293172690767,
+      "method": "arithmetic_mean_of_daily_observations"
+    }
+  ],
+  "generatedAt": "2026-12-16T09:13:47.433Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "35936677474878bcec6617104ec30535780a79b9455794f8450d0e803b2fc879",
+    "validatedAt": "2026-12-16T09:13:47.434Z"
+  }
+}

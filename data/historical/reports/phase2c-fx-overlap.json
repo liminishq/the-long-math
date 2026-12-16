@@ -1,0 +1,804 @@
+{
+  "generatedAt": "2026-12-16T07:50:13.328Z",
+  "results": [
+    {
+      "datasetId": "fx-usd-cad-daily",
+      "currencyCode": "USD",
+      "overlapMonthCount": 4,
+      "comparisons": [
+        {
+          "month": "2017-01",
+          "statcanMonthEnd": 1.3012,
+          "statcanMonthlyAvg": 1.31909048,
+          "normalizedMonthEnd": 1.303,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0018000000000000238
+        },
+        {
+          "month": "2017-02",
+          "statcanMonthEnd": 1.3281,
+          "statcanMonthlyAvg": 1.31098947,
+          "normalizedMonthEnd": 1.3249,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0032000000000000917
+        },
+        {
+          "month": "2017-03",
+          "statcanMonthEnd": 1.3299,
+          "statcanMonthlyAvg": 1.33875217,
+          "normalizedMonthEnd": 1.331,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0010999999999998789
+        },
+        {
+          "month": "2017-04",
+          "statcanMonthEnd": 1.365,
+          "statcanMonthlyAvg": 1.34439474,
+          "normalizedMonthEnd": 1.3662,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0012000000000000899
+        }
+      ],
+      "transitionMonth": "2017-01",
+      "sourceHistory": [
+        {
+          "segment": "statcan_10100009",
+          "organization": "Statistics Canada",
+          "tableId": "10100009",
+          "survey": "Bank of Canada (table 10-10-0009-01 / CANSIM 176-0064)",
+          "url": "https://www150.statcan.gc.ca/n1/tbl/csv/10100009-eng.zip",
+          "archivedEnd": "2017-04",
+          "orientation": "CAD_per_unit_foreign",
+          "note": "Monthly Bank of Canada noon/closing rates as published by Statistics Canada; archived after March 2017 methodology change.",
+          "currencyCode": "USD",
+          "coverageThrough": "2017-04"
+        },
+        {
+          "segment": "bank_of_canada_valet",
+          "organization": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/valet/",
+          "preferredFromDay": "2017-01-03",
+          "note": "Indicative daily spot rates; preferred over StatCan for months with Valet observations."
+        }
+      ]
+    },
+    {
+      "datasetId": "fx-eur-cad-daily",
+      "currencyCode": "EUR",
+      "overlapMonthCount": 4,
+      "comparisons": [
+        {
+          "month": "2017-01",
+          "statcanMonthEnd": 1.4048,
+          "statcanMonthlyAvg": 1.40278095,
+          "normalizedMonthEnd": 1.4053,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0004999999999999449
+        },
+        {
+          "month": "2017-02",
+          "statcanMonthEnd": 1.4071,
+          "statcanMonthlyAvg": 1.39616842,
+          "normalizedMonthEnd": 1.4051,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0020000000000000018
+        },
+        {
+          "month": "2017-03",
+          "statcanMonthEnd": 1.4189,
+          "statcanMonthlyAvg": 1.4311913,
+          "normalizedMonthEnd": 1.4222,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0032999999999998586
+        },
+        {
+          "month": "2017-04",
+          "statcanMonthEnd": 1.487,
+          "statcanMonthlyAvg": 1.44105263,
+          "normalizedMonthEnd": 1.4896,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0025999999999999357
+        }
+      ],
+      "transitionMonth": "2017-01",
+      "sourceHistory": [
+        {
+          "segment": "statcan_10100009",
+          "organization": "Statistics Canada",
+          "tableId": "10100009",
+          "survey": "Bank of Canada (table 10-10-0009-01 / CANSIM 176-0064)",
+          "url": "https://www150.statcan.gc.ca/n1/tbl/csv/10100009-eng.zip",
+          "archivedEnd": "2017-04",
+          "orientation": "CAD_per_unit_foreign",
+          "note": "Monthly Bank of Canada noon/closing rates as published by Statistics Canada; archived after March 2017 methodology change.",
+          "currencyCode": "EUR",
+          "coverageThrough": "2017-04"
+        },
+        {
+          "segment": "bank_of_canada_valet",
+          "organization": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/valet/",
+          "preferredFromDay": "2017-01-03",
+          "note": "Indicative daily spot rates; preferred over StatCan for months with Valet observations."
+        }
+      ]
+    },
+    {
+      "datasetId": "fx-gbp-cad-daily",
+      "currencyCode": "GBP",
+      "overlapMonthCount": 4,
+      "comparisons": [
+        {
+          "month": "2017-01",
+          "statcanMonthEnd": 1.6373,
+          "statcanMonthlyAvg": 1.62877619,
+          "normalizedMonthEnd": 1.6357,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0016000000000000458
+        },
+        {
+          "month": "2017-02",
+          "statcanMonthEnd": 1.648,
+          "statcanMonthlyAvg": 1.63796316,
+          "normalizedMonthEnd": 1.6459,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0020999999999999908
+        },
+        {
+          "month": "2017-03",
+          "statcanMonthEnd": 1.6662,
+          "statcanMonthlyAvg": 1.65280435,
+          "normalizedMonthEnd": 1.665,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0011999999999998678
+        },
+        {
+          "month": "2017-04",
+          "statcanMonthEnd": 1.7679,
+          "statcanMonthlyAvg": 1.70006316,
+          "normalizedMonthEnd": 1.7679,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0
+        }
+      ],
+      "transitionMonth": "2017-01",
+      "sourceHistory": [
+        {
+          "segment": "statcan_10100009",
+          "organization": "Statistics Canada",
+          "tableId": "10100009",
+          "survey": "Bank of Canada (table 10-10-0009-01 / CANSIM 176-0064)",
+          "url": "https://www150.statcan.gc.ca/n1/tbl/csv/10100009-eng.zip",
+          "archivedEnd": "2017-04",
+          "orientation": "CAD_per_unit_foreign",
+          "note": "Monthly Bank of Canada noon/closing rates as published by Statistics Canada; archived after March 2017 methodology change.",
+          "currencyCode": "GBP",
+          "coverageThrough": "2017-04"
+        },
+        {
+          "segment": "bank_of_canada_valet",
+          "organization": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/valet/",
+          "preferredFromDay": "2017-01-03",
+          "note": "Indicative daily spot rates; preferred over StatCan for months with Valet observations."
+        }
+      ]
+    },
+    {
+      "datasetId": "fx-jpy-cad-daily",
+      "currencyCode": "JPY",
+      "overlapMonthCount": 4,
+      "comparisons": [
+        {
+          "month": "2017-01",
+          "statcanMonthEnd": 0.01153,
+          "statcanMonthlyAvg": 0.01148619,
+          "normalizedMonthEnd": 0.01155,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.000019999999999999185
+        },
+        {
+          "month": "2017-02",
+          "statcanMonthEnd": 0.01182,
+          "statcanMonthlyAvg": 0.01161105,
+          "normalizedMonthEnd": 0.01182,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0
+        },
+        {
+          "month": "2017-03",
+          "statcanMonthEnd": 0.01195,
+          "statcanMonthlyAvg": 0.01185783,
+          "normalizedMonthEnd": 0.01194,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.000010000000000001327
+        },
+        {
+          "month": "2017-04",
+          "statcanMonthEnd": 0.01225,
+          "statcanMonthlyAvg": 0.01220263,
+          "normalizedMonthEnd": 0.01226,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.000009999999999999593
+        }
+      ],
+      "transitionMonth": "2017-01",
+      "sourceHistory": [
+        {
+          "segment": "statcan_10100009",
+          "organization": "Statistics Canada",
+          "tableId": "10100009",
+          "survey": "Bank of Canada (table 10-10-0009-01 / CANSIM 176-0064)",
+          "url": "https://www150.statcan.gc.ca/n1/tbl/csv/10100009-eng.zip",
+          "archivedEnd": "2017-04",
+          "orientation": "CAD_per_unit_foreign",
+          "note": "Monthly Bank of Canada noon/closing rates as published by Statistics Canada; archived after March 2017 methodology change.",
+          "currencyCode": "JPY",
+          "coverageThrough": "2017-04"
+        },
+        {
+          "segment": "bank_of_canada_valet",
+          "organization": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/valet/",
+          "preferredFromDay": "2017-01-03",
+          "note": "Indicative daily spot rates; preferred over StatCan for months with Valet observations."
+        }
+      ]
+    },
+    {
+      "datasetId": "fx-cny-cad-daily",
+      "currencyCode": "CNY",
+      "overlapMonthCount": 0,
+      "comparisons": [],
+      "transitionMonth": null,
+      "sourceHistory": [
+        {
+          "segment": "bank_of_canada_valet",
+          "organization": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/valet/"
+        }
+      ]
+    },
+    {
+      "datasetId": "fx-aud-cad-daily",
+      "currencyCode": "AUD",
+      "overlapMonthCount": 4,
+      "comparisons": [
+        {
+          "month": "2017-01",
+          "statcanMonthEnd": 0.9865,
+          "statcanMonthlyAvg": 0.9850381,
+          "normalizedMonthEnd": 0.9879,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0013999999999999568
+        },
+        {
+          "month": "2017-02",
+          "statcanMonthEnd": 1.0183,
+          "statcanMonthlyAvg": 1.00466316,
+          "normalizedMonthEnd": 1.0171,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0012000000000000899
+        },
+        {
+          "month": "2017-03",
+          "statcanMonthEnd": 1.016,
+          "statcanMonthlyAvg": 1.02033043,
+          "normalizedMonthEnd": 1.0168,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0007999999999999119
+        },
+        {
+          "month": "2017-04",
+          "statcanMonthEnd": 1.0222,
+          "statcanMonthlyAvg": 1.01242632,
+          "normalizedMonthEnd": 1.0211,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.001100000000000101
+        }
+      ],
+      "transitionMonth": "2017-01",
+      "sourceHistory": [
+        {
+          "segment": "statcan_10100009",
+          "organization": "Statistics Canada",
+          "tableId": "10100009",
+          "survey": "Bank of Canada (table 10-10-0009-01 / CANSIM 176-0064)",
+          "url": "https://www150.statcan.gc.ca/n1/tbl/csv/10100009-eng.zip",
+          "archivedEnd": "2017-04",
+          "orientation": "CAD_per_unit_foreign",
+          "note": "Monthly Bank of Canada noon/closing rates as published by Statistics Canada; archived after March 2017 methodology change.",
+          "currencyCode": "AUD",
+          "coverageThrough": "2017-04"
+        },
+        {
+          "segment": "bank_of_canada_valet",
+          "organization": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/valet/",
+          "preferredFromDay": "2017-01-03",
+          "note": "Indicative daily spot rates; preferred over StatCan for months with Valet observations."
+        }
+      ]
+    },
+    {
+      "datasetId": "fx-chf-cad-daily",
+      "currencyCode": "CHF",
+      "overlapMonthCount": 4,
+      "comparisons": [
+        {
+          "month": "2017-01",
+          "statcanMonthEnd": 1.3151,
+          "statcanMonthlyAvg": 1.3091381,
+          "normalizedMonthEnd": 1.3167,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0016000000000000458
+        },
+        {
+          "month": "2017-02",
+          "statcanMonthEnd": 1.3225,
+          "statcanMonthlyAvg": 1.30961053,
+          "normalizedMonthEnd": 1.3201,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0023999999999999577
+        },
+        {
+          "month": "2017-03",
+          "statcanMonthEnd": 1.3279,
+          "statcanMonthlyAvg": 1.33673478,
+          "normalizedMonthEnd": 1.3299,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0020000000000000018
+        },
+        {
+          "month": "2017-04",
+          "statcanMonthEnd": 1.3719,
+          "statcanMonthlyAvg": 1.34345789,
+          "normalizedMonthEnd": 1.3752,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0033000000000000806
+        }
+      ],
+      "transitionMonth": "2017-01",
+      "sourceHistory": [
+        {
+          "segment": "statcan_10100009",
+          "organization": "Statistics Canada",
+          "tableId": "10100009",
+          "survey": "Bank of Canada (table 10-10-0009-01 / CANSIM 176-0064)",
+          "url": "https://www150.statcan.gc.ca/n1/tbl/csv/10100009-eng.zip",
+          "archivedEnd": "2017-04",
+          "orientation": "CAD_per_unit_foreign",
+          "note": "Monthly Bank of Canada noon/closing rates as published by Statistics Canada; archived after March 2017 methodology change.",
+          "currencyCode": "CHF",
+          "coverageThrough": "2017-04"
+        },
+        {
+          "segment": "bank_of_canada_valet",
+          "organization": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/valet/",
+          "preferredFromDay": "2017-01-03",
+          "note": "Indicative daily spot rates; preferred over StatCan for months with Valet observations."
+        }
+      ]
+    },
+    {
+      "datasetId": "fx-nzd-cad-daily",
+      "currencyCode": "NZD",
+      "overlapMonthCount": 4,
+      "comparisons": [
+        {
+          "month": "2017-01",
+          "statcanMonthEnd": 0.9547,
+          "statcanMonthlyAvg": 0.94057143,
+          "normalizedMonthEnd": 0.955,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.00029999999999996696
+        },
+        {
+          "month": "2017-02",
+          "statcanMonthEnd": 0.9568,
+          "statcanMonthlyAvg": 0.94776842,
+          "normalizedMonthEnd": 0.9562,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0005999999999999339
+        },
+        {
+          "month": "2017-03",
+          "statcanMonthEnd": 0.9323,
+          "statcanMonthlyAvg": 0.93773478,
+          "normalizedMonthEnd": 0.9316,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0007000000000000339
+        },
+        {
+          "month": "2017-04",
+          "statcanMonthEnd": 0.9373,
+          "statcanMonthlyAvg": 0.93658947,
+          "normalizedMonthEnd": 0.9378,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0004999999999999449
+        }
+      ],
+      "transitionMonth": "2017-01",
+      "sourceHistory": [
+        {
+          "segment": "statcan_10100009",
+          "organization": "Statistics Canada",
+          "tableId": "10100009",
+          "survey": "Bank of Canada (table 10-10-0009-01 / CANSIM 176-0064)",
+          "url": "https://www150.statcan.gc.ca/n1/tbl/csv/10100009-eng.zip",
+          "archivedEnd": "2017-04",
+          "orientation": "CAD_per_unit_foreign",
+          "note": "Monthly Bank of Canada noon/closing rates as published by Statistics Canada; archived after March 2017 methodology change.",
+          "currencyCode": "NZD",
+          "coverageThrough": "2017-04"
+        },
+        {
+          "segment": "bank_of_canada_valet",
+          "organization": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/valet/",
+          "preferredFromDay": "2017-01-03",
+          "note": "Indicative daily spot rates; preferred over StatCan for months with Valet observations."
+        }
+      ]
+    },
+    {
+      "datasetId": "fx-sek-cad-daily",
+      "currencyCode": "SEK",
+      "overlapMonthCount": 4,
+      "comparisons": [
+        {
+          "month": "2017-01",
+          "statcanMonthEnd": 0.1488,
+          "statcanMonthlyAvg": 0.14746667,
+          "normalizedMonthEnd": 0.1488,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0
+        },
+        {
+          "month": "2017-02",
+          "statcanMonthEnd": 0.1471,
+          "statcanMonthlyAvg": 0.14726842,
+          "normalizedMonthEnd": 0.1468,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0002999999999999947
+        },
+        {
+          "month": "2017-03",
+          "statcanMonthEnd": 0.1484,
+          "statcanMonthlyAvg": 0.15016522,
+          "normalizedMonthEnd": 0.1489,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0005000000000000004
+        },
+        {
+          "month": "2017-04",
+          "statcanMonthEnd": 0.1541,
+          "statcanMonthlyAvg": 0.15006316,
+          "normalizedMonthEnd": 0.1545,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.00040000000000001146
+        }
+      ],
+      "transitionMonth": "2017-01",
+      "sourceHistory": [
+        {
+          "segment": "statcan_10100009",
+          "organization": "Statistics Canada",
+          "tableId": "10100009",
+          "survey": "Bank of Canada (table 10-10-0009-01 / CANSIM 176-0064)",
+          "url": "https://www150.statcan.gc.ca/n1/tbl/csv/10100009-eng.zip",
+          "archivedEnd": "2017-04",
+          "orientation": "CAD_per_unit_foreign",
+          "note": "Monthly Bank of Canada noon/closing rates as published by Statistics Canada; archived after March 2017 methodology change.",
+          "currencyCode": "SEK",
+          "coverageThrough": "2017-04"
+        },
+        {
+          "segment": "bank_of_canada_valet",
+          "organization": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/valet/",
+          "preferredFromDay": "2017-01-03",
+          "note": "Indicative daily spot rates; preferred over StatCan for months with Valet observations."
+        }
+      ]
+    },
+    {
+      "datasetId": "fx-nok-cad-daily",
+      "currencyCode": "NOK",
+      "overlapMonthCount": 4,
+      "comparisons": [
+        {
+          "month": "2017-01",
+          "statcanMonthEnd": 0.1578,
+          "statcanMonthlyAvg": 0.15589048,
+          "normalizedMonthEnd": 0.158,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.00020000000000000573
+        },
+        {
+          "month": "2017-02",
+          "statcanMonthEnd": 0.1584,
+          "statcanMonthlyAvg": 0.15749474,
+          "normalizedMonthEnd": 0.1582,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.00020000000000000573
+        },
+        {
+          "month": "2017-03",
+          "statcanMonthEnd": 0.1549,
+          "statcanMonthlyAvg": 0.15734783,
+          "normalizedMonthEnd": 0.1551,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.00019999999999997797
+        },
+        {
+          "month": "2017-04",
+          "statcanMonthEnd": 0.159,
+          "statcanMonthlyAvg": 0.15655263,
+          "normalizedMonthEnd": 0.1595,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0005000000000000004
+        }
+      ],
+      "transitionMonth": "2017-01",
+      "sourceHistory": [
+        {
+          "segment": "statcan_10100009",
+          "organization": "Statistics Canada",
+          "tableId": "10100009",
+          "survey": "Bank of Canada (table 10-10-0009-01 / CANSIM 176-0064)",
+          "url": "https://www150.statcan.gc.ca/n1/tbl/csv/10100009-eng.zip",
+          "archivedEnd": "2017-04",
+          "orientation": "CAD_per_unit_foreign",
+          "note": "Monthly Bank of Canada noon/closing rates as published by Statistics Canada; archived after March 2017 methodology change.",
+          "currencyCode": "NOK",
+          "coverageThrough": "2017-04"
+        },
+        {
+          "segment": "bank_of_canada_valet",
+          "organization": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/valet/",
+          "preferredFromDay": "2017-01-03",
+          "note": "Indicative daily spot rates; preferred over StatCan for months with Valet observations."
+        }
+      ]
+    },
+    {
+      "datasetId": "fx-hkd-cad-daily",
+      "currencyCode": "HKD",
+      "overlapMonthCount": 4,
+      "comparisons": [
+        {
+          "month": "2017-01",
+          "statcanMonthEnd": 0.167703,
+          "statcanMonthlyAvg": 0.17006505,
+          "normalizedMonthEnd": 0.168,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.00029700000000001947
+        },
+        {
+          "month": "2017-02",
+          "statcanMonthEnd": 0.171082,
+          "statcanMonthlyAvg": 0.16894479,
+          "normalizedMonthEnd": 0.1707,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0003820000000000212
+        },
+        {
+          "month": "2017-03",
+          "statcanMonthEnd": 0.171124,
+          "statcanMonthlyAvg": 0.1723867,
+          "normalizedMonthEnd": 0.1713,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.00017600000000000948
+        },
+        {
+          "month": "2017-04",
+          "statcanMonthEnd": 0.175485,
+          "statcanMonthlyAvg": 0.17293363,
+          "normalizedMonthEnd": 0.1756,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.00011500000000000399
+        }
+      ],
+      "transitionMonth": "2017-01",
+      "sourceHistory": [
+        {
+          "segment": "statcan_10100009",
+          "organization": "Statistics Canada",
+          "tableId": "10100009",
+          "survey": "Bank of Canada (table 10-10-0009-01 / CANSIM 176-0064)",
+          "url": "https://www150.statcan.gc.ca/n1/tbl/csv/10100009-eng.zip",
+          "archivedEnd": "2017-04",
+          "orientation": "CAD_per_unit_foreign",
+          "note": "Monthly Bank of Canada noon/closing rates as published by Statistics Canada; archived after March 2017 methodology change.",
+          "currencyCode": "HKD",
+          "coverageThrough": "2017-04"
+        },
+        {
+          "segment": "bank_of_canada_valet",
+          "organization": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/valet/",
+          "preferredFromDay": "2017-01-03",
+          "note": "Indicative daily spot rates; preferred over StatCan for months with Valet observations."
+        }
+      ]
+    },
+    {
+      "datasetId": "fx-sgd-cad-daily",
+      "currencyCode": "SGD",
+      "overlapMonthCount": 0,
+      "comparisons": [],
+      "transitionMonth": null,
+      "sourceHistory": [
+        {
+          "segment": "bank_of_canada_valet",
+          "organization": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/valet/"
+        }
+      ]
+    },
+    {
+      "datasetId": "fx-inr-cad-daily",
+      "currencyCode": "INR",
+      "overlapMonthCount": 0,
+      "comparisons": [],
+      "transitionMonth": null,
+      "sourceHistory": [
+        {
+          "segment": "bank_of_canada_valet",
+          "organization": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/valet/"
+        }
+      ]
+    },
+    {
+      "datasetId": "fx-krw-cad-daily",
+      "currencyCode": "KRW",
+      "overlapMonthCount": 0,
+      "comparisons": [],
+      "transitionMonth": null,
+      "sourceHistory": [
+        {
+          "segment": "bank_of_canada_valet",
+          "organization": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/valet/"
+        }
+      ]
+    },
+    {
+      "datasetId": "fx-mxn-cad-daily",
+      "currencyCode": "MXN",
+      "overlapMonthCount": 4,
+      "comparisons": [
+        {
+          "month": "2017-01",
+          "statcanMonthEnd": 0.0624,
+          "statcanMonthlyAvg": 0.06159571,
+          "normalizedMonthEnd": 0.06266,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.00025999999999999635
+        },
+        {
+          "month": "2017-02",
+          "statcanMonthEnd": 0.0661,
+          "statcanMonthlyAvg": 0.06458263,
+          "normalizedMonthEnd": 0.06623,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.00012999999999999123
+        },
+        {
+          "month": "2017-03",
+          "statcanMonthEnd": 0.07103,
+          "statcanMonthlyAvg": 0.06945174,
+          "normalizedMonthEnd": 0.07092,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.00010999999999999899
+        },
+        {
+          "month": "2017-04",
+          "statcanMonthEnd": 0.07253,
+          "statcanMonthlyAvg": 0.07158053,
+          "normalizedMonthEnd": 0.07218,
+          "normalizedMethod": "last_observation_in_month",
+          "normalizedSourceSegment": "bank_of_canada_valet",
+          "absDiffVsStatcanMonthEnd": 0.0003500000000000031
+        }
+      ],
+      "transitionMonth": "2017-01",
+      "sourceHistory": [
+        {
+          "segment": "statcan_10100009",
+          "organization": "Statistics Canada",
+          "tableId": "10100009",
+          "survey": "Bank of Canada (table 10-10-0009-01 / CANSIM 176-0064)",
+          "url": "https://www150.statcan.gc.ca/n1/tbl/csv/10100009-eng.zip",
+          "archivedEnd": "2017-04",
+          "orientation": "CAD_per_unit_foreign",
+          "note": "Monthly Bank of Canada noon/closing rates as published by Statistics Canada; archived after March 2017 methodology change.",
+          "currencyCode": "MXN",
+          "coverageThrough": "2017-04"
+        },
+        {
+          "segment": "bank_of_canada_valet",
+          "organization": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/valet/",
+          "preferredFromDay": "2017-01-03",
+          "note": "Indicative daily spot rates; preferred over StatCan for months with Valet observations."
+        }
+      ]
+    },
+    {
+      "datasetId": "fx-brl-cad-daily",
+      "currencyCode": "BRL",
+      "overlapMonthCount": 0,
+      "comparisons": [],
+      "transitionMonth": null,
+      "sourceHistory": [
+        {
+          "segment": "bank_of_canada_valet",
+          "organization": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/valet/"
+        }
+      ]
+    },
+    {
+      "datasetId": "fx-zar-cad-daily",
+      "currencyCode": "ZAR",
+      "overlapMonthCount": 0,
+      "comparisons": [],
+      "transitionMonth": null,
+      "sourceHistory": [
+        {
+          "segment": "bank_of_canada_valet",
+          "organization": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/valet/"
+        }
+      ]
+    }
+  ]
+}

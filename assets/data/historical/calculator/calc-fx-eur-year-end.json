@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-fx-eur-year-end",
+  "parentCanonicalDatasetId": "fx-eur-cad-daily",
+  "parentContentFingerprint": "d75e2cc6ad2653d264d7b3fd3335dd2d7185a8cabc13adcc2c56c522b99f5572",
+  "nameEn": "EUR/CAD completed calendar year-end spot",
+  "category": "foreign_exchange",
+  "frequency": "annual",
+  "units": "cad_per_unit_foreign",
+  "currency": "CAD",
+  "classification": "exchange_rate_year_end",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": false,
+  "usageLimitations": [],
+  "coverage": {
+    "firstObservation": "2003",
+    "lastObservation": "2025",
+    "lastCompletedObservation": "2025",
+    "observationCount": 23,
+    "incompletePeriodsRetainedSeparately": [
+      {
+        "period": "2026",
+        "completeness": "year_to_date",
+        "lastObservationDay": "2026-12-15"
+      }
+    ]
+  },
+  "incompletePeriods": [
+    {
+      "year": "2026",
+      "observationCount": 239,
+      "firstObservationDay": "2026-01-02",
+      "lastObservationDay": "2026-12-15",
+      "orientation": "CAD_per_unit_foreign",
+      "value": 1.5505,
+      "completeness": "year_to_date",
+      "includeInHistoricalBacktests": false,
+      "aggregateKind": "year_to_date_end",
+      "method": "last_observation_in_year"
+    }
+  ],
+  "provenance": {
+    "source": "bank_of_canada_valet",
+    "sourceHistory": [
+      {
+        "segment": "statcan_10100009",
+        "organization": "Statistics Canada",
+        "tableId": "10100009",
+        "survey": "Bank of Canada (table 10-10-0009-01 / CANSIM 176-0064)",
+        "url": "https://www150.statcan.gc.ca/n1/tbl/csv/10100009-eng.zip",
+        "archivedEnd": "2017-04",
+        "orientation": "CAD_per_unit_foreign",
+        "note": "Monthly Bank of Canada noon/closing rates as published by Statistics Canada; archived after March 2017 methodology change.",
+        "currencyCode": "EUR",
+        "coverageThrough": "2017-04"
+      },
+      {
+        "segment": "bank_of_canada_valet",
+        "organization": "Bank of Canada",
+        "url": "https://www.bankofcanada.ca/valet/",
+        "preferredFromDay": "2017-01-03",
+        "note": "Indicative daily spot rates; preferred over StatCan for months with Valet observations."
+      }
+    ],
+    "sourceFileChecksum": "8dd33ccb579aa208cba71bf4692d3c9d8e91e0b0388e64a165a80a26f43010d0",
+    "retrievalTimestamp": "2026-12-16T09:13:11.158Z",
+    "orientation": "CAD_per_unit_foreign",
+    "notCommercialIndex": null,
+    "fxTransitionMonth": "2017-01",
+    "mixedFrequencyCanonical": true,
+    "dataFrequencyProfile": {
+      "canonicalDatasetIdSuffix": "daily",
+      "storedDailyRowCount": 2641,
+      "trueDailyObservationCount": 2483,
+      "monthlyDerivedDailyPlaceholderCount": 158,
+      "note": "Identifier ends in -daily but rows include StatCan monthly month-end placeholders before BoC Valet daily coverage. Use calculator fx_* exports for frequency-specific series."
+    },
+    "parentTransition": null,
+    "derivedFromDataset": null
+  },
+  "data": [
+    {
+      "year": "2003",
+      "value": 1.62820005,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2004",
+      "value": 1.62870002,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2005",
+      "value": 1.37639999,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2006",
+      "value": 1.53690004,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2007",
+      "value": 1.44570005,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2008",
+      "value": 1.69920003,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2009",
+      "value": 1.50460005,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2010",
+      "value": 1.3319,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2011",
+      "value": 1.31930006,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2012",
+      "value": 1.3118,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2013",
+      "value": 1.4655,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2014",
+      "value": 1.4038,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2015",
+      "value": 1.5029,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2016",
+      "value": 1.4169,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2017",
+      "value": 1.5052,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2018",
+      "value": 1.5613,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2019",
+      "value": 1.4583,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2020",
+      "value": 1.5608,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2021",
+      "value": 1.4391,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2022",
+      "value": 1.4458,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2023",
+      "value": 1.4626,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2024",
+      "value": 1.4928,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2025",
+      "value": 1.6089,
+      "method": "december_completed_month_end_observation"
+    }
+  ],
+  "generatedAt": "2026-12-16T09:13:47.397Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "2cd82ab049cd1d0282027cdc369641e61e65e8fcfc59ffadcc344eb1401cf377",
+    "validatedAt": "2026-12-16T09:13:47.397Z"
+  }
+}

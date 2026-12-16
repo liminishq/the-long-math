@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-fx-zar-year-avg",
+  "parentCanonicalDatasetId": "fx-zar-cad-daily",
+  "parentContentFingerprint": "c9f69a2945f0fc5de25ee7b76bf799b4ab9763d301e6100cb41241e3f30acabf",
+  "nameEn": "ZAR/CAD completed calendar-year average spot",
+  "category": "foreign_exchange",
+  "frequency": "annual",
+  "units": "cad_per_unit_foreign",
+  "currency": "CAD",
+  "classification": "exchange_rate_annual_average",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": false,
+  "usageLimitations": [],
+  "coverage": {
+    "firstObservation": "2017",
+    "lastObservation": "2025",
+    "lastCompletedObservation": "2025",
+    "observationCount": 9,
+    "incompletePeriodsRetainedSeparately": [
+      {
+        "period": "2026",
+        "completeness": "year_to_date",
+        "lastObservationDay": "2026-12-15"
+      }
+    ]
+  },
+  "incompletePeriods": [
+    {
+      "year": "2026",
+      "observationCount": 239,
+      "firstObservationDay": "2026-01-02",
+      "lastObservationDay": "2026-12-15",
+      "orientation": "CAD_per_unit_foreign",
+      "value": 0.08447267782426779,
+      "completeness": "year_to_date",
+      "includeInHistoricalBacktests": false,
+      "aggregateKind": "year_to_date_average",
+      "method": "arithmetic_mean_of_daily_observations",
+      "weighting": "daily_observations"
+    }
+  ],
+  "provenance": {
+    "source": "bank_of_canada_valet",
+    "sourceHistory": [
+      {
+        "segment": "bank_of_canada_valet",
+        "organization": "Bank of Canada",
+        "url": "https://www.bankofcanada.ca/valet/"
+      }
+    ],
+    "sourceFileChecksum": "8dd33ccb579aa208cba71bf4692d3c9d8e91e0b0388e64a165a80a26f43010d0",
+    "retrievalTimestamp": "2026-12-16T09:13:12.823Z",
+    "orientation": "CAD_per_unit_foreign",
+    "notCommercialIndex": null,
+    "fxTransitionMonth": null,
+    "mixedFrequencyCanonical": false,
+    "dataFrequencyProfile": null,
+    "parentTransition": null,
+    "derivedFromDataset": null
+  },
+  "data": [
+    {
+      "year": "2017",
+      "value": 0.09767040160642573,
+      "method": "arithmetic_mean_of_daily_observations"
+    },
+    {
+      "year": "2018",
+      "value": 0.09844231999999996,
+      "method": "arithmetic_mean_of_daily_observations"
+    },
+    {
+      "year": "2019",
+      "value": 0.0919372,
+      "method": "arithmetic_mean_of_daily_observations"
+    },
+    {
+      "year": "2020",
+      "value": 0.08180832669322713,
+      "method": "arithmetic_mean_of_daily_observations"
+    },
+    {
+      "year": "2021",
+      "value": 0.08484903614457834,
+      "method": "arithmetic_mean_of_daily_observations"
+    },
+    {
+      "year": "2022",
+      "value": 0.07973516129032257,
+      "method": "arithmetic_mean_of_daily_observations"
+    },
+    {
+      "year": "2023",
+      "value": 0.0732306048387097,
+      "method": "arithmetic_mean_of_daily_observations"
+    },
+    {
+      "year": "2024",
+      "value": 0.07477411999999999,
+      "method": "arithmetic_mean_of_daily_observations"
+    },
+    {
+      "year": "2025",
+      "value": 0.07821815261044182,
+      "method": "arithmetic_mean_of_daily_observations"
+    }
+  ],
+  "generatedAt": "2026-12-16T09:13:50.702Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "50c38e1b4e85b00a5b15d3744c9d91ae3965268f19c713ca84c106f277e2f6b3",
+    "validatedAt": "2026-12-16T09:13:50.703Z"
+  }
+}

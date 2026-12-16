@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-fx-cny-year-end",
+  "parentCanonicalDatasetId": "fx-cny-cad-daily",
+  "parentContentFingerprint": "361718dad7d5c86d91c6e207bc31faf05681da78601d4520b2dd9cad02ae4727",
+  "nameEn": "CNY/CAD completed calendar year-end spot",
+  "category": "foreign_exchange",
+  "frequency": "annual",
+  "units": "cad_per_unit_foreign",
+  "currency": "CAD",
+  "classification": "exchange_rate_year_end",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": false,
+  "usageLimitations": [],
+  "coverage": {
+    "firstObservation": "2017",
+    "lastObservation": "2025",
+    "lastCompletedObservation": "2025",
+    "observationCount": 9,
+    "incompletePeriodsRetainedSeparately": [
+      {
+        "period": "2026",
+        "completeness": "year_to_date",
+        "lastObservationDay": "2026-12-15"
+      }
+    ]
+  },
+  "incompletePeriods": [
+    {
+      "year": "2026",
+      "observationCount": 239,
+      "firstObservationDay": "2026-01-02",
+      "lastObservationDay": "2026-12-15",
+      "orientation": "CAD_per_unit_foreign",
+      "value": 0.2151,
+      "completeness": "year_to_date",
+      "includeInHistoricalBacktests": false,
+      "aggregateKind": "year_to_date_end",
+      "method": "last_observation_in_year"
+    }
+  ],
+  "provenance": {
+    "source": "bank_of_canada_valet",
+    "sourceHistory": [
+      {
+        "segment": "bank_of_canada_valet",
+        "organization": "Bank of Canada",
+        "url": "https://www.bankofcanada.ca/valet/"
+      }
+    ],
+    "sourceFileChecksum": "8dd33ccb579aa208cba71bf4692d3c9d8e91e0b0388e64a165a80a26f43010d0",
+    "retrievalTimestamp": "2026-12-16T09:13:11.509Z",
+    "orientation": "CAD_per_unit_foreign",
+    "notCommercialIndex": null,
+    "fxTransitionMonth": null,
+    "mixedFrequencyCanonical": false,
+    "dataFrequencyProfile": null,
+    "parentTransition": null,
+    "derivedFromDataset": null
+  },
+  "data": [
+    {
+      "year": "2017",
+      "value": 0.1928,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2018",
+      "value": 0.1983,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2019",
+      "value": 0.1865,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2020",
+      "value": 0.1949,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2021",
+      "value": 0.1995,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2022",
+      "value": 0.1963,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2023",
+      "value": 0.1863,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2024",
+      "value": 0.1971,
+      "method": "december_completed_month_end_observation"
+    },
+    {
+      "year": "2025",
+      "value": 0.196,
+      "method": "december_completed_month_end_observation"
+    }
+  ],
+  "generatedAt": "2026-12-16T09:13:48.179Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "73c99368a696ce83f54efc41bc7460877ccfed17574746d6fd424b65baafbb36",
+    "validatedAt": "2026-12-16T09:13:48.179Z"
+  }
+}

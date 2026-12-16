@@ -1,0 +1,500 @@
+﻿TAP version 13
+# (node:18200) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/Online%20Projects/the-long-math/lib/historical-data.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to E:\\Online Projects\\the-long-math\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: equal-capital DCA: flat market and zero cash returns growth factor 1.0
+ok 1 - equal-capital DCA: flat market and zero cash returns growth factor 1.0
+  ---
+  duration_ms: 3.3441
+  type: 'test'
+  ...
+# Subtest: equal-capital DCA: rising market lump-sum beats gradual deployment
+ok 2 - equal-capital DCA: rising market lump-sum beats gradual deployment
+  ---
+  duration_ms: 0.3829
+  type: 'test'
+  ...
+# Subtest: equal-capital DCA: cash interest on undeployed balance
+ok 3 - equal-capital DCA: cash interest on undeployed balance
+  ---
+  duration_ms: 0.4227
+  type: 'test'
+  ...
+# Subtest: equal-capital DCA: immediate lump deployment over longer horizon
+ok 4 - equal-capital DCA: immediate lump deployment over longer horizon
+  ---
+  duration_ms: 12.3897
+  type: 'test'
+  ...
+# Subtest: drawdown series includes initial wealth observation
+ok 5 - drawdown series includes initial wealth observation
+  ---
+  duration_ms: 0.8656
+  type: 'test'
+  ...
+# Subtest: withdrawal simulation records depletion without negative balance
+ok 6 - withdrawal simulation records depletion without negative balance
+  ---
+  duration_ms: 1.6928
+  type: 'test'
+  ...
+# Subtest: CPI monthly inflation only between consecutive calendar months
+ok 7 - CPI monthly inflation only between consecutive calendar months
+  ---
+  duration_ms: 4.0501
+  type: 'test'
+  ...
+# Subtest: BLS 2025 annual average uses eleven published months when October missing
+ok 8 - BLS 2025 annual average uses eleven published months when October missing
+  ---
+  duration_ms: 0.835
+  type: 'test'
+  ...
+# Subtest: validation rejects empty, duplicate, invalid return and impossible dates
+ok 9 - validation rejects empty, duplicate, invalid return and impossible dates
+  ---
+  duration_ms: 5.3112
+  type: 'test'
+  ...
+# Subtest: French missing-value markers and extreme losses
+ok 10 - French missing-value markers and extreme losses
+  ---
+  duration_ms: 2.6696
+  type: 'test'
+  ...
+# Subtest: French parser retains header row and detects factor table
+ok 11 - French parser retains header row and detects factor table
+  ---
+  duration_ms: 1.583
+  type: 'test'
+  ...
+# Subtest: FX aggregates flag month-to-date and exclude from default backtest set
+ok 12 - FX aggregates flag month-to-date and exclude from default backtest set
+  ---
+  duration_ms: 1.2645
+  type: 'test'
+  ...
+# Subtest: BoC cadence inference recognizes weekly spacing
+ok 13 - BoC cadence inference recognizes weekly spacing
+  ---
+  duration_ms: 0.343
+  type: 'test'
+  ...
+# Subtest: normalized US CPI file documents October 2025 gap after recompute
+ok 14 - normalized US CPI file documents October 2025 gap after recompute
+  ---
+  duration_ms: 52.5653
+  type: 'test'
+  ...
+# Subtest: market index registry firstUsableMonth matches validated observations
+ok 15 - market index registry firstUsableMonth matches validated observations
+  ---
+  duration_ms: 6.2758
+  type: 'test'
+  ...
+# Subtest: historicalLumpSumGrowth requires sufficient contiguous observations
+ok 16 - historicalLumpSumGrowth requires sufficient contiguous observations
+  ---
+  duration_ms: 1.1843
+  type: 'test'
+  ...
+# (node:8928) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/Online%20Projects/the-long-math/lib/market-index-data.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to E:\\Online Projects\\the-long-math\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: invalid canonical data cannot reach public paths via export
+ok 17 - invalid canonical data cannot reach public paths via export
+  ---
+  duration_ms: 166.0185
+  type: 'test'
+  ...
+# Subtest: partial publication batch leaves prior public files unchanged
+ok 18 - partial publication batch leaves prior public files unchanged
+  ---
+  duration_ms: 313.2076
+  type: 'test'
+  ...
+# Subtest: failed promote preserves canonical checksum
+ok 19 - failed promote preserves canonical checksum
+  ---
+  duration_ms: 122.792
+  type: 'test'
+  ...
+# Subtest: normalization acquisition failure does not create canonical output
+ok 20 - normalization acquisition failure does not create canonical output
+  ---
+  duration_ms: 23.4931
+  type: 'test'
+  ...
+# Subtest: allow-invalid cannot target canonical writes
+ok 21 - allow-invalid cannot target canonical writes
+  ---
+  duration_ms: 67.1777
+  type: 'test'
+  ...
+# Subtest: parent update regenerates derived dataset with matching parent fingerprint
+ok 22 - parent update regenerates derived dataset with matching parent fingerprint
+  ---
+  duration_ms: 213.6514
+  type: 'test'
+  ...
+# Subtest: failed parent promote leaves derived canonical consistent with prior parent
+ok 23 - failed parent promote leaves derived canonical consistent with prior parent
+  ---
+  duration_ms: 95.0681
+  type: 'test'
+  ...
+# Subtest: derived refresh rejects unstamped parent
+ok 24 - derived refresh rejects unstamped parent
+  ---
+  duration_ms: 73.1575
+  type: 'test'
+  ...
+# Subtest: CLI export blocked uses fixture with invalid canonical
+ok 25 - CLI export blocked uses fixture with invalid canonical
+  ---
+  duration_ms: 172.6331
+  type: 'test'
+  ...
+# Subtest: CLI validate returns nonzero for invalid canonical fixture
+ok 26 - CLI validate returns nonzero for invalid canonical fixture
+  ---
+  duration_ms: 140.9732
+  type: 'test'
+  ...
+# Subtest: CLI promote returns nonzero for invalid staging payload
+ok 27 - CLI promote returns nonzero for invalid staging payload
+  ---
+  duration_ms: 144.6635
+  type: 'test'
+  ...
+# Subtest: production export CLI cannot use allow-invalid to publish invalid data
+ok 28 - production export CLI cannot use allow-invalid to publish invalid data
+  ---
+  duration_ms: 149.099
+  type: 'test'
+  ...
+# (node:6872) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/Online%20Projects/the-long-math/lib/market-index-data.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to E:\\Online Projects\\the-long-math\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: promotion blocks invalid staging datasets
+ok 29 - promotion blocks invalid staging datasets
+  ---
+  duration_ms: 45.1854
+  type: 'test'
+  ...
+# Subtest: export is validation-gated by default for npm data:export path
+ok 30 - export is validation-gated by default for npm data:export path
+  ---
+  duration_ms: 65.9689
+  type: 'test'
+  ...
+# Subtest: export rejects stale validation stamps after canonical content changes
+ok 31 - export rejects stale validation stamps after canonical content changes
+  ---
+  duration_ms: 77.676
+  type: 'test'
+  ...
+# Subtest: registry and public exports align for ingested sample dataset
+ok 32 - registry and public exports align for ingested sample dataset
+  ---
+  duration_ms: 3405.657
+  type: 'test'
+  ...
+# Subtest: dataset revision summary reports coverage and derived metadata
+ok 33 - dataset revision summary reports coverage and derived metadata
+  ---
+  duration_ms: 3.1952
+  type: 'test'
+  ...
+# Subtest: nested factor revisions detect per-series added and revised observations
+ok 34 - nested factor revisions detect per-series added and revised observations
+  ---
+  duration_ms: 1.2016
+  type: 'test'
+  ...
+# Subtest: snapshot retention policy keeps one last-known-good file per dataset id
+ok 35 - snapshot retention policy keeps one last-known-good file per dataset id
+  ---
+  duration_ms: 0.2456
+  type: 'test'
+  ...
+# Subtest: snapshot command copies canonical dataset into reports snapshots
+ok 36 - snapshot command copies canonical dataset into reports snapshots
+  ---
+  duration_ms: 7.991
+  type: 'test'
+  ...
+# Subtest: content fingerprint changes when payload data changes
+ok 37 - content fingerprint changes when payload data changes
+  ---
+  duration_ms: 1.3924
+  type: 'test'
+  ...
+# (node:18840) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/Online%20Projects/the-long-math/lib/historical-data.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to E:\\Online Projects\\the-long-math\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: inverse CAD quote conversion
+ok 38 - inverse CAD quote conversion
+  ---
+  duration_ms: 1.9133
+  type: 'test'
+  ...
+# Subtest: cross-rate from CAD bilateral quotes
+ok 39 - cross-rate from CAD bilateral quotes
+  ---
+  duration_ms: 0.3071
+  type: 'test'
+  ...
+# Subtest: round-trip currency conversion through CAD
+ok 40 - round-trip currency conversion through CAD
+  ---
+  duration_ms: 0.3682
+  type: 'test'
+  ...
+# Subtest: identity conversion rejects invalid rates
+ok 41 - identity conversion rejects invalid rates
+  ---
+  duration_ms: 0.5661
+  type: 'test'
+  ...
+# Subtest: CAD return from USD return worked example (21%)
+ok 42 - CAD return from USD return worked example (21%)
+  ---
+  duration_ms: 1.5512
+  type: 'test'
+  ...
+# Subtest: missing FX observations surface via conversion errors
+ok 43 - missing FX observations surface via conversion errors
+  ---
+  duration_ms: 0.3842
+  type: 'test'
+  ...
+# Subtest: StatCan merge prefers BoC months when daily rows exist
+ok 44 - StatCan merge prefers BoC months when daily rows exist
+  ---
+  duration_ms: 342.9981
+  type: 'test'
+  ...
+# Subtest: historical month average is not treated as month-end observation
+ok 45 - historical month average is not treated as month-end observation
+  ---
+  duration_ms: 192.634
+  type: 'test'
+  ...
+# (node:7100) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/Online%20Projects/the-long-math/lib/historical-data.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to E:\\Online Projects\\the-long-math\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: calculator manifest aligns with export files
+ok 46 - calculator manifest aligns with export files
+  ---
+  duration_ms: 702.7772
+  type: 'test'
+  ...
+# Subtest: incomplete December 2026 excluded from completed USD month-end export
+ok 47 - incomplete December 2026 excluded from completed USD month-end export
+  ---
+  duration_ms: 3.5115
+  type: 'test'
+  ...
+# Subtest: daily FX export excludes StatCan monthly placeholders
+ok 48 - daily FX export excludes StatCan monthly placeholders
+  ---
+  duration_ms: 27.4146
+  type: 'test'
+  ...
+# Subtest: annual equity returns use geometric compounding and omit partial 1926
+ok 49 - annual equity returns use geometric compounding and omit partial 1926
+  ---
+  duration_ms: 8.4623
+  type: 'test'
+  ...
+# Subtest: three-factor vs five-factor overlap differences are source-level (RF identical)
+ok 50 - three-factor vs five-factor overlap differences are source-level (RF identical)
+  ---
+  duration_ms: 5.1055
+  type: 'test'
+  ...
+# Subtest: common historical coverage respects FX lag for CAD conversion
+ok 51 - common historical coverage respects FX lag for CAD conversion
+  ---
+  duration_ms: 5.7895
+  type: 'test'
+  ...
+# Subtest: historical rolling returns and loss probability exclude invalid windows
+ok 52 - historical rolling returns and loss probability exclude invalid windows
+  ---
+  duration_ms: 1.1875
+  type: 'test'
+  ...
+# Subtest: DCA versus lump sum on browser-facing monthly export
+ok 53 - DCA versus lump sum on browser-facing monthly export
+  ---
+  duration_ms: 4.7612
+  type: 'test'
+  ...
+# Subtest: drawdown helpers on browser-facing monthly returns
+ok 54 - drawdown helpers on browser-facing monthly returns
+  ---
+  duration_ms: 5.4487
+  type: 'test'
+  ...
+# Subtest: FX rate table supports cross rates from CAD quotes
+ok 55 - FX rate table supports cross rates from CAD quotes
+  ---
+  duration_ms: 7.8266
+  type: 'test'
+  ...
+# Subtest: real returns combine monthly equity with CPI export
+ok 56 - real returns combine monthly equity with CPI export
+  ---
+  duration_ms: 5.7395
+  type: 'test'
+  ...
+# (node:19448) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/Online%20Projects/the-long-math/lib/historical-data.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to E:\\Online Projects\\the-long-math\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: converts French percentage points to decimal market total return
+ok 57 - converts French percentage points to decimal market total return
+  ---
+  duration_ms: 2.2667
+  type: 'test'
+  ...
+# Subtest: parses embedded French monthly factor sample
+ok 58 - parses embedded French monthly factor sample
+  ---
+  duration_ms: 2.4573
+  type: 'test'
+  ...
+# Subtest: compounds daily returns to monthly geometrically
+ok 59 - compounds daily returns to monthly geometrically
+  ---
+  duration_ms: 0.9065
+  type: 'test'
+  ...
+# Subtest: calculates CPI inflation and real returns
+ok 60 - calculates CPI inflation and real returns
+  ---
+  duration_ms: 0.5331
+  type: 'test'
+  ...
+# Subtest: converts USD returns to CAD using FX ratio
+ok 61 - converts USD returns to CAD using FX ratio
+  ---
+  duration_ms: 0.9446
+  type: 'test'
+  ...
+# Subtest: infrastructure reference simulations on synthetic returns
+ok 62 - infrastructure reference simulations on synthetic returns
+  ---
+  duration_ms: 2.8317
+  type: 'test'
+  ...
+# Subtest: normalized registry exists after ingestion
+ok 63 - normalized registry exists after ingestion
+  ---
+  duration_ms: 31.2794
+  type: 'test'
+  ...
+# Subtest: validates malformed return series
+ok 64 - validates malformed return series
+  ---
+  duration_ms: 1.1864
+  type: 'test'
+  ...
+# (node:23340) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/Online%20Projects/the-long-math/lib/market-index-data.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to E:\\Online Projects\\the-long-math\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: compounds returns geometrically and calculates CAGR
+ok 65 - compounds returns geometrically and calculates CAGR
+  ---
+  duration_ms: 3.246
+  type: 'test'
+  ...
+# Subtest: calculates real return from matching cumulative growth factors
+ok 66 - calculates real return from matching cumulative growth factors
+  ---
+  duration_ms: 1.1964
+  type: 'test'
+  ...
+# Subtest: derives monthly returns from contiguous total-return index levels
+ok 67 - derives monthly returns from contiguous total-return index levels
+  ---
+  duration_ms: 1.9426
+  type: 'test'
+  ...
+# Subtest: rolling returns support month windows, annual windows, calendar years, and real returns
+ok 68 - rolling returns support month windows, annual windows, calendar years, and real returns
+  ---
+  duration_ms: 2.8818
+  type: 'test'
+  ...
+# Subtest: available holding periods reflect the contiguous monthly master asset
+ok 69 - available holding periods reflect the contiguous monthly master asset
+  ---
+  duration_ms: 0.5142
+  type: 'test'
+  ...
+# Subtest: date-range loaders return derived availability even when envelope options are present
+ok 70 - date-range loaders return derived availability even when envelope options are present
+  ---
+  duration_ms: 1.3287
+  type: 'test'
+  ...
+# Subtest: normalization uses the final trading observation and preserves source provenance
+ok 71 - normalization uses the final trading observation and preserves source provenance
+  ---
+  duration_ms: 3.3971
+  type: 'test'
+  ...
+# Subtest: monthly-return sources reject duplicates and gaps
+ok 72 - monthly-return sources reject duplicates and gaps
+  ---
+  duration_ms: 0.7229
+  type: 'test'
+  ...
+# Subtest: annual generation excludes partial years and compounds complete years
+ok 73 - annual generation excludes partial years and compounds complete years
+  ---
+  duration_ms: 35.9722
+  type: 'test'
+  ...
+# Subtest: planned indexes are excluded from selectable index results
+ok 74 - planned indexes are excluded from selectable index results
+  ---
+  duration_ms: 1.4516
+  type: 'test'
+  ...
+# Subtest: private provider and normalized market data are excluded from build output
+ok 75 - private provider and normalized market data are excluded from build output
+  ---
+  duration_ms: 0.5382
+  type: 'test'
+  ...
+# Subtest: internal historical infrastructure paths are excluded from dist copy
+ok 76 - internal historical infrastructure paths are excluded from dist copy
+  ---
+  duration_ms: 0.3115
+  type: 'test'
+  ...
+# Subtest: repository S&P 500 dataset is populated, contiguous, and validated
+ok 77 - repository S&P 500 dataset is populated, contiguous, and validated
+  ---
+  duration_ms: 60.1506
+  type: 'test'
+  ...
+1..77
+# tests 77
+# suites 0
+# pass 77
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3869.8568

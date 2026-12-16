@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.thelongmath.com/schemas/market-index-data.schema.json",
+  "title": "The Long Math market-index data contracts",
+  "$defs": {
+    "month": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "monthlyReturnRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["month", "return"],
+      "properties": {
+        "month": { "$ref": "#/$defs/month" },
+        "return": { "type": "number", "minimum": -1 }
+      }
+    },
+    "annualReturnRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["year", "return"],
+      "properties": {
+        "year": { "type": "string", "pattern": "^\\d{4}$" },
+        "return": { "type": "number", "minimum": -1 }
+      }
+    },
+    "monthlyDataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "version",
+        "indexId",
+        "frequency",
+        "returnType",
+        "dividendsReinvested",
+        "status",
+        "data"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "version": { "$ref": "#/$defs/version" },
+        "indexId": { "type": "string" },
+        "frequency": { "const": "monthly" },
+        "returnType": { "const": "total_return" },
+        "dividendsReinvested": { "const": true },
+        "status": {
+          "enum": ["awaiting_verified_source", "pending_validation", "validated"]
+        },
+        "data": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/monthlyReturnRow" }
+        }
+      }
+    },
+    "annualDataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "version",
+        "indexId",
+        "frequency",
+        "returnType",
+        "generatedFrom",
+        "status",
+        "data"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "version": { "$ref": "#/$defs/version" },
+        "indexId": { "type": "string" },
+        "frequency": { "const": "annual" },
+        "returnType": { "const": "total_return" },
+        "generatedFrom": { "const": "monthly-total-returns.json" },
+        "status": {
+          "enum": ["awaiting_verified_source", "pending_validation", "validated"]
+        },
+        "data": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/annualReturnRow" }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "dataVersion",
+        "indexId",
+        "displayName",
+        "fullName",
+        "indexOwner",
+        "market",
+        "country",
+        "countryCode",
+        "currency",
+        "returnType",
+        "totalReturnConfirmed",
+        "dividendsDistributionsReinvested",
+        "officialIndexLaunchDate",
+        "officialUsableStartMonth",
+        "firstUsableObservation",
+        "lastUsableObservation",
+        "source",
+        "transformation",
+        "validation",
+        "licensingProvenanceNotes"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "dataVersion": { "$ref": "#/$defs/version" },
+        "indexId": { "type": "string" },
+        "countryCode": { "type": ["string", "null"] },
+        "returnType": { "const": "total_return" },
+        "totalReturnConfirmed": { "const": true },
+        "dividendsDistributionsReinvested": { "const": true },
+        "officialIndexLaunchDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+        },
+        "officialUsableStartMonth": { "$ref": "#/$defs/month" },
+        "firstUsableObservation": {
+          "oneOf": [{ "$ref": "#/$defs/month" }, { "type": "null" }]
+        },
+        "lastUsableObservation": {
+          "oneOf": [{ "$ref": "#/$defs/month" }, { "type": "null" }]
+        },
+        "source": { "type": "object" },
+        "transformation": { "type": "object" },
+        "validation": { "type": "object" },
+        "licensingProvenanceNotes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "registryEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "fullName",
+        "market",
+        "countryCode",
+        "currency",
+        "returnType",
+        "dividendsReinvested",
+        "launchDate",
+        "firstUsableMonth",
+        "lastAvailableMonth",
+        "inflationSeries",
+        "supportsRealReturns",
+        "status",
+        "dataStatus"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "returnType": { "const": "total_return" },
+        "dividendsReinvested": { "const": true },
+        "firstUsableMonth": {
+          "oneOf": [{ "$ref": "#/$defs/month" }, { "type": "null" }]
+        },
+        "lastAvailableMonth": {
+          "oneOf": [{ "$ref": "#/$defs/month" }, { "type": "null" }]
+        },
+        "supportsRealReturns": { "type": "boolean" },
+        "status": { "enum": ["planned", "active"] }
+      }
+    }
+  }
+}

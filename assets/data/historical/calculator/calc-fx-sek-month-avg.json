@@ -1,0 +1,5577 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-fx-sek-month-avg",
+  "parentCanonicalDatasetId": "fx-sek-cad-daily",
+  "parentContentFingerprint": "27554d3a14745df444514439433fa228c79213a8e62816d2d67a174071427e2e",
+  "nameEn": "SEK/CAD completed monthly average (CAD per 1 SEK)",
+  "category": "foreign_exchange",
+  "frequency": "monthly",
+  "units": "cad_per_unit_foreign",
+  "currency": "CAD",
+  "classification": "exchange_rate_monthly_average",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": false,
+  "usageLimitations": [],
+  "coverage": {
+    "firstObservation": "1950-10",
+    "lastObservation": "2026-11",
+    "lastCompletedObservation": "2026-11",
+    "observationCount": 914,
+    "incompletePeriodsRetainedSeparately": [
+      {
+        "period": "2026-12",
+        "completeness": "month_to_date",
+        "lastObservationDay": "2026-12-15"
+      }
+    ]
+  },
+  "incompletePeriods": [
+    {
+      "month": "2026-12",
+      "observationCount": 11,
+      "firstObservationDay": "2026-12-01",
+      "lastObservationDay": "2026-12-15",
+      "orientation": "CAD_per_unit_foreign",
+      "value": 0.13761818181818183,
+      "completeness": "month_to_date",
+      "includeInHistoricalBacktests": false,
+      "aggregateKind": "month_to_date_average",
+      "method": "arithmetic_mean_of_daily_observations"
+    }
+  ],
+  "provenance": {
+    "source": "bank_of_canada_valet",
+    "sourceHistory": [
+      {
+        "segment": "statcan_10100009",
+        "organization": "Statistics Canada",
+        "tableId": "10100009",
+        "survey": "Bank of Canada (table 10-10-0009-01 / CANSIM 176-0064)",
+        "url": "https://www150.statcan.gc.ca/n1/tbl/csv/10100009-eng.zip",
+        "archivedEnd": "2017-04",
+        "orientation": "CAD_per_unit_foreign",
+        "note": "Monthly Bank of Canada noon/closing rates as published by Statistics Canada; archived after March 2017 methodology change.",
+        "currencyCode": "SEK",
+        "coverageThrough": "2017-04"
+      },
+      {
+        "segment": "bank_of_canada_valet",
+        "organization": "Bank of Canada",
+        "url": "https://www.bankofcanada.ca/valet/",
+        "preferredFromDay": "2017-01-03",
+        "note": "Indicative daily spot rates; preferred over StatCan for months with Valet observations."
+      }
+    ],
+    "sourceFileChecksum": "8dd33ccb579aa208cba71bf4692d3c9d8e91e0b0388e64a165a80a26f43010d0",
+    "retrievalTimestamp": "2026-12-16T09:13:12.135Z",
+    "orientation": "CAD_per_unit_foreign",
+    "notCommercialIndex": null,
+    "fxTransitionMonth": "2017-01",
+    "mixedFrequencyCanonical": true,
+    "dataFrequencyProfile": {
+      "canonicalDatasetIdSuffix": "daily",
+      "storedDailyRowCount": 2641,
+      "trueDailyObservationCount": 2483,
+      "monthlyDerivedDailyPlaceholderCount": 158,
+      "note": "Identifier ends in -daily but rows include StatCan monthly month-end placeholders before BoC Valet daily coverage. Use calculator fx_* exports for frequency-specific series."
+    },
+    "parentTransition": null,
+    "derivedFromDataset": null
+  },
+  "data": [
+    {
+      "month": "1950-10",
+      "value": 0.20353333,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1950-11",
+      "value": 0.201,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1950-12",
+      "value": 0.20344737,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1951-01",
+      "value": 0.20335455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1951-02",
+      "value": 0.20288421,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1951-03",
+      "value": 0.20256,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1951-04",
+      "value": 0.20485238,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1951-05",
+      "value": 0.20564545,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1951-06",
+      "value": 0.20673,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1951-07",
+      "value": 0.20505238,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1951-08",
+      "value": 0.20412727,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1951-09",
+      "value": 0.20407895,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1951-10",
+      "value": 0.20315909,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1951-11",
+      "value": 0.20170455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1951-12",
+      "value": 0.19836111,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1952-01",
+      "value": 0.19421818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1952-02",
+      "value": 0.193505,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1952-03",
+      "value": 0.19250952,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1952-04",
+      "value": 0.189605,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1952-05",
+      "value": 0.19016818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1952-06",
+      "value": 0.18928,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1952-07",
+      "value": 0.18735238,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1952-08",
+      "value": 0.18579474,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1952-09",
+      "value": 0.18553809,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1952-10",
+      "value": 0.18639545,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1952-11",
+      "value": 0.18878421,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1952-12",
+      "value": 0.18761429,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1953-01",
+      "value": 0.18761429,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1953-02",
+      "value": 0.188915,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1953-03",
+      "value": 0.19007727,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1953-04",
+      "value": 0.190155,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1953-05",
+      "value": 0.192155,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1953-06",
+      "value": 0.19221905,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1953-07",
+      "value": 0.19173182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1953-08",
+      "value": 0.19102,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1953-09",
+      "value": 0.19024762,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1953-10",
+      "value": 0.18993333,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1953-11",
+      "value": 0.188985,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1953-12",
+      "value": 0.18810455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1954-01",
+      "value": 0.18805,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1954-02",
+      "value": 0.18683,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1954-03",
+      "value": 0.18765217,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1954-04",
+      "value": 0.189925,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1954-05",
+      "value": 0.19028,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1954-06",
+      "value": 0.18969545,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1954-07",
+      "value": 0.18835238,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1954-08",
+      "value": 0.1875,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1954-09",
+      "value": 0.1874381,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1954-10",
+      "value": 0.187465,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1954-11",
+      "value": 0.1873381,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1954-12",
+      "value": 0.18713182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1955-01",
+      "value": 0.18673333,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1955-02",
+      "value": 0.18883,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1955-03",
+      "value": 0.19026087,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1955-04",
+      "value": 0.19062632,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1955-05",
+      "value": 0.19057143,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1955-06",
+      "value": 0.19029091,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1955-07",
+      "value": 0.190315,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1955-08",
+      "value": 0.19043182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1955-09",
+      "value": 0.19092857,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1955-10",
+      "value": 0.1924,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1955-11",
+      "value": 0.19319048,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1955-12",
+      "value": 0.1932,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1956-01",
+      "value": 0.1930619,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1956-02",
+      "value": 0.19311905,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1956-03",
+      "value": 0.19306667,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1956-04",
+      "value": 0.19268,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1956-05",
+      "value": 0.19170476,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1956-06",
+      "value": 0.19047143,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1956-07",
+      "value": 0.189795,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1956-08",
+      "value": 0.18961905,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1956-09",
+      "value": 0.18898947,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1956-10",
+      "value": 0.18813636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1956-11",
+      "value": 0.18641818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1956-12",
+      "value": 0.18567,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1957-01",
+      "value": 0.18571818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1957-02",
+      "value": 0.18524,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1957-03",
+      "value": 0.18481905,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1957-04",
+      "value": 0.18552,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1957-05",
+      "value": 0.18471818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1957-06",
+      "value": 0.18426,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1957-07",
+      "value": 0.18381364,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1957-08",
+      "value": 0.18324286,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1957-09",
+      "value": 0.185415,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1957-10",
+      "value": 0.18647727,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1957-11",
+      "value": 0.18603,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1957-12",
+      "value": 0.18889,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1958-01",
+      "value": 0.19034545,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1958-02",
+      "value": 0.18964,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1958-03",
+      "value": 0.18892857,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1958-04",
+      "value": 0.1876,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1958-05",
+      "value": 0.18690952,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1958-06",
+      "value": 0.18593333,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1958-07",
+      "value": 0.18558636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1958-08",
+      "value": 0.18649,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1958-09",
+      "value": 0.18881905,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1958-10",
+      "value": 0.18764545,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1958-11",
+      "value": 0.18717895,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1958-12",
+      "value": 0.18646667,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1959-01",
+      "value": 0.18690952,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1959-02",
+      "value": 0.188485,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1959-03",
+      "value": 0.187465,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1959-04",
+      "value": 0.18629091,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1959-05",
+      "value": 0.186125,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1959-06",
+      "value": 0.18533182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1959-07",
+      "value": 0.18508182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1959-08",
+      "value": 0.184455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1959-09",
+      "value": 0.18392381,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1959-10",
+      "value": 0.18316667,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1959-11",
+      "value": 0.183535,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1959-12",
+      "value": 0.18363182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1960-01",
+      "value": 0.184005,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1960-02",
+      "value": 0.18382857,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1960-03",
+      "value": 0.18369565,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1960-04",
+      "value": 0.18643158,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1960-05",
+      "value": 0.18918095,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1960-06",
+      "value": 0.19027273,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1960-07",
+      "value": 0.189505,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1960-08",
+      "value": 0.18805455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1960-09",
+      "value": 0.18848571,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1960-10",
+      "value": 0.189525,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1960-11",
+      "value": 0.18907619,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1960-12",
+      "value": 0.18997143,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1961-01",
+      "value": 0.19205714,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1961-02",
+      "value": 0.19145,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1961-03",
+      "value": 0.19112727,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1961-04",
+      "value": 0.19143158,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1961-05",
+      "value": 0.19138636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1961-06",
+      "value": 0.19474091,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1961-07",
+      "value": 0.20020476,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1961-08",
+      "value": 0.19976818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1961-09",
+      "value": 0.199285,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1961-10",
+      "value": 0.19942857,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1961-11",
+      "value": 0.20041818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1961-12",
+      "value": 0.20175263,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1962-01",
+      "value": 0.20221818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1962-02",
+      "value": 0.20337,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1962-03",
+      "value": 0.20369545,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1962-04",
+      "value": 0.20395789,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1962-05",
+      "value": 0.21032727,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1962-06",
+      "value": 0.21146667,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1962-07",
+      "value": 0.20965238,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1962-08",
+      "value": 0.20944545,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1962-09",
+      "value": 0.20902632,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1962-10",
+      "value": 0.20887273,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1962-11",
+      "value": 0.20852381,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1962-12",
+      "value": 0.20746,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1963-01",
+      "value": 0.20804091,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1963-02",
+      "value": 0.207905,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1963-03",
+      "value": 0.20770952,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1963-04",
+      "value": 0.20732,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1963-05",
+      "value": 0.20757273,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1963-06",
+      "value": 0.20797,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1963-07",
+      "value": 0.20842273,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1963-08",
+      "value": 0.20864286,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1963-09",
+      "value": 0.208095,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1963-10",
+      "value": 0.20754091,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1963-11",
+      "value": 0.207575,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1963-12",
+      "value": 0.20779,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1964-01",
+      "value": 0.20822727,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1964-02",
+      "value": 0.208365,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1964-03",
+      "value": 0.209965,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1964-04",
+      "value": 0.21027273,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1964-05",
+      "value": 0.210415,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1964-06",
+      "value": 0.21045,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1964-07",
+      "value": 0.21025,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1964-08",
+      "value": 0.21001,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1964-09",
+      "value": 0.20944762,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1964-10",
+      "value": 0.20837143,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1964-11",
+      "value": 0.208325,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1964-12",
+      "value": 0.20891364,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1965-01",
+      "value": 0.209055,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1965-02",
+      "value": 0.209465,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1965-03",
+      "value": 0.21051304,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1965-04",
+      "value": 0.20978,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1965-05",
+      "value": 0.209525,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1965-06",
+      "value": 0.20965909,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1965-07",
+      "value": 0.20975238,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1965-08",
+      "value": 0.20847619,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1965-09",
+      "value": 0.20834286,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1965-10",
+      "value": 0.207825,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1965-11",
+      "value": 0.20781429,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1965-12",
+      "value": 0.20796364,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1966-01",
+      "value": 0.207855,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1966-02",
+      "value": 0.208245,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1966-03",
+      "value": 0.20863478,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1966-04",
+      "value": 0.20876316,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1966-05",
+      "value": 0.20887619,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1966-06",
+      "value": 0.20869091,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1966-07",
+      "value": 0.20804,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1966-08",
+      "value": 0.20816364,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1966-09",
+      "value": 0.20821905,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1966-10",
+      "value": 0.208665,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1966-11",
+      "value": 0.20923333,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1966-12",
+      "value": 0.20937,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1967-01",
+      "value": 0.2087619,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1967-02",
+      "value": 0.20918,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1967-03",
+      "value": 0.20956818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1967-04",
+      "value": 0.209985,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1967-05",
+      "value": 0.20991818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1967-06",
+      "value": 0.20979091,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1967-07",
+      "value": 0.20925,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1967-08",
+      "value": 0.20865909,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1967-09",
+      "value": 0.208445,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1967-10",
+      "value": 0.20761429,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1967-11",
+      "value": 0.207815,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1967-12",
+      "value": 0.20893684,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1968-01",
+      "value": 0.21007727,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1968-02",
+      "value": 0.21052381,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1968-03",
+      "value": 0.2099,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1968-04",
+      "value": 0.20889524,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1968-05",
+      "value": 0.20864091,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1968-06",
+      "value": 0.20843,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1968-07",
+      "value": 0.20777727,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1968-08",
+      "value": 0.20779048,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1968-09",
+      "value": 0.207875,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1968-10",
+      "value": 0.20744545,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1968-11",
+      "value": 0.20737222,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1968-12",
+      "value": 0.207385,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1969-01",
+      "value": 0.20748636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1969-02",
+      "value": 0.207655,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1969-03",
+      "value": 0.20825714,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1969-04",
+      "value": 0.20827143,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1969-05",
+      "value": 0.20829524,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1969-06",
+      "value": 0.20866667,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1969-07",
+      "value": 0.20897727,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1969-08",
+      "value": 0.20855,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1969-09",
+      "value": 0.20844286,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1969-10",
+      "value": 0.20876364,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1969-11",
+      "value": 0.20823158,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1969-12",
+      "value": 0.20791429,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1970-01",
+      "value": 0.20769048,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1970-02",
+      "value": 0.20721579,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1970-03",
+      "value": 0.20634286,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1970-04",
+      "value": 0.20635455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1970-05",
+      "value": 0.206355,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1970-06",
+      "value": 0.20011818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1970-07",
+      "value": 0.19902273,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1970-08",
+      "value": 0.197175,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1970-09",
+      "value": 0.19532857,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1970-10",
+      "value": 0.19698095,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1970-11",
+      "value": 0.19716,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1970-12",
+      "value": 0.19681364,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1971-01",
+      "value": 0.19563,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1971-02",
+      "value": 0.19479,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1971-03",
+      "value": 0.19493478,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1971-04",
+      "value": 0.19519524,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1971-05",
+      "value": 0.19531579,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1971-06",
+      "value": 0.19783182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1971-07",
+      "value": 0.19783333,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1971-08",
+      "value": 0.19795625,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1971-09",
+      "value": 0.19991429,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1971-10",
+      "value": 0.20005,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1971-11",
+      "value": 0.2007,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1971-12",
+      "value": 0.20434286,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1972-01",
+      "value": 0.208655,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1972-02",
+      "value": 0.20960952,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1972-03",
+      "value": 0.20930909,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1972-04",
+      "value": 0.208185,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1972-05",
+      "value": 0.20798182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1972-06",
+      "value": 0.20674737,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1972-07",
+      "value": 0.20796,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1972-08",
+      "value": 0.20786818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1972-09",
+      "value": 0.207865,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1972-10",
+      "value": 0.20715238,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1972-11",
+      "value": 0.20809048,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1972-12",
+      "value": 0.21015263,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1973-01",
+      "value": 0.21078636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1973-02",
+      "value": 0.21807778,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1973-03",
+      "value": 0.22541364,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1973-04",
+      "value": 0.22176,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1973-05",
+      "value": 0.22574545,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1973-06",
+      "value": 0.23729048,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1973-07",
+      "value": 0.24819048,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1973-08",
+      "value": 0.24170909,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1973-09",
+      "value": 0.23981053,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1973-10",
+      "value": 0.23984091,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1973-11",
+      "value": 0.23028571,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1973-12",
+      "value": 0.22046316,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1974-01",
+      "value": 0.20646364,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1974-02",
+      "value": 0.208775,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1974-03",
+      "value": 0.21291429,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1974-04",
+      "value": 0.21997143,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1974-05",
+      "value": 0.22511818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1974-06",
+      "value": 0.221385,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1974-07",
+      "value": 0.2232,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1974-08",
+      "value": 0.22147619,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1974-09",
+      "value": 0.220385,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1974-10",
+      "value": 0.22377727,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1974-11",
+      "value": 0.228965,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1974-12",
+      "value": 0.236035,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1975-01",
+      "value": 0.24643182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1975-02",
+      "value": 0.251615,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1975-03",
+      "value": 0.25509,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1975-04",
+      "value": 0.25463182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1975-05",
+      "value": 0.26157619,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1975-06",
+      "value": 0.26221905,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1975-07",
+      "value": 0.24965455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1975-08",
+      "value": 0.23989524,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1975-09",
+      "value": 0.23097619,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1975-10",
+      "value": 0.23341818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1975-11",
+      "value": 0.23115263,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1975-12",
+      "value": 0.23000952,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1976-01",
+      "value": 0.22990952,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1976-02",
+      "value": 0.227235,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1976-03",
+      "value": 0.22385652,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1976-04",
+      "value": 0.22337619,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1976-05",
+      "value": 0.222225,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1976-06",
+      "value": 0.21885455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1976-07",
+      "value": 0.2176,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1976-08",
+      "value": 0.22338636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1976-09",
+      "value": 0.22425238,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1976-10",
+      "value": 0.228705,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1976-11",
+      "value": 0.23390476,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1976-12",
+      "value": 0.24495455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1977-01",
+      "value": 0.239745,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1977-02",
+      "value": 0.242125,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1977-03",
+      "value": 0.24948261,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1977-04",
+      "value": 0.241955,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1977-05",
+      "value": 0.24086667,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1977-06",
+      "value": 0.23940455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1977-07",
+      "value": 0.24398,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1977-08",
+      "value": 0.24163913,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1977-09",
+      "value": 0.22115714,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1977-10",
+      "value": 0.22907,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1977-11",
+      "value": 0.23135714,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1977-12",
+      "value": 0.231,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1978-01",
+      "value": 0.23603333,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1978-02",
+      "value": 0.23996,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1978-03",
+      "value": 0.24441818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1978-04",
+      "value": 0.24823,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1978-05",
+      "value": 0.24059091,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1978-06",
+      "value": 0.24341364,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1978-07",
+      "value": 0.247765,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1978-08",
+      "value": 0.25703043,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1978-09",
+      "value": 0.263555,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1978-10",
+      "value": 0.27610476,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1978-11",
+      "value": 0.26793333,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1978-12",
+      "value": 0.26916316,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1979-01",
+      "value": 0.27379545,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1979-02",
+      "value": 0.273715,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1979-03",
+      "value": 0.26891364,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1979-04",
+      "value": 0.26117,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1979-05",
+      "value": 0.26305455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1979-06",
+      "value": 0.26998571,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1979-07",
+      "value": 0.27571905,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1979-08",
+      "value": 0.27741739,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1979-09",
+      "value": 0.27801579,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1979-10",
+      "value": 0.27917273,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1979-11",
+      "value": 0.27932857,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1979-12",
+      "value": 0.27998421,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1980-01",
+      "value": 0.28064545,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1980-02",
+      "value": 0.27724762,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1980-03",
+      "value": 0.26991905,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1980-04",
+      "value": 0.27128095,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1980-05",
+      "value": 0.27871428,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1980-06",
+      "value": 0.2765,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1980-07",
+      "value": 0.27935,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1980-08",
+      "value": 0.27759047,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1980-09",
+      "value": 0.28030952,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1980-10",
+      "value": 0.2787,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1980-11",
+      "value": 0.27565789,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1980-12",
+      "value": 0.27160952,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1981-01",
+      "value": 0.26818571,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1981-02",
+      "value": 0.26041,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1981-03",
+      "value": 0.25866818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1981-04",
+      "value": 0.25393333,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1981-05",
+      "value": 0.245595,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1981-06",
+      "value": 0.23853636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1981-07",
+      "value": 0.23360454,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1981-08",
+      "value": 0.23069524,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1981-09",
+      "value": 0.22138095,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1981-10",
+      "value": 0.21703809,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1981-11",
+      "value": 0.216575,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1981-12",
+      "value": 0.21394762,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1982-01",
+      "value": 0.21238,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1982-02",
+      "value": 0.210675,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1982-03",
+      "value": 0.20922174,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1982-04",
+      "value": 0.20724762,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1982-05",
+      "value": 0.213175,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1982-06",
+      "value": 0.21203182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1982-07",
+      "value": 0.20788571,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1982-08",
+      "value": 0.20298636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1982-09",
+      "value": 0.19833333,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1982-10",
+      "value": 0.17276316,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1982-11",
+      "value": 0.16334762,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1982-12",
+      "value": 0.1683619,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1983-01",
+      "value": 0.16784,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1983-02",
+      "value": 0.165165,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1983-03",
+      "value": 0.16397391,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1983-04",
+      "value": 0.16449,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1983-05",
+      "value": 0.16399524,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1983-06",
+      "value": 0.1615,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1983-07",
+      "value": 0.160265,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1983-08",
+      "value": 0.15692609,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1983-09",
+      "value": 0.15649524,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1983-10",
+      "value": 0.158225,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1983-11",
+      "value": 0.15625714,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1983-12",
+      "value": 0.1548,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1984-01",
+      "value": 0.15267619,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1984-02",
+      "value": 0.15593809,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1984-03",
+      "value": 0.16423182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1984-04",
+      "value": 0.163285,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1984-05",
+      "value": 0.16033182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1984-06",
+      "value": 0.16093809,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1984-07",
+      "value": 0.15945714,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1984-08",
+      "value": 0.15612609,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1984-09",
+      "value": 0.15314737,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1984-10",
+      "value": 0.15181818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1984-11",
+      "value": 0.15324762,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1984-12",
+      "value": 0.14903158,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1985-01",
+      "value": 0.14597727,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1985-02",
+      "value": 0.14506,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1985-03",
+      "value": 0.14699524,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1985-04",
+      "value": 0.15202857,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1985-05",
+      "value": 0.15295909,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1985-06",
+      "value": 0.154465,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1985-07",
+      "value": 0.15972273,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1985-08",
+      "value": 0.16332727,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1985-09",
+      "value": 0.16342,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1985-10",
+      "value": 0.17185909,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1985-11",
+      "value": 0.176505,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1985-12",
+      "value": 0.181705,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1986-01",
+      "value": 0.18531818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1986-02",
+      "value": 0.189925,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1986-03",
+      "value": 0.19339,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1986-04",
+      "value": 0.19188636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1986-05",
+      "value": 0.19250952,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1986-06",
+      "value": 0.19298095,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1986-07",
+      "value": 0.19548636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1986-08",
+      "value": 0.20019524,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1986-09",
+      "value": 0.20071428,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1986-10",
+      "value": 0.20170909,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1986-11",
+      "value": 0.19921053,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1986-12",
+      "value": 0.19983809,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1987-01",
+      "value": 0.20598095,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1987-02",
+      "value": 0.2054,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1987-03",
+      "value": 0.20566818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1987-04",
+      "value": 0.2089619,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1987-05",
+      "value": 0.21446,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1987-06",
+      "value": 0.21120454,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1987-07",
+      "value": 0.20592273,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1987-08",
+      "value": 0.20454286,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1987-09",
+      "value": 0.2063,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1987-10",
+      "value": 0.20626667,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1987-11",
+      "value": 0.21696,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1987-12",
+      "value": 0.21998095,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1988-01",
+      "value": 0.215075,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1988-02",
+      "value": 0.20972381,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1988-03",
+      "value": 0.2100913,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1988-04",
+      "value": 0.21003,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1988-05",
+      "value": 0.20952857,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1988-06",
+      "value": 0.19968636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1988-07",
+      "value": 0.190215,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1988-08",
+      "value": 0.18894545,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1988-09",
+      "value": 0.1906,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1988-10",
+      "value": 0.192505,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1988-11",
+      "value": 0.20014286,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1988-12",
+      "value": 0.19681,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1989-01",
+      "value": 0.19014762,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1989-02",
+      "value": 0.188315,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1989-03",
+      "value": 0.18725909,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1989-04",
+      "value": 0.186825,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1989-05",
+      "value": 0.18166818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1989-06",
+      "value": 0.17940454,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1989-07",
+      "value": 0.18414,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1989-08",
+      "value": 0.17967273,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1989-09",
+      "value": 0.179195,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1989-10",
+      "value": 0.18221905,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1989-11",
+      "value": 0.18216667,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1989-12",
+      "value": 0.18465789,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1990-01",
+      "value": 0.18992727,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1990-02",
+      "value": 0.195635,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1990-03",
+      "value": 0.19152727,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1990-04",
+      "value": 0.1904,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1990-05",
+      "value": 0.19395454,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1990-06",
+      "value": 0.19262857,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1990-07",
+      "value": 0.19464286,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1990-08",
+      "value": 0.19821818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1990-09",
+      "value": 0.20097368,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1990-10",
+      "value": 0.20568182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1990-11",
+      "value": 0.20884286,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1990-12",
+      "value": 0.20627895,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1991-01",
+      "value": 0.20530909,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1991-02",
+      "value": 0.20864,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1991-03",
+      "value": 0.1964,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1991-04",
+      "value": 0.18873636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1991-05",
+      "value": 0.18698182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1991-06",
+      "value": 0.177975,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1991-07",
+      "value": 0.17786364,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1991-08",
+      "value": 0.1807381,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1991-09",
+      "value": 0.184495,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1991-10",
+      "value": 0.18331818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1991-11",
+      "value": 0.19085,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1991-12",
+      "value": 0.20027,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1992-01",
+      "value": 0.20123182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1992-02",
+      "value": 0.201355,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1992-03",
+      "value": 0.19793636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1992-04",
+      "value": 0.19908571,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1992-05",
+      "value": 0.205035,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1992-06",
+      "value": 0.21066818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1992-07",
+      "value": 0.22055,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1992-08",
+      "value": 0.226195,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1992-09",
+      "value": 0.22776667,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1992-10",
+      "value": 0.22270476,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1992-11",
+      "value": 0.202795,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1992-12",
+      "value": 0.18531429,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1993-01",
+      "value": 0.176355,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1993-02",
+      "value": 0.16692,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1993-03",
+      "value": 0.16125217,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1993-04",
+      "value": 0.16968571,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1993-05",
+      "value": 0.17351,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1993-06",
+      "value": 0.17175909,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1993-07",
+      "value": 0.16068095,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1993-08",
+      "value": 0.16278095,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1993-09",
+      "value": 0.16497143,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1993-10",
+      "value": 0.165475,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1993-11",
+      "value": 0.15942857,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1993-12",
+      "value": 0.1592619,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1994-01",
+      "value": 0.162585,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1994-02",
+      "value": 0.168215,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1994-03",
+      "value": 0.17265217,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1994-04",
+      "value": 0.175465,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1994-05",
+      "value": 0.179,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1994-06",
+      "value": 0.17766818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1994-07",
+      "value": 0.178725,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1994-08",
+      "value": 0.17809545,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1994-09",
+      "value": 0.18009524,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1994-10",
+      "value": 0.18613,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1994-11",
+      "value": 0.18542381,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1994-12",
+      "value": 0.184845,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1995-01",
+      "value": 0.18915238,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1995-02",
+      "value": 0.18979,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1995-03",
+      "value": 0.19353913,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1995-04",
+      "value": 0.18742105,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1995-05",
+      "value": 0.18640909,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1995-06",
+      "value": 0.18976818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1995-07",
+      "value": 0.18984,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1995-08",
+      "value": 0.18726818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1995-09",
+      "value": 0.189815,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1995-10",
+      "value": 0.19730952,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1995-11",
+      "value": 0.20532857,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1995-12",
+      "value": 0.20628421,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1996-01",
+      "value": 0.20305,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1996-02",
+      "value": 0.20020476,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1996-03",
+      "value": 0.20280952,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1996-04",
+      "value": 0.20231429,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1996-05",
+      "value": 0.20125909,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1996-06",
+      "value": 0.204515,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1996-07",
+      "value": 0.20633182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1996-08",
+      "value": 0.20724286,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1996-09",
+      "value": 0.206115,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1996-10",
+      "value": 0.2046,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1996-11",
+      "value": 0.20188,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1996-12",
+      "value": 0.19956,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1997-01",
+      "value": 0.19085455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1997-02",
+      "value": 0.182985,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1997-03",
+      "value": 0.17926,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1997-04",
+      "value": 0.18121364,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1997-05",
+      "value": 0.1797,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1997-06",
+      "value": 0.1786381,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1997-07",
+      "value": 0.17623182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1997-08",
+      "value": 0.174155,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1997-09",
+      "value": 0.18042857,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1997-10",
+      "value": 0.18306818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1997-11",
+      "value": 0.18666842,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1997-12",
+      "value": 0.18300476,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1998-01",
+      "value": 0.17970476,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1998-02",
+      "value": 0.177635,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1998-03",
+      "value": 0.17776364,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1998-04",
+      "value": 0.18285238,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1998-05",
+      "value": 0.18776,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1998-06",
+      "value": 0.18508182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1998-07",
+      "value": 0.18620909,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1998-08",
+      "value": 0.188695,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1998-09",
+      "value": 0.19308095,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1998-10",
+      "value": 0.19715238,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1998-11",
+      "value": 0.191995,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1998-12",
+      "value": 0.19114762,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1999-01",
+      "value": 0.19435,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1999-02",
+      "value": 0.188405,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1999-03",
+      "value": 0.1848,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1999-04",
+      "value": 0.17857143,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1999-05",
+      "value": 0.173065,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1999-06",
+      "value": 0.17278182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1999-07",
+      "value": 0.17647143,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1999-08",
+      "value": 0.18067619,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1999-09",
+      "value": 0.17958571,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1999-10",
+      "value": 0.18133,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1999-11",
+      "value": 0.17557619,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "1999-12",
+      "value": 0.17353333,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2000-01",
+      "value": 0.17068,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2000-02",
+      "value": 0.16777143,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2000-03",
+      "value": 0.16803043,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2000-04",
+      "value": 0.16795789,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2000-05",
+      "value": 0.16458182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2000-06",
+      "value": 0.16889545,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2000-07",
+      "value": 0.164905,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2000-08",
+      "value": 0.15978182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2000-09",
+      "value": 0.153495,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2000-10",
+      "value": 0.15133333,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2000-11",
+      "value": 0.1526,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2000-12",
+      "value": 0.15751579,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2001-01",
+      "value": 0.15843182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2001-02",
+      "value": 0.15604,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2001-03",
+      "value": 0.15514091,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2001-04",
+      "value": 0.15267,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2001-05",
+      "value": 0.14878636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2001-06",
+      "value": 0.14128095,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2001-07",
+      "value": 0.14232381,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2001-08",
+      "value": 0.14916364,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2001-09",
+      "value": 0.14754211,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2001-10",
+      "value": 0.14873182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2001-11",
+      "value": 0.15007143,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2001-12",
+      "value": 0.14940526,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2002-01",
+      "value": 0.15310455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2002-02",
+      "value": 0.151295,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2002-03",
+      "value": 0.15362,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2002-04",
+      "value": 0.15345455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2002-05",
+      "value": 0.15406364,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2002-06",
+      "value": 0.160695,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2002-07",
+      "value": 0.1653,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2002-08",
+      "value": 0.16584762,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2002-09",
+      "value": 0.16878,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2002-10",
+      "value": 0.17000909,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2002-11",
+      "value": 0.173345,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2002-12",
+      "value": 0.17453,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2003-01",
+      "value": 0.17843182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2003-02",
+      "value": 0.178325,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2003-03",
+      "value": 0.17278095,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2003-04",
+      "value": 0.173,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2003-05",
+      "value": 0.17495714,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2003-06",
+      "value": 0.17318095,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2003-07",
+      "value": 0.17068636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2003-08",
+      "value": 0.16846,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2003-09",
+      "value": 0.16961905,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2003-10",
+      "value": 0.17183636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2003-11",
+      "value": 0.17107368,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2003-12",
+      "value": 0.17889524,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2004-01",
+      "value": 0.17904286,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2004-02",
+      "value": 0.183105,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2004-03",
+      "value": 0.1763913,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2004-04",
+      "value": 0.17546667,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2004-05",
+      "value": 0.18135,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2004-06",
+      "value": 0.18026364,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2004-07",
+      "value": 0.17634286,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2004-08",
+      "value": 0.1742619,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2004-09",
+      "value": 0.17325238,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2004-10",
+      "value": 0.17215,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2004-11",
+      "value": 0.17290476,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2004-12",
+      "value": 0.18172381,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2005-01",
+      "value": 0.17724,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2005-02",
+      "value": 0.17759,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2005-03",
+      "value": 0.17650455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2005-04",
+      "value": 0.17449048,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2005-05",
+      "value": 0.17334286,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2005-06",
+      "value": 0.16270455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2005-07",
+      "value": 0.156145,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2005-08",
+      "value": 0.15858636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2005-09",
+      "value": 0.15434762,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2005-10",
+      "value": 0.15011,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2005-11",
+      "value": 0.14555714,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2005-12",
+      "value": 0.145975,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2006-01",
+      "value": 0.1508,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2006-02",
+      "value": 0.14683,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2006-03",
+      "value": 0.14815217,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2006-04",
+      "value": 0.15056316,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2006-05",
+      "value": 0.15181818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2006-06",
+      "value": 0.15265909,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2006-07",
+      "value": 0.155415,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2006-08",
+      "value": 0.15545455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2006-09",
+      "value": 0.153155,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2006-10",
+      "value": 0.1538381,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2006-11",
+      "value": 0.161,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2006-12",
+      "value": 0.16857368,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2007-01",
+      "value": 0.16818182,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2007-02",
+      "value": 0.16669,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2007-03",
+      "value": 0.16643636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2007-04",
+      "value": 0.16598,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2007-05",
+      "value": 0.16077273,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2007-06",
+      "value": 0.15326667,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2007-07",
+      "value": 0.15694762,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2007-08",
+      "value": 0.15446364,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2007-09",
+      "value": 0.15389474,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2007-10",
+      "value": 0.15130455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2007-11",
+      "value": 0.15290476,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2007-12",
+      "value": 0.15491579,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2008-01",
+      "value": 0.15779545,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2008-02",
+      "value": 0.15740952,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2008-03",
+      "value": 0.165325,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2008-04",
+      "value": 0.1704,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2008-05",
+      "value": 0.16691905,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2008-06",
+      "value": 0.16868571,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2008-07",
+      "value": 0.16868636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2008-08",
+      "value": 0.16748,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2008-09",
+      "value": 0.15835238,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2008-10",
+      "value": 0.15905455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2008-11",
+      "value": 0.15295263,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2008-12",
+      "value": 0.15402857,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2009-01",
+      "value": 0.15111905,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2009-02",
+      "value": 0.145805,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2009-03",
+      "value": 0.14771364,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2009-04",
+      "value": 0.14875714,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2009-05",
+      "value": 0.14855,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2009-06",
+      "value": 0.14499091,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2009-07",
+      "value": 0.14583636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2009-08",
+      "value": 0.151985,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2009-09",
+      "value": 0.15465238,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2009-10",
+      "value": 0.15161905,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2009-11",
+      "value": 0.15285,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2009-12",
+      "value": 0.14778571,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2010-01",
+      "value": 0.145915,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2010-02",
+      "value": 0.145385,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2010-03",
+      "value": 0.14276957,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2010-04",
+      "value": 0.13948571,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2010-05",
+      "value": 0.134975,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2010-06",
+      "value": 0.13258636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2010-07",
+      "value": 0.14075238,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2010-08",
+      "value": 0.14240952,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2010-09",
+      "value": 0.14682857,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2010-10",
+      "value": 0.152435,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2010-11",
+      "value": 0.14841429,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2010-12",
+      "value": 0.14714762,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2011-01",
+      "value": 0.149085,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2011-02",
+      "value": 0.15347,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2011-03",
+      "value": 0.1537913,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2011-04",
+      "value": 0.154445,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2011-05",
+      "value": 0.15499524,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2011-06",
+      "value": 0.15439545,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2011-07",
+      "value": 0.14939,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2011-08",
+      "value": 0.15357273,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2011-09",
+      "value": 0.15084286,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2011-10",
+      "value": 0.153585,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2011-11",
+      "value": 0.15202381,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2011-12",
+      "value": 0.14931,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2012-01",
+      "value": 0.14784286,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2012-02",
+      "value": 0.14959524,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2012-03",
+      "value": 0.14761818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2012-04",
+      "value": 0.147355,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2012-05",
+      "value": 0.14366818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2012-06",
+      "value": 0.14530476,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2012-07",
+      "value": 0.14585714,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2012-08",
+      "value": 0.14860909,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2012-09",
+      "value": 0.14827368,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2012-10",
+      "value": 0.14864545,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2012-11",
+      "value": 0.14868095,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2012-12",
+      "value": 0.14997368,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2013-01",
+      "value": 0.15304545,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2013-02",
+      "value": 0.15838421,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2013-03",
+      "value": 0.159085,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2013-04",
+      "value": 0.15705,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2013-05",
+      "value": 0.15454091,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2013-06",
+      "value": 0.15663,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2013-07",
+      "value": 0.15720455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2013-08",
+      "value": 0.1592619,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2013-09",
+      "value": 0.15935,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2013-10",
+      "value": 0.16170455,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2013-11",
+      "value": 0.1593,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2013-12",
+      "value": 0.162845,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2014-01",
+      "value": 0.16867273,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2014-02",
+      "value": 0.17022632,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2014-03",
+      "value": 0.17322381,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2014-04",
+      "value": 0.16787143,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2014-05",
+      "value": 0.1657,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2014-06",
+      "value": 0.16197619,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2014-07",
+      "value": 0.15732273,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2014-08",
+      "value": 0.15838,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2014-09",
+      "value": 0.15441429,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2014-10",
+      "value": 0.15473636,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2014-11",
+      "value": 0.15266842,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2014-12",
+      "value": 0.15115238,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2015-01",
+      "value": 0.14927143,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2015-02",
+      "value": 0.1496,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2015-03",
+      "value": 0.14767273,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2015-04",
+      "value": 0.14275714,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2015-05",
+      "value": 0.14598,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2015-06",
+      "value": 0.14961818,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2015-07",
+      "value": 0.15065909,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2015-08",
+      "value": 0.15385,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2015-09",
+      "value": 0.15855714,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2015-10",
+      "value": 0.1569,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2015-11",
+      "value": 0.15285,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2015-12",
+      "value": 0.16121429,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2016-01",
+      "value": 0.166315,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2016-02",
+      "value": 0.162665,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2016-03",
+      "value": 0.15854545,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2016-04",
+      "value": 0.15798571,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2016-05",
+      "value": 0.15752381,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2016-06",
+      "value": 0.15525,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2016-07",
+      "value": 0.15221,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2016-08",
+      "value": 0.1535,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2016-09",
+      "value": 0.15362857,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2016-10",
+      "value": 0.150225,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2016-11",
+      "value": 0.1471381,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2016-12",
+      "value": 0.144775,
+      "method": "statcan_noon_spot_monthly_average",
+      "sourceSegment": "statcan_10100009"
+    },
+    {
+      "month": "2017-01",
+      "value": 0.1474857142857143,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-02",
+      "value": 0.14718421052631578,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-03",
+      "value": 0.15011739130434784,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-04",
+      "value": 0.15005789473684208,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-05",
+      "value": 0.15489999999999995,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-06",
+      "value": 0.1532227272727273,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-07",
+      "value": 0.15257000000000004,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-08",
+      "value": 0.1559909090909091,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-09",
+      "value": 0.153345,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-10",
+      "value": 0.15407142857142858,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-11",
+      "value": 0.1523047619047619,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-12",
+      "value": 0.1520736842105263,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-01",
+      "value": 0.1544772727272727,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-02",
+      "value": 0.1562578947368421,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-03",
+      "value": 0.15703333333333333,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-04",
+      "value": 0.1506380952380952,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-05",
+      "value": 0.14688181818181822,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-06",
+      "value": 0.1490952380952381,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-07",
+      "value": 0.14897619047619046,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-08",
+      "value": 0.14372727272727273,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-09",
+      "value": 0.14582631578947367,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-10",
+      "value": 0.1438909090909091,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-11",
+      "value": 0.1457809523809524,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-12",
+      "value": 0.14876315789473682,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-01",
+      "value": 0.14787272727272727,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-02",
+      "value": 0.14273684210526313,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-03",
+      "value": 0.14389047619047618,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-04",
+      "value": 0.14337619047619046,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-05",
+      "value": 0.14033636363636362,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-06",
+      "value": 0.14126500000000003,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-07",
+      "value": 0.13907272727272724,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-08",
+      "value": 0.13759523809523808,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-09",
+      "value": 0.13636500000000001,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-10",
+      "value": 0.13504545454545458,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-11",
+      "value": 0.13741499999999998,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-12",
+      "value": 0.13965000000000005,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-01",
+      "value": 0.13759999999999997,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-02",
+      "value": 0.13712631578947365,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-03",
+      "value": 0.1419181818181818,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-04",
+      "value": 0.1402904761904762,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-05",
+      "value": 0.143665,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-06",
+      "value": 0.1455590909090909,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-07",
+      "value": 0.14978636363636363,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-08",
+      "value": 0.15177499999999997,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-09",
+      "value": 0.14945714285714282,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-10",
+      "value": 0.14960952380952378,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-11",
+      "value": 0.151225,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-12",
+      "value": 0.1531857142857143,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-01",
+      "value": 0.15336,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-02",
+      "value": 0.1521842105263158,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-03",
+      "value": 0.14716956521739133,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-04",
+      "value": 0.1472238095238095,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-05",
+      "value": 0.145225,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-06",
+      "value": 0.1455136363636364,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-07",
+      "value": 0.14524285714285717,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-08",
+      "value": 0.14514285714285716,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-09",
+      "value": 0.14667,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-10",
+      "value": 0.14358,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-11",
+      "value": 0.14260952380952382,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-12",
+      "value": 0.14079999999999998,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-01",
+      "value": 0.13787999999999997,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-02",
+      "value": 0.13692631578947365,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-03",
+      "value": 0.13233043478260867,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-04",
+      "value": 0.13215500000000002,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-05",
+      "value": 0.1293904761904762,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-06",
+      "value": 0.12764545454545456,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-07",
+      "value": 0.124565,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-08",
+      "value": 0.12439545454545455,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-09",
+      "value": 0.12223499999999998,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-10",
+      "value": 0.12317499999999999,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-11",
+      "value": 0.12597619047619044,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-12",
+      "value": 0.131035,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-01",
+      "value": 0.1291,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-02",
+      "value": 0.12874736842105264,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-03",
+      "value": 0.1305391304347826,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-04",
+      "value": 0.13037894736842104,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-05",
+      "value": 0.1291590909090909,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-06",
+      "value": 0.12338636363636364,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-07",
+      "value": 0.12585,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-08",
+      "value": 0.12443636363636366,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-09",
+      "value": 0.12206000000000002,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-10",
+      "value": 0.12436500000000002,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-11",
+      "value": 0.12854761904761905,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-12",
+      "value": 0.13078947368421048,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-01",
+      "value": 0.1296090909090909,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-02",
+      "value": 0.12946500000000002,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-03",
+      "value": 0.13021499999999997,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-04",
+      "value": 0.12644545454545453,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-05",
+      "value": 0.1271909090909091,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-06",
+      "value": 0.13072,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-07",
+      "value": 0.1289318181818182,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-08",
+      "value": 0.13143809523809522,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-09",
+      "value": 0.1323894736842105,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-10",
+      "value": 0.13128181818181817,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-11",
+      "value": 0.128175,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-12",
+      "value": 0.129665,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-01",
+      "value": 0.1298090909090909,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-02",
+      "value": 0.13246842105263157,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-03",
+      "value": 0.14167142857142853,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-04",
+      "value": 0.14307619047619044,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-05",
+      "value": 0.14359047619047619,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-06",
+      "value": 0.1430952380952381,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-07",
+      "value": 0.14259090909090907,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-08",
+      "value": 0.144115,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-09",
+      "value": 0.14760500000000004,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-10",
+      "value": 0.14843636363636364,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-11",
+      "value": 0.14782105263157896,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-12",
+      "value": 0.1484142857142857,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-01",
+      "value": 0.15146666666666664,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-02",
+      "value": 0.15181578947368424,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-03",
+      "value": 0.14725909090909092,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-04",
+      "value": 0.14846190476190477,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-05",
+      "value": 0.14765999999999999,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-06",
+      "value": 0.14752272727272728,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-07",
+      "value": 0.14595454545454545,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-08",
+      "value": 0.14611499999999997,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-09",
+      "value": 0.14304000000000003,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-10",
+      "value": 0.14197142857142855,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-11",
+      "value": 0.14130500000000001,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    }
+  ],
+  "generatedAt": "2026-12-16T09:13:49.060Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "da2201692a54c647f674c5e978fc9e51f57b6f54d864c9108e23aed7d6ab04a0",
+    "validatedAt": "2026-12-16T09:13:49.064Z"
+  }
+}

@@ -1,0 +1,787 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-fx-zar-month-avg",
+  "parentCanonicalDatasetId": "fx-zar-cad-daily",
+  "parentContentFingerprint": "c9f69a2945f0fc5de25ee7b76bf799b4ab9763d301e6100cb41241e3f30acabf",
+  "nameEn": "ZAR/CAD completed monthly average (CAD per 1 ZAR)",
+  "category": "foreign_exchange",
+  "frequency": "monthly",
+  "units": "cad_per_unit_foreign",
+  "currency": "CAD",
+  "classification": "exchange_rate_monthly_average",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": false,
+  "usageLimitations": [],
+  "coverage": {
+    "firstObservation": "2017-01",
+    "lastObservation": "2026-11",
+    "lastCompletedObservation": "2026-11",
+    "observationCount": 119,
+    "incompletePeriodsRetainedSeparately": [
+      {
+        "period": "2026-12",
+        "completeness": "month_to_date",
+        "lastObservationDay": "2026-12-15"
+      }
+    ]
+  },
+  "incompletePeriods": [
+    {
+      "month": "2026-12",
+      "observationCount": 11,
+      "firstObservationDay": "2026-12-01",
+      "lastObservationDay": "2026-12-15",
+      "orientation": "CAD_per_unit_foreign",
+      "value": 0.08193363636363636,
+      "completeness": "month_to_date",
+      "includeInHistoricalBacktests": false,
+      "aggregateKind": "month_to_date_average",
+      "method": "arithmetic_mean_of_daily_observations"
+    }
+  ],
+  "provenance": {
+    "source": "bank_of_canada_valet",
+    "sourceHistory": [
+      {
+        "segment": "bank_of_canada_valet",
+        "organization": "Bank of Canada",
+        "url": "https://www.bankofcanada.ca/valet/"
+      }
+    ],
+    "sourceFileChecksum": "8dd33ccb579aa208cba71bf4692d3c9d8e91e0b0388e64a165a80a26f43010d0",
+    "retrievalTimestamp": "2026-12-16T09:13:12.823Z",
+    "orientation": "CAD_per_unit_foreign",
+    "notCommercialIndex": null,
+    "fxTransitionMonth": null,
+    "mixedFrequencyCanonical": false,
+    "dataFrequencyProfile": null,
+    "parentTransition": null,
+    "derivedFromDataset": null
+  },
+  "data": [
+    {
+      "month": "2017-01",
+      "value": 0.09730904761904763,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-02",
+      "value": 0.09937315789473686,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-03",
+      "value": 0.10358565217391305,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-04",
+      "value": 0.09990052631578947,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-05",
+      "value": 0.10262727272727273,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-06",
+      "value": 0.10308727272727274,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-07",
+      "value": 0.09651399999999999,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-08",
+      "value": 0.09528136363636365,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-09",
+      "value": 0.0932415,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-10",
+      "value": 0.09198571428571427,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-11",
+      "value": 0.09096952380952382,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-12",
+      "value": 0.09729947368421052,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-01",
+      "value": 0.10189545454545455,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-02",
+      "value": 0.10644210526315788,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-03",
+      "value": 0.10917142857142856,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-04",
+      "value": 0.10522380952380954,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-05",
+      "value": 0.10273181818181819,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-06",
+      "value": 0.09863142857142858,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-07",
+      "value": 0.09824523809523808,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-08",
+      "value": 0.09238590909090907,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-09",
+      "value": 0.08838263157894737,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-10",
+      "value": 0.08975681818181817,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-11",
+      "value": 0.09385904761904763,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-12",
+      "value": 0.09432736842105263,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-01",
+      "value": 0.09621499999999998,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-02",
+      "value": 0.0956157894736842,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-03",
+      "value": 0.09293952380952382,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-04",
+      "value": 0.09453761904761905,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-05",
+      "value": 0.09329681818181818,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-06",
+      "value": 0.09114850000000001,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-07",
+      "value": 0.093335,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-08",
+      "value": 0.08747904761904761,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-09",
+      "value": 0.089293,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-10",
+      "value": 0.08842727272727274,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-11",
+      "value": 0.08950650000000002,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-12",
+      "value": 0.09132649999999999,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-01",
+      "value": 0.09072818181818182,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-02",
+      "value": 0.08838578947368421,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-03",
+      "value": 0.08376909090909089,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-04",
+      "value": 0.07566619047619048,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-05",
+      "value": 0.077031,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-06",
+      "value": 0.0791240909090909,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-07",
+      "value": 0.08062136363636364,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-08",
+      "value": 0.07670049999999999,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-09",
+      "value": 0.07906190476190478,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-10",
+      "value": 0.08037619047619048,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-11",
+      "value": 0.08416900000000001,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-12",
+      "value": 0.08600095238095237,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-01",
+      "value": 0.084068,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-02",
+      "value": 0.08587263157894737,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-03",
+      "value": 0.08397478260869566,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-04",
+      "value": 0.08675619047619046,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-05",
+      "value": 0.08632599999999999,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-06",
+      "value": 0.0878140909090909,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-07",
+      "value": 0.08620190476190477,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-08",
+      "value": 0.08524190476190478,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-09",
+      "value": 0.08699500000000002,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-10",
+      "value": 0.083754,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-11",
+      "value": 0.08084142857142855,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-12",
+      "value": 0.08046523809523809,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-01",
+      "value": 0.08158850000000001,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-02",
+      "value": 0.08350999999999999,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-03",
+      "value": 0.08460086956521738,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-04",
+      "value": 0.08394199999999999,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-05",
+      "value": 0.0808152380952381,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-06",
+      "value": 0.0809840909090909,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-07",
+      "value": 0.07670850000000001,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-08",
+      "value": 0.07734227272727272,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-09",
+      "value": 0.07575,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-10",
+      "value": 0.07560900000000001,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-11",
+      "value": 0.07700476190476191,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-12",
+      "value": 0.07862250000000001,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-01",
+      "value": 0.07848142857142856,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-02",
+      "value": 0.0751521052631579,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-03",
+      "value": 0.07491347826086957,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-04",
+      "value": 0.07413736842105263,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-05",
+      "value": 0.07102727272727273,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-06",
+      "value": 0.07099000000000001,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-07",
+      "value": 0.07286200000000001,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-08",
+      "value": 0.07182000000000001,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-09",
+      "value": 0.07133900000000001,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-10",
+      "value": 0.07212400000000001,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-11",
+      "value": 0.0739657142857143,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-12",
+      "value": 0.07207210526315791,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-01",
+      "value": 0.07138863636363636,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-02",
+      "value": 0.0709795,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-03",
+      "value": 0.07182899999999999,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-04",
+      "value": 0.07242727272727273,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-05",
+      "value": 0.07421454545454545,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-06",
+      "value": 0.0744925,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-07",
+      "value": 0.07513181818181817,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-08",
+      "value": 0.07577333333333332,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-09",
+      "value": 0.07691894736842105,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-10",
+      "value": 0.07821227272727273,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-11",
+      "value": 0.0779175,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-12",
+      "value": 0.07831099999999999,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-01",
+      "value": 0.07691,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-02",
+      "value": 0.07737526315789474,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-03",
+      "value": 0.07859190476190477,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-04",
+      "value": 0.07399380952380953,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-05",
+      "value": 0.07651285714285716,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-06",
+      "value": 0.07665666666666666,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-07",
+      "value": 0.07701545454545454,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-08",
+      "value": 0.07800850000000001,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-09",
+      "value": 0.0793195,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-10",
+      "value": 0.08098,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-11",
+      "value": 0.08157894736842107,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-12",
+      "value": 0.0819452380952381,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-01",
+      "value": 0.08464619047619047,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-02",
+      "value": 0.08531473684210526,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-03",
+      "value": 0.08192363636363637,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-04",
+      "value": 0.08312761904761905,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-05",
+      "value": 0.083334,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-06",
+      "value": 0.08563681818181818,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-07",
+      "value": 0.08567954545454545,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-08",
+      "value": 0.08606100000000003,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-09",
+      "value": 0.0861085,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-10",
+      "value": 0.08530857142857141,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-11",
+      "value": 0.08353200000000001,
+      "method": "arithmetic_mean_of_daily_observations",
+      "sourceSegment": null
+    }
+  ],
+  "generatedAt": "2026-12-16T09:13:50.636Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "e1274a19f5a45a257261e448dc9582e65dd64e17a72a42d6e203aa3b4ac1add5",
+    "validatedAt": "2026-12-16T09:13:50.637Z"
+  }
+}

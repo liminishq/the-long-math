@@ -1,0 +1,787 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-fx-cny-month-end",
+  "parentCanonicalDatasetId": "fx-cny-cad-daily",
+  "parentContentFingerprint": "361718dad7d5c86d91c6e207bc31faf05681da78601d4520b2dd9cad02ae4727",
+  "nameEn": "CNY/CAD completed month-end spot (CAD per 1 CNY)",
+  "category": "foreign_exchange",
+  "frequency": "monthly",
+  "units": "cad_per_unit_foreign",
+  "currency": "CAD",
+  "classification": "exchange_rate_month_end",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": false,
+  "usageLimitations": [],
+  "coverage": {
+    "firstObservation": "2017-01",
+    "lastObservation": "2026-11",
+    "lastCompletedObservation": "2026-11",
+    "observationCount": 119,
+    "incompletePeriodsRetainedSeparately": [
+      {
+        "period": "2026-12",
+        "completeness": "month_to_date",
+        "lastObservationDay": "2026-12-15"
+      }
+    ]
+  },
+  "incompletePeriods": [
+    {
+      "month": "2026-12",
+      "observationCount": 11,
+      "firstObservationDay": "2026-12-01",
+      "lastObservationDay": "2026-12-15",
+      "orientation": "CAD_per_unit_foreign",
+      "value": 0.2151,
+      "completeness": "month_to_date",
+      "includeInHistoricalBacktests": false,
+      "aggregateKind": "month_to_date_end",
+      "method": "last_observation_in_month"
+    }
+  ],
+  "provenance": {
+    "source": "bank_of_canada_valet",
+    "sourceHistory": [
+      {
+        "segment": "bank_of_canada_valet",
+        "organization": "Bank of Canada",
+        "url": "https://www.bankofcanada.ca/valet/"
+      }
+    ],
+    "sourceFileChecksum": "8dd33ccb579aa208cba71bf4692d3c9d8e91e0b0388e64a165a80a26f43010d0",
+    "retrievalTimestamp": "2026-12-16T09:13:11.509Z",
+    "orientation": "CAD_per_unit_foreign",
+    "notCommercialIndex": null,
+    "fxTransitionMonth": null,
+    "mixedFrequencyCanonical": false,
+    "dataFrequencyProfile": null,
+    "parentTransition": null,
+    "derivedFromDataset": null
+  },
+  "data": [
+    {
+      "month": "2017-01",
+      "value": 0.1894,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-02",
+      "value": 0.1929,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-03",
+      "value": 0.1933,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-04",
+      "value": 0.1982,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-05",
+      "value": 0.1982,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-06",
+      "value": 0.1914,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-07",
+      "value": 0.1856,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-08",
+      "value": 0.1902,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-09",
+      "value": 0.1876,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-10",
+      "value": 0.1943,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-11",
+      "value": 0.1949,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2017-12",
+      "value": 0.1928,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-01",
+      "value": 0.1955,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-02",
+      "value": 0.2024,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-03",
+      "value": 0.205,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-04",
+      "value": 0.2027,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-05",
+      "value": 0.202,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-06",
+      "value": 0.1989,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-07",
+      "value": 0.1909,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-08",
+      "value": 0.1911,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-09",
+      "value": 0.1884,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-10",
+      "value": 0.1884,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-11",
+      "value": 0.1912,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2018-12",
+      "value": 0.1983,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-01",
+      "value": 0.1961,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-02",
+      "value": 0.1968,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-03",
+      "value": 0.1991,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-04",
+      "value": 0.1993,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-05",
+      "value": 0.1959,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-06",
+      "value": 0.1906,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-07",
+      "value": 0.191,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-08",
+      "value": 0.1858,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-09",
+      "value": 0.1853,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-10",
+      "value": 0.1869,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-11",
+      "value": 0.189,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2019-12",
+      "value": 0.1865,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-01",
+      "value": 0.1908,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-02",
+      "value": 0.1921,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-03",
+      "value": 0.2002,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-04",
+      "value": 0.197,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-05",
+      "value": 0.1932,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-06",
+      "value": 0.1928,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-07",
+      "value": 0.1922,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-08",
+      "value": 0.1905,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-09",
+      "value": 0.1963,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-10",
+      "value": 0.1991,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-11",
+      "value": 0.1971,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2020-12",
+      "value": 0.1949,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-01",
+      "value": 0.1988,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-02",
+      "value": 0.196,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-03",
+      "value": 0.1919,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-04",
+      "value": 0.1898,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-05",
+      "value": 0.1895,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-06",
+      "value": 0.1919,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-07",
+      "value": 0.1928,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-08",
+      "value": 0.1953,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-09",
+      "value": 0.197,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-10",
+      "value": 0.1934,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-11",
+      "value": 0.2009,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2021-12",
+      "value": 0.1995,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-01",
+      "value": 0.1999,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-02",
+      "value": 0.2012,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-03",
+      "value": 0.1971,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-04",
+      "value": 0.1937,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-05",
+      "value": 0.1896,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-06",
+      "value": 0.1924,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-07",
+      "value": 0.1901,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-08",
+      "value": 0.1903,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-09",
+      "value": 0.1923,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-10",
+      "value": 0.1869,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-11",
+      "value": 0.1906,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2022-12",
+      "value": 0.1963,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-01",
+      "value": 0.1976,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-02",
+      "value": 0.1963,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-03",
+      "value": 0.197,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-04",
+      "value": 0.1964,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-05",
+      "value": 0.1913,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-06",
+      "value": 0.1825,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-07",
+      "value": 0.1844,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-08",
+      "value": 0.1864,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-09",
+      "value": 0.1852,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-10",
+      "value": 0.1896,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-11",
+      "value": 0.1903,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2023-12",
+      "value": 0.1863,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-01",
+      "value": 0.1868,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-02",
+      "value": 0.1888,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-03",
+      "value": 0.1875,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-04",
+      "value": 0.1898,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-05",
+      "value": 0.1883,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-06",
+      "value": 0.1884,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-07",
+      "value": 0.1913,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-08",
+      "value": 0.1903,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-09",
+      "value": 0.1925,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-10",
+      "value": 0.1955,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-11",
+      "value": 0.1934,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2024-12",
+      "value": 0.1971,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-01",
+      "value": 0.1997,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-02",
+      "value": 0.1982,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-03",
+      "value": 0.1981,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-04",
+      "value": 0.19,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-05",
+      "value": 0.1911,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-06",
+      "value": 0.1904,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-07",
+      "value": 0.1923,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-08",
+      "value": 0.1927,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-09",
+      "value": 0.1955,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-10",
+      "value": 0.197,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-11",
+      "value": 0.1976,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2025-12",
+      "value": 0.196,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-01",
+      "value": 0.1951,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-02",
+      "value": 0.1989,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-03",
+      "value": 0.2021,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-04",
+      "value": 0.1995,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-05",
+      "value": 0.2039,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-06",
+      "value": 0.2094,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-07",
+      "value": 0.2078,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-08",
+      "value": 0.2063,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-09",
+      "value": 0.2117,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-10",
+      "value": 0.2098,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    },
+    {
+      "month": "2026-11",
+      "value": 0.2146,
+      "method": "last_observation_in_month",
+      "sourceSegment": null
+    }
+  ],
+  "generatedAt": "2026-12-16T09:13:48.128Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "44f077f530d5d4a9d9819e5113bb379a5e7554beafae1634ea027e688ac651b9",
+    "validatedAt": "2026-12-16T09:13:48.129Z"
+  }
+}

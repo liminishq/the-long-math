@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-01",
+  "note": "Commercial benchmark total-return histories are tracked separately from Kenneth French research portfolios.",
+  "indices": [
+    {
+      "id": "sp500",
+      "status": "partial_tlm_dataset",
+      "tlmDataset": "assets/data/market-indexes/sp500/monthly-total-returns.json",
+      "totalReturnAvailable": true,
+      "coverageNote": "Validated TLM commercial S&P 500 total-return series begins 1988-03 in current asset file.",
+      "authoritativeSources": ["S&P Dow Jones Indices"],
+      "acquisitionBlocker": null
+    },
+    {
+      "id": "tsx-composite",
+      "status": "backlog",
+      "totalReturnAvailable": "unknown_redistribution",
+      "authoritativeSources": ["S&P Dow Jones Indices (S&P/TSX)", "TMX Group"],
+      "acquisitionBlocker": "Licensing for public redistribution not verified in this pass."
+    },
+    {
+      "id": "nasdaq-100",
+      "status": "backlog",
+      "totalReturnAvailable": "unknown_redistribution",
+      "authoritativeSources": ["Nasdaq Global Index Data Service"]
+    },
+    {
+      "id": "russell-2000",
+      "status": "backlog",
+      "totalReturnAvailable": "unknown_redistribution",
+      "authoritativeSources": ["FTSE Russell"]
+    },
+    {
+      "id": "dow-jones-industrial-average",
+      "status": "backlog",
+      "totalReturnAvailable": "price_index_public_price_only_common",
+      "authoritativeSources": ["S&P Dow Jones Indices"]
+    },
+    {
+      "id": "msci-world",
+      "status": "backlog",
+      "totalReturnAvailable": "proprietary",
+      "authoritativeSources": ["MSCI"]
+    },
+    {
+      "id": "msci-acwi",
+      "status": "backlog",
+      "totalReturnAvailable": "proprietary",
+      "authoritativeSources": ["MSCI"]
+    },
+    {
+      "id": "msci-emerging-markets",
+      "status": "backlog",
+      "totalReturnAvailable": "proprietary",
+      "authoritativeSources": ["MSCI"]
+    },
+    {
+      "id": "ftse-all-world",
+      "status": "backlog",
+      "totalReturnAvailable": "proprietary",
+      "authoritativeSources": ["FTSE Russell"]
+    },
+    {
+      "id": "nikkei-225",
+      "status": "backlog",
+      "totalReturnAvailable": "price_only_public_common",
+      "authoritativeSources": ["Nikkei Inc."]
+    },
+    {
+      "id": "topix",
+      "status": "backlog",
+      "totalReturnAvailable": "proprietary",
+      "authoritativeSources": ["Japan Exchange Group"]
+    }
+  ],
+  "dataAcquisitionBacklog": [
+    {
+      "dataset": "CAD/DKK daily FX",
+      "reason": "No FXDKKCAD series found in Bank of Canada Valet during ingestion.",
+      "alternatives": ["Statistics Canada international exchange rates", "ECB reference rates cross via EUR"],
+      "affectedTools": ["Historical multi-currency tables excluding DKK"]
+    },
+    {
+      "dataset": "Canada 1-year T-bill daily yield",
+      "reason": "BoC Valet series V80691348 not found (404).",
+      "alternatives": ["Monthly series V122531", "Statistics Canada CANSIM legacy yields"],
+      "affectedTools": ["Fine-grained 1-year cash yield history"]
+    },
+    {
+      "dataset": "Europe 6-portfolio daily research returns",
+      "reason": "Daily file contains duplicate period rows under current parser; monthly series ingested.",
+      "alternatives": ["Monthly Europe 6 portfolios dataset"],
+      "affectedTools": ["Daily Europe size/value historical tools only"]
+    },
+    {
+      "dataset": "Robert Shiller Yale ie_data",
+      "reason": "Secondary priority; not ingested in this pass.",
+      "alternatives": ["Official Yale download for local research archive"],
+      "affectedTools": ["Pre-1926 US reconstruction calculators"]
+    }
+  ],
+  "bondTotalReturnBacklog": [
+    {
+      "market": "Canada aggregate bonds",
+      "reason": "Yield series acquired; total-return indices require separate licensed or authoritative total-return sources."
+    },
+    {
+      "market": "US aggregate bonds",
+      "reason": "Treasury par yields acquired; synthetic total returns not constructed in this pass."
+    }
+  ]
+}

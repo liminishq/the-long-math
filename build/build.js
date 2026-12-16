@@ -24,6 +24,10 @@ const {
   articleDisplayName,
   CALCULATOR_PRIMARY_ARTICLE,
 } = require("./lib/article-calc-callout.js");
+const {
+  isExcludedFromDistCopy: isPrivateHistoricalDataPath,
+} = require("./lib/market-data-copy-policy.js");
+
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const TEMPLATES_DIR = path.join(__dirname, "templates");
@@ -299,6 +303,8 @@ function shouldCopyToDist(srcPath) {
   if (rel === "about/index.html") return false;
   if (rel === "articles/investing-and-financial-literacy/index.html") return false;
   if (/^articles\/investing-and-financial-literacy\/[^/]+\/index\.html$/.test(rel)) return false;
+  if (isExcludedFromDistCopy(rel)) return false;
+  if (isPrivateHistoricalDataPath(rel)) return false;
   return true;
 }
 
@@ -605,6 +611,7 @@ function build() {
     if (rel === "build" || rel.startsWith("build" + path.sep)) return false;
     if (rel === "fr" || rel.startsWith("fr" + path.sep)) return false;
     if (isExcludedFromDistCopy(relPosix)) return false;
+    if (isPrivateHistoricalDataPath(relPosix)) return false;
     return shouldCopyToDist(src);
   });
 

@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-12-16T07:50:12.079Z",
+  "sources": {
+    "threeFactor": {
+      "zipFile": "F-F_Research_Data_Factors_CSV.zip",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip"
+    },
+    "fiveFactor": {
+      "zipFile": "F-F_Research_Data_5_Factors_2x3_CSV.zip",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip"
+    }
+  },
+  "marketTotalReturn": {
+    "firstOverlap": "1963-07",
+    "lastOverlap": "2026-09",
+    "overlapCount": 759,
+    "identical": 548,
+    "differing": 211,
+    "maxAbsDiff": 0.009999999999999998,
+    "examples": [
+      {
+        "period": "1964-01",
+        "threeFactor": 0.025400000000000002,
+        "fiveFactor": 0.0257,
+        "absDiff": 0.0002999999999999982
+      },
+      {
+        "period": "1964-04",
+        "threeFactor": 0.0039,
+        "fiveFactor": 0.004,
+        "absDiff": 0.00010000000000000026
+      },
+      {
+        "period": "1965-11",
+        "threeFactor": 0.0031999999999999997,
+        "fiveFactor": 0.0032999999999999995,
+        "absDiff": 0.00009999999999999983
+      },
+      {
+        "period": "1967-03",
+        "threeFactor": 0.043800000000000006,
+        "fiveFactor": 0.0439,
+        "absDiff": 0.00009999999999999593
+      },
+      {
+        "period": "1967-09",
+        "threeFactor": 0.0342,
+        "fiveFactor": 0.0343,
+        "absDiff": 0.00009999999999999593
+      },
+      {
+        "period": "1968-04",
+        "threeFactor": 0.0945,
+        "fiveFactor": 0.0944,
+        "absDiff": 0.00010000000000000286
+      },
+      {
+        "period": "1968-10",
+        "threeFactor": 0.0087,
+        "fiveFactor": 0.0088,
+        "absDiff": 0.00010000000000000113
+      },
+      {
+        "period": "1968-11",
+        "threeFactor": 0.058499999999999996,
+        "fiveFactor": 0.0584,
+        "absDiff": 0.00009999999999999593
+      }
+    ]
+  },
+  "riskFree": {
+    "firstOverlap": "1963-07",
+    "lastOverlap": "2026-09",
+    "overlapCount": 759,
+    "identical": 759,
+    "differing": 0,
+    "maxAbsDiff": 0,
+    "examples": []
+  },
+  "crspDatabaseVintage": {
+    "threeFactor": "October 2026",
+    "fiveFactor": "September 2026",
+    "note": "The retained three-factor archive uses the October 2026 CRSP database vintage. The retained five-factor archive uses the September 2026 CRSP database vintage. Overlapping market-return differences can come from portfolio construction and from source revisions between those vintages; they are not attributed to portfolio construction alone."
+  },
+  "preferredLongHorizonMarketSeries": "ff-us-broad-market-monthly",
+  "note": "RF matches across the overlap. Market total-return differences are not rounding errors. They can reflect different portfolio construction (classic 3-factor CRSP market versus the 5-factor 2×3 breakdown) and CRSP source revisions between the October 2026 three-factor vintage and the September 2026 five-factor vintage. Do not treat construction as the only cause. The consistent three-factor-derived ff-us-broad-market-monthly series remains the preferred long-horizon research series; do not splice it with the five-factor market series.",
+  "derivedDatasetBinding": {
+    "broadMarketParentId": "ff-us-factors-3-monthly",
+    "parentFingerprintMatches": true,
+    "parentFirstMonth": "1926-07",
+    "parentLastMonth": "2026-10"
+  }
+}
