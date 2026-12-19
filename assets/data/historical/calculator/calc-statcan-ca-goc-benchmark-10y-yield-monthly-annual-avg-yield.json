@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-statcan-ca-goc-benchmark-10y-yield-monthly-annual-avg-yield",
+  "parentCanonicalDatasetId": "statcan-ca-goc-benchmark-10y-yield-monthly",
+  "parentContentFingerprint": "8e7df64bf0216e8b953e5f022dcb0d6ea9e2f64cec3b2b13244ff4688d66173d",
+  "nameEn": "Canada benchmark 10-year bond yield (StatCan monthly)",
+  "category": "interest_rates",
+  "frequency": "annual",
+  "units": "decimal_annualized_yield",
+  "currency": "CAD",
+  "classification": "annualized_yield_not_return",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": true,
+  "nativeSourceFrequency": "monthly",
+  "derivedFrequency": "annual",
+  "financialClassification": "government_benchmark_bond_yield",
+  "preferredBrowserExport": true,
+  "usageLimitations": [
+    "Annualized yield or quoted rate series; not a realized monthly investment return."
+  ],
+  "coverage": {
+    "firstObservation": "1983",
+    "lastObservation": "2025",
+    "lastCompletedObservation": "2025",
+    "observationCount": 43,
+    "partialCalendarYears": [
+      "1982",
+      "2026"
+    ]
+  },
+  "partialCalendarYears": [
+    {
+      "year": "1982",
+      "monthCount": 7,
+      "completedMonthCount": 7,
+      "firstMonth": "1982-06",
+      "lastMonth": "1982-12"
+    },
+    {
+      "year": "2026",
+      "monthCount": 11,
+      "completedMonthCount": 11,
+      "firstMonth": "2026-01",
+      "lastMonth": "2026-11"
+    }
+  ],
+  "provenance": {
+    "source": "statistics_canada",
+    "sourceHistory": [
+      {
+        "organization": "Statistics Canada",
+        "tableId": "10100122",
+        "survey": "Financial market statistics (10-10-0122-01)",
+        "url": "https://www150.statcan.gc.ca/n1/tbl/csv/10100122-eng.zip",
+        "redistribution": "Statistics Canada Open Licence applies to table extracts; verify for downstream republication.",
+        "note": "Monthly financial market statistics; many chartered-bank posted rate series end in the archived table near 2019-09 while modern BoC posted series continue on separate Valet ids."
+      }
+    ],
+    "sourceFileChecksum": "9f280caa738fdf7017a5c73c5e79ceb0b0a1d2ae3bbee7dc8e5e53b3b66d9664",
+    "retrievalTimestamp": "2026-12-18T00:46:44.297Z",
+    "orientation": null,
+    "notCommercialIndex": null,
+    "fxTransitionMonth": null,
+    "mixedFrequencyCanonical": null,
+    "dataFrequencyProfile": null,
+    "parentTransition": null,
+    "derivedFromDataset": null
+  },
+  "data": [
+    {
+      "year": "1983",
+      "value": 0.11434166666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1984",
+      "value": 0.1273,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1985",
+      "value": 0.1083,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1986",
+      "value": 0.09121666666666665,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1987",
+      "value": 0.09495833333333333,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1988",
+      "value": 0.09833333333333331,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1989",
+      "value": 0.09794999999999998,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1990",
+      "value": 0.10762499999999998,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1991",
+      "value": 0.09418333333333334,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1992",
+      "value": 0.08053333333333333,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1993",
+      "value": 0.07214999999999999,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1994",
+      "value": 0.08425,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1995",
+      "value": 0.08082499999999998,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1996",
+      "value": 0.07203333333333332,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1997",
+      "value": 0.06109166666666668,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1998",
+      "value": 0.05296666666666666,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1999",
+      "value": 0.05551666666666666,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2000",
+      "value": 0.0589,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2001",
+      "value": 0.054675,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2002",
+      "value": 0.05294166666666666,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2003",
+      "value": 0.04794166666666666,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2004",
+      "value": 0.04590833333333335,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2005",
+      "value": 0.040525,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2006",
+      "value": 0.04223333333333334,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2007",
+      "value": 0.042825,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2008",
+      "value": 0.03575,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2009",
+      "value": 0.032925,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2010",
+      "value": 0.03198333333333333,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2011",
+      "value": 0.027841666666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2012",
+      "value": 0.01851666666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2013",
+      "value": 0.022691666666666666,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2014",
+      "value": 0.021883333333333328,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2015",
+      "value": 0.014924999999999999,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2016",
+      "value": 0.012616666666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2017",
+      "value": 0.017875000000000002,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2018",
+      "value": 0.02260833333333333,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2019",
+      "value": 0.015541666666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2020",
+      "value": 0.007241666666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2021",
+      "value": 0.013999999999999999,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2022",
+      "value": 0.027983333333333332,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2023",
+      "value": 0.03344166666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2024",
+      "value": 0.033633333333333335,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2025",
+      "value": 0.03228333333333333,
+      "method": "arithmetic_mean_of_twelve_published_monthly_observations",
+      "monthCount": 12,
+      "note": "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    }
+  ],
+  "generatedAt": "2026-12-19T10:05:50.829Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "4504fd8fa960b8469862f6d45fe73137fc376913b1bafbfe5d725a1086c8e7c0",
+    "validatedAt": "2026-12-19T10:05:50.829Z"
+  }
+}

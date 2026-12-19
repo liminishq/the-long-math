@@ -75,6 +75,7 @@ const CALCULATOR_PRIMARY_ARTICLE = {
   "capital-gains-tax-canada": "capital-gains-tax-in-canada",
   "cost-of-waiting-to-invest": "why-start-investing-early",
   "future-buying-power": "inflation",
+  "historical-dca-vs-lump-sum": "dollar-cost-averaging",
   "investment-calculator-inflation-adjusted": "real-returns-vs-nominal-returns",
   "investment-simple": "compound-interest",
   "mortgage-calculator": "how-does-a-mortgage-work-in-canada",

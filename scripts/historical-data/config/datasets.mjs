@@ -1,5 +1,7 @@
 /** @typedef {"monthly"|"daily"|"annual"} Frequency */
 
+import { INTEREST_RATE_DATASET_DEFINITIONS } from "./interest-rate-datasets.mjs";
+
 export const FRENCH_BASE =
   "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/";
 
@@ -300,7 +302,7 @@ export const DATASET_DEFINITIONS = [
     nameEn: "Government of Canada 6-month treasury bill yield",
     nameFr: "Rendement du bon du Trésor canadien à 6 mois",
     source: "bank_of_canada_valet",
-    seriesId: "V80691346",
+    seriesId: "V80691345",
     parser: "boc_yield",
     publicExport: true,
   },
@@ -324,13 +326,18 @@ export const DATASET_DEFINITIONS = [
     assetClass: "lending_rate",
     type: "prime_rate",
     frequency: "daily",
+    expectedSourceCadence: "weekly",
+    nativeSourceFrequency: "weekly",
     currency: "CAD",
-    nameEn: "Canadian chartered bank prime lending rate",
-    nameFr: "Taux préférentiel des banques à charte canadiennes",
+    nameEn: "Canadian chartered bank posted prime lending rate (weekly reference)",
+    nameFr: "Taux préférentiel affiché des banques à charte canadiennes (référence hebdomadaire)",
     source: "bank_of_canada_valet",
     seriesId: "V80691311",
     parser: "boc_yield",
     publicExport: true,
+    frequencyNote:
+      "BoC Valet publishes weekly posted prime rate observations on dated rows; not a daily calendar series.",
+    financialClassification: "posted_lending_rate",
   },
   // Canada government bond yields
   {
@@ -339,13 +346,21 @@ export const DATASET_DEFINITIONS = [
     assetClass: "bond_yield",
     type: "yield",
     frequency: "daily",
+    expectedSourceCadence: "daily",
+    nativeSourceFrequency: "daily",
     currency: "CAD",
-    nameEn: "Government of Canada benchmark 2-year bond yield",
-    nameFr: "Rendement obligataire de référence du Canada à 2 ans",
+    nameEn: "Government of Canada benchmark 2-year bond yield (business daily)",
+    nameFr: "Rendement de l'obligation de référence du Canada à 2 ans (quotidien ouvrable)",
     source: "bank_of_canada_valet",
-    seriesId: "V39051",
+    seriesId: "BD.CDN.2YR.DQ.YLD",
+    discontinuedValetSeriesId: "V39051",
     parser: "boc_yield",
-    publicExport: true,
+    publicExport: false,
+    frequencyNote:
+      "Bank of Canada Valet BD.CDN.2YR.DQ.YLD, business-daily benchmark yield (CanDeal). Legacy daily vector V39051 is not on current Valet (HTTP 404). This is not the Statistics Canada monthly selected benchmark (v122538 / V122538).",
+    redistributionBlockedReason:
+      "CanDeal proprietary benchmark data; redistribution not authorized by the Bank of Canada (terms §2.3). Public tables use Statistics Canada monthly selected benchmarks instead.",
+    financialClassification: "government_benchmark_bond_yield",
   },
   {
     id: "boc-canada-bond-5y-yield-daily",
@@ -353,13 +368,21 @@ export const DATASET_DEFINITIONS = [
     assetClass: "bond_yield",
     type: "yield",
     frequency: "daily",
+    expectedSourceCadence: "daily",
+    nativeSourceFrequency: "daily",
     currency: "CAD",
-    nameEn: "Government of Canada benchmark 5-year bond yield",
-    nameFr: "Rendement obligataire de référence du Canada à 5 ans",
+    nameEn: "Government of Canada benchmark 5-year bond yield (business daily)",
+    nameFr: "Rendement de l'obligation de référence du Canada à 5 ans (quotidien ouvrable)",
     source: "bank_of_canada_valet",
-    seriesId: "V39053",
+    seriesId: "BD.CDN.5YR.DQ.YLD",
+    discontinuedValetSeriesId: "V39053",
     parser: "boc_yield",
-    publicExport: true,
+    publicExport: false,
+    frequencyNote:
+      "Bank of Canada Valet BD.CDN.5YR.DQ.YLD, business-daily benchmark yield (CanDeal). Legacy daily vector V39053 and monthly vector V122540 are not on current Valet (HTTP 404). Statistics Canada v122540 remains the monthly selected benchmark.",
+    redistributionBlockedReason:
+      "CanDeal proprietary benchmark data; redistribution not authorized by the Bank of Canada (terms §2.3). Public tables use Statistics Canada monthly selected benchmarks instead.",
+    financialClassification: "government_benchmark_bond_yield",
   },
   {
     id: "boc-canada-bond-10y-yield-daily",
@@ -367,13 +390,21 @@ export const DATASET_DEFINITIONS = [
     assetClass: "bond_yield",
     type: "yield",
     frequency: "daily",
+    expectedSourceCadence: "daily",
+    nativeSourceFrequency: "daily",
     currency: "CAD",
-    nameEn: "Government of Canada benchmark 10-year bond yield",
-    nameFr: "Rendement obligataire de référence du Canada à 10 ans",
+    nameEn: "Government of Canada benchmark 10-year bond yield (business daily)",
+    nameFr: "Rendement de l'obligation de référence du Canada à 10 ans (quotidien ouvrable)",
     source: "bank_of_canada_valet",
-    seriesId: "V39055",
+    seriesId: "BD.CDN.10YR.DQ.YLD",
+    discontinuedValetSeriesId: "V39055",
     parser: "boc_yield",
-    publicExport: true,
+    publicExport: false,
+    frequencyNote:
+      "Bank of Canada Valet BD.CDN.10YR.DQ.YLD, business-daily benchmark yield (CanDeal), from 2001-01-02. Legacy vector V39055 is not on current Valet (HTTP 404). The previously retained weekly file does not match this series (November 2026 was 0.01% versus 3.65% on 2026-11-25). Statistics Canada v122543 is the monthly selected benchmark and matches the last Wednesday of this daily series.",
+    redistributionBlockedReason:
+      "CanDeal proprietary benchmark data; redistribution not authorized by the Bank of Canada (terms §2.3). Public tables use Statistics Canada monthly selected benchmarks instead.",
+    financialClassification: "government_benchmark_bond_yield",
   },
   {
     id: "boc-canada-bond-long-yield-daily",
@@ -381,13 +412,21 @@ export const DATASET_DEFINITIONS = [
     assetClass: "bond_yield",
     type: "yield",
     frequency: "daily",
+    expectedSourceCadence: "daily",
+    nativeSourceFrequency: "daily",
     currency: "CAD",
-    nameEn: "Government of Canada long-term bond yield",
-    nameFr: "Rendement obligataire du Canada à long terme",
+    nameEn: "Government of Canada long-term benchmark bond yield (business daily)",
+    nameFr: "Rendement de l'obligation de référence à long terme du Canada (quotidien ouvrable)",
     source: "bank_of_canada_valet",
-    seriesId: "V39056",
+    seriesId: "BD.CDN.LONG.DQ.YLD",
+    discontinuedValetSeriesId: "V39056",
     parser: "boc_yield",
-    publicExport: true,
+    publicExport: false,
+    frequencyNote:
+      "Bank of Canada Valet BD.CDN.LONG.DQ.YLD, business-daily long-term benchmark yield (CanDeal). Legacy vector V39056 and monthly vector V122544 are not on current Valet (HTTP 404). Statistics Canada long-term selected benchmark remains a separate monthly series.",
+    redistributionBlockedReason:
+      "CanDeal proprietary benchmark data; redistribution not authorized by the Bank of Canada (terms §2.3). Public tables use Statistics Canada monthly selected benchmarks instead.",
+    financialClassification: "government_benchmark_bond_yield",
   },
   // US Treasury par yields (Federal Reserve H.15 via FRED CSV)
   {
@@ -509,6 +548,58 @@ export const DATASET_DEFINITIONS = [
     parentTransition:
       "Phase 2C: parent switched from ff-us-factors-5-2x3-monthly to ff-us-factors-3-monthly for extended history from 1926-07; dataset id unchanged.",
   },
+  // --- Canada cash / short-term government ---
+  {
+    id: "libra-ca-3m-tbill-total-return-monthly",
+    category: "cash",
+    assetClass: "cash",
+    type: "treasury_bill_total_return",
+    frequency: "monthly",
+    currency: "CAD",
+    geography: "CAN",
+    nameEn: "Canada 3-month T-bill total return (Libra hold-to-maturity index)",
+    nameFr: "Rendement total des bons du Trésor canadiens à 3 mois (indice Libra)",
+    source: "libra_investment_management",
+    sourceUrl: "https://libra-investments.com/T-bill-index.ods",
+    parser: "libra_tbill_tr_index",
+    publicExport: true,
+    notCommercialIndex:
+      "Compiled research index from public yield inputs; not a commercial benchmark. Redistribution not established.",
+  },
+  {
+    id: "boc-corra-compounded-index-daily",
+    category: "cash",
+    assetClass: "cash",
+    type: "corra_compounded_index",
+    frequency: "daily",
+    currency: "CAD",
+    geography: "CAN",
+    nameEn: "CORRA compounded index (official, daily)",
+    nameFr: "Indice composé CORRA (officiel, quotidien)",
+    source: "bank_of_canada_valet",
+    seriesId: "CORRA.COMPOUNDED.INDEX",
+    parser: "boc_corra_index",
+    publicExport: true,
+    notCommercialIndex: "Overnight general-collateral repo compounded index; not rolling 3-month T-bill return.",
+  },
+  {
+    id: "boc-corra-monthly-compounded-return",
+    category: "cash",
+    assetClass: "cash",
+    type: "corra_compounded_return",
+    frequency: "monthly",
+    currency: "CAD",
+    geography: "CAN",
+    nameEn: "CORRA compounded monthly holding-period return (from official index)",
+    nameFr: "Rendement mensuel composé CORRA (indice officiel)",
+    source: "derived_bank_of_canada",
+    derivedFrom: "boc-corra-compounded-index-daily",
+    parser: "derived_corra_monthly",
+    publicExport: true,
+    notCommercialIndex:
+      "Derived from overnight-repo compounded index month-end levels; begins 2020-07, not comparable to Libra 3-month T-bill series.",
+  },
+  ...INTEREST_RATE_DATASET_DEFINITIONS,
 ];
 
 export function getDatasetById(id) {

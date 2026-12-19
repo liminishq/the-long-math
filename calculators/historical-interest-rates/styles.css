@@ -1,0 +1,301 @@
+.hir-page {
+  max-width: 1120px;
+}
+
+.hir-breadcrumb {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.hir-breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hir-breadcrumb li:not(:last-child)::after {
+  content: "/";
+  color: var(--muted);
+}
+
+.hir-hero {
+  margin-bottom: 12px;
+}
+
+.hir-hero h1 {
+  margin-bottom: 6px;
+}
+
+.hir-hero p {
+  margin: 0;
+}
+
+.hir-toolbar {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.hir-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 2rem;
+}
+
+.hir-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.84rem;
+}
+
+.hir-chip-remove {
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0;
+}
+
+.hir-presets,
+.hir-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.hir-readout {
+  min-height: 1.2em;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.hir-chart:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.hir-unresolved {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+
+.hir-controls {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.hir-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: flex-end;
+}
+
+#date_fields {
+  display: contents;
+}
+
+#date_fields[hidden] {
+  display: none;
+}
+
+.hir-controls input[type="text"] {
+  width: 9.5rem;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.hir-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.hir-controls select,
+.hir-controls input[type="search"],
+.hir-controls input[type="month"],
+.hir-controls input[type="number"] {
+  min-width: 140px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.hir-series-panel {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+}
+
+.hir-series-panel legend {
+  font-weight: 700;
+  padding: 0 6px;
+}
+
+.hir-series-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 6px 12px;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.hir-series-option {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 0.86rem;
+}
+
+.hir-series-option input {
+  margin-top: 3px;
+}
+
+.hir-status {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.hir-status.error {
+  color: var(--danger, #c44);
+}
+
+.hir-basis {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+.hir-table-scroll {
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 12px;
+  max-height: min(52vh, 440px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.hir-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.88rem;
+}
+
+.hir-table th,
+.hir-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: normal;
+  max-width: 11rem;
+  vertical-align: bottom;
+}
+
+.hir-table th:first-child,
+.hir-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: left;
+  background: var(--bg);
+  box-shadow: 2px 0 0 var(--border);
+}
+
+.hir-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface);
+  font-weight: 700;
+}
+
+.hir-table thead th:first-child {
+  z-index: 4;
+}
+
+.hir-missing {
+  color: var(--muted);
+}
+
+.hir-chart-wrap {
+  margin: 16px 0;
+}
+
+.hir-chart-wrap[hidden] {
+  display: none !important;
+}
+
+.hir-chart {
+  width: 100%;
+  height: 220px;
+  display: block;
+  touch-action: none;
+}
+
+.hir-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 0.8rem;
+  margin-top: 8px;
+}
+
+.hir-chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hir-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.hir-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.hir-coverage {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+
+@media (max-width: 640px) {
+  .hir-controls input[type="search"] {
+    min-width: 100%;
+  }
+}

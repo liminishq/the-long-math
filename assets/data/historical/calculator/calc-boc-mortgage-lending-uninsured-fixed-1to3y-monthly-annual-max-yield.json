@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-boc-mortgage-lending-uninsured-fixed-1to3y-monthly-annual-max-yield",
+  "parentCanonicalDatasetId": "boc-mortgage-lending-uninsured-fixed-1to3y-monthly",
+  "parentContentFingerprint": "8075c090b2b64f203afaa0d05768b55264d6094c1312ea6d45145e270e5bd840",
+  "nameEn": "Actual mortgage lending rate — funds advanced (uninsured, fixed 1 to <3 years)",
+  "category": "interest_rates",
+  "frequency": "annual",
+  "units": "decimal_annualized_yield",
+  "currency": "CAD",
+  "classification": "annualized_yield_not_return",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": true,
+  "nativeSourceFrequency": "monthly",
+  "derivedFrequency": "annual",
+  "financialClassification": "contracted_mortgage_lending_rate_funds_advanced",
+  "preferredBrowserExport": true,
+  "usageLimitations": [
+    "Annualized yield or quoted rate series; not a realized monthly investment return."
+  ],
+  "coverage": {
+    "firstObservation": "2013",
+    "lastObservation": "2025",
+    "lastCompletedObservation": "2025",
+    "observationCount": 13
+  },
+  "provenance": {
+    "source": "bank_of_canada_valet",
+    "sourceHistory": null,
+    "sourceFileChecksum": null,
+    "retrievalTimestamp": "2026-12-18T00:46:40.405Z",
+    "orientation": null,
+    "notCommercialIndex": null,
+    "fxTransitionMonth": null,
+    "mixedFrequencyCanonical": null,
+    "dataFrequencyProfile": null,
+    "parentTransition": null,
+    "derivedFromDataset": null
+  },
+  "data": [
+    {
+      "year": "2013",
+      "value": 0.030699999999999998,
+      "method": "maximum_of_twelve_monthly_volume_weighted_lending_rates",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2014",
+      "value": 0.030699999999999998,
+      "method": "maximum_of_twelve_monthly_volume_weighted_lending_rates",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2015",
+      "value": 0.029900000000000003,
+      "method": "maximum_of_twelve_monthly_volume_weighted_lending_rates",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2016",
+      "value": 0.0253,
+      "method": "maximum_of_twelve_monthly_volume_weighted_lending_rates",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2017",
+      "value": 0.0316,
+      "method": "maximum_of_twelve_monthly_volume_weighted_lending_rates",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2018",
+      "value": 0.0362,
+      "method": "maximum_of_twelve_monthly_volume_weighted_lending_rates",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2019",
+      "value": 0.0366,
+      "method": "maximum_of_twelve_monthly_volume_weighted_lending_rates",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2020",
+      "value": 0.034300000000000004,
+      "method": "maximum_of_twelve_monthly_volume_weighted_lending_rates",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2021",
+      "value": 0.0298,
+      "method": "maximum_of_twelve_monthly_volume_weighted_lending_rates",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2022",
+      "value": 0.0538,
+      "method": "maximum_of_twelve_monthly_volume_weighted_lending_rates",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2023",
+      "value": 0.06269999999999999,
+      "method": "maximum_of_twelve_monthly_volume_weighted_lending_rates",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2024",
+      "value": 0.0608,
+      "method": "maximum_of_twelve_monthly_volume_weighted_lending_rates",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2025",
+      "value": 0.057699999999999994,
+      "method": "maximum_of_twelve_monthly_volume_weighted_lending_rates",
+      "completeness": "complete_calendar_year"
+    }
+  ],
+  "generatedAt": "2026-12-19T10:05:42.210Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "5ab6736185de0eb846c717ec3058fc6a199f89b28d7cbd866c335012e5382611",
+    "validatedAt": "2026-12-19T10:05:42.210Z"
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "generatedAt": "2026-12-17T01:59:49.709Z",
+  "libra": {
+    "sourceFile": "data/historical/sources/libra_investment_management/T-bill-index.ods",
+    "firstIndexDay": "1947-03-31",
+    "lastIndexDay": "2025-12-31",
+    "indexObservationCount": 945,
+    "monthlyReturnCount": 943,
+    "firstReturnMonth": "1947-04",
+    "lastReturnMonth": "2025-12",
+    "missingIndexMonths": [
+      "2024-12"
+    ],
+    "excludedSingleMonthReturnPeriods": [
+      "2024-12",
+      "2025-01"
+    ],
+    "multiMonthCumulativeReturns": [
+      {
+        "endMonth": "2025-01",
+        "fromMonth": "2024-11",
+        "toMonth": "2025-01",
+        "fromDay": "2024-11-30",
+        "toDay": "2025-01-31",
+        "return": 0.006004449340158535,
+        "skippedCalendarMonths": [
+          "2024-12"
+        ]
+      }
+    ],
+    "april1947Return": 0.0003260780957039522,
+    "exactReturnReconciliation": {
+      "ok": true,
+      "errors": []
+    },
+    "normalizedExportMatchesSource": {
+      "ok": true,
+      "mismatches": 0
+    }
+  },
+  "corra": {
+    "officialIndexFirstDay": "2020-06-12",
+    "officialIndexLastDay": "2026-12-16",
+    "officialIndexCount": 1622,
+    "valetDailyRateCount": 1620,
+    "valetDailyRateFirstDay": "2020-06-12",
+    "illustrativeHistoricalDailyRateFrom1997": false,
+    "note": "Bank of Canada Valet CORRA_WEIGHTED_MEAN_RATE begins 2020-06-12; illustrative pre-2020 CORRA was not ingested as canonical history.",
+    "indexReconstructionFromPublishedRates": {
+      "maxAbsoluteGap": 0.02598098568108753,
+      "worstDay": "2026-12-15",
+      "maxRelativeGap": 0.00022033693625758322,
+      "interpretation": "Exploratory reconstruction from CORRA_WEIGHTED_MEAN_RATE using preceding business-day rate and normalized decimal units. Official CORRA.COMPOUNDED.INDEX remains canonical."
+    },
+    "normalizedMonthlyMatchesIndexDerivation": {
+      "ok": true,
+      "mismatches": 0,
+      "firstReturnMonth": "2020-07",
+      "lastReturnMonth": "2026-11"
+    }
+  },
+  "overlap": {
+    "libraMonthlyReturnVsBoc3mMonthEndYield": {
+      "note": "Reasonableness only: BoC values are annualized yields, not realized 3-month T-bill holding-period returns.",
+      "sample": [
+        {
+          "month": "2020-06",
+          "libraMonthlyReturn": 0.00024113817217275013,
+          "impliedAnnualizedFromLibraMonthly": 0.002897498895294781,
+          "boc3mMonthEndAnnualizedYield": 0.0021
+        },
+        {
+          "month": "2021-01",
+          "libraMonthlyReturn": 0.0000722647781472574,
+          "impliedAnnualizedFromLibraMonthly": 0.0008675220858829213,
+          "boc3mMonthEndAnnualizedYield": 0.0006
+        },
+        {
+          "month": "2021-06",
+          "libraMonthlyReturn": 0.00009631591620506974,
+          "impliedAnnualizedFromLibraMonthly": 0.00115640345695045,
+          "boc3mMonthEndAnnualizedYield": 0.0015
+        },
+        {
+          "month": "2022-01",
+          "libraMonthlyReturn": 0.0001443522194153335,
+          "impliedAnnualizedFromLibraMonthly": 0.0017336025741221395,
+          "boc3mMonthEndAnnualizedYield": 0.0032
+        },
+        {
+          "month": "2022-06",
+          "libraMonthlyReturn": 0.001032437753607507,
+          "impliedAnnualizedFromLibraMonthly": 0.012459846946718534,
+          "boc3mMonthEndAnnualizedYield": 0.0209
+        },
+        {
+          "month": "2023-01",
+          "libraMonthlyReturn": 0.003569318047512038,
+          "impliedAnnualizedFromLibraMonthly": 0.0436827435501721,
+          "boc3mMonthEndAnnualizedYield": 0.0437
+        },
+        {
+          "month": "2023-06",
+          "libraMonthlyReturn": 0.0037141928594641715,
+          "impliedAnnualizedFromLibraMonthly": 0.04549216655656929,
+          "boc3mMonthEndAnnualizedYield": 0.0489
+        },
+        {
+          "month": "2024-01",
+          "libraMonthlyReturn": 0.0043079143830209166,
+          "impliedAnnualizedFromLibraMonthly": 0.05293756889537682,
+          "boc3mMonthEndAnnualizedYield": 0.049400000000000006
+        },
+        {
+          "month": "2024-06",
+          "libraMonthlyReturn": 0.004020056104079739,
+          "impliedAnnualizedFromLibraMonthly": 0.049321712392547123,
+          "boc3mMonthEndAnnualizedYield": 0.0464
+        },
+        {
+          "month": "2025-06",
+          "libraMonthlyReturn": 0.002190277718708833,
+          "impliedAnnualizedFromLibraMonthly": 0.02660227858478681,
+          "boc3mMonthEndAnnualizedYield": 0.026699999999999998
+        }
+      ],
+      "observationPairs": 310
+    },
+    "libraVsCorraMonthlyReturns": {
+      "note": "Different instruments: rolling 3-month T-bill hold-to-maturity vs overnight repo compounded index.",
+      "months": 64,
+      "sample": [
+        {
+          "month": "2020-07",
+          "libra3mTbillMonthlyReturn": 0.00019286403085816417,
+          "corraOvernightCompoundedMonthlyReturn": 0.00020741745174590598
+        },
+        {
+          "month": "2020-08",
+          "libra3mTbillMonthlyReturn": 0.00016872348630925238,
+          "corraOvernightCompoundedMonthlyReturn": 0.00020138870033137302
+        },
+        {
+          "month": "2020-09",
+          "libra3mTbillMonthlyReturn": 0.0001445957344259341,
+          "corraOvernightCompoundedMonthlyReturn": 0.0001961823846960975
+        },
+        {
+          "month": "2020-10",
+          "libra3mTbillMonthlyReturn": 0.00012047902460188276,
+          "corraOvernightCompoundedMonthlyReturn": 0.00018467342613304183
+        },
+        {
+          "month": "2020-11",
+          "libra3mTbillMonthlyReturn": 0.0000963716089239508,
+          "corraOvernightCompoundedMonthlyReturn": 0.00017727493175279108
+        },
+        {
+          "month": "2020-12",
+          "libra3mTbillMonthlyReturn": 0.00009636232233178887,
+          "corraOvernightCompoundedMonthlyReturn": 0.0001731646475313653
+        },
+        {
+          "month": "2025-07",
+          "libra3mTbillMonthlyReturn": 0.002249145961085608,
+          "corraOvernightCompoundedMonthlyReturn": 0.0023409297858378864
+        },
+        {
+          "month": "2025-08",
+          "libra3mTbillMonthlyReturn": 0.0022652693976923377,
+          "corraOvernightCompoundedMonthlyReturn": 0.002197309968439587
+        },
+        {
+          "month": "2025-09",
+          "libra3mTbillMonthlyReturn": 0.002196780871108084,
+          "corraOvernightCompoundedMonthlyReturn": 0.002304109351141559
+        },
+        {
+          "month": "2025-10",
+          "libra3mTbillMonthlyReturn": 0.002191965603001389,
+          "corraOvernightCompoundedMonthlyReturn": 0.002214075023031281
+        },
+        {
+          "month": "2025-11",
+          "libra3mTbillMonthlyReturn": 0.002018927444794816,
+          "corraOvernightCompoundedMonthlyReturn": 0.0017425075127184275
+        },
+        {
+          "month": "2025-12",
+          "libra3mTbillMonthlyReturn": 0.0019518952273014367,
+          "corraOvernightCompoundedMonthlyReturn": 0.0020509923297011845
+        }
+      ]
+    }
+  },
+  "classifications": {
+    "exactSourceReconciliation": [
+      "Libra monthly returns vs consecutive ODS index levels (within float tolerance)"
+    ],
+    "methodologyReconstruction": [
+      "Exploratory CORRA index reconstruction from CORRA_WEIGHTED_MEAN_RATE (corrected rate alignment; not used for canonical monthly returns)"
+    ],
+    "externalReturnComparison": [
+      "Libra 3-month T-bill monthly returns vs CORRA compounded monthly returns over 2020-07 onward"
+    ],
+    "reasonablenessChecks": [
+      "Libra monthly holding returns compared to BoC 3-month T-bill month-end annualized yields (not exact TR verification)"
+    ]
+  }
+}

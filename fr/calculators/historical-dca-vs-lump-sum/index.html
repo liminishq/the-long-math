@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculateur historique : investissement progressif ou investissement forfaitaire | The Long Math</title>
+  <meta name="description" content="Comparez l'investissement immédiat et le déploiement graduel d'un capital déjà disponible, avec les rendements historiques, les liquidités, le change et l'inflation." />
+  <link rel="canonical" href="https://www.thelongmath.com/fr/calculators/historical-dca-vs-lump-sum/" />
+  <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/historical-dca-vs-lump-sum/" />
+  <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/calculators/historical-dca-vs-lump-sum/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.thelongmath.com/calculators/historical-dca-vs-lump-sum/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Calculateur historique : investissement progressif ou forfaitaire | The Long Math" />
+  <meta property="og:description" content="À quelle fréquence l'investissement immédiat d'un capital déjà disponible a-t-il historiquement devancé un déploiement graduel?" />
+  <meta property="og:url" content="https://www.thelongmath.com/fr/calculators/historical-dca-vs-lump-sum/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Calculateur historique : progressif ou forfaitaire" />
+  <meta name="twitter:description" content="Comparaison historique du versement forfaitaire et de la moyenne du coût en dollars pour un capital déjà disponible. Pas une prévision." />
+  <script src="/assets/js/theme-init.40fc21015f.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.17cbe96f9e.css" />
+  <link rel="stylesheet" href="/assets/css/calc-mobile.b65b13bb36.css" />
+  <link rel="stylesheet" href="/calculators/historical-dca-vs-lump-sum/styles.css" />
+  <script defer src="/assets/js/site.c49e2e0428.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KPJPTHY30"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculateur historique : investissement progressif ou investissement forfaitaire",
+    "url": "https://www.thelongmath.com/fr/calculators/historical-dca-vs-lump-sum/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "fr-CA",
+    "description": "Compare l'investissement immédiat d'un capital déjà disponible avec un déploiement graduel, à partir de rendements, de liquidités, de taux de change et d'inflation historiques. Ni une prévision ni une recommandation."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.thelongmath.com/fr/" },
+      { "@type": "ListItem", "position": 2, "name": "Calculateurs", "item": "https://www.thelongmath.com/fr/calculators/" },
+      { "@type": "ListItem", "position": 3, "name": "Investissement progressif ou forfaitaire", "item": "https://www.thelongmath.com/fr/calculators/historical-dca-vs-lump-sum/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Ce calculateur compare-t-il l'investissement de chaque paie à mesure qu'elle arrive?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Non. Les deux stratégies commencent avec le même capital déjà disponible. Investir une nouvelle épargne à mesure qu'elle est gagnée est une décision différente." }
+      },
+      {
+        "@type": "Question",
+        "name": "Les fréquences historiques sont-elles des probabilités futures?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Non. Elles décrivent l'échantillon historique choisi. Les fenêtres qui se chevauchent ne sont pas des observations indépendantes, et l'échantillon change quand les paramètres changent." }
+      },
+      {
+        "@type": "Question",
+        "name": "L'inflation change-t-elle la stratégie gagnante d'une fenêtre donnée?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Le même ajustement d'inflation appliqué aux deux valeurs finales ne change pas le gagnant de cette fenêtre. Il peut changer l'échantillon admissible, l'écart de pouvoir d'achat et le fait qu'un résultat soit une perte réelle." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="wrap" data-tlm-decimal-inputs>
+    <header class="hsr-hero">
+      <nav aria-label="Fil d'Ariane">
+        <ol class="hsr-breadcrumb">
+          <li><a href="/fr/">Accueil</a></li>
+          <li><a href="/fr/calculators/">Calculateurs</a></li>
+          <li aria-current="page">Investissement progressif ou forfaitaire</li>
+        </ol>
+      </nav>
+      <p class="hero-kicker">Comparaison historique</p>
+      <h1>Calculateur historique : investissement progressif ou investissement forfaitaire</h1>
+      <p class="lead">Si vous avez déjà un capital à investir, à quelle fréquence auriez-vous historiquement eu avantage à l'investir immédiatement plutôt que de l'étaler sur plusieurs mois?</p>
+      <p class="lead">Le calculateur compare deux façons d'investir un capital déjà disponible. Il ne compare pas l'investissement immédiat avec le placement d'un nouveau revenu d'emploi à mesure qu'il est gagné. Investir régulièrement l'argent qui arrive est une décision différente de celle de retarder le placement d'une somme que vous détenez déjà.</p>
+      <p class="lead"><strong>Pas d'opinions. Pas d'hypothèses cachées. Juste l'arithmétique.</strong></p>
+      <div class="hero-actions">
+        <a class="inspect-arithmetic-btn" href="/fr/calculators/historical-dca-vs-lump-sum/methodology/">Inspecter l'arithmétique</a>
+      </div>
+    </header>
+
+    <section class="calc-shell" aria-label="Calculateur historique : progressif ou forfaitaire">
+      <article class="calc-panel" aria-labelledby="inputs-heading">
+        <h2 id="inputs-heading" class="panel-heading">Paramètres</h2>
+        <div class="input-group">
+          <h3 class="input-group-title">Capital, marché et devise</h3>
+          <div class="input-grid">
+            <div class="field">
+              <label for="initial_investment">Capital disponible</label>
+              <input id="initial_investment" type="text" inputmode="decimal" value="10000" autocomplete="off" />
+              <p class="help-text">Le montant entier est disponible au départ. Les deux stratégies investissent ce même capital. Aucune cotisation supplémentaire n'est ajoutée.</p>
+            </div>
+            <div class="field">
+              <label for="market">Marché boursier</label>
+              <select id="market"></select>
+              <p id="market_source" class="help-text"></p>
+              <p id="market_history" class="help-text"></p>
+            </div>
+            <div class="field">
+              <label for="currency">Devise</label>
+              <select id="currency">
+                <option value="USD" selected>USD</option>
+                <option value="CAD">CAD (non couvert)</option>
+              </select>
+              <p class="help-text">Le scénario en CAD commence en dollars canadiens, garde les liquidités non investies en dollars canadiens et convertit chaque rendement boursier américain avec le taux de change CAD par USD de fin de mois.</p>
+            </div>
+            <div class="field toggle-field">
+              <div class="toggle-row">
+                <input id="inflation_adjusted" type="checkbox" />
+                <label for="inflation_adjusted">Résultats ajustés à l'inflation</label>
+              </div>
+              <p class="help-text">Désactivé : nominaux. Activé : pouvoir d'achat en dollars du début de chaque fenêtre. USD : IPC américain. CAD : IPC canadien. Ce ne sont pas les dollars d'aujourd'hui.</p>
+            </div>
+          </div>
+        </div>
+        <div class="input-group">
+          <h3 class="input-group-title">Déploiement et évaluation</h3>
+          <div class="field">
+            <label for="deployment_months">Mois pour investir le capital disponible</label>
+            <input id="deployment_months" type="number" min="1" max="60" step="1" value="12" inputmode="numeric" />
+            <div class="preset-row" role="group" aria-label="Durées de déploiement">
+              <button type="button" class="ghost-btn" data-deploy="3">3</button>
+              <button type="button" class="ghost-btn" data-deploy="6">6</button>
+              <button type="button" class="ghost-btn" data-deploy="12" aria-pressed="true">12</button>
+              <button type="button" class="ghost-btn" data-deploy="18">18</button>
+              <button type="button" class="ghost-btn" data-deploy="24">24</button>
+              <button type="button" class="ghost-btn" data-deploy="36">36</button>
+              <button type="button" class="ghost-btn" data-deploy="60">60</button>
+            </div>
+            <p class="help-text">Un mois équivaut à l'investissement immédiat selon la convention de début de mois. La première tranche est investie tout de suite. La dernière tranche investit tout le solde, intérêts compris.</p>
+          </div>
+          <div class="field radio-row">
+            <span id="horizon_label">Moment de la comparaison</span>
+            <label><input type="radio" name="eval_mode" id="eval_deployment" checked /> À la fin du déploiement</label>
+            <label><input type="radio" name="eval_mode" id="eval_custom" /> Après un horizon total plus long</label>
+            <div id="horizon_wrap" hidden>
+              <label for="horizon_months">Horizon total d'évaluation (mois depuis le début)</label>
+              <input id="horizon_months" type="number" min="1" max="480" step="1" value="120" inputmode="numeric" />
+              <p class="help-text">L'horizon part de la date d'origine, pas de la fin du déploiement. Il ne peut pas être plus court que le déploiement. 120 mois correspondent à 10 ans. Le maximum est 480 mois.</p>
+            </div>
+          </div>
+        </div>
+        <div class="input-group">
+          <h3 class="input-group-title">Liquidités et historique</h3>
+          <div class="field">
+            <label for="cash_mode">Rendement des liquidités non investies</label>
+            <select id="cash_mode">
+              <option value="historical_tbill" selected>Bons du Trésor historiques</option>
+              <option value="historical_corra">CORRA composé historique (CAD seulement)</option>
+              <option value="zero">Rendement nul</option>
+              <option value="assumed_annual">Taux annuel présumé</option>
+            </select>
+            <p id="cash_benchmark" class="cash-benchmark"></p>
+            <div id="cash_annual_wrap" class="field" hidden>
+              <label for="cash_annual_pct">Taux annuel effectif présumé (%)</label>
+              <input id="cash_annual_pct" type="text" inputmode="decimal" value="0" />
+              <p class="help-text">Converti par (1 + taux annuel)^(1/12) − 1. Plage permise : −50 % à 50 %. C'est une hypothèse, pas une donnée historique.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="period_preset">Période historique analysée</label>
+            <select id="period_preset">
+              <option value="all" selected>Tout l'historique disponible</option>
+              <option value="1950">Depuis 1950</option>
+              <option value="1970">Depuis 1970</option>
+              <option value="1990">Depuis 1990</option>
+              <option value="2000">Depuis 2000</option>
+              <option value="custom">Plage personnalisée</option>
+            </select>
+            <p class="help-text">Une fenêtre n'est conservée que si tous ses mois de rendement tombent dans cette plage. Les dates ne sont pas élargies pour produire un résultat.</p>
+            <div id="custom_dates" class="custom-dates" hidden>
+              <div class="field">
+                <label for="custom_start">Premier mois de rendement permis</label>
+                <input id="custom_start" type="month" value="1990-01" />
+              </div>
+              <div class="field">
+                <label for="custom_end">Dernier mois de rendement permis</label>
+                <input id="custom_end" type="month" value="2020-12" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="calc-panel calc-results-summary" aria-labelledby="results-heading">
+        <h2 id="results-heading" class="panel-heading">Résultats</h2>
+        <p id="status_banner" class="status-banner" role="status" hidden></p>
+        <p id="empty_state" class="empty-state" hidden></p>
+        <div id="recovery_actions" class="recovery-actions" hidden></div>
+        <div id="results_stack">
+          <p id="headline_context" class="headline-context"></p>
+          <div class="headline-grid">
+            <div class="metric-card">
+              <p class="metric-label">Fréquence de gains du forfaitaire</p>
+              <p class="metric-value" id="metric_lump_win">–</p>
+              <p class="metric-note" id="metric_lump_win_note"></p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-label">Fréquence de gains du progressif</p>
+              <p class="metric-value" id="metric_dca_win">–</p>
+              <p class="metric-note" id="metric_dca_win_note"></p>
+            </div>
+            <div class="metric-card" id="metric_tie_card" hidden>
+              <p class="metric-label">Fréquence des égalités</p>
+              <p class="metric-value" id="metric_tie">–</p>
+              <p class="metric-note" id="metric_tie_note"></p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-label">Valeur finale médiane, forfaitaire</p>
+              <p class="metric-value" id="metric_lump_median">–</p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-label">Valeur finale médiane, progressif</p>
+              <p class="metric-value" id="metric_dca_median">–</p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-label">Fréquence des pertes, forfaitaire</p>
+              <p class="metric-value" id="metric_lump_loss">–</p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-label">Fréquence des pertes, progressif</p>
+              <p class="metric-value" id="metric_dca_loss">–</p>
+              <p class="metric-note" id="metric_loss_note"></p>
+            </div>
+          </div>
+          <p id="advantage_sentence" class="advantage-sentence"></p>
+          <p id="sample_note" class="results-shared-note"></p>
+          <p id="result_cash_assumption" class="cash-benchmark-note"></p>
+          <details id="dataset_disclosure" class="dataset-disclosure" hidden>
+            <summary>Sources de données et versions des jeux de données</summary>
+            <ul id="dataset_fingerprints" class="meta-list dataset-fingerprints"></ul>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <section class="calc-detail-wide" id="results_detail" aria-label="Graphiques et comparaison détaillée" hidden>
+      <section class="chart-block" aria-labelledby="chart_advantage_title">
+        <h2 id="chart_advantage_title" class="panel-heading">Avantage historique</h2>
+        <div class="chart-legend">
+          <span><i class="swatch swatch-lump-adv" aria-hidden="true"></i> Positif : forfaitaire en avance (trait plein)</span>
+          <span><i class="swatch swatch-dca-adv" aria-hidden="true"></i> Négatif : progressif en avance (traitillé)</span>
+          <span><i class="swatch swatch-zero" aria-hidden="true"></i> Zéro</span>
+        </div>
+        <p class="help-text">Axe vertical : avantage signé divisé par le capital initial. Le dénominateur est le montant de départ, pas la valeur finale de l'autre portefeuille. Les triangles marquent le plus grand avantage historique de chaque stratégie lorsqu'elle gagne vraiment.</p>
+        <div class="chart-wrap">
+          <canvas id="chart_advantage" role="img" aria-labelledby="chart_advantage_title chart_advantage_readout"></canvas>
+        </div>
+        <p id="chart_advantage_readout" class="chart-readout" aria-live="polite"></p>
+      </section>
+
+      <section class="chart-block" aria-labelledby="chart_distribution_title">
+        <h2 id="chart_distribution_title" class="panel-heading">Distribution des résultats historiques</h2>
+        <div class="chart-legend">
+          <span><i class="swatch swatch-outer" aria-hidden="true"></i> Pire à meilleur résultat observé</span>
+          <span><i class="swatch swatch-band" aria-hidden="true"></i> 10e au 90e centile</span>
+          <span><i class="swatch swatch-median" aria-hidden="true"></i> Médiane</span>
+          <span><i class="swatch swatch-zero" aria-hidden="true"></i> Capital initial</span>
+        </div>
+        <p class="help-text">Valeurs finales historiques observées, sur une échelle commune. Les centiles entre les extrêmes sont interpolés. Ce n'est pas une prévision.</p>
+        <div class="chart-wrap">
+          <canvas id="chart_distribution" role="img" aria-labelledby="chart_distribution_title chart_distribution_readout"></canvas>
+        </div>
+        <p id="chart_distribution_readout" class="chart-readout" aria-live="polite"></p>
+      </section>
+
+      <section class="chart-block" aria-labelledby="scenario_title">
+        <h2 id="scenario_title" class="panel-heading">Scénario historique particulier</h2>
+        <div class="scenario-layout">
+          <div>
+            <div class="field">
+              <label for="scenario_start">Mois de début</label>
+              <select id="scenario_start"></select>
+            </div>
+            <div id="scenario_presets" class="scenario-actions"></div>
+          </div>
+          <div>
+            <p id="scenario_summary" class="advantage-sentence"></p>
+            <div class="chart-legend">
+              <span><i class="swatch swatch-lump-adv" aria-hidden="true"></i> Patrimoine total forfaitaire</span>
+              <span><i class="swatch swatch-dca-adv" aria-hidden="true"></i> Patrimoine total progressif, liquidités comprises</span>
+              <span><i class="swatch swatch-cash" aria-hidden="true"></i> Liquidités non investies</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart_scenario" role="img" aria-labelledby="scenario_title chart_scenario_readout"></canvas>
+            </div>
+            <p id="chart_scenario_readout" class="chart-readout" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chart-block" aria-labelledby="stats_heading">
+        <h2 id="stats_heading" class="panel-heading">Comparaison détaillée</h2>
+        <p class="help-text">Les lignes du meilleur et du pire résultat portent les dates historiques réelles. Les autres centiles sont interpolés et n'ont pas de date. L'avantage médian apparié est la médiane des écarts, pas l'écart des deux médianes.</p>
+        <div class="stats-table-wrap">
+          <table class="stats-table">
+            <thead>
+              <tr>
+                <th scope="col">Statistique</th>
+                <th scope="col">Forfaitaire</th>
+                <th scope="col">Progressif</th>
+              </tr>
+            </thead>
+            <tbody id="stats_table_body"></tbody>
+          </table>
+        </div>
+        <p id="paired_summary" class="advantage-sentence"></p>
+        <div class="windows-toolbar">
+          <button type="button" class="ghost-btn" id="download_csv" disabled>Télécharger le CSV</button>
+          <button type="button" class="ghost-btn" id="copy_result_link_btn">Copier le lien</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="calc-panel detail-section" aria-labelledby="explain-heading">
+      <h2 id="explain-heading">Comment lire cette comparaison</h2>
+      <h3>Un capital déjà disponible, pas une nouvelle épargne</h3>
+      <p>Les deux investisseurs commencent avec la même somme. L'investisseur forfaitaire achète des actions immédiatement. L'investisseur progressif transfère ces liquidités vers les actions en tranches prévues et investit le solde restant, intérêts compris, à la dernière tranche. Aucun des deux ne reçoit de nouvelles cotisations. C'est la moyenne du coût en dollars appliquée à un capital déjà en main, pas à un salaire qui arrive chaque mois.</p>
+      <h3>Pourquoi l'intérêt sur les liquidités compte</h3>
+      <p>Pendant le déploiement, une partie du portefeuille progressif est hors du marché boursier. Ces liquidités peuvent suivre les bons du Trésor, le CORRA composé en dollars canadiens, un rendement nul ou un taux que vous présumez. Ignorer l'intérêt change la comparaison, surtout lorsque les taux courts étaient élevés. Ces séries sont des repères de recherche ou institutionnels. Elles ne sont pas le taux d'un compte d'épargne au détail, ni un rendement garanti.</p>
+      <h3>Pourquoi l'une ou l'autre stratégie peut finir devant</h3>
+      <p>Si les prix montent pendant que des liquidités attendent, le forfaitaire participe davantage à cette hausse. Si les prix baissent pendant le déploiement, les tranches suivantes achètent à des prix plus bas. Aucun des deux résultats n'est garanti. Une fois les deux portefeuilles pleinement investis, ils reçoivent ensuite le même rendement du marché.</p>
+      <h3>La durée de déploiement n'est pas l'horizon d'évaluation</h3>
+      <p>Le déploiement est le temps nécessaire pour investir les liquidités. L'horizon est la date commune de comparaison. Lorsque les deux portefeuilles sont pleinement investis, une croissance boursière identique et positive ne peut pas inverser l'avance. L'écart en dollars peut augmenter ou diminuer. Le rapport entre deux portefeuilles positifs reste le même. Une perte totale ultérieure du marché peut effacer l'écart et produire une égalité. Un horizon plus long peut aussi changer les fréquences, parce que moins de fenêtres historiques entrent encore dans les données.</p>
+      <p>Exemple, avec 100 $, un déploiement de 2 mois, des rendements boursiers de 10 % et des rendements de liquidités de 1 % par mois : après 3 mois, le forfaitaire vaut 133,10 $ et le progressif 127,655 $. Un gain boursier commun supplémentaire multiplie les deux montants par le même facteur et maintient l'avance du forfaitaire.</p>
+      <h3>Inflation</h3>
+      <p>Les résultats nominaux sont calculés d'abord. Le même ratio d'IPC est ensuite appliqué aux deux valeurs finales. Cela ne change pas le gagnant d'une fenêtre qui reste admissible. Cela change le pouvoir d'achat, l'écart en dollars et le fait que le résultat soit une perte de pouvoir d'achat. Un gain nominal peut coexister avec une perte réelle. Les fréquences globales peuvent changer si les données d'inflation retirent certaines fenêtres de l'échantillon.</p>
+      <h3>Les fréquences ne sont pas des probabilités</h3>
+      <p>Les comptes dépendent du marché, des dates, de la durée de déploiement, de l'horizon, de la devise, de l'hypothèse de liquidités et des observations disponibles. Les fenêtres qui se chevauchent partagent la plupart de leurs mois. Ce ne sont pas des essais indépendants, ni une prévision.</p>
+      <p class="help-text"><a href="/fr/calculators/historical-dca-vs-lump-sum/methodology/">Méthodologie, sources et formules</a></p>
+    </section>
+
+    <aside class="article-calc-callout calc-article-callout" aria-labelledby="calc-article-callout-heading">
+  <h2 id="calc-article-callout-heading" class="article-calc-callout__heading">Vous voulez l'explication?</h2>
+  <p class="article-calc-callout__action">Lisez <a href="/fr/articles/investing-and-financial-literacy/dollar-cost-averaging/">Moyenne du coût en dollars : définition, fonctionnement et quand elle a du sens</a>.</p>
+</aside>
+
+      <section class="calc-panel detail-section faq-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">FAQ</h2>
+      <details>
+        <summary>Ce calculateur compare-t-il l'investissement de chaque paie à mesure qu'elle arrive?</summary>
+        <p>Non. Les deux stratégies commencent avec le même capital déjà disponible. Investir une nouvelle épargne à mesure qu'elle est gagnée est une décision différente.</p>
+      </details>
+      <details>
+        <summary>Les fréquences historiques sont-elles des probabilités futures?</summary>
+        <p>Non. Elles décrivent l'échantillon historique choisi. Les fenêtres qui se chevauchent ne sont pas des observations indépendantes, et l'échantillon change quand les paramètres changent.</p>
+      </details>
+      <details>
+        <summary>L'inflation change-t-elle la stratégie gagnante d'une fenêtre donnée?</summary>
+        <p>Le même ajustement d'inflation appliqué aux deux valeurs finales ne change pas le gagnant de cette fenêtre. Il peut changer l'échantillon admissible, l'écart de pouvoir d'achat et le fait qu'un résultat soit une perte réelle.</p>
+      </details>
+      <details>
+        <summary>La série Kenneth French est-elle le S&amp;P 500?</summary>
+        <p>Non. C'est un portefeuille de recherche du marché américain élargi. Le rendement total du S&amp;P 500 est un choix distinct et commence plus tard.</p>
+      </details>
+    </section>
+
+    <section class="card calc-related-bottom" aria-labelledby="related-heading">
+      <h2 id="related-heading" class="section-title">Calculateurs et articles connexes</h2>
+      <ul>
+        <li><a href="/fr/calculators/historical-stock-market-returns/">Calculateur de rendements historiques des marchés boursiers</a></li>
+        <li><a href="/fr/articles/investing-and-financial-literacy/dollar-cost-averaging/">Moyenne du coût en dollars</a></li>
+        <li><a href="/fr/articles/investing-and-financial-literacy/compound-interest/">Intérêts composés</a></li>
+        <li><a href="/fr/articles/investing-and-financial-literacy/inflation/">Inflation</a></li>
+        <li><a href="/fr/articles/investing-and-financial-literacy/real-returns-vs-nominal-returns/">Rendements réels et rendements nominaux</a></li>
+        <li><a href="/fr/articles/investing-and-financial-literacy/what-is-the-stock-market/">Qu'est-ce que le marché boursier?</a></li>
+      </ul>
+    </section>
+
+    <div class="disclaimer">
+      <p><strong>Avis de non-responsabilité :</strong> L'ensemble du contenu de The Long Math — articles, textes, calculateurs, outils ou tout autre matériel — est fourni à des fins éducatives et d'information uniquement et ne constitue pas un conseil financier, fiscal, juridique ou en placement. Les résultats ou projections reposent sur des modèles simplifiés, des hypothèses et des données fournies par l'utilisateur et peuvent ne pas refléter la réalité. Il vous appartient d'évaluer l'exactitude et la pertinence des renseignements et de faire votre propre diligence raisonnable. Avant de prendre des décisions financières, consultez un professionnel qualifié.</p>
+    </div>
+  </main>
+  <div id="footerMount"></div>
+  <script type="module" src="/calculators/historical-dca-vs-lump-sum/ui.js"></script>
+</body>
+</html>

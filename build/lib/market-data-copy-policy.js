@@ -16,6 +16,7 @@ function isInternalHistoricalDataPath(relativePath) {
   if (rel === "data/historical/staging" || rel.startsWith("data/historical/staging/")) return true;
   if (rel === "data/historical/normalized" || rel.startsWith("data/historical/normalized/")) return true;
   if (rel === "data/historical/reports" || rel.startsWith("data/historical/reports/")) return true;
+  if (rel === "data/historical/registry.json") return true;
   if (rel === "audit-export" || rel.startsWith("audit-export/")) return true;
   return false;
 }

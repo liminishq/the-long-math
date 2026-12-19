@@ -99,10 +99,14 @@ Future calculators should prefer **`assets/data/historical/calculator/`** and **
 | US research broad market (monthly) | `calc-ff-us-broad-market-monthly` |
 | US research broad market (annual, complete years) | `calc-ff-us-broad-market-annual` |
 | US risk-free cash proxy (monthly) | `calc-ff-us-risk-free-monthly` |
+| Canada 3-month T-bill monthly total return (Libra index; CAD) | `calc-libra-ca-3m-tbill-monthly` |
+| CORRA compounded monthly return (official; CAD, from 2020-07) | `calc-boc-corra-monthly-compounded-return` |
 | S&P 500 commercial TR (monthly) | `calc-market-index-sp500-monthly` |
 | USD/CAD month-end (completed months) | `calc-fx-usd-month-end` |
 | Canada CPI inflation (monthly) | `calc-cpi-canada-monthly-inflation` |
 | US CPI inflation (monthly) | `calc-cpi-usa-monthly-inflation` |
+| Canada CPI index (monthly) | `calc-cpi-canada-monthly-index` |
+| US CPI index (monthly) | `calc-cpi-usa-monthly-index` |
 
 ### Browser example (manifest + lightweight load)
 

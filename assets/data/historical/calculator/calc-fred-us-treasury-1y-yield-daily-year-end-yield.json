@@ -1,0 +1,576 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-fred-us-treasury-1y-yield-daily-year-end-yield",
+  "parentCanonicalDatasetId": "fred-us-treasury-1y-yield-daily",
+  "parentContentFingerprint": "082811928a4eee7481cea88775945999c554a7229449e8cb99a50f3a390ada1f",
+  "nameEn": "US Treasury constant maturity 1-year yield",
+  "category": "interest_rates",
+  "frequency": "annual",
+  "units": "decimal_annualized_yield",
+  "currency": "USD",
+  "classification": "annualized_yield_not_return",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": true,
+  "nativeSourceFrequency": "daily",
+  "derivedFrequency": "annual",
+  "financialClassification": "constant_maturity_treasury_yield",
+  "preferredBrowserExport": true,
+  "usageLimitations": [
+    "Annualized yield or quoted rate series; not a realized monthly investment return."
+  ],
+  "coverage": {
+    "firstObservation": "1962",
+    "lastObservation": "2025",
+    "lastCompletedObservation": "2025",
+    "observationCount": 64,
+    "partialCalendarYears": [
+      "2026"
+    ]
+  },
+  "partialCalendarYears": [
+    {
+      "year": "2026",
+      "monthCount": 12,
+      "completedMonthCount": 11,
+      "firstMonth": "2026-01",
+      "lastMonth": "2026-12"
+    }
+  ],
+  "provenance": {
+    "source": "fred",
+    "sourceHistory": null,
+    "sourceFileChecksum": null,
+    "retrievalTimestamp": "2026-12-18T00:46:48.873Z",
+    "orientation": null,
+    "notCommercialIndex": null,
+    "fxTransitionMonth": null,
+    "mixedFrequencyCanonical": null,
+    "dataFrequencyProfile": null,
+    "parentTransition": null,
+    "derivedFromDataset": null
+  },
+  "data": [
+    {
+      "year": "1962",
+      "value": 0.0305,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1962-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1963",
+      "value": 0.0383,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1963-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1964",
+      "value": 0.039900000000000005,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1964-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1965",
+      "value": 0.0496,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1965-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1966",
+      "value": 0.05,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1966-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1967",
+      "value": 0.0576,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1967-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1968",
+      "value": 0.0646,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1968-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1969",
+      "value": 0.0832,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1969-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1970",
+      "value": 0.049400000000000006,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1970-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1971",
+      "value": 0.0446,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1971-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1972",
+      "value": 0.056799999999999996,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1972-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1973",
+      "value": 0.073,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1973-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1974",
+      "value": 0.0735,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1974-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1975",
+      "value": 0.0616,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1975-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1976",
+      "value": 0.048600000000000004,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1976-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1977",
+      "value": 0.0698,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1977-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1978",
+      "value": 0.1057,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1978-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1979",
+      "value": 0.11699999999999999,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1979-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1980",
+      "value": 0.1386,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1980-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1981",
+      "value": 0.1335,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1981-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1982",
+      "value": 0.0868,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1982-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1983",
+      "value": 0.1008,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1983-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1984",
+      "value": 0.0922,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1984-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1985",
+      "value": 0.076,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1985-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1986",
+      "value": 0.059500000000000004,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1986-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1987",
+      "value": 0.071,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1987-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1988",
+      "value": 0.0902,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1988-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1989",
+      "value": 0.0776,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1989-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1990",
+      "value": 0.0682,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1990-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1991",
+      "value": 0.0412,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1991-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1992",
+      "value": 0.0361,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1992-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1993",
+      "value": 0.0363,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1993-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1994",
+      "value": 0.07200000000000001,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1994-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1995",
+      "value": 0.0518,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1995-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1996",
+      "value": 0.055099999999999996,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1996-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1997",
+      "value": 0.055099999999999996,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1997-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1998",
+      "value": 0.0453,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1998-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1999",
+      "value": 0.059800000000000006,
+      "method": "december_month_end_yield",
+      "referenceMonth": "1999-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2000",
+      "value": 0.053200000000000004,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2000-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2001",
+      "value": 0.0217,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2001-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2002",
+      "value": 0.0132,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2002-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2003",
+      "value": 0.0126,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2003-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2004",
+      "value": 0.0275,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2004-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2005",
+      "value": 0.0438,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2005-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2006",
+      "value": 0.05,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2006-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2007",
+      "value": 0.0334,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2007-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2008",
+      "value": 0.0037,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2008-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2009",
+      "value": 0.004699999999999999,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2009-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2010",
+      "value": 0.0029,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2010-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2011",
+      "value": 0.0012,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2011-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2012",
+      "value": 0.0016,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2012-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2013",
+      "value": 0.0013,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2013-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2014",
+      "value": 0.0025,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2014-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2015",
+      "value": 0.006500000000000001,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2015-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2016",
+      "value": 0.0085,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2016-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2017",
+      "value": 0.0176,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2017-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2018",
+      "value": 0.0263,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2018-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2019",
+      "value": 0.0159,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2019-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2020",
+      "value": 0.001,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2020-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2021",
+      "value": 0.0039000000000000003,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2021-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2022",
+      "value": 0.0473,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2022-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2023",
+      "value": 0.0479,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2023-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2024",
+      "value": 0.0416,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2024-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2025",
+      "value": 0.0348,
+      "method": "december_month_end_yield",
+      "referenceMonth": "2025-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    }
+  ],
+  "generatedAt": "2026-12-19T10:05:48.871Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "6444ece9e062b5f07088f4c4697247a1fc08548d49d36186659ab18330b06490",
+    "validatedAt": "2026-12-19T10:05:48.871Z"
+  }
+}

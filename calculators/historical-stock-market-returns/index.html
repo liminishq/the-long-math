@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Historical Stock Market Returns Calculator | The Long Math</title>
+  <meta name="description" content="Explore historical investment returns, the frequency of losses, and the effect of your investment time horizon using actual monthly market data. Not a forecast." />
+  <link rel="canonical" href="https://www.thelongmath.com/calculators/historical-stock-market-returns/" />
+  <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/historical-stock-market-returns/" />
+  <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/calculators/historical-stock-market-returns/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.thelongmath.com/calculators/historical-stock-market-returns/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Historical Stock Market Returns Calculator | The Long Math" />
+  <meta property="og:description" content="Explore historical investment returns, the frequency of losses, and the effect of your investment time horizon using actual monthly market data." />
+  <meta property="og:url" content="https://www.thelongmath.com/calculators/historical-stock-market-returns/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Historical Stock Market Returns Calculator" />
+  <meta name="twitter:description" content="Historical equity outcomes by holding period, with inflation and CAD conversion. Not a forecast." />
+
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/calc-mobile.css" />
+  <link rel="stylesheet" href="/calculators/historical-stock-market-returns/styles.css" />
+  <script defer src="/assets/js/site.js"></script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KPJPTHY30"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Historical Stock Market Returns Calculator",
+    "url": "https://www.thelongmath.com/calculators/historical-stock-market-returns/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "Analyze historical equity investment outcomes across holding periods using actual monthly returns, including loss frequency, inflation adjustment, and unhedged CAD conversion."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thelongmath.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://www.thelongmath.com/calculators/" },
+      { "@type": "ListItem", "position": 3, "name": "Historical Stock Market Returns", "item": "https://www.thelongmath.com/calculators/historical-stock-market-returns/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does this calculator predict future stock market returns?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It reports outcomes that actually occurred in the selected historical sample. Historical frequencies are not probabilities of future results."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the Kenneth French US broad-market series the S&P 500?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It is an academic research portfolio with reinvested distributions. The modern S&P 500 did not exist in 1926. The calculator also offers a separate S&P 500 total-return series with a later start date."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do overlapping windows matter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Each window is advanced by one month, so neighbouring windows share most of the same monthly returns. They are not independent observations, and the sample size is smaller at longer holding periods."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What do inflation-adjusted ending values mean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "They are purchasing power in the dollars of the beginning of that investment window, using the CPI of the selected return currency. They are not automatically converted into today's dollars."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How are Canadian-dollar returns calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CAD results are an unhedged US investment converted with completed month-end CAD-per-USD exchange rates at the beginning and end of each window. Intermediate missing FX observations do not by themselves exclude a window."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="wrap" data-tlm-decimal-inputs>
+    <header class="hsr-hero">
+      <nav aria-label="Breadcrumb">
+        <ol class="hsr-breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li><a href="/calculators/">Calculators</a></li>
+          <li aria-current="page">Historical Stock Market Returns</li>
+        </ol>
+      </nav>
+      <p class="hero-kicker">Historical equity outcomes calculator</p>
+      <h1>Historical Stock Market Returns Calculator</h1>
+      <p class="lead">Explore historical investment returns, the frequency of losses and the effect of your investment time horizon.</p>
+      <p class="lead">The calculator uses actual monthly returns. It does not simulate future paths, and it does not treat a historical frequency as a probability of what happens next.</p>
+      <p class="lead"><strong>No opinions. No hidden assumptions. Just arithmetic.</strong></p>
+      <div class="hero-actions">
+        <a class="inspect-arithmetic-btn" href="/calculators/historical-stock-market-returns/methodology/">Inspect the Arithmetic</a>
+      </div>
+    </header>
+
+    <section class="calc-shell" aria-label="Historical stock market returns calculator">
+      <article class="calc-panel" aria-labelledby="inputs-heading">
+        <h2 id="inputs-heading" class="panel-heading">Inputs</h2>
+
+        <div class="input-group">
+          <h3 class="input-group-title">Market and return perspective</h3>
+          <div class="input-grid">
+            <div class="field">
+              <label for="market">Equity market</label>
+              <select id="market"></select>
+              <p id="market_source" class="help-text"></p>
+              <p id="market_history" class="help-text"></p>
+            </div>
+            <div class="field">
+              <label for="currency">Primary return currency</label>
+              <select id="currency">
+                <option value="USD" selected>USD</option>
+                <option value="CAD">CAD (unhedged)</option>
+              </select>
+              <p class="help-text">CAD is an unhedged US investment converted with historical month-end CAD per USD rates. CAD 10,000 and USD 10,000 are not the same starting capital.</p>
+            </div>
+            <div class="field toggle-field">
+              <div class="toggle-row">
+                <input id="inflation_adjusted" type="checkbox" />
+                <label for="inflation_adjusted">Inflation-adjusted (real) returns</label>
+              </div>
+              <p class="help-text">Off: nominal. On: deflated with US CPI for USD and Canadian CPI for CAD. Default is nominal.</p>
+            </div>
+            <div class="field">
+              <label for="comparison">Comparison perspective</label>
+              <select id="comparison">
+                <option value="none">None</option>
+                <option value="usd_nominal">USD nominal</option>
+                <option value="usd_real" selected>USD inflation-adjusted</option>
+                <option value="cad_nominal">CAD nominal</option>
+                <option value="cad_real">CAD inflation-adjusted</option>
+              </select>
+              <p class="help-text">Uses the same equity market. Identical perspectives are disabled. Enabling a comparison can change the primary sample because only windows valid in both perspectives are kept.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <h3 class="input-group-title">Investment window</h3>
+          <div class="input-grid">
+            <div class="field">
+              <label for="initial_investment">Initial investment</label>
+              <input id="initial_investment" type="text" inputmode="decimal" value="10000" />
+              <p class="help-text">Interpreted in each perspective's own currency. Inflation-adjusted ending values are beginning-window purchasing power.</p>
+            </div>
+            <div class="field">
+              <label for="holding_years">Holding period (whole years)</label>
+              <input id="holding_years" type="number" inputmode="numeric" min="1" max="40" step="1" value="10" data-integer="true" />
+              <p class="help-text">Internally uses monthly returns. Partial-year horizons are not supported in this version.</p>
+            </div>
+            <div class="field">
+              <label for="period_preset">Historical analysis period</label>
+              <select id="period_preset">
+                <option value="all" selected>All available history</option>
+                <option value="1950">Since 1950</option>
+                <option value="1970">Since 1970</option>
+                <option value="1990">Since 1990</option>
+                <option value="2000">Since 2000</option>
+                <option value="custom">Custom date range</option>
+              </select>
+              <p class="help-text">This range contains complete investment windows. A window that would extend outside the selected months is excluded. The first included month is the first monthly return; the beginning valuation is immediately before that month.</p>
+            </div>
+            <div id="custom_dates" class="custom-dates" hidden>
+              <div class="field">
+                <label for="custom_start">First included return month</label>
+                <input id="custom_start" type="month" />
+              </div>
+              <div class="field">
+                <label for="custom_end">Last included return month</label>
+                <input id="custom_end" type="month" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="annualized_threshold">Annualized return threshold (%)</label>
+              <input id="annualized_threshold" type="number" inputmode="decimal" step="any" value="0" />
+              <p class="help-text">0% is the frequency of historical losses. 4% is the frequency of historical annualized returns below 4%. The threshold is real when inflation-adjusted returns are selected.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="calc-panel calc-results-summary" aria-labelledby="results-heading">
+        <h2 id="results-heading" class="panel-heading">Results</h2>
+        <p id="status_banner" class="status-banner" hidden></p>
+        <p id="empty_state" class="empty-state" hidden></p>
+        <div id="horizon_unavailable" class="horizon-unavailable" hidden>
+          <p id="horizon_unavailable_text"></p>
+          <button type="button" class="ghost-btn" id="horizon_recovery_btn" hidden></button>
+        </div>
+        <div id="results_stack">
+          <div class="perspective-banner" id="perspective_banner" hidden>
+            <p class="perspective-primary"><span class="perspective-kicker">Primary</span> <strong id="primary_perspective_label"></strong></p>
+            <p class="perspective-compare" id="comparison_perspective_row" hidden><span class="perspective-kicker">Comparison</span> <strong id="comparison_perspective_label"></strong></p>
+          </div>
+          <p class="headline-context" id="headline_context"></p>
+          <p class="results-shared-note" id="results_shared_note" hidden></p>
+          <div class="headline-grid">
+            <div class="metric-card">
+              <p class="metric-label">Historical loss frequency</p>
+              <p class="metric-value" id="metric_loss">–</p>
+              <p class="metric-compare" id="metric_loss_compare" hidden></p>
+              <p class="metric-note" id="metric_loss_note"></p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-label">Median annualized return</p>
+              <p class="metric-value" id="metric_median">–</p>
+              <p class="metric-compare" id="metric_median_compare" hidden></p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-label">Worst annualized return</p>
+              <p class="metric-value" id="metric_worst">–</p>
+              <p class="metric-compare" id="metric_worst_compare" hidden></p>
+              <p class="metric-note" id="metric_worst_note"></p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-label">Best annualized return</p>
+              <p class="metric-value" id="metric_best">–</p>
+              <p class="metric-compare" id="metric_best_compare" hidden></p>
+              <p class="metric-note" id="metric_best_note"></p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-label">Median ending investment value</p>
+              <p class="metric-value" id="metric_ending">–</p>
+              <p class="metric-compare" id="metric_ending_compare" hidden></p>
+              <p class="metric-note" id="metric_ending_note"></p>
+            </div>
+          </div>
+          <ul class="meta-list" id="result_meta"></ul>
+          <p class="sample-note" id="sample_note" hidden></p>
+          <ul class="meta-list dataset-fingerprints" id="dataset_fingerprints" hidden></ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="calc-detail-wide" id="results_detail" aria-label="Historical charts and detailed results" hidden>
+          <section class="chart-block" aria-labelledby="chart_distribution_title">
+            <h3 id="chart_distribution_title" class="panel-heading">Historical return distribution by holding period</h3>
+            <div class="chart-legend" id="chart_distribution_legend">
+              <span data-legend-outer><i class="swatch swatch-outer" aria-hidden="true"></i> Best–worst range</span>
+              <span><i class="swatch swatch-band" aria-hidden="true"></i> <span id="legend_primary_label">Primary</span> 10th–90th</span>
+              <span><i class="swatch swatch-median" aria-hidden="true"></i> <span id="legend_median_label">Primary</span> median</span>
+              <span data-legend-compare hidden><i class="swatch swatch-compare" aria-hidden="true"></i> <span id="legend_compare_label">Comparison</span></span>
+              <span><i class="swatch swatch-zero" aria-hidden="true"></i> Zero return</span>
+            </div>
+            <label class="chart-toggle">
+              <input type="checkbox" id="show_outer_range" checked />
+              Show best–worst outer range
+            </label>
+            <div class="chart-wrap">
+              <canvas id="chart_distribution" role="img" aria-labelledby="chart_distribution_title chart_distribution_readout"></canvas>
+            </div>
+            <p id="chart_distribution_readout" class="chart-readout" aria-live="polite"></p>
+          </section>
+
+          <section class="chart-block" aria-labelledby="chart_frequency_title">
+            <h3 id="chart_frequency_title" class="panel-heading">Historical loss or shortfall frequency</h3>
+            <div class="chart-legend" id="chart_frequency_legend"></div>
+            <div class="chart-wrap">
+              <canvas id="chart_frequency" role="img" aria-labelledby="chart_frequency_title chart_frequency_readout"></canvas>
+            </div>
+            <p id="chart_frequency_readout" class="chart-readout" aria-live="polite"></p>
+          </section>
+
+          <section class="chart-block" aria-labelledby="horizon_ref_heading">
+            <h3 id="horizon_ref_heading" class="panel-heading">Loss or shortfall frequency by holding period</h3>
+            <p class="help-text">Compact reference using the same horizon summaries as the charts above. Unavailable horizons have no valid windows for the current settings.</p>
+            <div class="stats-table-wrap">
+              <table class="stats-table horizon-ref-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Holding period</th>
+                    <th scope="col">Valid windows</th>
+                    <th scope="col" id="horizon_ref_primary_col">Primary frequency</th>
+                    <th scope="col" data-compare-col id="horizon_ref_compare_col">Comparison frequency</th>
+                  </tr>
+                </thead>
+                <tbody id="horizon_ref_body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="chart-block" aria-labelledby="chart_rolling_title">
+            <h3 id="chart_rolling_title" class="panel-heading">Rolling historical investment outcomes</h3>
+            <div class="chart-legend" id="chart_rolling_legend"></div>
+            <div class="chart-wrap">
+              <canvas id="chart_rolling" role="img" aria-labelledby="chart_rolling_title chart_rolling_readout"></canvas>
+            </div>
+            <p id="chart_rolling_readout" class="chart-readout" aria-live="polite"></p>
+          </section>
+
+          <section class="chart-block" aria-labelledby="stats-heading">
+            <h3 id="stats-heading" class="panel-heading">Detailed statistical summary</h3>
+            <p class="help-text">Percentile rows may be interpolated; ending values for those rows correspond to the percentile return. Best and worst rows show actual window dates for each perspective.</p>
+            <div class="stats-table-wrap">
+              <table class="stats-table stats-comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Statistic</th>
+                    <th scope="colgroup" colspan="4" id="stats_primary_group">Primary</th>
+                    <th scope="colgroup" colspan="4" data-compare-col id="stats_comparison_group">Comparison</th>
+                  </tr>
+                  <tr>
+                    <th scope="col"></th>
+                    <th scope="col">Annualized</th>
+                    <th scope="col">Cumulative</th>
+                    <th scope="col">Ending value</th>
+                    <th scope="col">Dates</th>
+                    <th scope="col" data-compare-col>Annualized</th>
+                    <th scope="col" data-compare-col>Cumulative</th>
+                    <th scope="col" data-compare-col>Ending value</th>
+                    <th scope="col" data-compare-col>Dates</th>
+                  </tr>
+                </thead>
+                <tbody id="stats_table_body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="chart-block" aria-labelledby="windows-heading">
+            <h3 id="windows-heading" class="panel-heading">Historical window results</h3>
+            <div class="windows-toolbar">
+              <button type="button" class="ghost-btn" id="download_csv">Download CSV</button>
+              <button type="button" class="ghost-btn" id="copy_result_link_btn">Copy shareable link</button>
+            </div>
+            <details>
+              <summary>Show rolling-window table</summary>
+              <div class="stats-table-wrap">
+                <table class="stats-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">First return month</th>
+                      <th scope="col">Final return month</th>
+                      <th scope="col">Annualized</th>
+                      <th scope="col">Cumulative</th>
+                      <th scope="col">Ending value</th>
+                      <th scope="col" data-compare-col>Comparison annualized</th>
+                      <th scope="col" data-compare-col>Comparison ending value</th>
+                    </tr>
+                  </thead>
+                  <tbody id="windows_table_body"></tbody>
+                </table>
+              </div>
+              <div class="pager">
+                <button type="button" class="ghost-btn" id="windows_prev">Previous</button>
+                <span id="windows_pager"></span>
+                <button type="button" class="ghost-btn" id="windows_next">Next</button>
+              </div>
+            </details>
+          </section>
+    </section>
+
+    <section class="calc-panel detail-section" aria-labelledby="explain-heading">
+      <h2 id="explain-heading">How to read these historical results</h2>
+      <h3>Rolling investment windows</h3>
+      <p>For a holding period of Y years, each window contains exactly 12 × Y consecutive monthly equity returns. The next window starts one month later. Neighbouring windows overlap. That overlap is why a count of windows is not a count of independent historical episodes.</p>
+      <h3>Cumulative versus annualized returns</h3>
+      <p>The cumulative return is the total growth of a lump-sum buy-and-hold investment over the window. The annualized return is the constant yearly rate that produces the same ending growth factor: growthFactor^(1 / years) − 1.</p>
+      <pre class="formula-box">growthFactorUSD = product(1 + monthlyReturn)
+annualizedReturn = growthFactor^(1 / holdingYears) − 1</pre>
+      <h3>Nominal versus inflation-adjusted returns</h3>
+      <p>Nominal results ignore purchasing-power change. Inflation-adjusted results use monthly CPI index levels at the beginning and end of the window: realGrowth = nominalGrowth × beginningCPI / endingCPI. USD uses US CPI. CAD uses Canadian CPI. Monthly CPI levels are price-level measurements for the month, not exact month-end quotations.</p>
+      <h3>Currency conversion for Canadian investors</h3>
+      <p>CAD results convert an unhedged US investment with completed month-end CAD-per-USD rates at the endpoints: growthCAD = growthUSD × endingFX / beginningFX. The beginning FX observation is the month before the first included equity return.</p>
+      <h3>Kenneth French research portfolio versus the S&amp;P 500</h3>
+      <p>The default series is a Kenneth French US broad-market research portfolio with reinvested distributions. It is not the S&amp;P 500, and the modern S&amp;P 500 did not exist in 1926. The S&amp;P 500 total-return option is a separate commercial index with a later start date.</p>
+      <p class="help-text"><a href="/calculators/historical-stock-market-returns/methodology/">Full methodology page</a></p>
+    </section>
+
+    <section class="calc-panel detail-section" aria-labelledby="provenance-heading">
+      <h2 id="provenance-heading">Data sources and disclosures</h2>
+      <ul class="disclosure-list">
+        <li>US broad-market research returns: Kenneth French Data Library. Research portfolio, not a commercial benchmark.</li>
+        <li>S&amp;P 500 total-return series: derived monthly total returns from a privately retained S&amp;P Dow Jones Indices total-return index history. Raw index levels are not republished here. Redistribution of provider index levels may be restricted.</li>
+        <li>US CPI: U.S. Bureau of Labor Statistics, CPI-U all items, not seasonally adjusted (CUUR0000SA0).</li>
+        <li>Canadian CPI: Statistics Canada table 18-10-0004-01, all-items, not seasonally adjusted.</li>
+        <li>USD/CAD month-end: Statistics Canada table 10-10-0009-01 (archived Bank of Canada monthly rates) and Bank of Canada Valet daily indicative rates. Completed month-end observations only.</li>
+        <li>Distributions are treated as reinvested in the equity series used here.</li>
+        <li>Results exclude investor-specific taxes and fees.</li>
+        <li>Results assume a lump-sum buy-and-hold investment with no contributions or withdrawals.</li>
+        <li>CAD-converted returns are unhedged.</li>
+        <li>Historical CPI is used to estimate purchasing-power change; it is not your personal inflation rate.</li>
+        <li>The documented October 2025 US CPI gap is left unfilled. Windows that need October 2025 as a CPI endpoint are excluded; windows that only contain that month internally are kept.</li>
+        <li>Historical results are not forecasts. No observed historical loss does not imply no possible future loss.</li>
+        <li>Arithmetic validation of these series does not establish permission to redistribute licensed source files.</li>
+      </ul>
+    </section>
+
+    <section class="calc-panel detail-section faq-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">FAQ</h2>
+      <details>
+        <summary>Does this calculator predict future stock market returns?</summary>
+        <p>No. It reports outcomes that actually occurred in the selected historical sample. Historical frequencies are not probabilities of future results.</p>
+      </details>
+      <details>
+        <summary>Is the Kenneth French US broad-market series the S&amp;P 500?</summary>
+        <p>No. It is an academic research portfolio with reinvested distributions. The modern S&amp;P 500 did not exist in 1926. The calculator also offers a separate S&amp;P 500 total-return series with a later start date.</p>
+      </details>
+      <details>
+        <summary>Why do overlapping windows matter?</summary>
+        <p>Each window is advanced by one month, so neighbouring windows share most of the same monthly returns. They are not independent observations, and the sample size is smaller at longer holding periods.</p>
+      </details>
+      <details>
+        <summary>What do inflation-adjusted ending values mean?</summary>
+        <p>They are purchasing power in the dollars of the beginning of that investment window, using the CPI of the selected return currency. They are not automatically converted into today's dollars.</p>
+      </details>
+      <details>
+        <summary>How are Canadian-dollar returns calculated?</summary>
+        <p>CAD results are an unhedged US investment converted with completed month-end CAD-per-USD exchange rates at the beginning and end of each window. Intermediate missing FX observations do not by themselves exclude a window.</p>
+      </details>
+    </section>
+
+    <section class="card calc-related-bottom" aria-labelledby="related-heading">
+      <h2 id="related-heading" class="section-title">Related calculators and articles</h2>
+      <ul>
+        <li><a href="/articles/investing-and-financial-literacy/real-returns-vs-nominal-returns/">Real returns versus nominal returns</a></li>
+        <li><a href="/articles/investing-and-financial-literacy/inflation/">Inflation: the math that makes future money smaller</a></li>
+        <li><a href="/articles/investing-and-financial-literacy/what-is-the-stock-market/">What is the stock market?</a></li>
+        <li><a href="/articles/investing-and-financial-literacy/sequence-of-returns-risk/">Sequence of returns risk</a></li>
+        <li><a href="/calculators/inflation-time-machine/">Inflation Time Machine</a></li>
+        <li><a href="/calculators/investment-calculator-inflation-adjusted/">Inflation-adjusted investment calculator</a></li>
+      </ul>
+    </section>
+
+    <div class="disclaimer">
+      <p><strong>Disclaimer:</strong> All content on The Long Math — including articles, essays, calculators, tools, or any other material — is provided solely for educational and informational purposes and does not constitute financial, tax, legal, or investment advice. Any results or projections are based on simplified models, assumptions, and user-supplied inputs and may not reflect real-world outcomes. You are responsible for evaluating the accuracy and applicability of the information provided and for conducting your own due diligence. Before making financial decisions, consult a qualified professional.</p>
+    </div>
+  </main>
+
+  <div id="footerMount"></div>
+  <script type="module" src="/calculators/historical-stock-market-returns/ui.js"></script>
+</body>
+</html>

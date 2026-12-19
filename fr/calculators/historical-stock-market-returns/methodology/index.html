@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inspecter l'arithmétique : Calculateur de rendements historiques des marchés boursiers | The Long Math</title>
+  <meta name="description" content="Formules, méthodologie de change et d'IPC aux extrémités, et statistiques de fenêtres chevauchantes du calculateur de rendements historiques des marchés boursiers." />
+  <link rel="canonical" href="https://www.thelongmath.com/fr/calculators/historical-stock-market-returns/methodology/" />
+  <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/historical-stock-market-returns/methodology/" />
+  <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/calculators/historical-stock-market-returns/methodology/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.thelongmath.com/calculators/historical-stock-market-returns/methodology/" />
+  <script src="/assets/js/theme-init.40fc21015f.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.17cbe96f9e.css" />
+  <link rel="stylesheet" href="/calculators/historical-stock-market-returns/styles.css" />
+  <script defer src="/assets/js/site.c49e2e0428.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="wrap">
+    <header class="hsr-hero">
+      <p class="hero-kicker">Inspecter l'arithmétique</p>
+      <h1>Calculateur de rendements historiques des marchés boursiers</h1>
+      <p class="lead">Cette page documente les formules de fenêtres glissantes, les ajustements de devise et d'inflation aux extrémités, et les statistiques utilisées par le calculateur.</p>
+      <p class="lead"><strong>Pas d'opinions. Pas d'hypothèses cachées. Juste de l'arithmétique.</strong></p>
+      <p><a class="inspect-arithmetic-btn" href="/fr/calculators/historical-stock-market-returns/">Retour au calculateur</a></p>
+    </header>
+
+    <article class="calc-panel methodology-content">
+      <section>
+        <h2>1. Fenêtres glissantes</h2>
+        <p>Pour une période de détention de Y années entières, chaque fenêtre contient n = 12 × Y rendements mensuels d'actions contigus. Le départ avance d'un mois à la fois. Les fenêtres manquantes, dupliquées, invalides ou non contiguës sont omises. Un trou ailleurs dans le jeu de données ne jette pas des fenêtres valides sans lien avec ce trou.</p>
+        <p>La période d'analyse historique choisie contient des fenêtres complètes. Une fenêtre dont le premier ou le dernier mois de rendement tombe hors de cette période est exclue. La valorisation initiale correspond au moment immédiatement avant le premier rendement mensuel inclus.</p>
+      </section>
+      <section>
+        <h2>2. Croissance nominale en USD</h2>
+        <pre class="formula-box">facteurDeCroissanceUSD = produit(1 + rendementMensuel)
+rendementCumulatifUSD = facteurDeCroissanceUSD − 1
+rendementAnnualisé = facteurDeCroissance^(12 / n) − 1
+                   = facteurDeCroissance^(1 / Y) − 1</pre>
+        <p>Une perte totale (facteur de croissance 0) a un rendement annualisé de −100 %. Le calculateur n'affiche ni NaN ni Infinity.</p>
+      </section>
+      <section>
+        <h2>3. Conversion non couverte en CAD</h2>
+        <p>Les observations de change sont en CAD par 1 USD, taux de fin de mois complets. Pour des rendements d'actions du mois S au mois E :</p>
+        <pre class="formula-box">changeDébut = FX[S − 1]
+changeFin = FX[E]
+facteurDeCroissanceCAD = facteurDeCroissanceUSD × changeFin / changeDébut</pre>
+        <p>Les observations de change intermédiaires ne sont pas exigées. Une observation de début ou de fin manquante n'exclut que cette fenêtre.</p>
+      </section>
+      <section>
+        <h2>4. Ajustement à l'inflation</h2>
+        <pre class="formula-box">facteurDeCroissanceRéel = facteurDeCroissanceNominal × IPCDébut / IPCFin</pre>
+        <p>Le USD utilise l'IPC-U américain, ensemble, non désaisonnalisé. Le CAD utilise l'IPC canadien d'ensemble, non désaisonnalisé. L'IPC de début est celui du mois précédant le premier rendement inclus. L'IPC de fin est celui du dernier mois de rendement inclus. Les niveaux d'IPC mensuels sont des mesures du niveau des prix du mois, et non des cotations exactes de fin de mois.</p>
+        <p>Le trou documenté d'octobre 2025 dans l'IPC américain n'est pas comblé. Les fenêtres qui exigent octobre 2025 comme extrémité d'IPC sont exclues. Les fenêtres qui ne font que contenir octobre 2025 à l'interne restent admissibles.</p>
+      </section>
+      <section>
+        <h2>5. Échantillons de comparaison</h2>
+        <p>Lorsqu'une comparaison est activée, le calculateur établit les fenêtres admissibles de chaque perspective et conserve leur intersection. Les statistiques, graphiques et tableaux utilisent cet échantillon commun. Les effectifs correspondent pour une période de détention donnée. Désactiver la comparaison rétablit l'échantillon primaire complet.</p>
+      </section>
+      <section>
+        <h2>6. Fréquences de pertes et d'insuffisances</h2>
+        <pre class="formula-box">fréquenceHistoriqueDesPertes = nombreDeFenêtresÀRendementNégatif / nombreDeFenêtresValides
+fréquenceHistoriqueDInsuffisance = fenêtresSousLeSeuilAnnualisé / nombreDeFenêtresValides</pre>
+        <p>Les rendements composés à moins de 1×10⁻¹² de zéro sont comptés comme nuls, et non comme des pertes. Les rendements exactement égaux au seuil, dans la même tolérance, ne sont pas des insuffisances. Zéro n'est pas une perte. Ces fréquences décrivent l'échantillon historique choisi. Ce ne sont pas des prévisions.</p>
+      </section>
+      <section>
+        <h2>7. Centiles</h2>
+        <p>Les centiles utilisent une interpolation linéaire entre observations ordonnées voisines du rendement annualisé : h = (n − 1) × p. Les rendements cumulatifs et les valeurs finales correspondants sont dérivés de ce TCAC de centile, de sorte qu'une rangée de tableau reste cohérente. Les centiles interpolés n'ont pas de dates. Les rangs meilleur et pire utilisent les dates réelles; en cas d'égalité, le départ le plus tôt est conservé.</p>
+      </section>
+      <section>
+        <h2>8. Emplacement du moteur</h2>
+        <pre class="formula-box">lib/historical-buy-and-hold.js
+calculators/historical-stock-market-returns/engine.js</pre>
+        <p>L'interface lit les résultats du moteur. Elle met les valeurs finales à l'échelle lorsque seul le placement initial change.</p>
+      </section>
+      <section>
+        <h2>9. Hypothèses</h2>
+        <ul>
+          <li>Placement forfaitaire conservé. Pas de cotisations, de retraits, d'impôts ni de frais.</li>
+          <li>La conversion en CAD est non couverte.</li>
+          <li>Les fenêtres qui se chevauchent ne sont pas indépendantes.</li>
+          <li>Le portefeuille de recherche Kenneth French n'est pas le S&amp;P 500.</li>
+          <li>Les résultats historiques ne sont pas des prévisions.</li>
+        </ul>
+      </section>
+    </article>
+    <div class="disclaimer">
+      <p><strong>Avis de non-responsabilité :</strong> Tout le contenu de The Long Math est fourni uniquement à des fins éducatives et d'information et ne constitue pas un conseil financier, fiscal, juridique ou en placement.</p>
+    </div>
+  </main>
+  <div id="footerMount"></div>
+</body>
+</html>

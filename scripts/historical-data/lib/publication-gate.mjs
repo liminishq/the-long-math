@@ -9,6 +9,14 @@ export function payloadContentFingerprint(payload) {
   return createHash("sha256").update(JSON.stringify(clone)).digest("hex");
 }
 
+/** Calculator exports carry volatile build timestamps that must not rotate content fingerprints. */
+export function calculatorExportContentFingerprint(payload) {
+  const clone = structuredClone(payload);
+  delete clone.validation;
+  delete clone.generatedAt;
+  return createHash("sha256").update(JSON.stringify(clone)).digest("hex");
+}
+
 export function attachValidationStamp(payload) {
   const validation = validateNormalizedDataset(payload);
   const contentFingerprint = payloadContentFingerprint(payload);

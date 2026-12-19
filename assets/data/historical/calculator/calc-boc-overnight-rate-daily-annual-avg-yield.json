@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-boc-overnight-rate-daily-annual-avg-yield",
+  "parentCanonicalDatasetId": "boc-overnight-rate-daily",
+  "parentContentFingerprint": "cdffc993c0d536223ad95ece0f61bc79777eb0d6742e2fb8f2e25e0a8ceb7954",
+  "nameEn": "Bank of Canada overnight policy rate",
+  "category": "interest_rates",
+  "frequency": "annual",
+  "units": "decimal_annualized_yield",
+  "currency": "CAD",
+  "classification": "annualized_yield_not_return",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": true,
+  "nativeSourceFrequency": "daily",
+  "derivedFrequency": "annual",
+  "financialClassification": null,
+  "preferredBrowserExport": true,
+  "usageLimitations": [
+    "Annualized yield or quoted rate series; not a realized monthly investment return."
+  ],
+  "coverage": {
+    "firstObservation": "2010",
+    "lastObservation": "2025",
+    "lastCompletedObservation": "2025",
+    "observationCount": 16,
+    "partialCalendarYears": [
+      "2009",
+      "2026"
+    ]
+  },
+  "partialCalendarYears": [
+    {
+      "year": "2009",
+      "monthCount": 9,
+      "completedMonthCount": 9,
+      "firstMonth": "2009-04",
+      "lastMonth": "2009-12"
+    },
+    {
+      "year": "2026",
+      "monthCount": 11,
+      "completedMonthCount": 11,
+      "firstMonth": "2026-01",
+      "lastMonth": "2026-11"
+    }
+  ],
+  "provenance": {
+    "source": "bank_of_canada_valet",
+    "sourceHistory": null,
+    "sourceFileChecksum": null,
+    "retrievalTimestamp": "2026-12-18T00:46:49.863Z",
+    "orientation": null,
+    "notCommercialIndex": null,
+    "fxTransitionMonth": null,
+    "mixedFrequencyCanonical": null,
+    "dataFrequencyProfile": null,
+    "parentTransition": null,
+    "derivedFromDataset": null
+  },
+  "data": [
+    {
+      "year": "2010",
+      "value": 0.0060416666666666665,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2011",
+      "value": 0.009999999999999998,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2012",
+      "value": 0.009999999999999998,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2013",
+      "value": 0.009999999999999998,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2014",
+      "value": 0.009999999999999998,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2015",
+      "value": 0.0062499999999999995,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2016",
+      "value": 0.004999999999999999,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2017",
+      "value": 0.007083333333333333,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2018",
+      "value": 0.014375000000000004,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2019",
+      "value": 0.017500000000000005,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2020",
+      "value": 0.005000000000000002,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2021",
+      "value": 0.0024999999999999996,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2022",
+      "value": 0.02041666666666667,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2023",
+      "value": 0.04770833333333333,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2024",
+      "value": 0.04479166666666665,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2025",
+      "value": 0.026458333333333334,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    }
+  ],
+  "generatedAt": "2026-12-19T10:05:42.382Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "c41cbdc98997d1ca23639cdace670b71d561a689f362a737289fc28e5829de53",
+    "validatedAt": "2026-12-19T10:05:42.382Z"
+  }
+}

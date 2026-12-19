@@ -5,6 +5,10 @@ import { PATHS } from "./paths.mjs";
 import { downloadToBuffer } from "./http.mjs";
 import { sha256Buffer, readJson, writeJson } from "./io.mjs";
 import { getDatasetById } from "../config/datasets.mjs";
+import {
+  LIBRA_TBILL_SOURCE_URL,
+  defaultLibraTbillSourcePath,
+} from "./libra-tbill-ingest.mjs";
 
 export async function fetchFrenchSource(dataset) {
   const dir = path.join(PATHS.sources, "kenneth_french");
@@ -19,10 +23,31 @@ export async function fetchFrenchSource(dataset) {
   return { dest, checksum: sha256Buffer(buffer), bytes: buffer.length };
 }
 
+export async function fetchLibraTbillSource() {
+  const dest = defaultLibraTbillSourcePath(PATHS.sources);
+  await mkdir(path.dirname(dest), { recursive: true });
+  const buffer = await downloadToBuffer(LIBRA_TBILL_SOURCE_URL);
+  if (buffer.length < 1000) {
+    throw new Error("Libra T-bill index download suspiciously small");
+  }
+  await writeFile(dest, buffer);
+  return { dest, checksum: sha256Buffer(buffer), bytes: buffer.length };
+}
+
 export async function fetchDatasetSources(options = {}) {
   const results = [];
   for (const dataset of DATASET_DEFINITIONS) {
     if (options.datasetId && dataset.id !== options.datasetId) continue;
+    if (dataset.source === "libra_investment_management") {
+      try {
+        const info = await fetchLibraTbillSource();
+        results.push({ id: dataset.id, ok: true, ...info });
+      } catch (error) {
+        results.push({ id: dataset.id, ok: false, error: error.message });
+        if (!options.continueOnError) throw error;
+      }
+      continue;
+    }
     if (dataset.source !== "kenneth_french") {
       results.push({ id: dataset.id, skipped: true, reason: "online_normalize" });
       continue;

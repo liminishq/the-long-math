@@ -4,7 +4,13 @@
  * Exports are written to assets/data/historical/calculator/.
  */
 
-/** @typedef {'monthly_returns'|'annual_returns'|'monthly_index'|'annual_index'|'monthly_inflation'|'annual_inflation'|'fx_month_end'|'fx_month_avg'|'fx_year_end'|'fx_year_avg'|'fx_daily'|'monthly_yield'|'external_market_index'} CalculatorExportKind */
+import {
+  INTEREST_RATE_CALCULATOR_EXPORTS,
+  INTENTIONAL_EXPORT_EXCLUSIONS,
+  allInterestRateCanonicalDefinitions,
+} from "./interest-rate-exports.mjs";
+
+/** @typedef {'monthly_returns'|'annual_returns'|'monthly_index'|'annual_index'|'monthly_inflation'|'annual_inflation'|'fx_month_end'|'fx_month_avg'|'fx_year_end'|'fx_year_avg'|'fx_daily'|'monthly_yield'|'monthly_yield_published_average'|'monthly_yield_official_reference'|'annual_yield_average'|'annual_yield_year_end'|'annual_yield_minimum'|'annual_yield_maximum'|'external_market_index'} CalculatorExportKind */
 
 /** Currencies with StatCan-extended FX history (plus EUR from introduction). */
 /** Matches `fx-*-cad-daily` entries in datasets.mjs */
@@ -116,6 +122,26 @@ const STATIC_EXPORTS = [
     notHoldingPeriodReturn: true,
   },
   {
+    id: "calc-libra-ca-3m-tbill-monthly",
+    parentDatasetId: "libra-ca-3m-tbill-total-return-monthly",
+    kind: "monthly_returns",
+    category: "interest_rates",
+    nameEn: "Canada 3-month T-bill monthly total return (Libra hold-to-maturity index)",
+    unitsNote:
+      "Holding-period return from Libra month-end total-return index levels; not BoC annualized yield.",
+    researchNotCommercial: true,
+    researchNote:
+      "Libra-compiled 3-month Canada T-bill hold-to-maturity total-return index; not a commercial benchmark; redistribution permission not established.",
+  },
+  {
+    id: "calc-boc-corra-monthly-compounded-return",
+    parentDatasetId: "boc-corra-monthly-compounded-return",
+    kind: "monthly_returns",
+    category: "interest_rates",
+    nameEn: "CORRA compounded monthly holding-period return (official index)",
+    unitsNote: "Overnight-repo compounded return; begins 2020-07; not 3-month T-bill total return.",
+  },
+  {
     id: "calc-fred-us-treasury-10y-month-end-yield",
     parentDatasetId: "fred-us-treasury-10y-yield-daily",
     kind: "monthly_yield",
@@ -194,8 +220,68 @@ function fxExportsForCurrency(code) {
 /** @type {Array<Record<string, unknown>>} */
 export const CALCULATOR_EXPORT_DEFINITIONS = [
   ...STATIC_EXPORTS,
+  ...INTEREST_RATE_CALCULATOR_EXPORTS,
   ...FX_CURRENCY_CODES.flatMap(fxExportsForCurrency),
 ];
+
+const YIELD_EXPORT_PARSERS = new Set([
+  "boc_yield",
+  "fred_yield",
+  "fred_monthly_yield",
+  "statcan_monthly_interest",
+  "boc_monthly_reference_rate",
+]);
+
+/**
+ * Configuration audit. Duplicate ids are a failure even when the written manifest
+ * only kept the last definition.
+ */
+export function auditCalculatorExportConfiguration(
+  definitions = CALCULATOR_EXPORT_DEFINITIONS
+) {
+  const problems = [];
+  const seen = new Map();
+  for (const def of definitions) {
+    if (!def?.id) {
+      problems.push({ kind: "missing_export_id", parentDatasetId: def?.parentDatasetId ?? null });
+      continue;
+    }
+    if (seen.has(def.id)) {
+      problems.push({
+        kind: "duplicate_export_id",
+        exportId: def.id,
+        parents: [seen.get(def.id), def.parentDatasetId ?? null],
+      });
+    } else {
+      seen.set(def.id, def.parentDatasetId ?? null);
+    }
+  }
+
+  const exportsByParent = new Map();
+  for (const def of definitions) {
+    if (!def?.parentDatasetId || !def.id) continue;
+    if (!exportsByParent.has(def.parentDatasetId)) exportsByParent.set(def.parentDatasetId, []);
+    exportsByParent.get(def.parentDatasetId).push(def);
+  }
+
+  const excluded = new Set(INTENTIONAL_EXPORT_EXCLUSIONS.map((row) => row.parentDatasetId));
+  for (const parent of allInterestRateCanonicalDefinitions()) {
+    if (!YIELD_EXPORT_PARSERS.has(parent.parser)) continue;
+    if (excluded.has(parent.id)) continue;
+    const rows = exportsByParent.get(parent.id) || [];
+    if (!rows.length) {
+      problems.push({ kind: "missing_parent_exports", parentDatasetId: parent.id });
+    }
+  }
+
+  return {
+    ok: problems.length === 0,
+    problems,
+    definitionCount: definitions.length,
+    uniqueCount: seen.size,
+    intentionalExclusions: INTENTIONAL_EXPORT_EXCLUSIONS,
+  };
+}
 
 export function getCalculatorExportDefinition(exportId) {
   return CALCULATOR_EXPORT_DEFINITIONS.find((row) => row.id === exportId) ?? null;

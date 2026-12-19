@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-statcan-ca-posted-gic-1y-monthly-annual-max-yield",
+  "parentCanonicalDatasetId": "statcan-ca-posted-gic-1y-monthly",
+  "parentContentFingerprint": "997d9e4f9ae7d88122a07d8dc40c2f904db77d0bda629908e13c95f13e194c06",
+  "nameEn": "Posted 1-year GIC (StatCan monthly)",
+  "category": "interest_rates",
+  "frequency": "annual",
+  "units": "decimal_annualized_yield",
+  "currency": "CAD",
+  "classification": "annualized_yield_not_return",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": true,
+  "nativeSourceFrequency": "monthly",
+  "derivedFrequency": "annual",
+  "financialClassification": "posted_deposit_rate",
+  "preferredBrowserExport": false,
+  "usageLimitations": [
+    "Annualized yield or quoted rate series; not a realized monthly investment return."
+  ],
+  "coverage": {
+    "firstObservation": "1981",
+    "lastObservation": "2018",
+    "lastCompletedObservation": "2018",
+    "observationCount": 38
+  },
+  "provenance": {
+    "source": "statistics_canada",
+    "sourceHistory": [
+      {
+        "organization": "Statistics Canada",
+        "tableId": "10100122",
+        "survey": "Financial market statistics (10-10-0122-01)",
+        "url": "https://www150.statcan.gc.ca/n1/tbl/csv/10100122-eng.zip",
+        "redistribution": "Statistics Canada Open Licence applies to table extracts; verify for downstream republication.",
+        "note": "Monthly financial market statistics; many chartered-bank posted rate series end in the archived table near 2019-09 while modern BoC posted series continue on separate Valet ids."
+      }
+    ],
+    "sourceFileChecksum": "9f280caa738fdf7017a5c73c5e79ceb0b0a1d2ae3bbee7dc8e5e53b3b66d9664",
+    "retrievalTimestamp": "2026-12-18T00:46:45.183Z",
+    "orientation": null,
+    "notCommercialIndex": null,
+    "fxTransitionMonth": null,
+    "mixedFrequencyCanonical": null,
+    "dataFrequencyProfile": null,
+    "parentTransition": null,
+    "derivedFromDataset": null
+  },
+  "data": [
+    {
+      "year": "1981",
+      "value": 0.1925,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "1982",
+      "value": 0.16,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "1983",
+      "value": 0.095,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "1984",
+      "value": 0.12,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "1985",
+      "value": 0.1025,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "1986",
+      "value": 0.1,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "1987",
+      "value": 0.0875,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "1988",
+      "value": 0.1025,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "1989",
+      "value": 0.115,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "1990",
+      "value": 0.1225,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "1991",
+      "value": 0.095,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "1992",
+      "value": 0.0725,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "1993",
+      "value": 0.055,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "1994",
+      "value": 0.0725,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "1995",
+      "value": 0.0738,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "1996",
+      "value": 0.0438,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "1997",
+      "value": 0.0368,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "1998",
+      "value": 0.0393,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "1999",
+      "value": 0.0433,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2000",
+      "value": 0.0508,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2001",
+      "value": 0.0373,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2002",
+      "value": 0.018799999999999997,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2003",
+      "value": 0.018799999999999997,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2004",
+      "value": 0.015300000000000001,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2005",
+      "value": 0.0203,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2006",
+      "value": 0.0308,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2007",
+      "value": 0.032799999999999996,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2008",
+      "value": 0.0258,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2009",
+      "value": 0.0103,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2010",
+      "value": 0.0115,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2011",
+      "value": 0.0115,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2012",
+      "value": 0.013000000000000001,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2013",
+      "value": 0.0078000000000000005,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2014",
+      "value": 0.013000000000000001,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2015",
+      "value": 0.01,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2016",
+      "value": 0.0085,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2017",
+      "value": 0.0073,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2018",
+      "value": 0.013000000000000001,
+      "method": "maximum_of_twelve_published_monthly_observations",
+      "completeness": "complete_calendar_year"
+    }
+  ],
+  "generatedAt": "2026-12-19T10:05:51.701Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "a34715dcc127fba6f4d79d9188e1d3103bb4687e6c98cee9936ff9e83924325b",
+    "validatedAt": "2026-12-19T10:05:51.701Z"
+  }
+}

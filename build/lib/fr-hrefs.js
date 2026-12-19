@@ -76,6 +76,27 @@ function localizeRootHref(code, pathPrefix, rel) {
   if (path.startsWith("/calculators/cost-of-waiting-to-invest/")) {
     return "/fr" + path + suffix;
   }
+  if (path === "/calculators/historical-stock-market-returns" || path === "/calculators/historical-stock-market-returns/") {
+    if (!suffix) return "/fr/calculators/historical-stock-market-returns/";
+    return `/fr/calculators/historical-stock-market-returns${suffix}`;
+  }
+  if (path.startsWith("/calculators/historical-stock-market-returns/")) {
+    return "/fr" + path + suffix;
+  }
+  if (path === "/calculators/historical-dca-vs-lump-sum" || path === "/calculators/historical-dca-vs-lump-sum/") {
+    if (!suffix) return "/fr/calculators/historical-dca-vs-lump-sum/";
+    return `/fr/calculators/historical-dca-vs-lump-sum${suffix}`;
+  }
+  if (path.startsWith("/calculators/historical-dca-vs-lump-sum/")) {
+    return "/fr" + path + suffix;
+  }
+  if (path === "/calculators/historical-interest-rates" || path === "/calculators/historical-interest-rates/") {
+    if (!suffix) return "/fr/calculators/historical-interest-rates/";
+    return `/fr/calculators/historical-interest-rates${suffix}`;
+  }
+  if (path.startsWith("/calculators/historical-interest-rates/")) {
+    return "/fr" + path + suffix;
+  }
   if (path.startsWith("/calculators/")) {
     return path + suffix;
   }
@@ -137,7 +158,10 @@ function fixPrefixedFrenchInternalLinks(html) {
     if (
       first === "rrsp-deduction-timing" ||
       first === "investment-return-to-reach-goal" ||
-      first === "cost-of-waiting-to-invest"
+      first === "cost-of-waiting-to-invest" ||
+      first === "historical-stock-market-returns" ||
+      first === "historical-dca-vs-lump-sum" ||
+      first === "historical-interest-rates"
     ) {
       const normalized = slugPath.endsWith("/") ? slugPath : `${slugPath}/`;
       return `href="/fr/calculators/${normalized}${suf}"`;

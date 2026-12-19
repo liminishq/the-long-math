@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inspecter l'arithmétique : calculateur historique progressif ou forfaitaire | The Long Math</title>
+  <meta name="description" content="Formules, alignement des liquidités, conversion de devises, inflation et sources du calculateur historique progressif ou forfaitaire." />
+  <link rel="canonical" href="https://www.thelongmath.com/fr/calculators/historical-dca-vs-lump-sum/methodology/" />
+  <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/historical-dca-vs-lump-sum/methodology/" />
+  <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/calculators/historical-dca-vs-lump-sum/methodology/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.thelongmath.com/calculators/historical-dca-vs-lump-sum/methodology/" />
+  <script src="/assets/js/theme-init.40fc21015f.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.17cbe96f9e.css" />
+  <link rel="stylesheet" href="/calculators/historical-dca-vs-lump-sum/styles.css" />
+  <script defer src="/assets/js/site.c49e2e0428.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="wrap">
+    <header class="hsr-hero">
+      <p class="hero-kicker">Inspecter l'arithmétique</p>
+      <h1>Calculateur historique : investissement progressif ou forfaitaire</h1>
+      <p class="lead">Cette page documente la convention de déploiement, l'alignement des liquidités, la conversion de devises, l'inflation et les statistiques du calculateur.</p>
+      <p class="lead"><strong>Pas d'opinions. Pas d'hypothèses cachées. Juste l'arithmétique.</strong></p>
+      <p><a class="inspect-arithmetic-btn" href="/fr/calculators/historical-dca-vs-lump-sum/">Retour au calculateur</a></p>
+    </header>
+    <article class="calc-panel methodology-content">
+      <section>
+        <h2>1. Ce qui est comparé</h2>
+        <p>Les deux stratégies commencent avec le même capital, disponible au même moment. Le forfaitaire investit tout avant le premier rendement boursier mensuel. Le progressif le déploie sur D mois entiers. Il n'y a ni cotisation externe, ni frais, ni impôt, ni retrait. Ce n'est pas un modèle de l'épargne nouvelle investie à mesure qu'elle est gagnée.</p>
+        <p>Le calendrier est en début de mois. La première tranche est investie immédiatement. Sauf au dernier mois, la tranche est min(capital / D, liquidités encore détenues). Au dernier mois de déploiement, le solde restant, intérêts compris, est investi. Le nom de la convention est <code>sweep_final_balance</code>.</p>
+      </section>
+      <section>
+        <h2>2. Un mois de simulation</h2>
+        <pre class="formula-box">tranche = capitalInitial / moisDeDéploiement
+déploiement au début du mois
+investi = investi × (1 + rendementBoursier)
+si le solde de liquidités est encore positif :
+  liquidités = liquidités × (1 + rendementDesLiquidités de ce mois)
+forfaitaire = forfaitaire × (1 + rendementBoursier)
+patrimoine progressif = investi + liquidités</pre>
+        <p>Les rendements de liquidités ne sont exigés que tant que des liquidités restent non investies. Avec ce calendrier, ce sont les D − 1 premiers mois. Un déploiement d'un mois n'exige aucune observation de liquidités. Un mois de liquidités manquant après la fin du déploiement n'élimine pas la fenêtre. Les rendements Libra manquants de décembre 2024 et de janvier 2025 n'éliminent une fenêtre que si l'un de ces mois porte encore des liquidités non investies. Ils ne sont pas interpolés, et le rendement cumulatif sur deux mois n'est pas traité comme un rendement mensuel de janvier 2025.</p>
+        <p>Un taux annuel effectif présumé est converti par rendementMensuel = (1 + tauxAnnuel)^(1/12) − 1. Ce n'est pas le taux annuel divisé par 12. La plage permise va de −50 % à 50 %. Ce mode est identifié comme une hypothèse.</p>
+      </section>
+      <section>
+        <h2>3. Exemple chiffré</h2>
+        <p>Capital 100. Déploiement 2 mois. Horizon 3 mois. Rendement boursier 10 % chaque mois. Rendement des liquidités 1 % chaque mois.</p>
+        <ul>
+          <li>Mois 1 : investir 50. Les actions deviennent 55. Les liquidités deviennent 50,50. Le forfaitaire devient 110.</li>
+          <li>Mois 2 : investir les 50,50 qui restent. Les actions deviennent 116,05. Les liquidités sont à 0. Le forfaitaire devient 121.</li>
+          <li>Mois 3 : les actions deviennent 127,655. Le forfaitaire devient 133,10. Les liquidités restent à 0.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>4. Dollars canadiens</h2>
+        <p>Les résultats en CAD ne convertissent pas un portefeuille en USD déjà terminé. Chaque rendement boursier mensuel en USD est converti avec les taux de fin de mois CAD par USD :</p>
+        <pre class="formula-box">1 + rendementCAD = (1 + rendementUSD) × tauxFinal / tauxInitial</pre>
+        <p>Le taux initial est la fin du mois précédent. Le taux final est la fin du mois du rendement. Les liquidités non investies restent en dollars canadiens et reçoivent la série canadienne. Une fenêtre exige une suite continue de ces rendements convertis. Les taux manquants ne sont pas interpolés. L'exposition n'est pas couverte.</p>
+      </section>
+      <section>
+        <h2>5. Inflation</h2>
+        <pre class="formula-box">patrimoineRéel = patrimoineNominal × IPCInitial / IPCFinal</pre>
+        <p>L'IPC initial est le mois précédant le premier rendement boursier. L'IPC final est le dernier mois de rendement. Seuls ces points limites sont exigés pour le patrimoine final. Un IPC intermédiaire manquant n'élimine pas la fenêtre. Il laisse un trou sur le parcours ajusté à l'inflation. Le trou documenté de l'IPC américain d'octobre 2025 n'est pas comblé. USD utilise l'IPC-U américain, tous articles, non désaisonnalisé. CAD utilise l'IPC canadien tous articles, non désaisonnalisé. Les valeurs réelles sont un pouvoir d'achat en dollars du début de cette fenêtre.</p>
+        <p>Le même ratio d'IPC positif ne peut pas changer le gagnant d'une fenêtre admissible identique. Il peut changer le nombre de pertes et, si des fenêtres perdent un point limite, l'échantillon historique.</p>
+      </section>
+      <section>
+        <h2>6. Fenêtres glissantes et statistiques</h2>
+        <p>Chaque mois de départ admissible avance d'un mois. Les fenêtres se chevauchent. Les deux stratégies utilisent exactement les mêmes fenêtres. Un trou n'élimine que les fenêtres qui ont besoin de l'observation manquante.</p>
+        <pre class="formula-box">avantageApparié = patrimoineForfaitaire − patrimoineProgressif
+avantageEnPourcentageDuCapital = avantageApparié / capitalInitial × 100</pre>
+        <p>Une valeur positive favorise le forfaitaire. Une égalité est un écart absolu d'au plus 1×10⁻¹² du capital initial. Une perte est un patrimoine final sous le capital initial, hors de cette tolérance. En mode ajusté à l'inflation, une perte est une perte de pouvoir d'achat.</p>
+        <p>L'avantage médian apparié est la médiane des écarts appariés. Ce n'est pas la différence entre les deux patrimoines médians. Les centiles utilisent une interpolation linéaire entre observations ordonnées voisines : h = (n − 1) × p. Les centiles interpolés n'ont pas de date. Le meilleur, le pire et le plus grand avantage de chaque stratégie utilisent des dates historiques réelles. Si une stratégie ne gagne jamais, elle n'a pas de plus grand avantage.</p>
+        <p>Un échantillon vide est indiqué comme indisponible. Il n'est pas affiché comme zéro gain ou zéro perte.</p>
+        <p>Après le déploiement, une croissance boursière identique multiplie les deux portefeuilles pleinement investis par le même facteur. Si les deux valeurs restent positives, le gagnant et le rapport ne changent pas. L'écart en dollars change avec ce facteur. Une perte totale ultérieure peut mettre les deux valeurs à zéro et produire une égalité. Un horizon plus long peut quand même changer les fréquences globales, parce que l'ensemble des mois de départ admissibles change.</p>
+      </section>
+      <section>
+        <h2>7. Repères de liquidités</h2>
+        <ul>
+          <li>USD : rendements des bons du Trésor américains à un mois de Kenneth French (<code>calc-ff-us-risk-free-monthly</code>). Ce sont des rendements mensuels de détention, pas des taux annualisés. La source sous-jacente passe d'Ibbotson Associates à l'indice ICE BofA US 1-Month Treasury Bill à partir de juin 2024. Voir la <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html">bibliothèque Kenneth French</a>.</li>
+          <li>Bons du Trésor canadiens : indice de recherche de rendement total des bons du Trésor du gouvernement du Canada à trois mois de Libra Investment Management (<code>calc-libra-ca-3m-tbill-monthly</code>), détenus jusqu'à l'échéance. <a href="https://libra-investments.com/re01.htm">Série de recherche Libra</a>. L'autorisation de redistribution pour une republication n'est pas confirmée. Décembre 2024 est absent de la source. Janvier 2025 n'est pas un rendement d'un mois.</li>
+          <li>CORRA en CAD : rendements mensuels tirés de l'indice composé officiel du CORRA de la Banque du Canada (<code>calc-boc-corra-monthly-compounded-return</code>), au dernier jour ouvrable publié du mois. Ce n'est pas nécessairement l'accumulation exacte du mois civil. La couverture commence en juillet 2020. Un décembre 2026 incomplet est exclu. Le CORRA n'est pas raccordé à la série Libra et n'est pas offert en USD. <a href="https://www.bankofcanada.ca/rates/interest-rates/corra/">CORRA, Banque du Canada</a>.</li>
+        </ul>
+        <p>Ce ne sont pas des taux de comptes d'épargne au détail, ni des instruments identiques.</p>
+      </section>
+      <section>
+        <h2>8. Actions, IPC et change</h2>
+        <ul>
+          <li>Marché américain élargi : portefeuille de recherche Kenneth French, distributions réinvesties. Ce n'est pas le S&amp;P 500. La série utilisée ici commence en juillet 1926.</li>
+          <li>Rendement total du S&amp;P 500 : historique commercial distinct. Les rendements mensuels commencent en mars 1988. Les niveaux bruts de l'indice ne sont pas republiés.</li>
+          <li>IPC américain : Bureau of Labor Statistics, IPC-U tous articles, non désaisonnalisé (CUUR0000SA0). <a href="https://www.bls.gov/cpi/">IPC du BLS</a>.</li>
+          <li>IPC canadien : Statistique Canada, tableau 18-10-0004-01, tous articles, non désaisonnalisé. <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401">Tableau 18-10-0004-01</a>.</li>
+          <li>USD/CAD de fin de mois : Statistique Canada, tableau 10-10-0009-01, et taux indicatifs quotidiens Valet de la Banque du Canada. Observations de fin de mois complétées. CAD pour 1 USD. <a href="https://www.bankofcanada.ca/rates/exchange/">Taux de change de la Banque du Canada</a>.</li>
+        </ul>
+        <p>La validation d'un jeu de données n'établit pas le droit de redistribuer les fichiers sources. L'autorisation de redistribution de Libra reste non confirmée.</p>
+      </section>
+      <section>
+        <h2>9. Moteur</h2>
+        <pre class="formula-box">lib/historical-data.js — dollarCostAverageGrowth
+calculators/historical-dca-vs-lump-sum/engine.js</pre>
+        <p>La page lit ces résultats. Changer seulement le capital de départ remet à l'échelle les montants. Cela ne recalcule pas les fenêtres historiques.</p>
+      </section>
+    </article>
+  </main>
+  <div id="footerMount"></div>
+</body>
+</html>

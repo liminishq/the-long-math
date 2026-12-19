@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-boc-corra-monthly-compounded-return",
+  "parentCanonicalDatasetId": "boc-corra-monthly-compounded-return",
+  "parentContentFingerprint": "27a3ea9d0e1b7174f64fee4ca95eada90f580de20ea89b676573e60f37d61716",
+  "nameEn": "CORRA compounded monthly holding-period return (official index)",
+  "category": "interest_rates",
+  "frequency": "monthly",
+  "units": "decimal_total_return",
+  "currency": "CAD",
+  "classification": "total_return",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": false,
+  "nativeSourceFrequency": null,
+  "derivedFrequency": "monthly",
+  "financialClassification": null,
+  "preferredBrowserExport": true,
+  "usageLimitations": [],
+  "coverage": {
+    "firstObservation": "2020-07",
+    "lastObservation": "2026-11",
+    "lastCompletedObservation": "2026-11",
+    "observationCount": 77
+  },
+  "provenance": {
+    "source": "derived_bank_of_canada",
+    "sourceHistory": null,
+    "sourceFileChecksum": null,
+    "retrievalTimestamp": "2026-12-17T01:59:15.669Z",
+    "orientation": null,
+    "notCommercialIndex": "Derived from overnight-repo compounded index month-end levels; begins 2020-07, not comparable to Libra 3-month T-bill series.",
+    "fxTransitionMonth": null,
+    "mixedFrequencyCanonical": null,
+    "dataFrequencyProfile": null,
+    "parentTransition": null,
+    "derivedFromDataset": {
+      "id": "boc-corra-compounded-index-daily",
+      "contentFingerprint": "e77afb4e42b18ca691131cf7e7283776faef3362958b0f35baa706531cd0fec3",
+      "retrievalTimestamp": "2026-12-17T01:58:49.902Z",
+      "sourceFileChecksum": null
+    }
+  },
+  "data": [
+    {
+      "month": "2020-07",
+      "return": 0.00020741745174590598
+    },
+    {
+      "month": "2020-08",
+      "return": 0.00020138870033137302
+    },
+    {
+      "month": "2020-09",
+      "return": 0.0001961823846960975
+    },
+    {
+      "month": "2020-10",
+      "return": 0.00018467342613304183
+    },
+    {
+      "month": "2020-11",
+      "return": 0.00017727493175279108
+    },
+    {
+      "month": "2020-12",
+      "return": 0.0001731646475313653
+    },
+    {
+      "month": "2021-01",
+      "return": 0.0001435712479844753
+    },
+    {
+      "month": "2021-02",
+      "return": 0.0001501473710663337
+    },
+    {
+      "month": "2021-03",
+      "return": 0.0001465854345830131
+    },
+    {
+      "month": "2021-04",
+      "return": 0.00013124092998451076
+    },
+    {
+      "month": "2021-05",
+      "return": 0.00015644975739581568
+    },
+    {
+      "month": "2021-06",
+      "return": 0.00014713347711681202
+    },
+    {
+      "month": "2021-07",
+      "return": 0.00015014754287046017
+    },
+    {
+      "month": "2021-08",
+      "return": 0.0001720685932760091
+    },
+    {
+      "month": "2021-09",
+      "return": 0.0001405571531649663
+    },
+    {
+      "month": "2021-10",
+      "return": 0.00015096956093008096
+    },
+    {
+      "month": "2021-11",
+      "return": 0.00015644972399520007
+    },
+    {
+      "month": "2021-12",
+      "return": 0.00008986671588639972
+    },
+    {
+      "month": "2022-01",
+      "return": 0.00013124100110561976
+    },
+    {
+      "month": "2022-02",
+      "return": 0.00013124082578497287
+    },
+    {
+      "month": "2022-03",
+      "return": 0.00034772792802439945
+    },
+    {
+      "month": "2022-04",
+      "return": 0.000551097953260804
+    },
+    {
+      "month": "2022-05",
+      "return": 0.0008364908704376894
+    },
+    {
+      "month": "2022-06",
+      "return": 0.0011732481591737454
+    },
+    {
+      "month": "2022-07",
+      "return": 0.001576222008087269
+    },
+    {
+      "month": "2022-08",
+      "return": 0.0022607466303317114
+    },
+    {
+      "month": "2022-09",
+      "return": 0.0024205315542416006
+    },
+    {
+      "month": "2022-10",
+      "return": 0.002909946210619019
+    },
+    {
+      "month": "2022-11",
+      "return": 0.0030948718576289114
+    },
+    {
+      "month": "2022-12",
+      "return": 0.003400668455458833
+    },
+    {
+      "month": "2023-01",
+      "return": 0.0037734790927621553
+    },
+    {
+      "month": "2023-02",
+      "return": 0.0034619755363207716
+    },
+    {
+      "month": "2023-03",
+      "return": 0.0038288110807547238
+    },
+    {
+      "month": "2023-04",
+      "return": 0.003457577800651368
+    },
+    {
+      "month": "2023-05",
+      "return": 0.004076254325174666
+    },
+    {
+      "month": "2023-06",
+      "return": 0.003856286403346898
+    },
+    {
+      "month": "2023-07",
+      "return": 0.0041664111373587165
+    },
+    {
+      "month": "2023-08",
+      "return": 0.004258881458051533
+    },
+    {
+      "month": "2023-09",
+      "return": 0.0039851731351636666
+    },
+    {
+      "month": "2023-10",
+      "return": 0.004415319184009503
+    },
+    {
+      "month": "2023-11",
+      "return": 0.004146357591176653
+    },
+    {
+      "month": "2023-12",
+      "return": 0.004006270665390055
+    },
+    {
+      "month": "2024-01",
+      "return": 0.004573052180891768
+    },
+    {
+      "month": "2024-02",
+      "return": 0.004007997239680483
+    },
+    {
+      "month": "2024-03",
+      "return": 0.0038523906321130674
+    },
+    {
+      "month": "2024-04",
+      "return": 0.004541960773857268
+    },
+    {
+      "month": "2024-05",
+      "return": 0.00426383233990224
+    },
+    {
+      "month": "2024-06",
+      "return": 0.0037121704069773553
+    },
+    {
+      "month": "2024-07",
+      "return": 0.004300966939252193
+    },
+    {
+      "month": "2024-08",
+      "return": 0.0037316882728855028
+    },
+    {
+      "month": "2024-09",
+      "return": 0.0033369209634372954
+    },
+    {
+      "month": "2024-10",
+      "return": 0.003921406730414523
+    },
+    {
+      "month": "2024-11",
+      "return": 0.0030203973756390834
+    },
+    {
+      "month": "2024-12",
+      "return": 0.0030739933266608066
+    },
+    {
+      "month": "2025-01",
+      "return": 0.0027940756938913403
+    },
+    {
+      "month": "2025-02",
+      "return": 0.002313707544361332
+    },
+    {
+      "month": "2025-03",
+      "return": 0.002438396599021342
+    },
+    {
+      "month": "2025-04",
+      "return": 0.002270896048526261
+    },
+    {
+      "month": "2025-05",
+      "return": 0.0022654050697017425
+    },
+    {
+      "month": "2025-06",
+      "return": 0.002340643792357655
+    },
+    {
+      "month": "2025-07",
+      "return": 0.0023409297858378864
+    },
+    {
+      "month": "2025-08",
+      "return": 0.002197309968439587
+    },
+    {
+      "month": "2025-09",
+      "return": 0.002304109351141559
+    },
+    {
+      "month": "2025-10",
+      "return": 0.002214075023031281
+    },
+    {
+      "month": "2025-11",
+      "return": 0.0017425075127184275
+    },
+    {
+      "month": "2025-12",
+      "return": 0.0020509923297011845
+    },
+    {
+      "month": "2026-01",
+      "return": 0.0018649162213306703
+    },
+    {
+      "month": "2026-02",
+      "return": 0.0017457932856228542
+    },
+    {
+      "month": "2026-03",
+      "return": 0.002002154640987408
+    },
+    {
+      "month": "2026-04",
+      "return": 0.0018860414461572272
+    },
+    {
+      "month": "2026-05",
+      "return": 0.001799860712602186
+    },
+    {
+      "month": "2026-06",
+      "return": 0.0020032522243662587
+    },
+    {
+      "month": "2026-07",
+      "return": 0.001951926703593898
+    },
+    {
+      "month": "2026-08",
+      "return": 0.0019395546087215276
+    },
+    {
+      "month": "2026-09",
+      "return": 0.0018231873511540542
+    },
+    {
+      "month": "2026-10",
+      "return": 0.001936819170963222
+    },
+    {
+      "month": "2026-11",
+      "return": 0.0021583378860068336
+    }
+  ],
+  "generatedAt": "2026-12-19T10:05:41.551Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "f2dd676a274d1b6e25de88cbdfe5e0b699fba70cf6fa1f7fd1b7393723e58e06",
+    "validatedAt": "2026-12-19T10:05:41.551Z"
+  }
+}

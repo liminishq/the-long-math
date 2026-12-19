@@ -62,7 +62,14 @@ function classifyDatasetLocalEligibility(definition) {
   if (definition.parser === "bls_cpi") {
     return { id: definition.id, mode: "rederive_from_canonical_levels" };
   }
-  if (definition.parser === "boc_fx" || definition.parser === "boc_yield" || definition.parser === "fred_yield") {
+  if (
+    definition.parser === "boc_fx" ||
+    definition.parser === "boc_yield" ||
+    definition.parser === "fred_yield" ||
+    definition.parser === "fred_monthly_yield" ||
+    definition.parser === "boc_monthly_reference_rate" ||
+    definition.parser === "statcan_monthly_interest"
+  ) {
     return { id: definition.id, mode: "reaggregate_from_canonical_daily" };
   }
   if (definition.parser === "derived_market" || definition.parser === "derived_rf") {

@@ -1,14 +1,27 @@
 import path from "node:path";
-import { mkdir, access } from "node:fs/promises";
-import { CALCULATOR_EXPORT_DEFINITIONS } from "../config/calculator-exports.mjs";
+import { mkdir, access, readdir, unlink, readFile } from "node:fs/promises";
+import {
+  CALCULATOR_EXPORT_DEFINITIONS,
+  auditCalculatorExportConfiguration,
+} from "../config/calculator-exports.mjs";
 import { PATHS, refreshPaths } from "./paths.mjs";
 import { writeJsonAtomic, readJson, sha256File } from "./io.mjs";
 import {
   buildCalculatorExportPayload,
   validateAndStampCalculatorExport,
 } from "./calculator-export-build.mjs";
-import { payloadContentFingerprint } from "./publication-gate.mjs";
+import {
+  calculatorExportContentFingerprint,
+  payloadContentFingerprint,
+} from "./publication-gate.mjs";
 import { validateCalculatorFacingExport } from "./validation.mjs";
+import {
+  calculatorExportIdBlockedFromDistribution,
+  decideCalculatorExportDistribution,
+  interpretUnlinkError,
+  isBlockedPublicAssetRelativePath,
+  publicHistoricalHeadIsBlocked,
+} from "../config/public-distribution-policy.mjs";
 
 export const CALCULATOR_MANIFEST_REL = "assets/data/historical/calculator-manifest.json";
 
@@ -16,34 +29,149 @@ function calculatorDir() {
   return path.join(PATHS.public, "calculator");
 }
 
+function selectExportDefinitions(options) {
+  const source = options.definitions ?? CALCULATOR_EXPORT_DEFINITIONS;
+  return source.filter((def) => {
+    if (options.exportId && def.id !== options.exportId) return false;
+    if (options.limitToExportIds?.length && !options.limitToExportIds.includes(def.id)) return false;
+    return true;
+  });
+}
+
+async function unlinkUnlessAbsent(filePath) {
+  try {
+    await unlink(filePath);
+    return null;
+  } catch (error) {
+    const failure = interpretUnlinkError(error);
+    if (!failure) return null;
+    return { path: filePath, ...failure };
+  }
+}
+
+async function cleanupCalculatorDir({ outDir, fullRun, keepIds, attemptedIds }) {
+  const removalErrors = [];
+  let files = [];
+  try {
+    files = await readdir(outDir);
+  } catch (error) {
+    if (error.code === "ENOENT") return removalErrors;
+    removalErrors.push({ path: outDir, code: error.code || "READDIR_FAILED", message: error.message });
+    return removalErrors;
+  }
+  for (const file of files) {
+    if (!file.endsWith(".json")) continue;
+    const exportId = file.slice(0, -".json".length);
+    const filePath = path.join(outDir, file);
+    const rel = `assets/data/historical/calculator/${file}`;
+    let text = "";
+    try {
+      text = await readFile(filePath, "utf8");
+    } catch (error) {
+      const failure = interpretUnlinkError(error) || {
+        code: error.code || "READ_FAILED",
+        message: error.message,
+      };
+      if (isBlockedPublicAssetRelativePath(rel)) {
+        const unlinkFailure = await unlinkUnlessAbsent(filePath);
+        if (unlinkFailure) removalErrors.push({ ...unlinkFailure, exportId });
+      } else {
+        removalErrors.push({ path: filePath, exportId, ...failure });
+      }
+      continue;
+    }
+    const prohibited =
+      isBlockedPublicAssetRelativePath(rel) || publicHistoricalHeadIsBlocked(text);
+    const kept = keepIds.has(exportId);
+    const attempted = attemptedIds.has(exportId);
+    const remove = prohibited || (fullRun && !kept) || (!fullRun && attempted && !kept);
+    if (!remove) continue;
+    const unlinkFailure = await unlinkUnlessAbsent(filePath);
+    if (unlinkFailure) removalErrors.push({ ...unlinkFailure, exportId });
+  }
+  return removalErrors;
+}
+
 export async function exportCalculatorDatasets(options = {}) {
   refreshPaths();
   const outDir = calculatorDir();
   await mkdir(outDir, { recursive: true });
+  const buildPayload = options.buildPayload ?? buildCalculatorExportPayload;
+  const definitions = selectExportDefinitions(options);
+  const fullRun = !options.limitToExportIds?.length && !options.exportId;
+  const decisions = [];
+  for (const definition of definitions) {
+    const decision = await decideCalculatorExportDistribution(definition, options.distribution || {});
+    decisions.push({ definition, decision });
+  }
+
+  const rejected = decisions.filter((row) => row.decision.action === "reject");
+  const withheld = decisions.filter((row) => row.decision.action === "withhold");
+  const publishable = decisions.filter((row) => row.decision.action === "publish");
+  const rightsConflicts = withheld.map((row) => ({
+    id: row.definition.id,
+    reason: row.decision.reason,
+    detail: row.decision.detail,
+    conflicts: row.decision.conflicts,
+    parentDatasetId: row.decision.parentDatasetId,
+  }));
+
+  if (rejected.length) {
+    return {
+      ok: false,
+      exported: [],
+      skipped: [
+        ...rejected.map((row) => ({
+          id: row.definition.id,
+          reason: row.decision.reason,
+          detail: row.decision.detail,
+          conflicts: row.decision.conflicts,
+        })),
+        ...rightsConflicts,
+      ],
+      blockingSkipped: rejected.map((row) => ({
+        id: row.definition.id,
+        reason: row.decision.reason,
+        detail: row.decision.detail,
+        conflicts: row.decision.conflicts,
+      })),
+      rightsConflicts,
+      preservedLastKnownGood: true,
+      cleanup: "skipped_configuration_reject",
+    };
+  }
 
   const exported = [];
-  const skipped = [];
-  const definitions = CALCULATOR_EXPORT_DEFINITIONS.filter((def) => {
-    if (options.exportId && def.id !== options.exportId) return false;
-    if (options.limitToExportIds?.length && !options.limitToExportIds.includes(def.id)) {
-      return false;
-    }
-    return true;
-  });
-
-  for (const definition of definitions) {
+  const failed = [];
+  for (const item of publishable) {
     try {
-      const payload = await buildCalculatorExportPayload(definition);
+      const payload = await buildPayload(item.definition);
       const validation = await validateAndStampCalculatorExport(payload);
       if (!validation.ok) {
-        skipped.push({ id: definition.id, reason: "export_validation_failed", validation });
+        failed.push({
+          id: item.definition.id,
+          reason: "export_validation_failed",
+          validation,
+          unexpected: false,
+        });
         continue;
       }
-      const dest = path.join(outDir, `${definition.id}.json`);
+      if (
+        item.definition.kind === "external_market_index" &&
+        (!payload.commercialIndex || !payload.provenance?.sourceContentVersion?.sourceSha256)
+      ) {
+        failed.push({
+          id: item.definition.id,
+          reason: "commercial_publication_requirements_not_met",
+          unexpected: true,
+        });
+        continue;
+      }
+      const dest = path.join(outDir, `${item.definition.id}.json`);
       await writeJsonAtomic(dest, payload);
       const checksum = await sha256File(dest);
       exported.push({
-        id: definition.id,
+        id: item.definition.id,
         path: dest,
         checksum,
         parentCanonicalDatasetId: payload.parentCanonicalDatasetId,
@@ -51,15 +179,13 @@ export async function exportCalculatorDatasets(options = {}) {
         contentFingerprint: payload.validation.contentFingerprint,
       });
     } catch (error) {
-      skipped.push({ id: definition.id, reason: error.message });
+      failed.push({
+        id: item.definition.id,
+        reason: error.message,
+        unexpected: true,
+      });
     }
   }
-
-  const blockingSkipped = skipped.map((row) => ({
-    id: row.id,
-    reason: typeof row.reason === "string" ? row.reason : "export_validation_failed",
-    validation: row.validation ?? null,
-  }));
 
   let existingManifest = null;
   try {
@@ -68,20 +194,86 @@ export async function exportCalculatorDatasets(options = {}) {
     existingManifest = null;
   }
 
-  const manifest = await buildCalculatorManifest(exported, blockingSkipped, {
-    existingManifest,
-    attemptedIds: new Set(definitions.map((definition) => definition.id)),
-  });
+  const attemptedIds = new Set(definitions.map((definition) => definition.id));
   const manifestPath = path.join(PATHS.repoRoot, CALCULATOR_MANIFEST_REL);
+
+  if (failed.length) {
+    const manifest = await buildCalculatorManifest(exported, failed, {
+      existingManifest,
+      attemptedIds,
+      retireStaleExports: false,
+      dropIds: new Set(withheld.map((row) => row.definition.id)),
+    });
+    await writeJsonAtomic(manifestPath, manifest);
+    return {
+      ok: false,
+      exported,
+      skipped: [...failed, ...rightsConflicts],
+      blockingSkipped: failed,
+      rightsConflicts,
+      preservedLastKnownGood: true,
+      cleanup: "skipped_after_failure",
+      manifestPath,
+      manifest,
+    };
+  }
+
+  const intendedProblems = [];
+  for (const row of exported) {
+    try {
+      await access(row.path);
+      const payload = await readJson(row.path);
+      if (payload.exportId !== row.id || !payload.validation?.ok) {
+        intendedProblems.push({ id: row.id, reason: "intended_output_invalid" });
+      }
+      if (
+        calculatorExportIdBlockedFromDistribution(row.id) &&
+        row.id.startsWith("calc-boc-canada-bond-")
+      ) {
+        intendedProblems.push({ id: row.id, reason: "intended_output_disallowed" });
+      }
+    } catch (error) {
+      intendedProblems.push({ id: row.id, reason: error.message || "intended_output_unreadable" });
+    }
+  }
+  if (intendedProblems.length) {
+    return {
+      ok: false,
+      exported,
+      skipped: [...intendedProblems, ...rightsConflicts],
+      blockingSkipped: intendedProblems,
+      rightsConflicts,
+      preservedLastKnownGood: true,
+      cleanup: "skipped_intended_output_invalid",
+    };
+  }
+
+  const manifest = await buildCalculatorManifest(exported, [], {
+    existingManifest,
+    attemptedIds,
+    retireStaleExports: fullRun,
+    dropIds: new Set(withheld.map((row) => row.definition.id)),
+  });
+  const keepIds = new Set((manifest.datasets || []).map((row) => row.exportId));
+  const removalErrors = await cleanupCalculatorDir({ outDir, fullRun, keepIds, attemptedIds });
   await writeJsonAtomic(manifestPath, manifest);
 
   return {
-    ok: blockingSkipped.length === 0,
+    ok: removalErrors.length === 0,
     exported,
-    skipped,
-    blockingSkipped,
+    skipped: rightsConflicts,
+    blockingSkipped: removalErrors.map((row) => ({
+      id: row.exportId || null,
+      reason: "prohibited_or_stale_removal_failed",
+      ...row,
+    })),
+    rightsConflicts,
+    removalErrors,
+    preservedLastKnownGood: removalErrors.length > 0,
+    cleanup: removalErrors.length ? "removal_failed" : fullRun ? "full" : "targeted",
     manifestPath,
     manifest,
+    expectedExportIds: publishable.map((row) => row.definition.id),
   };
 }
 
@@ -128,13 +320,19 @@ export async function buildCalculatorManifest(exportedRows, skipped = [], option
   const exportedIds = new Set(exportedRows.map((row) => row.id));
   const failedIds = new Set(skipped.map((row) => row.id));
   const attemptedIds = options.attemptedIds ?? null;
+  const dropIds = options.dropIds ?? new Set();
   const datasets = [];
   const seen = new Set();
 
   for (const prior of existing) {
     if (!prior?.exportId || seen.has(prior.exportId)) continue;
+    if (calculatorExportIdBlockedFromDistribution(prior.exportId)) continue;
+    if (dropIds.has(prior.exportId)) continue;
     if (exportedIds.has(prior.exportId)) continue;
     const attempted = attemptedIds ? attemptedIds.has(prior.exportId) : false;
+    if (options.retireStaleExports && attemptedIds && !attempted) {
+      continue;
+    }
     if (failedIds.has(prior.exportId) || !attempted) {
       datasets.push(prior);
       seen.add(prior.exportId);
@@ -142,6 +340,7 @@ export async function buildCalculatorManifest(exportedRows, skipped = [], option
   }
 
   for (const row of exportedRows) {
+    if (calculatorExportIdBlockedFromDistribution(row.id)) continue;
     let entry;
     try {
       entry = await manifestEntryFromFile(row.path);
@@ -185,15 +384,136 @@ function valueOfObservation(row) {
 }
 
 export async function verifyCalculatorManifestAlignment(options = {}) {
+  refreshPaths();
+  const configuration = options.skipConfigurationAudit
+    ? { ok: true, problems: [] }
+    : auditCalculatorExportConfiguration();
+  if (!configuration.ok) {
+    return {
+      ok: false,
+      aligned: 0,
+      mismatches: configuration.problems,
+      configuration,
+      error: "calculator_export_configuration_invalid",
+    };
+  }
   const manifestPath = path.join(PATHS.repoRoot, CALCULATOR_MANIFEST_REL);
   let manifest;
   try {
     manifest = await readJson(manifestPath);
   } catch {
-    return { ok: false, error: "calculator_manifest_missing" };
+    return { ok: false, aligned: 0, error: "calculator_manifest_missing", mismatches: [{ kind: "calculator_manifest_missing" }] };
   }
   const mismatches = [];
   let aligned = 0;
+  const definitionSource = options.definitions ?? CALCULATOR_EXPORT_DEFINITIONS;
+  const decisions = [];
+  for (const definition of definitionSource) {
+    decisions.push({
+      definition,
+      decision: await decideCalculatorExportDistribution(definition, options.distribution || {}),
+    });
+  }
+  const rejected = decisions.filter((row) => row.decision.action === "reject");
+  for (const row of rejected) {
+    mismatches.push({
+      exportId: row.definition.id,
+      kind: "export_configuration_rejected",
+      reason: row.decision.reason,
+      conflicts: row.decision.conflicts,
+      detail: row.decision.detail,
+    });
+  }
+  const expected = decisions
+    .filter((row) => row.decision.action === "publish")
+    .map((row) => row.definition);
+  const expectedIds = expected.map((definition) => definition.id);
+  const duplicateExpected = expectedIds.filter((id, index) => expectedIds.indexOf(id) !== index);
+  for (const exportId of new Set(duplicateExpected)) {
+    mismatches.push({ exportId, kind: "duplicate_expected_export_id" });
+  }
+  const expectedSet = new Set(expectedIds);
+  const manifestIds = [];
+  const seenManifest = new Set();
+  for (const row of manifest.datasets || []) {
+    if (!row?.exportId) {
+      mismatches.push({ kind: "manifest_row_missing_id" });
+      continue;
+    }
+    if (seenManifest.has(row.exportId)) {
+      mismatches.push({ exportId: row.exportId, kind: "duplicate_manifest_id" });
+    }
+    seenManifest.add(row.exportId);
+    manifestIds.push(row.exportId);
+    if (calculatorExportIdBlockedFromDistribution(row.exportId)) {
+      mismatches.push({ exportId: row.exportId, kind: "disallowed_export_id" });
+    } else if (!expectedSet.has(row.exportId)) {
+      mismatches.push({ exportId: row.exportId, kind: "unexpected_export_id" });
+    }
+  }
+  if (!manifest.datasets?.length && expectedSet.size) {
+    mismatches.push({ kind: "empty_manifest", expectedCount: expectedSet.size });
+  }
+  const byParent = new Map();
+  for (const definition of expected) {
+    if (!definition.parentDatasetId) continue;
+    if (!byParent.has(definition.parentDatasetId)) byParent.set(definition.parentDatasetId, []);
+    byParent.get(definition.parentDatasetId).push(definition);
+  }
+  for (const [parentDatasetId, rows] of byParent) {
+    const missing = rows.filter((definition) => !seenManifest.has(definition.id));
+    if (missing.length) {
+      mismatches.push({
+        kind: "missing_parent_export_kind",
+        parentDatasetId,
+        missingIds: missing.map((definition) => definition.id),
+        missingKinds: missing.map((definition) => definition.kind),
+      });
+    }
+  }
+  for (const exportId of expectedSet) {
+    if (!seenManifest.has(exportId)) {
+      mismatches.push({ exportId, kind: "missing_export_id" });
+    }
+  }
+  let diskIds = [];
+  try {
+    diskIds = (await readdir(calculatorDir()))
+      .filter((file) => file.endsWith(".json"))
+      .map((file) => file.slice(0, -".json".length));
+  } catch (error) {
+    if (error.code !== "ENOENT") {
+      mismatches.push({ kind: "calculator_directory_unreadable", detail: error.message });
+    }
+  }
+  const diskSet = new Set(diskIds);
+  for (const exportId of diskSet) {
+    const rel = `assets/data/historical/calculator/${exportId}.json`;
+    if (!expectedSet.has(exportId) || isBlockedPublicAssetRelativePath(rel)) {
+      mismatches.push({
+        exportId,
+        kind: isBlockedPublicAssetRelativePath(rel) ? "disallowed_export_file" : "orphaned_export_file",
+      });
+    }
+  }
+  for (const exportId of expectedSet) {
+    if (!diskSet.has(exportId)) {
+      mismatches.push({ exportId, kind: "missing_export_file" });
+    }
+  }
+  if (options.exportId) {
+    const intended = expected.find((definition) => definition.id === options.exportId);
+    if (!intended) {
+      mismatches.push({ exportId: options.exportId, kind: "targeted_export_not_public" });
+    } else if (!diskSet.has(options.exportId) || !seenManifest.has(options.exportId)) {
+      mismatches.push({
+        exportId: options.exportId,
+        kind: "targeted_export_absent",
+        onDisk: diskSet.has(options.exportId),
+        inManifest: seenManifest.has(options.exportId),
+      });
+    }
+  }
   const parentCache = new Map();
 
   async function loadParent(datasetId) {
@@ -210,7 +530,7 @@ export async function verifyCalculatorManifestAlignment(options = {}) {
   }
 
   for (const row of manifest.datasets || []) {
-    if (options.exportId && row.exportId !== options.exportId) continue;
+    if (!row?.exportId || !expectedSet.has(row.exportId) || !diskSet.has(row.exportId)) continue;
     const filePath = path.join(PATHS.repoRoot, row.browserAssetPath);
     try {
       await access(filePath);
@@ -219,7 +539,7 @@ export async function verifyCalculatorManifestAlignment(options = {}) {
       continue;
     }
     const payload = await readJson(filePath);
-    const recomputed = payloadContentFingerprint(payload);
+    const recomputed = calculatorExportContentFingerprint(payload);
     const stamped = payload.validation?.contentFingerprint ?? null;
     if (!payload.validation?.ok || stamped !== recomputed) {
       mismatches.push({
@@ -236,6 +556,29 @@ export async function verifyCalculatorManifestAlignment(options = {}) {
         kind: "manifest_fingerprint_mismatch",
         manifest: row.contentFingerprint,
         recomputed,
+      });
+      continue;
+    }
+
+    const definition = definitionSource.find((item) => item.id === row.exportId);
+    if (
+      definition?.parentDatasetId &&
+      payload.parentCanonicalDatasetId !== definition.parentDatasetId
+    ) {
+      mismatches.push({
+        exportId: row.exportId,
+        kind: "export_parent_mismatch",
+        configuredParent: definition.parentDatasetId,
+        fileParent: payload.parentCanonicalDatasetId,
+      });
+      continue;
+    }
+    if (!definition?.parentDatasetId && payload.parentCanonicalDatasetId) {
+      mismatches.push({
+        exportId: row.exportId,
+        kind: "export_parent_mismatch",
+        configuredParent: null,
+        fileParent: payload.parentCanonicalDatasetId,
       });
       continue;
     }
@@ -386,5 +729,10 @@ export async function verifyCalculatorManifestAlignment(options = {}) {
 
     aligned += 1;
   }
-  return { ok: mismatches.length === 0, aligned, mismatches };
+  return {
+    ok: mismatches.length === 0,
+    aligned,
+    expectedCount: expectedSet.size,
+    mismatches,
+  };
 }

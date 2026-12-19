@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Taux d'intérêt historiques | The Long Math</title>
+  <meta name="description" content="Comparez des taux d'intérêt historiques canadiens et américains, par mois ou par année. Hypothèques affichées, CPG, taux préférentiel, taux directeurs, bons du Trésor et rendements publics, avec la source et la convention de temps de chaque série." />
+  <link rel="canonical" href="https://www.thelongmath.com/fr/calculators/historical-interest-rates/" />
+  <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/historical-interest-rates/" />
+  <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/calculators/historical-interest-rates/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.thelongmath.com/calculators/historical-interest-rates/" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/calc-mobile.css" />
+  <link rel="stylesheet" href="/calculators/historical-interest-rates/styles.css" />
+  <script defer src="/assets/js/site.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="wrap hir-page" id="main">
+    <nav aria-label="Fil d'Ariane">
+      <ol class="hir-breadcrumb">
+        <li><a href="/fr/">Accueil</a></li>
+        <li><a href="/fr/calculators/">Calculateurs</a></li>
+        <li aria-current="page">Taux d'intérêt historiques</li>
+      </ol>
+    </nav>
+
+    <header class="hir-hero">
+      <p class="hero-kicker">Tableaux de référence</p>
+      <h1>Taux d'intérêt historiques</h1>
+      <p>Rendements nominaux cotés, et non des rendements de placement. Quatre séries au plus. Chaque colonne nomme le pays, l'instrument et la convention de temps propre à la série.</p>
+    </header>
+
+    <section class="hir-toolbar" aria-labelledby="controls-heading">
+      <h2 id="controls-heading" class="visually-hidden">Contrôles du tableau</h2>
+      <div class="hir-summary" id="selection_summary" aria-live="polite"></div>
+      <div class="hir-presets">
+        <button type="button" class="ghost-btn" data-rate-preset="canada">Canada</button>
+        <button type="button" class="ghost-btn" data-rate-preset="united-states">États-Unis</button>
+        <button type="button" class="ghost-btn" data-rate-preset="canada-united-states">Canada et États-Unis, 10 ans</button>
+      </div>
+      <div class="hir-controls-row">
+        <label>
+          Affichage
+          <select id="view_mode">
+            <option value="annual">Annuel</option>
+            <option value="monthly">Mensuel</option>
+          </select>
+        </label>
+        <label id="annual_agg_label">
+          Base annuelle
+          <select id="annual_aggregation">
+            <option value="avg">Moyenne</option>
+            <option value="dec">Décembre</option>
+            <option value="min">Mois le plus bas</option>
+            <option value="max">Mois le plus haut</option>
+          </select>
+        </label>
+        <label>
+          Période
+          <select id="period_preset">
+            <option value="all">Tout l'historique</option>
+            <option value="1990">Depuis 1990</option>
+            <option value="2000">Depuis 2000</option>
+            <option value="2010">Depuis 2010</option>
+            <option value="custom">Personnalisée</option>
+          </select>
+        </label>
+        <div id="date_fields" hidden>
+          <label>
+            Du
+            <input type="text" id="start_period" inputmode="numeric" placeholder="1995 ou 1995-01" autocomplete="off" />
+          </label>
+          <label>
+            Au
+            <input type="text" id="end_period" inputmode="numeric" placeholder="2024 ou 2024-12" autocomplete="off" />
+          </label>
+        </div>
+        <label>
+          Aller à la période
+          <input type="text" id="jump_period" inputmode="numeric" placeholder="AAAA ou AAAA-MM" autocomplete="off" />
+        </label>
+      </div>
+      <div class="hir-inline-actions">
+        <label class="hir-series-option">
+          <input type="checkbox" id="difference_toggle" />
+          Afficher A − B
+        </label>
+        <button type="button" class="ghost-btn" id="swap_series_btn">Inverser A et B</button>
+        <label class="hir-series-option">
+          <input type="checkbox" id="toggle_chart" checked />
+          Graphique
+        </label>
+        <button type="button" class="ghost-btn" id="copy_result_link_btn">Copier le lien</button>
+        <button type="button" class="ghost-btn" id="download_csv" disabled>Télécharger le CSV</button>
+        <button type="button" class="ghost-btn" id="retry_btn" hidden>Réessayer</button>
+      </div>
+      <p class="hir-status" id="status_line" role="status"></p>
+      <p class="hir-basis" id="basis_label"></p>
+      <p class="hir-basis" id="difference_note"></p>
+    </section>
+
+    <div class="hir-chart-wrap" id="chart_section" hidden>
+      <svg class="hir-chart" id="chart_svg" role="img" aria-labelledby="chart_title" tabindex="0" focusable="true"></svg>
+      <p id="chart_title" class="visually-hidden">Graphique des taux sélectionnés. Le tableau qui suit en est l'équivalent accessible. Les flèches déplacent la lecture.</p>
+      <p class="hir-readout" id="chart_readout" aria-live="polite"></p>
+      <div class="hir-chart-legend" id="chart_legend"></div>
+    </div>
+
+    <section class="hir-table-scroll" aria-labelledby="table-heading">
+      <h2 id="table-heading" class="visually-hidden">Tableau comparatif</h2>
+      <table class="hir-table" id="results_table">
+        <thead id="results_head"></thead>
+        <tbody id="results_body"></tbody>
+      </table>
+    </section>
+
+    <div id="coverage_notes" class="hir-coverage"></div>
+
+    <details class="hir-series-panel" id="series_panel">
+      <summary>Changer les séries</summary>
+      <label for="series_search">Rechercher une série</label>
+      <input type="search" id="series_search" autocomplete="off" placeholder="Hypothèque, préférentiel, Trésor…" />
+      <div class="hir-series-grid" id="series_checkboxes" role="group" aria-label="Séries de taux d'intérêt"></div>
+      <p><button type="button" class="ghost-btn" id="restore_defaults">Rétablir les séries par défaut</button></p>
+    </details>
+
+    <section class="section-card" id="source_notices">
+      <h2>Sources de cette comparaison</h2>
+      <p>La mention de source des séries choisies s'affiche ici une fois le tableau chargé.</p>
+    </section>
+
+    <section class="section-card">
+      <h2>Méthode, en bref</h2>
+      <p>Le taux préférentiel canadien (V80691311) est un taux affiché hebdomadaire. La colonne mensuelle retient la dernière référence de la semaine dans le mois. Ce n'est ni une série quotidienne ni la moyenne mensuelle du taux préférentiel américain.</p>
+      <p>Décembre n'a pas le même sens pour chaque série : moyenne publiée de décembre, observation publiée de décembre, dernier relevé hebdomadaire ou quotidien de décembre, ou taux de décembre sur les fonds avancés. La note de colonne indique lequel s'applique. Une statistique annuelle manquante reste vide.</p>
+      <p>A − B n'est calculé que pour exactement deux séries qui partagent la classe d'échantillonnage et la convention de cotation, et seulement hors minimum ou maximum annuel. La soustraction utilise les taux stockés avant l'arrondi d'affichage.</p>
+      <p><a href="/fr/calculators/historical-interest-rates/methodology/">Méthode complète et sources</a></p>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>Questions</h2>
+      <details>
+        <summary>S'agit-il de rendements de placement?</summary>
+        <p>Non. Ce sont des rendements annualisés cotés ou publiés. Les rendements de détention, l'IPC, les actions et le change sont hors de ce tableau.</p>
+      </details>
+      <details>
+        <summary>Pourquoi deux séries hypothécaires peuvent-elles différer?</summary>
+        <p>Le taux affiché conventionnel de 5 ans est un terme annoncé. « Taux fixe, 5 ans et plus » est le taux sur les fonds avancés, assurés ou non. Le taux moyen de prêt de 5 ans de Statistique Canada est une troisième série. Elles sont nommées séparément.</p>
+      </details>
+      <details>
+        <summary>Pourquoi la différence est-elle parfois indisponible?</summary>
+        <p>Une référence de fin de période hebdomadaire et une moyenne mensuelle publiée ne sont pas le même objet. Les bons américains sur base escompte, les bons canadiens du marché secondaire, les taux affichés et l'enquête de Freddie Mac ne sont pas soustraits les uns des autres. Le côte à côte demeure.</p>
+      </details>
+    </section>
+  </main>
+  <div id="footerMount"></div>
+  <script type="module" src="/calculators/historical-interest-rates/ui.js"></script>
+</body>
+</html>

@@ -32,10 +32,20 @@ function valueRulesForPayload(payload) {
       type === "yield" ||
       type === "policy_rate" ||
       type === "prime_rate" ||
+      type === "bank_rate" ||
+      type === "posted_mortgage_rate" ||
+      type === "posted_deposit_rate" ||
+      type === "contracted_lending_rate" ||
+      type === "overnight_reference_rate" ||
+      type === "effective_policy_rate" ||
+      type === "survey_mortgage_rate" ||
+      type === "reference_rate" ||
       payload.assetClass === "bond_yield" ||
       payload.assetClass === "cash" ||
       payload.assetClass === "policy_rate" ||
-      payload.assetClass === "lending_rate",
+      payload.assetClass === "lending_rate" ||
+      payload.assetClass === "deposit_rate" ||
+      payload.assetClass === "money_market_rate",
   };
 }
 
@@ -124,13 +134,11 @@ function checkOrderedSeries(rows, periodField, payload, errors, warnings, label 
       errors.push(`Row missing period (${label})`);
       continue;
     }
-    if (periodField === "month" || row.month != null) {
+    if (periodField === "month") {
       if (!isValidCalendarMonth(period)) errors.push(`Invalid calendar month: ${period}`);
-    }
-    if (periodField === "day" || row.day != null) {
+    } else if (periodField === "day") {
       if (!isValidCalendarDay(period)) errors.push(`Invalid calendar day: ${period}`);
-    }
-    if (periodField === "year" || row.year != null) {
+    } else if (periodField === "year") {
       if (!YEAR_PATTERN.test(String(period))) errors.push(`Invalid year: ${period}`);
     }
     if (seen.has(period)) errors.push(`Duplicate period: ${period} (${label})`);
@@ -224,14 +232,42 @@ export function validateNormalizedDataset(payload) {
             .filter((row) => row.month && row.return != null)
         );
       } catch (error) {
-        errors.push(error.message);
+        if (
+          payload.derived?.missingIndexMonths?.length ||
+          payload.derived?.excludedSingleMonthReturnPeriods?.length
+        ) {
+          warnings.push(
+            `Monthly return continuity documents source gap(s) or excluded single-month periods: ${[
+              ...(payload.derived.missingIndexMonths || []),
+              ...(payload.derived.excludedSingleMonthReturnPeriods || []),
+            ].join(", ")} (${error.message})`
+          );
+        } else if (
+          payload.datasetId === "boc-corra-monthly-compounded-return" &&
+          payload.derived?.incompleteMonthToDate?.length
+        ) {
+          warnings.push(
+            `Monthly return continuity excludes incomplete month-to-date period(s): ${payload.derived.incompleteMonthToDate
+              .map((row) => row.month)
+              .join(", ")} (${error.message})`
+          );
+        } else {
+          errors.push(error.message);
+        }
       }
     }
   }
 
   if (payload.derived && typeof payload.derived === "object") {
     for (const [key, rows] of Object.entries(payload.derived)) {
-      if (key === "sourceGaps" || key === "backtestDefault") continue;
+      if (
+        key === "sourceGaps" ||
+        key === "backtestDefault" ||
+        key === "skippedNonConsecutiveMonths" ||
+        key === "partialCalendarYears"
+      ) {
+        continue;
+      }
       if (!Array.isArray(rows)) continue;
       if (rows.length === 0) continue;
       if (typeof rows[0] !== "object" || rows[0] === null) continue;
@@ -250,6 +286,16 @@ export function validateNormalizedDataset(payload) {
     if (payload.derived.missingSourceMonths?.length) {
       warnings.push(
         `Documented CPI source gaps: ${payload.derived.missingSourceMonths.join(", ")}`
+      );
+    }
+    if (payload.derived.missingIndexMonths?.length) {
+      warnings.push(
+        `Documented missing source index month(s): ${payload.derived.missingIndexMonths.join(", ")}`
+      );
+    }
+    if (payload.derived.excludedSingleMonthReturnPeriods?.length) {
+      warnings.push(
+        `Excluded single-month return period(s): ${payload.derived.excludedSingleMonthReturnPeriods.join(", ")}`
       );
     }
     if (payload.derived.multiMonthInflation?.length) {

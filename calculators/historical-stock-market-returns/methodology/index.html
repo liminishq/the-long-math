@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inspect the Arithmetic: Historical Stock Market Returns Calculator | The Long Math</title>
+  <meta name="description" content="Formulas, endpoint FX and CPI methodology, and overlapping-window statistics used by the Historical Stock Market Returns Calculator." />
+  <link rel="canonical" href="https://www.thelongmath.com/calculators/historical-stock-market-returns/methodology/" />
+  <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/historical-stock-market-returns/methodology/" />
+  <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/calculators/historical-stock-market-returns/methodology/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.thelongmath.com/calculators/historical-stock-market-returns/methodology/" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/calculators/historical-stock-market-returns/styles.css" />
+  <script defer src="/assets/js/site.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="wrap">
+    <header class="hsr-hero">
+      <p class="hero-kicker">Inspect the arithmetic</p>
+      <h1>Historical Stock Market Returns Calculator</h1>
+      <p class="lead">This page documents the rolling-window formulas, endpoint currency and inflation adjustments, and statistics used by the calculator.</p>
+      <p class="lead"><strong>No opinions. No hidden assumptions. Just arithmetic.</strong></p>
+      <p><a class="inspect-arithmetic-btn" href="/calculators/historical-stock-market-returns/">Back to Calculator</a></p>
+    </header>
+
+    <article class="calc-panel methodology-content">
+      <section>
+        <h2>1. Rolling windows</h2>
+        <p>For a whole-year holding period Y, each window contains n = 12 × Y contiguous monthly equity returns. The start advances one month at a time. Windows that are missing, duplicated, invalid, or noncontiguous are omitted. A gap elsewhere in the dataset does not discard unrelated valid windows.</p>
+        <p>The selected historical analysis period contains complete windows. A window whose first or last return month falls outside that period is excluded. The beginning investment valuation corresponds to immediately before the first included monthly return.</p>
+      </section>
+      <section>
+        <h2>2. Nominal USD growth</h2>
+        <pre class="formula-box">growthFactorUSD = product(1 + monthlyReturn)
+cumulativeReturnUSD = growthFactorUSD − 1
+annualizedReturn = growthFactor^(12 / n) − 1
+             = growthFactor^(1 / Y) − 1</pre>
+        <p>A complete loss (growth factor 0) has annualized return −100%. The calculator does not display NaN or Infinity.</p>
+      </section>
+      <section>
+        <h2>3. Unhedged CAD conversion</h2>
+        <p>FX observations are CAD per 1 USD, completed month-end rates. For equity returns from month S through month E:</p>
+        <pre class="formula-box">beginningFX = FX[S − 1]
+endingFX = FX[E]
+growthFactorCAD = growthFactorUSD × endingFX / beginningFX</pre>
+        <p>Intermediate FX observations are not required. A missing beginning or ending FX observation excludes that window only.</p>
+      </section>
+      <section>
+        <h2>4. Inflation adjustment</h2>
+        <pre class="formula-box">realGrowthFactor = nominalGrowthFactor × beginningCPI / endingCPI</pre>
+        <p>USD uses US CPI-U all items, not seasonally adjusted. CAD uses Canadian all-items CPI, not seasonally adjusted. Beginning CPI is the month before the first included return. Ending CPI is the final included return month. Monthly CPI index levels are monthly price-level measurements, not exact point-in-time month-end quotations.</p>
+        <p>The documented October 2025 US CPI gap is not filled. Windows that require October 2025 as a CPI endpoint are excluded. Windows that only contain October 2025 internally remain eligible.</p>
+      </section>
+      <section>
+        <h2>5. Comparison samples</h2>
+        <p>When a comparison is enabled, the calculator computes eligible windows in each perspective and keeps their intersection. Headline statistics, charts, and tables use that common sample. Sample counts match for a given holding period. Disabling comparison restores the full valid primary sample.</p>
+      </section>
+      <section>
+        <h2>6. Loss and shortfall frequencies</h2>
+        <pre class="formula-box">historicalLossFrequency = negativeReturnWindowCount / validWindowCount
+historicalShortfallFrequency = windowsBelowAnnualizedThreshold / validWindowCount</pre>
+        <p>Compounded returns within 1×10⁻¹² of zero are counted as zero, not as losses. Returns exactly equal to the threshold, within the same tolerance, are not shortfalls. Zero is not a loss. These frequencies describe the selected historical sample. They are not forecasts.</p>
+      </section>
+      <section>
+        <h2>7. Percentiles</h2>
+        <p>Percentiles use linear interpolation between adjacent ordered annualized returns: h = (n − 1) × p. Corresponding cumulative returns and ending values are derived from that percentile CAGR, so a table row stays internally consistent. Interpolated percentiles do not have dates. Best and worst rows use the actual window dates; ties keep the earliest start month.</p>
+      </section>
+      <section>
+        <h2>8. Engine location</h2>
+        <pre class="formula-box">lib/historical-buy-and-hold.js
+calculators/historical-stock-market-returns/engine.js</pre>
+        <p>The page UI reads engine results. It rescales ending values when only the initial investment changes.</p>
+      </section>
+      <section>
+        <h2>9. Assumptions</h2>
+        <ul>
+          <li>Lump-sum buy-and-hold. No contributions, withdrawals, taxes, or fees.</li>
+          <li>CAD conversion is unhedged.</li>
+          <li>Overlapping windows are not independent.</li>
+          <li>The Kenneth French research portfolio is not the S&amp;P 500.</li>
+          <li>Historical results are not forecasts.</li>
+        </ul>
+      </section>
+    </article>
+    <div class="disclaimer">
+      <p><strong>Disclaimer:</strong> All content on The Long Math is provided solely for educational and informational purposes and does not constitute financial, tax, legal, or investment advice.</p>
+    </div>
+  </main>
+  <div id="footerMount"></div>
+</body>
+</html>

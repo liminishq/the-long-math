@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inspect the Arithmetic: Historical DCA vs. Lump Sum Calculator | The Long Math</title>
+  <meta name="description" content="Formulas, cash-return alignment, currency conversion, inflation adjustment, and data sources for the historical DCA versus lump-sum calculator." />
+  <link rel="canonical" href="https://www.thelongmath.com/calculators/historical-dca-vs-lump-sum/methodology/" />
+  <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/historical-dca-vs-lump-sum/methodology/" />
+  <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/calculators/historical-dca-vs-lump-sum/methodology/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.thelongmath.com/calculators/historical-dca-vs-lump-sum/methodology/" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/calculators/historical-dca-vs-lump-sum/styles.css" />
+  <script defer src="/assets/js/site.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="wrap">
+    <header class="hsr-hero">
+      <p class="hero-kicker">Inspect the arithmetic</p>
+      <h1>Historical DCA vs. Lump Sum Calculator</h1>
+      <p class="lead">This page records the deployment convention, cash alignment, currency conversion, inflation adjustment, and statistics used by the calculator.</p>
+      <p class="lead"><strong>No opinions. No hidden assumptions. Just arithmetic.</strong></p>
+      <p><a class="inspect-arithmetic-btn" href="/calculators/historical-dca-vs-lump-sum/">Back to Calculator</a></p>
+    </header>
+    <article class="calc-panel methodology-content">
+      <section>
+        <h2>1. What is being compared</h2>
+        <p>Both strategies start with the same capital, available at the same time. The lump-sum strategy invests all of it before the first monthly market return. The DCA strategy deploys it over D whole months. There are no external contributions, fees, taxes, or withdrawals. This is not a model of investing new savings as they are earned.</p>
+        <p>Timing is beginning-of-month. The first tranche is invested immediately. On every deployment month except the last, the tranche is min(capital / D, cash still held). On the final deployment month the remaining cash, including interest accrued so far, is invested. The convention name is <code>sweep_final_balance</code>.</p>
+      </section>
+      <section>
+        <h2>2. One month of the simulation</h2>
+        <pre class="formula-box">tranche = startingCapital / deploymentMonths
+deploy at the beginning of the month
+invested = invested × (1 + marketReturn)
+if cash balance is still positive:
+  cash = cash × (1 + cashReturn for that calendar month)
+lumpSum = lumpSum × (1 + marketReturn)
+DCA wealth = invested + cash</pre>
+        <p>Cash returns are required only while undeployed cash remains. Under this timing, that is the first D − 1 months. A one-month deployment needs no cash observation. A missing cash month after deployment is finished does not drop the window. Missing December 2024 and January 2025 Libra returns drop a window only when one of those months is still holding undeployed cash. They are not interpolated, and the two-month cumulative return is not treated as a January 2025 monthly return.</p>
+        <p>An assumed effective annual cash return is converted with monthlyCashReturn = (1 + annualCashReturn)^(1/12) − 1. It is not the annual rate divided by 12. Allowed assumptions run from −50% to 50%. That mode is labelled as an assumption.</p>
+      </section>
+      <section>
+        <h2>3. Worked example</h2>
+        <p>Capital 100. Deployment 2 months. Horizon 3 months. Market return 10% each month. Cash return 1% each month.</p>
+        <ul>
+          <li>Month 1: invest 50. Equity becomes 55. Cash becomes 50.50. Lump sum becomes 110.</li>
+          <li>Month 2: invest the remaining 50.50. Equity becomes 116.05. Cash is 0. Lump sum becomes 121.</li>
+          <li>Month 3: equity becomes 127.655. Lump sum becomes 133.10. Cash remains 0.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>4. Canadian dollars</h2>
+        <p>CAD results do not convert a finished USD portfolio at the end. Each monthly USD equity return is converted with completed month-end CAD-per-USD rates:</p>
+        <pre class="formula-box">1 + CAD return = (1 + USD return) × endingFX / beginningFX</pre>
+        <p>Beginning FX is the previous month-end. Ending FX is that return month's month-end. Undeployed cash stays in Canadian dollars and earns the Canadian cash series. A window needs a contiguous run of those converted equity returns. Missing exchange rates are not interpolated. The exposure is unhedged.</p>
+      </section>
+      <section>
+        <h2>5. Inflation</h2>
+        <pre class="formula-box">realTerminalWealth = nominalTerminalWealth × beginningCPI / endingCPI</pre>
+        <p>Beginning CPI is the month before the first equity return. Ending CPI is the final return month. Only those endpoints are required for terminal wealth. A missing intermediate CPI does not drop the window. It leaves a gap on the inflation-adjusted scenario path. The documented October 2025 US CPI gap is not filled. USD uses US CPI-U, all items, not seasonally adjusted. CAD uses Canadian all-items CPI, not seasonally adjusted. Real values are purchasing power in the dollars of the start of that window.</p>
+        <p>The same positive CPI ratio cannot change which strategy wins an identical eligible window. It can change loss counts and, if some windows lose an endpoint, the historical sample.</p>
+      </section>
+      <section>
+        <h2>6. Rolling windows and statistics</h2>
+        <p>Each eligible start month advances by one month. Windows overlap. Both strategies use exactly the same windows. A gap drops only the windows that need the missing observation.</p>
+        <pre class="formula-box">pairedAdvantage = lumpSumEndingWealth − dcaEndingWealth
+advantageAsPercentOfCapital = pairedAdvantage / startingCapital × 100</pre>
+        <p>Positive values favour lump sum. A tie is an absolute difference no larger than 1×10⁻¹² of starting capital. A loss is ending wealth below starting capital, outside that same tolerance. In inflation-adjusted mode, a loss is a loss of purchasing power.</p>
+        <p>The median paired advantage is the median of the paired differences. It is not the difference between the two median ending values. Percentiles use linear interpolation between adjacent ordered observations: h = (n − 1) × p. Interpolated percentiles have no dates. Best, worst, and the greatest advantage of each strategy use actual historical dates. If a strategy never wins, it has no greatest advantage.</p>
+        <p>An empty sample is reported as unavailable. It is not shown as zero wins or zero losses.</p>
+        <p>After deployment, identical subsequent market growth multiplies both fully invested portfolios by the same factor. If both values stay positive, the winner and the ratio are unchanged. The dollar gap changes with that factor. A later complete loss can make both values zero and produce a tie. A longer horizon can still change aggregate frequencies because the set of eligible start months changes.</p>
+      </section>
+      <section>
+        <h2>7. Cash benchmarks</h2>
+        <ul>
+          <li>USD: Kenneth French one-month US Treasury bill returns (<code>calc-ff-us-risk-free-monthly</code>). These are monthly holding-period returns, not annualized yields. Kenneth French's underlying bill source changes from Ibbotson Associates to the ICE BofA US 1-Month Treasury Bill Index beginning in June 2024. See the <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html">Kenneth French Data Library</a>.</li>
+          <li>CAD Treasury bills: Libra Investment Management's three-month Government of Canada Treasury bill total-return research index (<code>calc-libra-ca-3m-tbill-monthly</code>), held-to-maturity across outstanding three-month bills. <a href="https://libra-investments.com/re01.htm">Libra research series</a>. Redistribution permission for republication has not been confirmed. December 2024 is absent from the source. January 2025 is not a one-month return.</li>
+          <li>CAD CORRA: monthly returns from the official Bank of Canada CORRA Compounded Index (<code>calc-boc-corra-monthly-compounded-return</code>), using the last published business day of the month. That is not necessarily exact calendar-month accrual. Coverage begins in July 2020. An incomplete December 2026 is excluded. CORRA is not spliced onto the Libra series and is not available for USD. <a href="https://www.bankofcanada.ca/rates/interest-rates/corra/">Bank of Canada CORRA</a>.</li>
+        </ul>
+        <p>These are not retail savings-account rates and they are not identical instruments.</p>
+      </section>
+      <section>
+        <h2>8. Equity, CPI, and exchange rates</h2>
+        <ul>
+          <li>US broad market: Kenneth French research portfolio with reinvested distributions. Not the S&amp;P 500. The series used here runs from July 1926.</li>
+          <li>S&amp;P 500 total return: a separate commercial total-return history. Monthly returns begin in March 1988. Raw index levels are not republished.</li>
+          <li>US CPI: U.S. Bureau of Labor Statistics, CPI-U all items, not seasonally adjusted (CUUR0000SA0). <a href="https://www.bls.gov/cpi/">BLS CPI</a>.</li>
+          <li>Canadian CPI: Statistics Canada table 18-10-0004-01, all items, not seasonally adjusted. <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401">Table 18-10-0004-01</a>.</li>
+          <li>USD/CAD month-end: Statistics Canada table 10-10-0009-01 and Bank of Canada Valet daily indicative rates. Completed month-end observations. CAD per 1 USD. <a href="https://www.bankofcanada.ca/rates/exchange/">Bank of Canada exchange rates</a>.</li>
+        </ul>
+        <p>Validation of a dataset does not establish legal permission to redistribute the underlying source files. Libra redistribution permission remains unconfirmed.</p>
+      </section>
+      <section>
+        <h2>9. Engine</h2>
+        <pre class="formula-box">lib/historical-data.js — dollarCostAverageGrowth
+calculators/historical-dca-vs-lump-sum/engine.js</pre>
+        <p>The page reads those results. Changing only the starting capital rescales monetary results. It does not rerun the historical windows.</p>
+      </section>
+    </article>
+  </main>
+  <div id="footerMount"></div>
+</body>
+</html>

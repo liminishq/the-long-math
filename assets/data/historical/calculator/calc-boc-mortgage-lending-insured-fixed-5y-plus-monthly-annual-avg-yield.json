@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-boc-mortgage-lending-insured-fixed-5y-plus-monthly-annual-avg-yield",
+  "parentCanonicalDatasetId": "boc-mortgage-lending-insured-fixed-5y-plus-monthly",
+  "parentContentFingerprint": "0771bdb185351a7c3b5a8039993fea53969e37b10b655b953bf432201cd58d1e",
+  "nameEn": "Actual mortgage lending rate — funds advanced (insured, fixed 5+ years)",
+  "category": "interest_rates",
+  "frequency": "annual",
+  "units": "decimal_annualized_yield",
+  "currency": "CAD",
+  "classification": "annualized_yield_not_return",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": true,
+  "nativeSourceFrequency": "monthly",
+  "derivedFrequency": "annual",
+  "financialClassification": "contracted_mortgage_lending_rate_funds_advanced",
+  "preferredBrowserExport": true,
+  "usageLimitations": [
+    "Annualized yield or quoted rate series; not a realized monthly investment return."
+  ],
+  "coverage": {
+    "firstObservation": "2013",
+    "lastObservation": "2025",
+    "lastCompletedObservation": "2025",
+    "observationCount": 13,
+    "partialCalendarYears": [
+      "2026"
+    ]
+  },
+  "partialCalendarYears": [
+    {
+      "year": "2026",
+      "monthCount": 10,
+      "completedMonthCount": 10,
+      "firstMonth": "2026-01",
+      "lastMonth": "2026-10"
+    }
+  ],
+  "provenance": {
+    "source": "bank_of_canada_valet",
+    "sourceHistory": null,
+    "sourceFileChecksum": null,
+    "retrievalTimestamp": "2026-12-18T00:46:38.410Z",
+    "orientation": null,
+    "notCommercialIndex": null,
+    "fxTransitionMonth": null,
+    "mixedFrequencyCanonical": null,
+    "dataFrequencyProfile": null,
+    "parentTransition": null,
+    "derivedFromDataset": null
+  },
+  "data": [
+    {
+      "year": "2013",
+      "value": 0.03228333333333333,
+      "method": "arithmetic_mean_of_twelve_monthly_volume_weighted_lending_rates",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve month-end volume-weighted lending rates; not an annual lending-volume-weighted rate.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2014",
+      "value": 0.031650000000000005,
+      "method": "arithmetic_mean_of_twelve_monthly_volume_weighted_lending_rates",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve month-end volume-weighted lending rates; not an annual lending-volume-weighted rate.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2015",
+      "value": 0.02769166666666667,
+      "method": "arithmetic_mean_of_twelve_monthly_volume_weighted_lending_rates",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve month-end volume-weighted lending rates; not an annual lending-volume-weighted rate.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2016",
+      "value": 0.026466666666666663,
+      "method": "arithmetic_mean_of_twelve_monthly_volume_weighted_lending_rates",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve month-end volume-weighted lending rates; not an annual lending-volume-weighted rate.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2017",
+      "value": 0.028475,
+      "method": "arithmetic_mean_of_twelve_monthly_volume_weighted_lending_rates",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve month-end volume-weighted lending rates; not an annual lending-volume-weighted rate.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2018",
+      "value": 0.03429166666666667,
+      "method": "arithmetic_mean_of_twelve_monthly_volume_weighted_lending_rates",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve month-end volume-weighted lending rates; not an annual lending-volume-weighted rate.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2019",
+      "value": 0.03138333333333333,
+      "method": "arithmetic_mean_of_twelve_monthly_volume_weighted_lending_rates",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve month-end volume-weighted lending rates; not an annual lending-volume-weighted rate.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2020",
+      "value": 0.02401666666666667,
+      "method": "arithmetic_mean_of_twelve_monthly_volume_weighted_lending_rates",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve month-end volume-weighted lending rates; not an annual lending-volume-weighted rate.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2021",
+      "value": 0.020891666666666666,
+      "method": "arithmetic_mean_of_twelve_monthly_volume_weighted_lending_rates",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve month-end volume-weighted lending rates; not an annual lending-volume-weighted rate.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2022",
+      "value": 0.038274999999999997,
+      "method": "arithmetic_mean_of_twelve_monthly_volume_weighted_lending_rates",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve month-end volume-weighted lending rates; not an annual lending-volume-weighted rate.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2023",
+      "value": 0.05124999999999999,
+      "method": "arithmetic_mean_of_twelve_monthly_volume_weighted_lending_rates",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve month-end volume-weighted lending rates; not an annual lending-volume-weighted rate.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2024",
+      "value": 0.04746666666666668,
+      "method": "arithmetic_mean_of_twelve_monthly_volume_weighted_lending_rates",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve month-end volume-weighted lending rates; not an annual lending-volume-weighted rate.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2025",
+      "value": 0.040299999999999996,
+      "method": "arithmetic_mean_of_twelve_monthly_volume_weighted_lending_rates",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve month-end volume-weighted lending rates; not an annual lending-volume-weighted rate.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    }
+  ],
+  "generatedAt": "2026-12-19T10:05:42.119Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "ba0f21aec3d86a7b9e3e7f0e046a3bee601330d648fdb585a6cc49acb8ee4d3e",
+    "validatedAt": "2026-12-19T10:05:42.119Z"
+  }
+}

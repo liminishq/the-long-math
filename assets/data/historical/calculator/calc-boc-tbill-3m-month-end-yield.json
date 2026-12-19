@@ -3,18 +3,22 @@
   "exportKind": "calculator_facing",
   "exportId": "calc-boc-tbill-3m-month-end-yield",
   "parentCanonicalDatasetId": "boc-tbill-3m-yield-daily",
-  "parentContentFingerprint": "470b7c2ad0f2231152f73ef279e456f6e4264d785134076f9c1d3dd9133bdbf0",
+  "parentContentFingerprint": "6dc5d5794f9033bc38db99d790dc70d9018ca2474307abc42ccef3e16f8354e1",
   "nameEn": "Canada 3-month T-bill month-end annualized yield",
   "category": "interest_rates",
   "frequency": "monthly",
   "units": "decimal_annualized_yield",
   "currency": "CAD",
-  "classification": "annualized_yield_not_return",
+  "classification": "last_in_month_reference_yield_not_return",
   "researchNotCommercial": false,
   "commercialIndex": false,
   "notHoldingPeriodReturn": true,
+  "nativeSourceFrequency": "weekly",
+  "derivedFrequency": "monthly",
+  "financialClassification": null,
+  "preferredBrowserExport": true,
   "usageLimitations": [
-    "Annualized yield series; not a realized monthly investment return."
+    "Annualized yield or quoted rate series; not a realized monthly investment return."
   ],
   "coverage": {
     "firstObservation": "2000-01",
@@ -26,7 +30,7 @@
     "source": "bank_of_canada_valet",
     "sourceHistory": null,
     "sourceFileChecksum": null,
-    "retrievalTimestamp": "2026-12-16T09:13:12.873Z",
+    "retrievalTimestamp": "2026-12-18T00:46:49.820Z",
     "orientation": null,
     "notCommercialIndex": null,
     "fxTransitionMonth": null,
@@ -40,1947 +44,3885 @@
       "month": "2000-01",
       "value": 0.050499999999999996,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2000-01-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2000-02",
       "value": 0.0496,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2000-02-23",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2000-03",
       "value": 0.0527,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2000-03-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2000-04",
       "value": 0.054299999999999994,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2000-04-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2000-05",
       "value": 0.0567,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2000-05-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2000-06",
       "value": 0.0553,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2000-06-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2000-07",
       "value": 0.056100000000000004,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2000-07-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2000-08",
       "value": 0.0558,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2000-08-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2000-09",
       "value": 0.0556,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2000-09-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2000-10",
       "value": 0.056100000000000004,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2000-10-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2000-11",
       "value": 0.0562,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2000-11-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2000-12",
       "value": 0.054900000000000004,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2000-12-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2001-01",
       "value": 0.051100000000000007,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2001-01-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2001-02",
       "value": 0.0487,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2001-02-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2001-03",
       "value": 0.0458,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2001-03-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2001-04",
       "value": 0.0443,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2001-04-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2001-05",
       "value": 0.0434,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2001-05-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2001-06",
       "value": 0.043,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2001-06-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2001-07",
       "value": 0.0407,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2001-07-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2001-08",
       "value": 0.038,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2001-08-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2001-09",
       "value": 0.0305,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2001-09-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2001-10",
       "value": 0.023399999999999997,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2001-10-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2001-11",
       "value": 0.0207,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2001-11-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2001-12",
       "value": 0.0195,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2001-12-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2002-01",
       "value": 0.0196,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2002-01-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2002-02",
       "value": 0.020499999999999997,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2002-02-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2002-03",
       "value": 0.023,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2002-03-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2002-04",
       "value": 0.023700000000000002,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2002-04-24",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2002-05",
       "value": 0.026000000000000002,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2002-05-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2002-06",
       "value": 0.027000000000000003,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2002-06-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2002-07",
       "value": 0.0281,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2002-07-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2002-08",
       "value": 0.0296,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2002-08-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2002-09",
       "value": 0.028300000000000002,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2002-09-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2002-10",
       "value": 0.0273,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2002-10-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2002-11",
       "value": 0.0271,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2002-11-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2002-12",
       "value": 0.0263,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2002-12-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2003-01",
       "value": 0.028300000000000002,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2003-01-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2003-02",
       "value": 0.0288,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2003-02-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2003-03",
       "value": 0.031400000000000004,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2003-03-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2003-04",
       "value": 0.0319,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2003-04-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2003-05",
       "value": 0.0316,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2003-05-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2003-06",
       "value": 0.030699999999999998,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2003-06-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2003-07",
       "value": 0.0281,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2003-07-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2003-08",
       "value": 0.0271,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2003-08-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2003-09",
       "value": 0.0258,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2003-09-24",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2003-10",
       "value": 0.0264,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2003-10-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2003-11",
       "value": 0.026699999999999998,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2003-11-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2003-12",
       "value": 0.025699999999999997,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2003-12-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2004-01",
       "value": 0.0225,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2004-01-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2004-02",
       "value": 0.0213,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2004-02-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2004-03",
       "value": 0.019799999999999998,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2004-03-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2004-04",
       "value": 0.0195,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2004-04-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2004-05",
       "value": 0.019799999999999998,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2004-05-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2004-06",
       "value": 0.020099999999999996,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2004-06-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2004-07",
       "value": 0.0208,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2004-07-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2004-08",
       "value": 0.0213,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2004-08-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2004-09",
       "value": 0.0245,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2004-09-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2004-10",
       "value": 0.025699999999999997,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2004-10-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2004-11",
       "value": 0.0263,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2004-11-24",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2004-12",
       "value": 0.024700000000000003,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2004-12-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2005-01",
       "value": 0.024300000000000002,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2005-01-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2005-02",
       "value": 0.0246,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2005-02-23",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2005-03",
       "value": 0.0256,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2005-03-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2005-04",
       "value": 0.0245,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2005-04-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2005-05",
       "value": 0.0246,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2005-05-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2005-06",
       "value": 0.0248,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2005-06-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2005-07",
       "value": 0.0259,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2005-07-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2005-08",
       "value": 0.027200000000000002,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2005-08-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2005-09",
       "value": 0.0286,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2005-09-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2005-10",
       "value": 0.030600000000000002,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2005-10-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2005-11",
       "value": 0.0331,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2005-11-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2005-12",
       "value": 0.0337,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2005-12-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2006-01",
       "value": 0.0347,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2006-01-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2006-02",
       "value": 0.037200000000000004,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2006-02-22",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2006-03",
       "value": 0.038599999999999995,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2006-03-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2006-04",
       "value": 0.0403,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2006-04-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2006-05",
       "value": 0.0418,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2006-05-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2006-06",
       "value": 0.0432,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2006-06-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2006-07",
       "value": 0.0415,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2006-07-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2006-08",
       "value": 0.041299999999999996,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2006-08-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2006-09",
       "value": 0.0415,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2006-09-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2006-10",
       "value": 0.0416,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2006-10-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2006-11",
       "value": 0.0418,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2006-11-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2006-12",
       "value": 0.0416,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2006-12-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2007-01",
       "value": 0.0417,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2007-01-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2007-02",
       "value": 0.04190000000000001,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2007-02-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2007-03",
       "value": 0.0416,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2007-03-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2007-04",
       "value": 0.0416,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2007-04-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2007-05",
       "value": 0.0429,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2007-05-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2007-06",
       "value": 0.044199999999999996,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2007-06-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2007-07",
       "value": 0.045700000000000005,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2007-07-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2007-08",
       "value": 0.0383,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2007-08-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2007-09",
       "value": 0.0397,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2007-09-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2007-10",
       "value": 0.039599999999999996,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2007-10-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2007-11",
       "value": 0.0391,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2007-11-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2007-12",
       "value": 0.038599999999999995,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2007-12-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2008-01",
       "value": 0.0341,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2008-01-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2008-02",
       "value": 0.032400000000000005,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2008-02-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2008-03",
       "value": 0.0172,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2008-03-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2008-04",
       "value": 0.0268,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2008-04-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2008-05",
       "value": 0.0268,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2008-05-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2008-06",
       "value": 0.026000000000000002,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2008-06-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2008-07",
       "value": 0.0241,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2008-07-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2008-08",
       "value": 0.0242,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2008-08-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2008-09",
       "value": 0.0192,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2008-09-24",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2008-10",
       "value": 0.019799999999999998,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2008-10-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2008-11",
       "value": 0.017,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2008-11-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2008-12",
       "value": 0.0083,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2008-12-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2009-01",
       "value": 0.0083,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2009-01-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2009-02",
       "value": 0.0067,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2009-02-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2009-03",
       "value": 0.0039000000000000003,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2009-03-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2009-04",
       "value": 0.0022,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2009-04-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2009-05",
       "value": 0.002,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2009-05-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2009-06",
       "value": 0.0024,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2009-06-24",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2009-07",
       "value": 0.0023,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2009-07-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2009-08",
       "value": 0.0021,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2009-08-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2009-09",
       "value": 0.0022,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2009-09-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2009-10",
       "value": 0.0022,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2009-10-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2009-11",
       "value": 0.0022,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2009-11-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2009-12",
       "value": 0.0019,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2009-12-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2010-01",
       "value": 0.0016,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2010-01-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2010-02",
       "value": 0.0016,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2010-02-24",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2010-03",
       "value": 0.0028000000000000004,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2010-03-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2010-04",
       "value": 0.0039000000000000003,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2010-04-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2010-05",
       "value": 0.0045000000000000005,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2010-05-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2010-06",
       "value": 0.005,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2010-06-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2010-07",
       "value": 0.006500000000000001,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2010-07-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2010-08",
       "value": 0.0062,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2010-08-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2010-09",
       "value": 0.0087,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2010-09-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2010-10",
       "value": 0.0092,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2010-10-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2010-11",
       "value": 0.009899999999999999,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2010-11-24",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2010-12",
       "value": 0.0098,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2010-12-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2011-01",
       "value": 0.0095,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2011-01-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2011-02",
       "value": 0.0095,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2011-02-23",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2011-03",
       "value": 0.0092,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2011-03-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2011-04",
       "value": 0.0097,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2011-04-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2011-05",
       "value": 0.0095,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2011-05-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2011-06",
       "value": 0.009300000000000001,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2011-06-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2011-07",
       "value": 0.0092,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2011-07-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2011-08",
       "value": 0.009300000000000001,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2011-08-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2011-09",
       "value": 0.0083,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2011-09-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2011-10",
       "value": 0.0089,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2011-10-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2011-11",
       "value": 0.0086,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2011-11-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2011-12",
       "value": 0.0083,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2011-12-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2012-01",
       "value": 0.0086,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2012-01-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2012-02",
       "value": 0.009300000000000001,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2012-02-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2012-03",
       "value": 0.0092,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2012-03-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2012-04",
       "value": 0.0106,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2012-04-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2012-05",
       "value": 0.009399999999999999,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2012-05-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2012-06",
       "value": 0.0086,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2012-06-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2012-07",
       "value": 0.0092,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2012-07-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2012-08",
       "value": 0.0103,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2012-08-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2012-09",
       "value": 0.009899999999999999,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2012-09-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2012-10",
       "value": 0.009899999999999999,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2012-10-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2012-11",
       "value": 0.0095,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2012-11-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2012-12",
       "value": 0.0092,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2012-12-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2013-01",
       "value": 0.009300000000000001,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2013-01-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2013-02",
       "value": 0.0096,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2013-02-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2013-03",
       "value": 0.0097,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2013-03-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2013-04",
       "value": 0.009899999999999999,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2013-04-24",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2013-05",
       "value": 0.0101,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2013-05-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2013-06",
       "value": 0.0103,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2013-06-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2013-07",
       "value": 0.01,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2013-07-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2013-08",
       "value": 0.009899999999999999,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2013-08-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2013-09",
       "value": 0.0098,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2013-09-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2013-10",
       "value": 0.009000000000000001,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2013-10-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2013-11",
       "value": 0.009399999999999999,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2013-11-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2013-12",
       "value": 0.0091,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2013-12-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2014-01",
       "value": 0.0089,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2014-01-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2014-02",
       "value": 0.0085,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2014-02-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2014-03",
       "value": 0.0089,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2014-03-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2014-04",
       "value": 0.0095,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2014-04-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2014-05",
       "value": 0.009300000000000001,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2014-05-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2014-06",
       "value": 0.0095,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2014-06-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2014-07",
       "value": 0.0096,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2014-07-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2014-08",
       "value": 0.009399999999999999,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2014-08-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2014-09",
       "value": 0.0092,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2014-09-24",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2014-10",
       "value": 0.0088,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2014-10-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2014-11",
       "value": 0.0091,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2014-11-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2014-12",
       "value": 0.0091,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2014-12-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2015-01",
       "value": 0.006,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2015-01-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2015-02",
       "value": 0.005600000000000001,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2015-02-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2015-03",
       "value": 0.0054,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2015-03-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2015-04",
       "value": 0.0066,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2015-04-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2015-05",
       "value": 0.0063,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2015-05-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2015-06",
       "value": 0.0058,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2015-06-24",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2015-07",
       "value": 0.0040999999999999995,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2015-07-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2015-08",
       "value": 0.0037,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2015-08-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2015-09",
       "value": 0.0043,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2015-09-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2015-10",
       "value": 0.0040999999999999995,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2015-10-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2015-11",
       "value": 0.0048,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2015-11-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2015-12",
       "value": 0.0052,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2015-12-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2016-01",
       "value": 0.0048,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2016-01-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2016-02",
       "value": 0.0046,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2016-02-24",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2016-03",
       "value": 0.0044,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2016-03-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2016-04",
       "value": 0.0055000000000000005,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2016-04-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2016-05",
       "value": 0.0053,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2016-05-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2016-06",
       "value": 0.0049,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2016-06-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2016-07",
       "value": 0.0053,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2016-07-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2016-08",
       "value": 0.0051,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2016-08-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2016-09",
       "value": 0.0051,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2016-09-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2016-10",
       "value": 0.0049,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2016-10-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2016-11",
       "value": 0.0051,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2016-11-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2016-12",
       "value": 0.0048,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2016-12-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2017-01",
       "value": 0.0045000000000000005,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2017-01-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2017-02",
       "value": 0.004699999999999999,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2017-02-22",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2017-03",
       "value": 0.0054,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2017-03-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2017-04",
       "value": 0.0052,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2017-04-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2017-05",
       "value": 0.0052,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2017-05-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2017-06",
       "value": 0.006500000000000001,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2017-06-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2017-07",
       "value": 0.0073,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2017-07-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2017-08",
       "value": 0.0070999999999999995,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2017-08-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2017-09",
       "value": 0.009899999999999999,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2017-09-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2017-10",
       "value": 0.0092,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2017-10-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2017-11",
       "value": 0.0088,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2017-11-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2017-12",
       "value": 0.0105,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2017-12-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2018-01",
       "value": 0.012,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2018-01-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2018-02",
       "value": 0.011399999999999999,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2018-02-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2018-03",
       "value": 0.0109,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2018-03-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2018-04",
       "value": 0.012,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2018-04-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2018-05",
       "value": 0.0129,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2018-05-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2018-06",
       "value": 0.0125,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2018-06-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2018-07",
       "value": 0.013999999999999999,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2018-07-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2018-08",
       "value": 0.0154,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2018-08-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2018-09",
       "value": 0.0151,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2018-09-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2018-10",
       "value": 0.0173,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2018-10-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2018-11",
       "value": 0.0172,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2018-11-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2018-12",
       "value": 0.0167,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2018-12-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2019-01",
       "value": 0.0166,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2019-01-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2019-02",
       "value": 0.0167,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2019-02-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2019-03",
       "value": 0.0166,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2019-03-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2019-04",
       "value": 0.0168,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2019-04-24",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2019-05",
       "value": 0.0169,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2019-05-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2019-06",
       "value": 0.0166,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2019-06-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2019-07",
       "value": 0.0165,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2019-07-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2019-08",
       "value": 0.016200000000000003,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2019-08-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2019-09",
       "value": 0.016399999999999998,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2019-09-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2019-10",
       "value": 0.0166,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2019-10-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2019-11",
       "value": 0.0166,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2019-11-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2019-12",
       "value": 0.0166,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2019-12-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2020-01",
       "value": 0.016399999999999998,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2020-01-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2020-02",
       "value": 0.0161,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2020-02-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2020-03",
       "value": 0.0049,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2020-03-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2020-04",
       "value": 0.0026,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2020-04-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2020-05",
       "value": 0.0022,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2020-05-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2020-06",
       "value": 0.0021,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2020-06-24",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2020-07",
       "value": 0.0016,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2020-07-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2020-08",
       "value": 0.0014000000000000002,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2020-08-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2020-09",
       "value": 0.0012,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2020-09-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2020-10",
       "value": 0.0009,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2020-10-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2020-11",
       "value": 0.0012,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2020-11-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2020-12",
       "value": 0.0007000000000000001,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2020-12-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2021-01",
       "value": 0.0006,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2021-01-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2021-02",
       "value": 0.0011,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2021-02-24",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2021-03",
       "value": 0.0009,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2021-03-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2021-04",
       "value": 0.001,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2021-04-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2021-05",
       "value": 0.001,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2021-05-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2021-06",
       "value": 0.0015,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2021-06-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2021-07",
       "value": 0.0017000000000000001,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2021-07-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2021-08",
       "value": 0.0018,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2021-08-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2021-09",
       "value": 0.0012,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2021-09-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2021-10",
       "value": 0.0013,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2021-10-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2021-11",
       "value": 0.0009,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2021-11-24",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2021-12",
       "value": 0.0016,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2021-12-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2022-01",
       "value": 0.0032,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2022-01-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2022-02",
       "value": 0.0037,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2022-02-23",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2022-03",
       "value": 0.0058,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2022-03-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2022-04",
       "value": 0.0132,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2022-04-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2022-05",
       "value": 0.0137,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2022-05-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2022-06",
       "value": 0.0209,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2022-06-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2022-07",
       "value": 0.0265,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2022-07-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2022-08",
       "value": 0.0322,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2022-08-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2022-09",
       "value": 0.0355,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2022-09-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2022-10",
       "value": 0.038599999999999995,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2022-10-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2022-11",
       "value": 0.0406,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2022-11-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2022-12",
       "value": 0.0425,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2022-12-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2023-01",
       "value": 0.0437,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2023-01-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2023-02",
       "value": 0.045,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2023-02-22",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2023-03",
       "value": 0.043,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2023-03-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2023-04",
       "value": 0.0438,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2023-04-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2023-05",
       "value": 0.045899999999999996,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2023-05-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2023-06",
       "value": 0.0489,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2023-06-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2023-07",
       "value": 0.05,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2023-07-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2023-08",
       "value": 0.0508,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2023-08-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2023-09",
       "value": 0.0507,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2023-09-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2023-10",
       "value": 0.0508,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2023-10-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2023-11",
       "value": 0.05,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2023-11-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2023-12",
       "value": 0.0489,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2023-12-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2024-01",
       "value": 0.049400000000000006,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2024-01-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2024-02",
       "value": 0.0493,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2024-02-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2024-03",
       "value": 0.0499,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2024-03-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2024-04",
       "value": 0.049100000000000005,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2024-04-24",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2024-05",
       "value": 0.0481,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2024-05-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2024-06",
       "value": 0.0464,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2024-06-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2024-07",
       "value": 0.043899999999999995,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2024-07-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2024-08",
       "value": 0.04190000000000001,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2024-08-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2024-09",
       "value": 0.04019999999999999,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2024-09-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2024-10",
       "value": 0.0351,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2024-10-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2024-11",
       "value": 0.0342,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2024-11-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2024-12",
       "value": 0.0315,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2024-12-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2025-01",
       "value": 0.028900000000000002,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2025-01-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2025-02",
       "value": 0.028399999999999998,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2025-02-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2025-03",
       "value": 0.0264,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2025-03-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2025-04",
       "value": 0.0264,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2025-04-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2025-05",
       "value": 0.0265,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2025-05-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2025-06",
       "value": 0.026699999999999998,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2025-06-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2025-07",
       "value": 0.0268,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2025-07-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2025-08",
       "value": 0.026600000000000002,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2025-08-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2025-09",
       "value": 0.0242,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2025-09-24",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2025-10",
       "value": 0.0223,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2025-10-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2025-11",
       "value": 0.0216,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2025-11-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2025-12",
       "value": 0.0215,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2025-12-31",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2026-01",
       "value": 0.0218,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2026-01-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2026-02",
       "value": 0.0218,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2026-02-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2026-03",
       "value": 0.0229,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2026-03-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2026-04",
       "value": 0.022799999999999997,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2026-04-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2026-05",
       "value": 0.0229,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2026-05-27",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2026-06",
       "value": 0.0226,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2026-06-24",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2026-07",
       "value": 0.0227,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2026-07-29",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2026-08",
       "value": 0.0227,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2026-08-26",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2026-09",
       "value": 0.0239,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2026-09-30",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2026-10",
       "value": 0.0253,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2026-10-28",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     },
     {
       "month": "2026-11",
       "value": 0.0269,
       "completeness": "complete",
+      "method": "last_reference_observation_in_completed_month",
+      "observationConvention": "last_reference_observation_in_completed_month",
+      "lastObservationDay": "2026-11-25",
+      "samplingCadence": {
+        "cadence": "weekly"
+      },
       "notHoldingPeriodReturn": true
     }
   ],
-  "generatedAt": "2026-12-16T09:13:46.778Z",
+  "generatedAt": "2026-12-19T10:05:41.525Z",
   "validation": {
     "ok": true,
     "errors": [],
     "warnings": [],
-    "contentFingerprint": "a1178dee736f335550d968e5ae09136541ae8f9e1f30454af137c58b747dbd96",
-    "validatedAt": "2026-12-16T09:13:46.779Z"
+    "contentFingerprint": "b7a4ce81185eef319e73f87f2bd12d69bd2e95bcc246aef6b5d2281881b1f881",
+    "validatedAt": "2026-12-19T10:05:41.527Z"
   }
 }

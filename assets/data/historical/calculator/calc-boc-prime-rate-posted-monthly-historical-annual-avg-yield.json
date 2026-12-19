@@ -1,0 +1,685 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-boc-prime-rate-posted-monthly-historical-annual-avg-yield",
+  "parentCanonicalDatasetId": "boc-prime-rate-posted-monthly-historical",
+  "parentContentFingerprint": "aad6f06c8590a1594379af8e9cd9c33d9a9e07fee0bc3362ffe415b3717011b5",
+  "nameEn": "Canadian chartered bank posted prime rate (monthly, historical)",
+  "category": "interest_rates",
+  "frequency": "annual",
+  "units": "decimal_annualized_yield",
+  "currency": "CAD",
+  "classification": "annualized_yield_not_return",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": true,
+  "nativeSourceFrequency": "monthly",
+  "derivedFrequency": "annual",
+  "financialClassification": "posted_lending_rate",
+  "preferredBrowserExport": true,
+  "usageLimitations": [
+    "Annualized yield or quoted rate series; not a realized monthly investment return."
+  ],
+  "coverage": {
+    "firstObservation": "1950",
+    "lastObservation": "2018",
+    "lastCompletedObservation": "2018",
+    "observationCount": 69,
+    "partialCalendarYears": [
+      "2019"
+    ]
+  },
+  "partialCalendarYears": [
+    {
+      "year": "2019",
+      "monthCount": 9,
+      "completedMonthCount": 9,
+      "firstMonth": "2019-01",
+      "lastMonth": "2019-09"
+    }
+  ],
+  "provenance": {
+    "source": "bank_of_canada_valet",
+    "sourceHistory": null,
+    "sourceFileChecksum": null,
+    "retrievalTimestamp": "2026-12-18T00:46:29.165Z",
+    "orientation": null,
+    "notCommercialIndex": null,
+    "fxTransitionMonth": null,
+    "mixedFrequencyCanonical": null,
+    "dataFrequencyProfile": null,
+    "parentTransition": null,
+    "derivedFromDataset": null
+  },
+  "data": [
+    {
+      "year": "1950",
+      "value": 0.04499999999999999,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1951",
+      "value": 0.04499999999999999,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1952",
+      "value": 0.04499999999999999,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1953",
+      "value": 0.04499999999999999,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1954",
+      "value": 0.04499999999999999,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1955",
+      "value": 0.04499999999999999,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1956",
+      "value": 0.050416666666666665,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1957",
+      "value": 0.05583333333333334,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1958",
+      "value": 0.05270833333333333,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1959",
+      "value": 0.05645833333333333,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1960",
+      "value": 0.0575,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1961",
+      "value": 0.056041666666666684,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1962",
+      "value": 0.05708333333333334,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1963",
+      "value": 0.0575,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1964",
+      "value": 0.0575,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1965",
+      "value": 0.05770833333333334,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1966",
+      "value": 0.06000000000000002,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1967",
+      "value": 0.059166666666666666,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1968",
+      "value": 0.06916666666666667,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1969",
+      "value": 0.07958333333333333,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1970",
+      "value": 0.08166666666666665,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1971",
+      "value": 0.06479166666666668,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1972",
+      "value": 0.06000000000000002,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1973",
+      "value": 0.07645833333333332,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1974",
+      "value": 0.10750000000000003,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1975",
+      "value": 0.09416666666666666,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1976",
+      "value": 0.10041666666666667,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1977",
+      "value": 0.085,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1978",
+      "value": 0.096875,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1979",
+      "value": 0.1289583333333333,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1980",
+      "value": 0.1425,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1981",
+      "value": 0.19291666666666663,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1982",
+      "value": 0.15812499999999996,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1983",
+      "value": 0.11166666666666669,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1984",
+      "value": 0.120625,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1985",
+      "value": 0.10583333333333335,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1986",
+      "value": 0.10520833333333333,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1987",
+      "value": 0.09520833333333333,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1988",
+      "value": 0.10833333333333334,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1989",
+      "value": 0.13333333333333333,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1990",
+      "value": 0.14062499999999997,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1991",
+      "value": 0.099375,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1992",
+      "value": 0.07479166666666666,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1993",
+      "value": 0.05937500000000001,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1994",
+      "value": 0.06875,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1995",
+      "value": 0.08645833333333335,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1996",
+      "value": 0.060625000000000005,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1997",
+      "value": 0.04958333333333333,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1998",
+      "value": 0.06604166666666667,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1999",
+      "value": 0.064375,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2000",
+      "value": 0.07270833333333332,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2001",
+      "value": 0.05812500000000001,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2002",
+      "value": 0.042083333333333334,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2003",
+      "value": 0.046875,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2004",
+      "value": 0.039999999999999994,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2005",
+      "value": 0.04416666666666666,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2006",
+      "value": 0.058125,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2007",
+      "value": 0.06104166666666666,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2008",
+      "value": 0.04729166666666667,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2009",
+      "value": 0.02395833333333333,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2010",
+      "value": 0.026041666666666668,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2011",
+      "value": 0.03000000000000001,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2012",
+      "value": 0.03000000000000001,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2013",
+      "value": 0.03000000000000001,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2014",
+      "value": 0.03000000000000001,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2015",
+      "value": 0.027750000000000007,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2016",
+      "value": 0.027000000000000007,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2017",
+      "value": 0.02908333333333334,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2018",
+      "value": 0.036375,
+      "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    }
+  ],
+  "generatedAt": "2026-12-19T10:05:44.201Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "23cac1f4d2c8cd883424e51a54907ad6f157384b5e3085f8ef9d3565e06e1b90",
+    "validatedAt": "2026-12-19T10:05:44.202Z"
+  }
+}

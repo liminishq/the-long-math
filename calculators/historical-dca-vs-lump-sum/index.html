@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Historical DCA vs. Lump Sum Calculator | The Long Math</title>
+  <meta name="description" content="Compare immediate investing with gradual investment of capital you already have, using historical stock returns, cash returns, currency conversion, and inflation." />
+  <link rel="canonical" href="https://www.thelongmath.com/calculators/historical-dca-vs-lump-sum/" />
+  <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/historical-dca-vs-lump-sum/" />
+  <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/calculators/historical-dca-vs-lump-sum/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.thelongmath.com/calculators/historical-dca-vs-lump-sum/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Historical DCA vs. Lump Sum Calculator | The Long Math" />
+  <meta property="og:description" content="How often has investing available capital immediately beaten gradual deployment, using actual historical returns?" />
+  <meta property="og:url" content="https://www.thelongmath.com/calculators/historical-dca-vs-lump-sum/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Historical DCA vs. Lump Sum Calculator" />
+  <meta name="twitter:description" content="Historical comparison of lump-sum investing and dollar-cost averaging of capital already available. Not a forecast." />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/calc-mobile.css" />
+  <link rel="stylesheet" href="/calculators/historical-dca-vs-lump-sum/styles.css" />
+  <script defer src="/assets/js/site.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KPJPTHY30"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Historical Dollar-Cost Averaging vs. Lump-Sum Investing Calculator",
+    "url": "https://www.thelongmath.com/calculators/historical-dca-vs-lump-sum/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "Compares immediate investment of available capital with gradual deployment using historical equity returns, cash returns, exchange rates, and inflation. Not a forecast or a recommendation."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thelongmath.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://www.thelongmath.com/calculators/" },
+      { "@type": "ListItem", "position": 3, "name": "Historical DCA vs. Lump Sum", "item": "https://www.thelongmath.com/calculators/historical-dca-vs-lump-sum/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does this compare investing each paycheque as it arrives?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Both strategies start with the same capital already available. Gradually investing new savings as they are earned is a different decision." }
+      },
+      {
+        "@type": "Question",
+        "name": "Are historical win frequencies future probabilities?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. They describe the selected historical sample. Overlapping windows are not independent observations, and the sample changes when settings change." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does inflation change which strategy wins a given window?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The same positive inflation adjustment applied to both ending values does not change the winner of that window. It can change the eligible sample, the purchasing-power gap, and whether either result is a real loss." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="wrap" data-tlm-decimal-inputs>
+    <header class="hsr-hero">
+      <nav aria-label="Breadcrumb">
+        <ol class="hsr-breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li><a href="/calculators/">Calculators</a></li>
+          <li aria-current="page">Historical DCA vs. Lump Sum</li>
+        </ol>
+      </nav>
+      <p class="hero-kicker">Historical comparison</p>
+      <h1>Historical DCA vs. Lump Sum Calculator</h1>
+      <p class="lead">If you already have money available to invest, how often would you historically have been better off investing it immediately rather than spreading that same capital over several months?</p>
+      <p class="lead">This compares two ways to invest capital that is already available. It does not compare immediate investment with investing new employment income as it is earned. Regularly investing money as it arrives is a different decision from postponing investment of cash you already hold.</p>
+      <p class="lead"><strong>No opinions. No hidden assumptions. Just arithmetic.</strong></p>
+      <div class="hero-actions">
+        <a class="inspect-arithmetic-btn" href="/calculators/historical-dca-vs-lump-sum/methodology/">Inspect the Arithmetic</a>
+      </div>
+    </header>
+
+    <section class="calc-shell" aria-label="Historical DCA versus lump sum calculator">
+      <article class="calc-panel" aria-labelledby="inputs-heading">
+        <h2 id="inputs-heading" class="panel-heading">Inputs</h2>
+        <div class="input-group">
+          <h3 class="input-group-title">Capital, market, and currency</h3>
+          <div class="input-grid">
+            <div class="field">
+              <label for="initial_investment">Available investment capital</label>
+              <input id="initial_investment" type="text" inputmode="decimal" value="10000" autocomplete="off" />
+              <p class="help-text">The full amount is available at the start. Both strategies invest that same capital. No further contributions are added.</p>
+            </div>
+            <div class="field">
+              <label for="market">Equity market</label>
+              <select id="market"></select>
+              <p id="market_source" class="help-text"></p>
+              <p id="market_history" class="help-text"></p>
+            </div>
+            <div class="field">
+              <label for="currency">Currency</label>
+              <select id="currency">
+                <option value="USD" selected>USD</option>
+                <option value="CAD">CAD (unhedged)</option>
+              </select>
+              <p class="help-text">CAD starts in Canadian dollars, keeps undeployed cash in Canadian dollars, and converts each monthly US equity return with historical month-end CAD-per-USD rates.</p>
+            </div>
+            <div class="field toggle-field">
+              <div class="toggle-row">
+                <input id="inflation_adjusted" type="checkbox" />
+                <label for="inflation_adjusted">Inflation-adjusted results</label>
+              </div>
+              <p class="help-text">Off: nominal. On: purchasing power in the dollars of the beginning of each historical window. USD uses US CPI. CAD uses Canadian CPI. These are not today's dollars.</p>
+            </div>
+          </div>
+        </div>
+        <div class="input-group">
+          <h3 class="input-group-title">Deployment and evaluation</h3>
+          <div class="field">
+            <label for="deployment_months">Months to invest the available capital</label>
+            <input id="deployment_months" type="number" min="1" max="60" step="1" value="12" inputmode="numeric" />
+            <div class="preset-row" role="group" aria-label="Deployment presets">
+              <button type="button" class="ghost-btn" data-deploy="3">3</button>
+              <button type="button" class="ghost-btn" data-deploy="6">6</button>
+              <button type="button" class="ghost-btn" data-deploy="12" aria-pressed="true">12</button>
+              <button type="button" class="ghost-btn" data-deploy="18">18</button>
+              <button type="button" class="ghost-btn" data-deploy="24">24</button>
+              <button type="button" class="ghost-btn" data-deploy="36">36</button>
+              <button type="button" class="ghost-btn" data-deploy="60">60</button>
+            </div>
+            <p class="help-text">One month matches immediate investment under the beginning-of-month convention. The first tranche is invested immediately. The last tranche invests all remaining cash, including interest.</p>
+          </div>
+          <div class="field radio-row">
+            <span id="horizon_label">When to compare the two portfolios</span>
+            <label><input type="radio" name="eval_mode" id="eval_deployment" checked /> At the end of deployment</label>
+            <label><input type="radio" name="eval_mode" id="eval_custom" /> After a longer total horizon</label>
+            <div id="horizon_wrap" hidden>
+              <label for="horizon_months">Total evaluation horizon (months from the original start)</label>
+              <input id="horizon_months" type="number" min="1" max="480" step="1" value="120" inputmode="numeric" />
+              <p class="help-text">The horizon starts on the original investment date, not when deployment finishes. It cannot be shorter than deployment. 120 months is 10 years. The maximum is 480 months.</p>
+            </div>
+          </div>
+        </div>
+        <div class="input-group">
+          <h3 class="input-group-title">Undeployed cash and history</h3>
+          <div class="field">
+            <label for="cash_mode">Return on undeployed cash</label>
+            <select id="cash_mode">
+              <option value="historical_tbill" selected>Historical Treasury bill returns</option>
+              <option value="historical_corra">Historical CORRA compounded returns (CAD only)</option>
+              <option value="zero">Zero cash return</option>
+              <option value="assumed_annual">Assumed annual cash return</option>
+            </select>
+            <p id="cash_benchmark" class="cash-benchmark"></p>
+            <div id="cash_annual_wrap" class="field" hidden>
+              <label for="cash_annual_pct">Assumed effective annual cash return (%)</label>
+              <input id="cash_annual_pct" type="text" inputmode="decimal" value="0" />
+              <p class="help-text">Converted with (1 + annual)^(1/12) − 1. Allowed range: −50% to 50%. This is an assumption, not historical data.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="period_preset">Historical analysis period</label>
+            <select id="period_preset">
+              <option value="all" selected>All available history</option>
+              <option value="1950">Since 1950</option>
+              <option value="1970">Since 1970</option>
+              <option value="1990">Since 1990</option>
+              <option value="2000">Since 2000</option>
+              <option value="custom">Custom date range</option>
+            </select>
+            <p class="help-text">A window is kept only when every included return month falls inside this range. Dates are not expanded to create a result.</p>
+            <div id="custom_dates" class="custom-dates" hidden>
+              <div class="field">
+                <label for="custom_start">First allowed return month</label>
+                <input id="custom_start" type="month" value="1990-01" />
+              </div>
+              <div class="field">
+                <label for="custom_end">Last allowed return month</label>
+                <input id="custom_end" type="month" value="2020-12" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="calc-panel calc-results-summary" aria-labelledby="results-heading">
+        <h2 id="results-heading" class="panel-heading">Results</h2>
+        <p id="status_banner" class="status-banner" role="status" hidden></p>
+        <p id="empty_state" class="empty-state" hidden></p>
+        <div id="recovery_actions" class="recovery-actions" hidden></div>
+        <div id="results_stack">
+          <p id="headline_context" class="headline-context"></p>
+          <div class="headline-grid">
+            <div class="metric-card">
+              <p class="metric-label">Lump-sum win frequency</p>
+              <p class="metric-value" id="metric_lump_win">–</p>
+              <p class="metric-note" id="metric_lump_win_note"></p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-label">DCA win frequency</p>
+              <p class="metric-value" id="metric_dca_win">–</p>
+              <p class="metric-note" id="metric_dca_win_note"></p>
+            </div>
+            <div class="metric-card" id="metric_tie_card" hidden>
+              <p class="metric-label">Tie frequency</p>
+              <p class="metric-value" id="metric_tie">–</p>
+              <p class="metric-note" id="metric_tie_note"></p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-label">Median lump-sum ending value</p>
+              <p class="metric-value" id="metric_lump_median">–</p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-label">Median DCA ending value</p>
+              <p class="metric-value" id="metric_dca_median">–</p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-label">Lump-sum historical loss frequency</p>
+              <p class="metric-value" id="metric_lump_loss">–</p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-label">DCA historical loss frequency</p>
+              <p class="metric-value" id="metric_dca_loss">–</p>
+              <p class="metric-note" id="metric_loss_note"></p>
+            </div>
+          </div>
+          <p id="advantage_sentence" class="advantage-sentence"></p>
+          <p id="sample_note" class="results-shared-note"></p>
+          <p id="result_cash_assumption" class="cash-benchmark-note"></p>
+          <details id="dataset_disclosure" class="dataset-disclosure" hidden>
+            <summary>Data sources and dataset versions</summary>
+            <ul id="dataset_fingerprints" class="meta-list dataset-fingerprints"></ul>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <section class="calc-detail-wide" id="results_detail" aria-label="Charts and detailed comparison" hidden>
+      <section class="chart-block" aria-labelledby="chart_advantage_title">
+        <h2 id="chart_advantage_title" class="panel-heading">Historical strategy advantage</h2>
+        <div class="chart-legend">
+          <span><i class="swatch swatch-lump-adv" aria-hidden="true"></i> Positive: lump sum ahead (solid)</span>
+          <span><i class="swatch swatch-dca-adv" aria-hidden="true"></i> Negative: DCA ahead (dashed)</span>
+          <span><i class="swatch swatch-zero" aria-hidden="true"></i> Zero</span>
+        </div>
+        <p class="help-text">Vertical axis: signed advantage divided by original capital. The denominator is the starting amount, not the other portfolio's ending value. Triangles mark the greatest historical advantage of each strategy when that strategy actually wins.</p>
+        <div class="chart-wrap">
+          <canvas id="chart_advantage" role="img" aria-labelledby="chart_advantage_title chart_advantage_readout"></canvas>
+        </div>
+        <p id="chart_advantage_readout" class="chart-readout" aria-live="polite"></p>
+      </section>
+
+      <section class="chart-block" aria-labelledby="chart_distribution_title">
+        <h2 id="chart_distribution_title" class="panel-heading">Historical outcome distribution</h2>
+        <div class="chart-legend">
+          <span><i class="swatch swatch-outer" aria-hidden="true"></i> Worst to best observed</span>
+          <span><i class="swatch swatch-band" aria-hidden="true"></i> 10th to 90th percentile</span>
+          <span><i class="swatch swatch-median" aria-hidden="true"></i> Median</span>
+          <span><i class="swatch swatch-zero" aria-hidden="true"></i> Original capital</span>
+        </div>
+        <p class="help-text">Actual historical ending values on one scale. Percentiles between the extremes are interpolated. They are not forecasts.</p>
+        <div class="chart-wrap">
+          <canvas id="chart_distribution" role="img" aria-labelledby="chart_distribution_title chart_distribution_readout"></canvas>
+        </div>
+        <p id="chart_distribution_readout" class="chart-readout" aria-live="polite"></p>
+      </section>
+
+      <section class="chart-block" aria-labelledby="scenario_title">
+        <h2 id="scenario_title" class="panel-heading">Individual historical scenario</h2>
+        <div class="scenario-layout">
+          <div>
+            <div class="field">
+              <label for="scenario_start">Investment starting month</label>
+              <select id="scenario_start"></select>
+            </div>
+            <div id="scenario_presets" class="scenario-actions"></div>
+          </div>
+          <div>
+            <p id="scenario_summary" class="advantage-sentence"></p>
+            <div class="chart-legend">
+              <span><i class="swatch swatch-lump-adv" aria-hidden="true"></i> Lump-sum total wealth</span>
+              <span><i class="swatch swatch-dca-adv" aria-hidden="true"></i> DCA total wealth, including cash</span>
+              <span><i class="swatch swatch-cash" aria-hidden="true"></i> Undeployed cash</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart_scenario" role="img" aria-labelledby="scenario_title chart_scenario_readout"></canvas>
+            </div>
+            <p id="chart_scenario_readout" class="chart-readout" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chart-block" aria-labelledby="stats_heading">
+        <h2 id="stats_heading" class="panel-heading">Detailed comparison</h2>
+        <p class="help-text">Best and worst rows use the actual historical dates. Other percentiles are interpolated and have no date. The median paired advantage is the median of the differences, not the difference of the two medians.</p>
+        <div class="stats-table-wrap">
+          <table class="stats-table">
+            <thead>
+              <tr>
+                <th scope="col">Statistic</th>
+                <th scope="col">Lump sum</th>
+                <th scope="col">DCA</th>
+              </tr>
+            </thead>
+            <tbody id="stats_table_body"></tbody>
+          </table>
+        </div>
+        <p id="paired_summary" class="advantage-sentence"></p>
+        <div class="windows-toolbar">
+          <button type="button" class="ghost-btn" id="download_csv" disabled>Download CSV</button>
+          <button type="button" class="ghost-btn" id="copy_result_link_btn">Copy shareable link</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="calc-panel detail-section" aria-labelledby="explain-heading">
+      <h2 id="explain-heading">How to read this comparison</h2>
+      <h3>Available capital, not new savings</h3>
+      <p>Both investors begin with the same sum. The lump-sum investor buys equities immediately. The DCA investor moves that cash into equities in equal scheduled tranches and invests whatever cash remains, including interest, on the final tranche. Neither receives new contributions.</p>
+      <h3>Why cash interest matters</h3>
+      <p>During deployment, part of the DCA portfolio is outside the equity market. That cash can earn a Treasury bill return, compounded CORRA in Canadian dollars, nothing, or a rate you assume. Ignoring interest changes the comparison, especially when short-term rates were high. These cash series are research or institutional benchmarks. They are not the rate on a retail savings account, and they are not guaranteed investor returns.</p>
+      <h3>Why either strategy can finish ahead</h3>
+      <p>If prices rise while cash is still waiting, the lump sum has more money participating in that rise. If prices fall during deployment, later DCA tranches buy at lower prices. Neither result is guaranteed. After both portfolios are fully invested, they earn the same subsequent market return.</p>
+      <h3>Deployment length is not the evaluation horizon</h3>
+      <p>Deployment is how long it takes to invest the cash. The horizon is the common date when both portfolios are compared. Once both are fully invested, identical positive market growth cannot reverse which one is ahead. The dollar gap can widen or shrink. The ratio of two positive portfolios stays the same. A later total loss of the market can erase the gap and produce a tie. Longer horizons can also change win frequencies because fewer historical windows still fit inside the data.</p>
+      <p>Example, with $100, a 2-month deployment, 10% market returns, and 1% monthly cash returns: after 3 months the lump sum is $133.10 and DCA is $127.655. A further common market gain scales both numbers by the same factor and keeps the lump sum ahead.</p>
+      <h3>Inflation</h3>
+      <p>Nominal results are calculated first. The same CPI ratio is then applied to both ending values. That does not change the winner of a window that remains eligible. It does change purchasing power, the dollar gap, and whether the result is a loss of purchasing power. A nominal gain can still be a real loss. Aggregate frequencies can change if inflation data removes some windows from the sample.</p>
+      <h3>Frequencies are not probabilities</h3>
+      <p>The counts depend on the market, the dates, the deployment length, the horizon, the currency, the cash assumption, and which observations exist. Overlapping windows share most of their months. They are not independent trials, and they are not a forecast.</p>
+      <p class="help-text"><a href="/calculators/historical-dca-vs-lump-sum/methodology/">Full methodology, sources, and formulas</a></p>
+    </section>
+
+    <aside class="article-calc-callout calc-article-callout" aria-labelledby="calc-article-callout-heading">
+  <h2 id="calc-article-callout-heading" class="article-calc-callout__heading">Want the walkthrough?</h2>
+  <p class="article-calc-callout__action">Read <a href="/articles/investing-and-financial-literacy/dollar-cost-averaging/">Dollar Cost Averaging: What It Is, How It Works, and When It Makes Sense</a>.</p>
+</aside>
+
+      <section class="calc-panel detail-section faq-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">FAQ</h2>
+      <details>
+        <summary>Does this compare investing each paycheque as it arrives?</summary>
+        <p>No. Both strategies start with the same capital already available. Gradually investing new savings as they are earned is a different decision.</p>
+      </details>
+      <details>
+        <summary>Are historical win frequencies future probabilities?</summary>
+        <p>No. They describe the selected historical sample. Overlapping windows are not independent observations, and the sample changes when settings change.</p>
+      </details>
+      <details>
+        <summary>Does inflation change which strategy wins a given window?</summary>
+        <p>The same positive inflation adjustment applied to both ending values does not change the winner of that window. It can change the eligible sample, the purchasing-power gap, and whether either result is a real loss.</p>
+      </details>
+      <details>
+        <summary>Is the Kenneth French series the S&amp;P 500?</summary>
+        <p>No. It is a US broad-market research portfolio. The S&amp;P 500 total-return series is a separate choice and starts later.</p>
+      </details>
+    </section>
+
+    <section class="card calc-related-bottom" aria-labelledby="related-heading">
+      <h2 id="related-heading" class="section-title">Related calculators and articles</h2>
+      <ul>
+        <li><a href="/calculators/historical-stock-market-returns/">Historical Stock Market Returns Calculator</a></li>
+        <li><a href="/articles/investing-and-financial-literacy/dollar-cost-averaging/">Dollar-cost averaging</a></li>
+        <li><a href="/articles/investing-and-financial-literacy/compound-interest/">Compound interest</a></li>
+        <li><a href="/articles/investing-and-financial-literacy/inflation/">Inflation</a></li>
+        <li><a href="/articles/investing-and-financial-literacy/real-returns-vs-nominal-returns/">Real returns versus nominal returns</a></li>
+        <li><a href="/articles/investing-and-financial-literacy/what-is-the-stock-market/">What is the stock market?</a></li>
+      </ul>
+    </section>
+
+    <div class="disclaimer">
+      <p><strong>Disclaimer:</strong> All content on The Long Math — including articles, essays, calculators, tools, or any other material — is provided solely for educational and informational purposes and does not constitute financial, tax, legal, or investment advice. Any results or projections are based on simplified models, assumptions, and user-supplied inputs and may not reflect real-world outcomes. You are responsible for evaluating the accuracy and applicability of the information provided and for conducting your own due diligence. Before making financial decisions, consult a qualified professional.</p>
+    </div>
+  </main>
+  <div id="footerMount"></div>
+  <script type="module" src="/calculators/historical-dca-vs-lump-sum/ui.js"></script>
+</body>
+</html>

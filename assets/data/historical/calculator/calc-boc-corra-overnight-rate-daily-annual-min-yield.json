@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-boc-corra-overnight-rate-daily-annual-min-yield",
+  "parentCanonicalDatasetId": "boc-corra-overnight-rate-daily",
+  "parentContentFingerprint": "c3950635d735ac63b4dee73e07c0a20af500a38b27dc88173ecf74f41e49828b",
+  "nameEn": "CORRA weighted mean overnight rate (annualized)",
+  "category": "interest_rates",
+  "frequency": "annual",
+  "units": "decimal_annualized_yield",
+  "currency": "CAD",
+  "classification": "annualized_yield_not_return",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": true,
+  "nativeSourceFrequency": "daily",
+  "derivedFrequency": "annual",
+  "financialClassification": "effective_overnight_repo_rate_not_holding_period_return",
+  "preferredBrowserExport": true,
+  "usageLimitations": [
+    "Annualized yield or quoted rate series; not a realized monthly investment return."
+  ],
+  "coverage": {
+    "firstObservation": "2021",
+    "lastObservation": "2025",
+    "lastCompletedObservation": "2025",
+    "observationCount": 5
+  },
+  "provenance": {
+    "source": "bank_of_canada_valet",
+    "sourceHistory": null,
+    "sourceFileChecksum": null,
+    "retrievalTimestamp": "2026-12-18T00:46:41.229Z",
+    "orientation": null,
+    "notCommercialIndex": null,
+    "fxTransitionMonth": null,
+    "mixedFrequencyCanonical": null,
+    "dataFrequencyProfile": null,
+    "parentTransition": null,
+    "derivedFromDataset": null
+  },
+  "data": [
+    {
+      "year": "2021",
+      "value": 0.0009320000000000001,
+      "method": "minimum_of_twelve_month_end_yields",
+      "monthCount": 12,
+      "note": "Minimum of month-end observations; not necessarily the lowest daily rate during the year.",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2022",
+      "value": 0.001173,
+      "method": "minimum_of_twelve_month_end_yields",
+      "monthCount": 12,
+      "note": "Minimum of month-end observations; not necessarily the lowest daily rate during the year.",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2023",
+      "value": 0.044979,
+      "method": "minimum_of_twelve_month_end_yields",
+      "monthCount": 12,
+      "note": "Minimum of month-end observations; not necessarily the lowest daily rate during the year.",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2024",
+      "value": 0.033298999999999995,
+      "method": "minimum_of_twelve_month_end_yields",
+      "monthCount": 12,
+      "note": "Minimum of month-end observations; not necessarily the lowest daily rate during the year.",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2025",
+      "value": 0.02265,
+      "method": "minimum_of_twelve_month_end_yields",
+      "monthCount": 12,
+      "note": "Minimum of month-end observations; not necessarily the lowest daily rate during the year.",
+      "completeness": "complete_calendar_year"
+    }
+  ],
+  "generatedAt": "2026-12-19T10:05:42.012Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "571144cab753bf3547952cc3aff032ce677be8762e4844ce5bc9a065aca799cc",
+    "validatedAt": "2026-12-19T10:05:42.012Z"
+  }
+}

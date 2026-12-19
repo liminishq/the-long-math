@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-boc-corra-overnight-rate-daily-annual-avg-yield",
+  "parentCanonicalDatasetId": "boc-corra-overnight-rate-daily",
+  "parentContentFingerprint": "c3950635d735ac63b4dee73e07c0a20af500a38b27dc88173ecf74f41e49828b",
+  "nameEn": "CORRA weighted mean overnight rate (annualized)",
+  "category": "interest_rates",
+  "frequency": "annual",
+  "units": "decimal_annualized_yield",
+  "currency": "CAD",
+  "classification": "annualized_yield_not_return",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": true,
+  "nativeSourceFrequency": "daily",
+  "derivedFrequency": "annual",
+  "financialClassification": "effective_overnight_repo_rate_not_holding_period_return",
+  "preferredBrowserExport": true,
+  "usageLimitations": [
+    "Annualized yield or quoted rate series; not a realized monthly investment return."
+  ],
+  "coverage": {
+    "firstObservation": "2021",
+    "lastObservation": "2025",
+    "lastCompletedObservation": "2025",
+    "observationCount": 5,
+    "partialCalendarYears": [
+      "2020",
+      "2026"
+    ]
+  },
+  "partialCalendarYears": [
+    {
+      "year": "2020",
+      "monthCount": 7,
+      "completedMonthCount": 7,
+      "firstMonth": "2020-06",
+      "lastMonth": "2020-12"
+    },
+    {
+      "year": "2026",
+      "monthCount": 12,
+      "completedMonthCount": 11,
+      "firstMonth": "2026-01",
+      "lastMonth": "2026-12"
+    }
+  ],
+  "provenance": {
+    "source": "bank_of_canada_valet",
+    "sourceHistory": null,
+    "sourceFileChecksum": null,
+    "retrievalTimestamp": "2026-12-18T00:46:41.229Z",
+    "orientation": null,
+    "notCommercialIndex": null,
+    "fxTransitionMonth": null,
+    "mixedFrequencyCanonical": null,
+    "dataFrequencyProfile": null,
+    "parentTransition": null,
+    "derivedFromDataset": null
+  },
+  "data": [
+    {
+      "year": "2021",
+      "value": 0.0016746666666666665,
+      "method": "arithmetic_mean_of_twelve_month_end_yields",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2022",
+      "value": 0.020070833333333333,
+      "method": "arithmetic_mean_of_twelve_month_end_yields",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2023",
+      "value": 0.04782575,
+      "method": "arithmetic_mean_of_twelve_month_end_yields",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2024",
+      "value": 0.04523316666666666,
+      "method": "arithmetic_mean_of_twelve_month_end_yields",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2025",
+      "value": 0.02686583333333333,
+      "method": "arithmetic_mean_of_twelve_month_end_yields",
+      "monthCount": 12,
+      "note": null,
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    }
+  ],
+  "generatedAt": "2026-12-19T10:05:41.977Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "7ef1b00d41b58927e997eab6656167b7eae5948722eb2bab6ef1a7cdd072991d",
+    "validatedAt": "2026-12-19T10:05:41.977Z"
+  }
+}

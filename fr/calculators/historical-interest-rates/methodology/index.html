@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Taux d'intérêt historiques — méthode | The Long Math</title>
+  <meta name="description" content="Comment le tableau des taux d'intérêt historiques construit les lignes mensuelles et annuelles, quand une différence est affichée, et quelles conditions de source s'appliquent à chaque famille publiée." />
+  <link rel="canonical" href="https://www.thelongmath.com/fr/calculators/historical-interest-rates/methodology/" />
+  <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/historical-interest-rates/methodology/" />
+  <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/calculators/historical-interest-rates/methodology/" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/calculators/historical-interest-rates/styles.css" />
+  <script defer src="/assets/js/site.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="wrap article-content">
+    <nav aria-label="Fil d'Ariane">
+      <ol class="hir-breadcrumb">
+        <li><a href="/fr/">Accueil</a></li>
+        <li><a href="/fr/calculators/">Calculateurs</a></li>
+        <li><a href="/fr/calculators/historical-interest-rates/">Taux d'intérêt historiques</a></li>
+        <li aria-current="page">Méthode</li>
+      </ol>
+    </nav>
+    <h1>Taux d'intérêt historiques — méthode</h1>
+    <p><a href="/fr/calculators/historical-interest-rates/">Retour au tableau de référence</a></p>
+
+    <h2>Ce que sont les chiffres</h2>
+    <p>Les valeurs stockées sont des décimales annualisées. 0,0619 correspond à 6,19 %. Le tableau affiche des pourcentages. Une différence est en points de pourcentage, A moins B, calculée à partir des taux stockés non arrondis, puis mise à l'échelle une seule fois. Ce sont des rendements cotés ou publiés. Ce ne sont pas des rendements de détention.</p>
+
+    <h2>Lignes mensuelles</h2>
+    <ul>
+      <li>Le taux préférentiel canadien (V80691311) est hebdomadaire. La ligne mensuelle est la dernière référence de la semaine dans ce mois.</li>
+      <li>Les autres séries hebdomadaires affichées — hypothèques, CPG, épargne, taux officiel d'escompte et bons du Trésor — utilisent la même dernière référence de la semaine dans le mois.</li>
+      <li>Les cibles quotidiennes et les rendements quotidiens du Trésor américain utilisent la dernière observation datée du mois. Ce n'est pas le même objet qu'une moyenne mensuelle publiée.</li>
+      <li>Le tableau 10-10-0122-01 de Statistique Canada, les vecteurs mensuels de la Banque du Canada et les moyennes mensuelles de FRED sont repris tels que publiés. La clé du mois désigne la période. Ce n'est pas nécessairement une date de cotation.</li>
+    </ul>
+    <p>La Banque du Canada décrit les rendements des bons du Trésor comme une moyenne d'un échantillon de rendements du marché secondaire relevés au cours de la journée ouvrable. La fiche de série ne parle pas d'une base escompte. TB3MS et DTB3, aux États-Unis, sont des rendements sur base escompte. Ces libellés restent distincts.</p>
+
+    <h2>Lignes annuelles</h2>
+    <p>La moyenne est la moyenne équipondérée de douze valeurs mensuelles complètes. Le minimum et le maximum sont le plus bas et le plus haut de ces douze valeurs mensuelles, et non un extrême quotidien. Une année civile incomplète est omise. Le tableau n'invente pas de valeur pour une année manquante.</p>
+    <p>Décembre suit la série, et non une règle unique du site :</p>
+    <ul>
+      <li>Moyenne mensuelle publiée : décembre est la moyenne de décembre publiée par cette source.</li>
+      <li>Observation mensuelle publiée : décembre est l'observation de décembre publiée.</li>
+      <li>Référence hebdomadaire ou quotidienne : décembre est la dernière observation de référence en décembre.</li>
+      <li>Fonds avancés : décembre est le taux de décembre publié sur les fonds avancés.</li>
+      <li>Enquête Freddie Mac : décembre est la dernière observation hebdomadaire de l'enquête en décembre.</li>
+    </ul>
+
+    <h2>Libellés hypothécaires</h2>
+    <p>Le taux affiché conventionnel de 5 ans reste distinct des fonds avancés. V122667780 est la série de la Banque du Canada « Fixed rate, 5 years and over » pour les fonds avancés sur hypothèques résidentielles assurées. V122667786 est le même terme pour les fonds avancés non assurés. Les libellés de ce site sont « Fixed, 5 years and over » et « Taux fixe, 5 ans et plus », avec la mention d'assurance et de fonds avancés. Le taux moyen de prêt hypothécaire conventionnel de 5 ans de Statistique Canada est encore une autre série.</p>
+
+    <h2>Trous et comparaison</h2>
+    <p>Le calendrier va de la couverture la plus ancienne à la plus récente, coupé par l'intervalle choisi. Un mois qu'aucune série sélectionnée n'a publié occupe quand même une ligne. Le graphique ne relie pas les points de part et d'autre de ce trou. Un point isolé est dessiné. Zéro reste zéro. Un échec de chargement est marqué comme une requête échouée, et non comme un mois non publié.</p>
+    <p>A − B n'est affiché que pour exactement deux séries qui partagent la classe d'échantillonnage et la convention de cotation, et pas pour le minimum ou le maximum annuel. Le taux préférentiel canadien hebdomadaire et la moyenne mensuelle du taux préférentiel américain sont côte à côte et ne sont pas soustraits. Les cellules manquantes ne sont pas soustraites.</p>
+
+    <h2>Épargne non transférable par chèque</h2>
+    <p>La série d'épargne est V80691338 de la Banque du Canada, « Non-chequable savings deposits », hebdomadaire, en pourcentage. Le texte descriptif de Valet parle aussi de la valeur totale des dépôts d'épargne. Les observations utilisées ici sont des taux. La série n'est pas remplacée par un compte transférable par chèque, et ce n'est pas l'identifiant d'épargne de Statistique Canada qui n'a pas de définition de calculateur.</p>
+
+    <h2>Familles publiées</h2>
+    <p>Un lien vers une page de conditions n'est pas, à lui seul, une autorisation. La construction du site ne copie un fichier que si la politique de diffusion l'autorise. Le sélecteur de séries ne décide pas de la copie.</p>
+    <h3>Banque du Canada — séries propres</h3>
+    <p>Fournisseur : Banque du Canada. Page, JSON et CSV, avec mention de la source. L'article 1 des conditions permet de copier le contenu de la Banque avec attribution, sans laisser entendre une approbation, et en conservant l'exactitude des chiffres. Si les chiffres sont placés dans un service payant, il faut dire que la Banque les publie gratuitement. L'article 2.3 n'autorise pas la réutilisation du contenu de tiers. Ces séries Valet ne nomment pas de concédant tiers. <a href="https://www.bankofcanada.ca/terms/">Conditions de la Banque du Canada</a>.</p>
+    <h3>Banque du Canada — bons du Trésor</h3>
+    <p>Fournisseur : Banque du Canada, rendements sélectionnés des bons du Trésor (V80691342, V80691344, V80691345, V80691346). La description par la Banque de l'échantillon du marché secondaire fait partie de l'avis. Mêmes conditions de l'article 1. Pas de libellé sur une base escompte. <a href="https://www.bankofcanada.ca/rates/interest-rates/t-bill-yields/">Rendements des bons du Trésor</a>.</p>
+    <h3>Statistique Canada</h3>
+    <p>Fournisseur : Statistique Canada, Tableau 10-10-0122-01 Statistiques du marché financier. Page, JSON et CSV.</p>
+    <p>Adapté de Statistique Canada, Tableau 10-10-0122-01 Statistiques du marché financier. Cela ne constitue pas une approbation de ce produit par Statistique Canada.</p>
+    <p>Source : Statistique Canada, Tableau 10-10-0122-01 Statistiques du marché financier. Reproduit et distribué « tel quel » avec la permission de Statistique Canada.</p>
+    <p>Lorsque le tableau compile des taux de banques à charte ou du gouvernement du Canada, Statistique Canada est l'éditeur de l'extrait. Il n'est pas présenté comme un fichier Valet de la Banque du Canada. La mention du calculateur nomme le produit, le vecteur et la période de référence des observations affichées. Cette période n'est pas la période demandée. <a href="https://www.statcan.gc.ca/en/terms-conditions/open-licence">Licence ouverte</a>.</p>
+    <h3>FRED — politique monétaire, taux préférentiel et Trésor</h3>
+    <p>Fournisseur : Federal Reserve Bank of St. Louis (FRED), avec la source sous-jacente nommée sur la série (Board of Governors pour les séries de politique, de taux préférentiel et du Trésor utilisées ici). Page, JSON et CSV, avec citation de la source sous-jacente et de FRED. La <a href="https://fred.stlouisfed.org/legal/">page juridique générale de FRED</a> n'est pas une licence pour chaque série sous-jacente. Cette famille n'est pas l'enquête de Freddie Mac.</p>
+    <h3>Enquête Primary Mortgage Market Survey de Freddie Mac</h3>
+    <p>Ce tableau n'inclut pas les séries d'enquête à 15 ans et à 30 ans. Freddie Mac publie l'enquête hebdomadaire historique séparément : <a href="https://www.freddiemac.com/pmms/pmms_archives">archives historiques des taux hypothécaires de Freddie Mac</a>.</p>
+
+    <h2>Retenu à l'interne</h2>
+    <p>Les quatre parents de référence CanDeal (2 ans, 5 ans, 10 ans et long terme) et tous les dérivés du calculateur, y compris les anciens noms de fichiers courts, restent internes. Le fait qu'un fichier puisse être téléchargé chez un fournisseur n'est pas une autorisation de le republier. Les séries de référence de Statistique Canada, issues d'une autre source, restent admissibles. Ce ne sont pas ces fichiers CanDeal.</p>
+  </main>
+  <div id="footerMount"></div>
+</body>
+</html>

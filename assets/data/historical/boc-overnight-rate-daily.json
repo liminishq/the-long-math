@@ -8,11 +8,14 @@
   "currency": "CAD",
   "nameEn": "Bank of Canada overnight policy rate",
   "nameFr": "Taux cible du financement à un jour de la Banque du Canada",
+  "financialClassification": null,
   "source": "bank_of_canada_valet",
-  "retrievalTimestamp": "2026-12-16T09:13:12.936Z",
+  "retrievalTimestamp": "2026-12-18T00:46:49.863Z",
   "firstObservation": "2009-04-21",
   "lastObservation": "2026-11-30",
   "observationCount": 4581,
+  "nativeSourceFrequency": "daily",
+  "canonicalStorageFrequency": "daily",
   "observationCadence": "daily",
   "expectedSourceCadence": "daily",
   "frequencyNote": null,
@@ -27512,11 +27515,13 @@
         "observationCount": 8,
         "lastObservationDay": "2009-04-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2009-05",
@@ -27524,11 +27529,13 @@
         "observationCount": 21,
         "lastObservationDay": "2009-05-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2009-06",
@@ -27536,11 +27543,13 @@
         "observationCount": 22,
         "lastObservationDay": "2009-06-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2009-07",
@@ -27548,11 +27557,13 @@
         "observationCount": 23,
         "lastObservationDay": "2009-07-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2009-08",
@@ -27560,11 +27571,13 @@
         "observationCount": 21,
         "lastObservationDay": "2009-08-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2009-09",
@@ -27572,11 +27585,13 @@
         "observationCount": 22,
         "lastObservationDay": "2009-09-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2009-10",
@@ -27584,11 +27599,13 @@
         "observationCount": 22,
         "lastObservationDay": "2009-10-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2009-11",
@@ -27596,11 +27613,13 @@
         "observationCount": 21,
         "lastObservationDay": "2009-11-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2009-12",
@@ -27608,11 +27627,13 @@
         "observationCount": 23,
         "lastObservationDay": "2009-12-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2010-01",
@@ -27620,11 +27641,13 @@
         "observationCount": 21,
         "lastObservationDay": "2010-01-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2010-02",
@@ -27632,11 +27655,13 @@
         "observationCount": 20,
         "lastObservationDay": "2010-02-26",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2010-03",
@@ -27644,11 +27669,13 @@
         "observationCount": 23,
         "lastObservationDay": "2010-03-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2010-04",
@@ -27656,11 +27683,13 @@
         "observationCount": 22,
         "lastObservationDay": "2010-04-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2010-05",
@@ -27668,11 +27697,13 @@
         "observationCount": 21,
         "lastObservationDay": "2010-05-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2010-06",
@@ -27680,11 +27711,13 @@
         "observationCount": 22,
         "lastObservationDay": "2010-06-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2010-07",
@@ -27692,11 +27725,13 @@
         "observationCount": 22,
         "lastObservationDay": "2010-07-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2010-08",
@@ -27704,11 +27739,13 @@
         "observationCount": 22,
         "lastObservationDay": "2010-08-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2010-09",
@@ -27716,11 +27753,13 @@
         "observationCount": 22,
         "lastObservationDay": "2010-09-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2010-10",
@@ -27728,11 +27767,13 @@
         "observationCount": 21,
         "lastObservationDay": "2010-10-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2010-11",
@@ -27740,11 +27781,13 @@
         "observationCount": 22,
         "lastObservationDay": "2010-11-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2010-12",
@@ -27752,11 +27795,13 @@
         "observationCount": 23,
         "lastObservationDay": "2010-12-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2011-01",
@@ -27764,11 +27809,13 @@
         "observationCount": 21,
         "lastObservationDay": "2011-01-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2011-02",
@@ -27776,11 +27823,13 @@
         "observationCount": 20,
         "lastObservationDay": "2011-02-28",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2011-03",
@@ -27788,11 +27837,13 @@
         "observationCount": 23,
         "lastObservationDay": "2011-03-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2011-04",
@@ -27800,11 +27851,13 @@
         "observationCount": 21,
         "lastObservationDay": "2011-04-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2011-05",
@@ -27812,11 +27865,13 @@
         "observationCount": 22,
         "lastObservationDay": "2011-05-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2011-06",
@@ -27824,11 +27879,13 @@
         "observationCount": 22,
         "lastObservationDay": "2011-06-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2011-07",
@@ -27836,11 +27893,13 @@
         "observationCount": 21,
         "lastObservationDay": "2011-07-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2011-08",
@@ -27848,11 +27907,13 @@
         "observationCount": 23,
         "lastObservationDay": "2011-08-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2011-09",
@@ -27860,11 +27921,13 @@
         "observationCount": 22,
         "lastObservationDay": "2011-09-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2011-10",
@@ -27872,11 +27935,13 @@
         "observationCount": 21,
         "lastObservationDay": "2011-10-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2011-11",
@@ -27884,11 +27949,13 @@
         "observationCount": 22,
         "lastObservationDay": "2011-11-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2011-12",
@@ -27896,11 +27963,13 @@
         "observationCount": 22,
         "lastObservationDay": "2011-12-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2012-01",
@@ -27908,11 +27977,13 @@
         "observationCount": 22,
         "lastObservationDay": "2012-01-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2012-02",
@@ -27920,11 +27991,13 @@
         "observationCount": 21,
         "lastObservationDay": "2012-02-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2012-03",
@@ -27932,11 +28005,13 @@
         "observationCount": 22,
         "lastObservationDay": "2012-03-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2012-04",
@@ -27944,11 +28019,13 @@
         "observationCount": 21,
         "lastObservationDay": "2012-04-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2012-05",
@@ -27956,11 +28033,13 @@
         "observationCount": 23,
         "lastObservationDay": "2012-05-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2012-06",
@@ -27968,11 +28047,13 @@
         "observationCount": 21,
         "lastObservationDay": "2012-06-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2012-07",
@@ -27980,11 +28061,13 @@
         "observationCount": 22,
         "lastObservationDay": "2012-07-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2012-08",
@@ -27992,11 +28075,13 @@
         "observationCount": 23,
         "lastObservationDay": "2012-08-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2012-09",
@@ -28004,11 +28089,13 @@
         "observationCount": 20,
         "lastObservationDay": "2012-09-28",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2012-10",
@@ -28016,11 +28103,13 @@
         "observationCount": 23,
         "lastObservationDay": "2012-10-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2012-11",
@@ -28028,11 +28117,13 @@
         "observationCount": 22,
         "lastObservationDay": "2012-11-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2012-12",
@@ -28040,11 +28131,13 @@
         "observationCount": 21,
         "lastObservationDay": "2012-12-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2013-01",
@@ -28052,11 +28145,13 @@
         "observationCount": 23,
         "lastObservationDay": "2013-01-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2013-02",
@@ -28064,11 +28159,13 @@
         "observationCount": 20,
         "lastObservationDay": "2013-02-28",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2013-03",
@@ -28076,11 +28173,13 @@
         "observationCount": 21,
         "lastObservationDay": "2013-03-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2013-04",
@@ -28088,11 +28187,13 @@
         "observationCount": 22,
         "lastObservationDay": "2013-04-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2013-05",
@@ -28100,11 +28201,13 @@
         "observationCount": 23,
         "lastObservationDay": "2013-05-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2013-06",
@@ -28112,11 +28215,13 @@
         "observationCount": 20,
         "lastObservationDay": "2013-06-28",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2013-07",
@@ -28124,11 +28229,13 @@
         "observationCount": 23,
         "lastObservationDay": "2013-07-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2013-08",
@@ -28136,11 +28243,13 @@
         "observationCount": 22,
         "lastObservationDay": "2013-08-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2013-09",
@@ -28148,11 +28257,13 @@
         "observationCount": 21,
         "lastObservationDay": "2013-09-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2013-10",
@@ -28160,11 +28271,13 @@
         "observationCount": 23,
         "lastObservationDay": "2013-10-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2013-11",
@@ -28172,11 +28285,13 @@
         "observationCount": 21,
         "lastObservationDay": "2013-11-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2013-12",
@@ -28184,11 +28299,13 @@
         "observationCount": 22,
         "lastObservationDay": "2013-12-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2014-01",
@@ -28196,11 +28313,13 @@
         "observationCount": 23,
         "lastObservationDay": "2014-01-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2014-02",
@@ -28208,11 +28327,13 @@
         "observationCount": 20,
         "lastObservationDay": "2014-02-28",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2014-03",
@@ -28220,11 +28341,13 @@
         "observationCount": 21,
         "lastObservationDay": "2014-03-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2014-04",
@@ -28232,11 +28355,13 @@
         "observationCount": 22,
         "lastObservationDay": "2014-04-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2014-05",
@@ -28244,11 +28369,13 @@
         "observationCount": 22,
         "lastObservationDay": "2014-05-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2014-06",
@@ -28256,11 +28383,13 @@
         "observationCount": 21,
         "lastObservationDay": "2014-06-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2014-07",
@@ -28268,11 +28397,13 @@
         "observationCount": 23,
         "lastObservationDay": "2014-07-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2014-08",
@@ -28280,11 +28411,13 @@
         "observationCount": 21,
         "lastObservationDay": "2014-08-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2014-09",
@@ -28292,11 +28425,13 @@
         "observationCount": 22,
         "lastObservationDay": "2014-09-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2014-10",
@@ -28304,11 +28439,13 @@
         "observationCount": 23,
         "lastObservationDay": "2014-10-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2014-11",
@@ -28316,11 +28453,13 @@
         "observationCount": 20,
         "lastObservationDay": "2014-11-28",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2014-12",
@@ -28328,11 +28467,13 @@
         "observationCount": 23,
         "lastObservationDay": "2014-12-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2015-01",
@@ -28340,11 +28481,13 @@
         "observationCount": 22,
         "lastObservationDay": "2015-01-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2015-02",
@@ -28352,11 +28495,13 @@
         "observationCount": 20,
         "lastObservationDay": "2015-02-27",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2015-03",
@@ -28364,11 +28509,13 @@
         "observationCount": 22,
         "lastObservationDay": "2015-03-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2015-04",
@@ -28376,11 +28523,13 @@
         "observationCount": 22,
         "lastObservationDay": "2015-04-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2015-05",
@@ -28388,11 +28537,13 @@
         "observationCount": 21,
         "lastObservationDay": "2015-05-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2015-06",
@@ -28400,11 +28551,13 @@
         "observationCount": 22,
         "lastObservationDay": "2015-06-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2015-07",
@@ -28412,11 +28565,13 @@
         "observationCount": 23,
         "lastObservationDay": "2015-07-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2015-08",
@@ -28424,11 +28579,13 @@
         "observationCount": 21,
         "lastObservationDay": "2015-08-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2015-09",
@@ -28436,11 +28593,13 @@
         "observationCount": 22,
         "lastObservationDay": "2015-09-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2015-10",
@@ -28448,11 +28607,13 @@
         "observationCount": 22,
         "lastObservationDay": "2015-10-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2015-11",
@@ -28460,11 +28621,13 @@
         "observationCount": 21,
         "lastObservationDay": "2015-11-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2015-12",
@@ -28472,11 +28635,13 @@
         "observationCount": 23,
         "lastObservationDay": "2015-12-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2016-01",
@@ -28484,11 +28649,13 @@
         "observationCount": 21,
         "lastObservationDay": "2016-01-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2016-02",
@@ -28496,11 +28663,13 @@
         "observationCount": 21,
         "lastObservationDay": "2016-02-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2016-03",
@@ -28508,11 +28677,13 @@
         "observationCount": 23,
         "lastObservationDay": "2016-03-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2016-04",
@@ -28520,11 +28691,13 @@
         "observationCount": 21,
         "lastObservationDay": "2016-04-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2016-05",
@@ -28532,11 +28705,13 @@
         "observationCount": 22,
         "lastObservationDay": "2016-05-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2016-06",
@@ -28544,11 +28719,13 @@
         "observationCount": 22,
         "lastObservationDay": "2016-06-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2016-07",
@@ -28556,11 +28733,13 @@
         "observationCount": 21,
         "lastObservationDay": "2016-07-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2016-08",
@@ -28568,11 +28747,13 @@
         "observationCount": 23,
         "lastObservationDay": "2016-08-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2016-09",
@@ -28580,11 +28761,13 @@
         "observationCount": 22,
         "lastObservationDay": "2016-09-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2016-10",
@@ -28592,11 +28775,13 @@
         "observationCount": 21,
         "lastObservationDay": "2016-10-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2016-11",
@@ -28604,11 +28789,13 @@
         "observationCount": 22,
         "lastObservationDay": "2016-11-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2016-12",
@@ -28616,11 +28803,13 @@
         "observationCount": 22,
         "lastObservationDay": "2016-12-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2017-01",
@@ -28628,11 +28817,13 @@
         "observationCount": 22,
         "lastObservationDay": "2017-01-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2017-02",
@@ -28640,11 +28831,13 @@
         "observationCount": 20,
         "lastObservationDay": "2017-02-28",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2017-03",
@@ -28652,11 +28845,13 @@
         "observationCount": 23,
         "lastObservationDay": "2017-03-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2017-04",
@@ -28664,11 +28859,13 @@
         "observationCount": 20,
         "lastObservationDay": "2017-04-28",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2017-05",
@@ -28676,11 +28873,13 @@
         "observationCount": 23,
         "lastObservationDay": "2017-05-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2017-06",
@@ -28688,11 +28887,13 @@
         "observationCount": 22,
         "lastObservationDay": "2017-06-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2017-07",
@@ -28700,11 +28901,13 @@
         "observationCount": 21,
         "lastObservationDay": "2017-07-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2017-08",
@@ -28712,11 +28915,13 @@
         "observationCount": 23,
         "lastObservationDay": "2017-08-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2017-09",
@@ -28724,11 +28929,13 @@
         "observationCount": 21,
         "lastObservationDay": "2017-09-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2017-10",
@@ -28736,11 +28943,13 @@
         "observationCount": 22,
         "lastObservationDay": "2017-10-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2017-11",
@@ -28748,11 +28957,13 @@
         "observationCount": 22,
         "lastObservationDay": "2017-11-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2017-12",
@@ -28760,11 +28971,13 @@
         "observationCount": 21,
         "lastObservationDay": "2017-12-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2018-01",
@@ -28772,11 +28985,13 @@
         "observationCount": 23,
         "lastObservationDay": "2018-01-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2018-02",
@@ -28784,11 +28999,13 @@
         "observationCount": 20,
         "lastObservationDay": "2018-02-28",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2018-03",
@@ -28796,11 +29013,13 @@
         "observationCount": 22,
         "lastObservationDay": "2018-03-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2018-04",
@@ -28808,11 +29027,13 @@
         "observationCount": 21,
         "lastObservationDay": "2018-04-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2018-05",
@@ -28820,11 +29041,13 @@
         "observationCount": 23,
         "lastObservationDay": "2018-05-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2018-06",
@@ -28832,11 +29055,13 @@
         "observationCount": 21,
         "lastObservationDay": "2018-06-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2018-07",
@@ -28844,11 +29069,13 @@
         "observationCount": 22,
         "lastObservationDay": "2018-07-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2018-08",
@@ -28856,11 +29083,13 @@
         "observationCount": 23,
         "lastObservationDay": "2018-08-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2018-09",
@@ -28868,11 +29097,13 @@
         "observationCount": 20,
         "lastObservationDay": "2018-09-28",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2018-10",
@@ -28880,11 +29111,13 @@
         "observationCount": 23,
         "lastObservationDay": "2018-10-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2018-11",
@@ -28892,11 +29125,13 @@
         "observationCount": 22,
         "lastObservationDay": "2018-11-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2018-12",
@@ -28904,11 +29139,13 @@
         "observationCount": 21,
         "lastObservationDay": "2018-12-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2019-01",
@@ -28916,11 +29153,13 @@
         "observationCount": 23,
         "lastObservationDay": "2019-01-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2019-02",
@@ -28928,11 +29167,13 @@
         "observationCount": 20,
         "lastObservationDay": "2019-02-28",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2019-03",
@@ -28940,11 +29181,13 @@
         "observationCount": 21,
         "lastObservationDay": "2019-03-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2019-04",
@@ -28952,11 +29195,13 @@
         "observationCount": 22,
         "lastObservationDay": "2019-04-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2019-05",
@@ -28964,11 +29209,13 @@
         "observationCount": 23,
         "lastObservationDay": "2019-05-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2019-06",
@@ -28976,11 +29223,13 @@
         "observationCount": 20,
         "lastObservationDay": "2019-06-28",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2019-07",
@@ -28988,11 +29237,13 @@
         "observationCount": 23,
         "lastObservationDay": "2019-07-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2019-08",
@@ -29000,11 +29251,13 @@
         "observationCount": 22,
         "lastObservationDay": "2019-08-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2019-09",
@@ -29012,11 +29265,13 @@
         "observationCount": 21,
         "lastObservationDay": "2019-09-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2019-10",
@@ -29024,11 +29279,13 @@
         "observationCount": 23,
         "lastObservationDay": "2019-10-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2019-11",
@@ -29036,11 +29293,13 @@
         "observationCount": 21,
         "lastObservationDay": "2019-11-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2019-12",
@@ -29048,11 +29307,13 @@
         "observationCount": 22,
         "lastObservationDay": "2019-12-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2020-01",
@@ -29060,11 +29321,13 @@
         "observationCount": 23,
         "lastObservationDay": "2020-01-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2020-02",
@@ -29072,11 +29335,13 @@
         "observationCount": 20,
         "lastObservationDay": "2020-02-28",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2020-03",
@@ -29084,11 +29349,13 @@
         "observationCount": 22,
         "lastObservationDay": "2020-03-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2020-04",
@@ -29096,11 +29363,13 @@
         "observationCount": 22,
         "lastObservationDay": "2020-04-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2020-05",
@@ -29108,11 +29377,13 @@
         "observationCount": 21,
         "lastObservationDay": "2020-05-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2020-06",
@@ -29120,11 +29391,13 @@
         "observationCount": 22,
         "lastObservationDay": "2020-06-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2020-07",
@@ -29132,11 +29405,13 @@
         "observationCount": 23,
         "lastObservationDay": "2020-07-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2020-08",
@@ -29144,11 +29419,13 @@
         "observationCount": 21,
         "lastObservationDay": "2020-08-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2020-09",
@@ -29156,11 +29433,13 @@
         "observationCount": 22,
         "lastObservationDay": "2020-09-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2020-10",
@@ -29168,11 +29447,13 @@
         "observationCount": 22,
         "lastObservationDay": "2020-10-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2020-11",
@@ -29180,11 +29461,13 @@
         "observationCount": 21,
         "lastObservationDay": "2020-11-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2020-12",
@@ -29192,11 +29475,13 @@
         "observationCount": 22,
         "lastObservationDay": "2020-12-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2021-01",
@@ -29204,11 +29489,13 @@
         "observationCount": 21,
         "lastObservationDay": "2021-01-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2021-02",
@@ -29216,11 +29503,13 @@
         "observationCount": 20,
         "lastObservationDay": "2021-02-26",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2021-03",
@@ -29228,11 +29517,13 @@
         "observationCount": 23,
         "lastObservationDay": "2021-03-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2021-04",
@@ -29240,11 +29531,13 @@
         "observationCount": 22,
         "lastObservationDay": "2021-04-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2021-05",
@@ -29252,11 +29545,13 @@
         "observationCount": 21,
         "lastObservationDay": "2021-05-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2021-06",
@@ -29264,11 +29559,13 @@
         "observationCount": 22,
         "lastObservationDay": "2021-06-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2021-07",
@@ -29276,11 +29573,13 @@
         "observationCount": 22,
         "lastObservationDay": "2021-07-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2021-08",
@@ -29288,11 +29587,13 @@
         "observationCount": 22,
         "lastObservationDay": "2021-08-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2021-09",
@@ -29300,11 +29601,13 @@
         "observationCount": 21,
         "lastObservationDay": "2021-09-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2021-10",
@@ -29312,11 +29615,13 @@
         "observationCount": 21,
         "lastObservationDay": "2021-10-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2021-11",
@@ -29324,11 +29629,13 @@
         "observationCount": 22,
         "lastObservationDay": "2021-11-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2021-12",
@@ -29336,11 +29643,13 @@
         "observationCount": 21,
         "lastObservationDay": "2021-12-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2022-01",
@@ -29348,11 +29657,13 @@
         "observationCount": 20,
         "lastObservationDay": "2022-01-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2022-02",
@@ -29360,11 +29671,13 @@
         "observationCount": 20,
         "lastObservationDay": "2022-02-28",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2022-03",
@@ -29372,11 +29685,13 @@
         "observationCount": 23,
         "lastObservationDay": "2022-03-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2022-04",
@@ -29384,11 +29699,13 @@
         "observationCount": 21,
         "lastObservationDay": "2022-04-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2022-05",
@@ -29396,11 +29713,13 @@
         "observationCount": 22,
         "lastObservationDay": "2022-05-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2022-06",
@@ -29408,11 +29727,13 @@
         "observationCount": 22,
         "lastObservationDay": "2022-06-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2022-07",
@@ -29420,11 +29741,13 @@
         "observationCount": 21,
         "lastObservationDay": "2022-07-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2022-08",
@@ -29432,11 +29755,13 @@
         "observationCount": 22,
         "lastObservationDay": "2022-08-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2022-09",
@@ -29444,11 +29769,13 @@
         "observationCount": 21,
         "lastObservationDay": "2022-09-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2022-10",
@@ -29456,11 +29783,13 @@
         "observationCount": 21,
         "lastObservationDay": "2022-10-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2022-11",
@@ -29468,11 +29797,13 @@
         "observationCount": 22,
         "lastObservationDay": "2022-11-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2022-12",
@@ -29480,11 +29811,13 @@
         "observationCount": 21,
         "lastObservationDay": "2022-12-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2023-01",
@@ -29492,11 +29825,13 @@
         "observationCount": 21,
         "lastObservationDay": "2023-01-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2023-02",
@@ -29504,11 +29839,13 @@
         "observationCount": 20,
         "lastObservationDay": "2023-02-28",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2023-03",
@@ -29516,11 +29853,13 @@
         "observationCount": 23,
         "lastObservationDay": "2023-03-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2023-04",
@@ -29528,11 +29867,13 @@
         "observationCount": 20,
         "lastObservationDay": "2023-04-28",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2023-05",
@@ -29540,11 +29881,13 @@
         "observationCount": 23,
         "lastObservationDay": "2023-05-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2023-06",
@@ -29552,11 +29895,13 @@
         "observationCount": 22,
         "lastObservationDay": "2023-06-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2023-07",
@@ -29564,11 +29909,13 @@
         "observationCount": 21,
         "lastObservationDay": "2023-07-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2023-08",
@@ -29576,11 +29923,13 @@
         "observationCount": 23,
         "lastObservationDay": "2023-08-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2023-09",
@@ -29588,11 +29937,13 @@
         "observationCount": 21,
         "lastObservationDay": "2023-09-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2023-10",
@@ -29600,11 +29951,13 @@
         "observationCount": 22,
         "lastObservationDay": "2023-10-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2023-11",
@@ -29612,11 +29965,13 @@
         "observationCount": 22,
         "lastObservationDay": "2023-11-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2023-12",
@@ -29624,11 +29979,13 @@
         "observationCount": 21,
         "lastObservationDay": "2023-12-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2024-01",
@@ -29636,11 +29993,13 @@
         "observationCount": 22,
         "lastObservationDay": "2024-01-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2024-02",
@@ -29648,11 +30007,13 @@
         "observationCount": 21,
         "lastObservationDay": "2024-02-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2024-03",
@@ -29660,11 +30021,13 @@
         "observationCount": 21,
         "lastObservationDay": "2024-03-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2024-04",
@@ -29672,11 +30035,13 @@
         "observationCount": 22,
         "lastObservationDay": "2024-04-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2024-05",
@@ -29684,11 +30049,13 @@
         "observationCount": 23,
         "lastObservationDay": "2024-05-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2024-06",
@@ -29696,11 +30063,13 @@
         "observationCount": 20,
         "lastObservationDay": "2024-06-28",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2024-07",
@@ -29708,11 +30077,13 @@
         "observationCount": 23,
         "lastObservationDay": "2024-07-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2024-08",
@@ -29720,11 +30091,13 @@
         "observationCount": 22,
         "lastObservationDay": "2024-08-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2024-09",
@@ -29732,11 +30105,13 @@
         "observationCount": 21,
         "lastObservationDay": "2024-09-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2024-10",
@@ -29744,11 +30119,13 @@
         "observationCount": 23,
         "lastObservationDay": "2024-10-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2024-11",
@@ -29756,11 +30133,13 @@
         "observationCount": 21,
         "lastObservationDay": "2024-11-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2024-12",
@@ -29768,11 +30147,13 @@
         "observationCount": 22,
         "lastObservationDay": "2024-12-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2025-01",
@@ -29780,11 +30161,13 @@
         "observationCount": 23,
         "lastObservationDay": "2025-01-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2025-02",
@@ -29792,11 +30175,13 @@
         "observationCount": 20,
         "lastObservationDay": "2025-02-28",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2025-03",
@@ -29804,11 +30189,13 @@
         "observationCount": 21,
         "lastObservationDay": "2025-03-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2025-04",
@@ -29816,11 +30203,13 @@
         "observationCount": 22,
         "lastObservationDay": "2025-04-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2025-05",
@@ -29828,11 +30217,13 @@
         "observationCount": 22,
         "lastObservationDay": "2025-05-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2025-06",
@@ -29840,11 +30231,13 @@
         "observationCount": 21,
         "lastObservationDay": "2025-06-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2025-07",
@@ -29852,11 +30245,13 @@
         "observationCount": 23,
         "lastObservationDay": "2025-07-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2025-08",
@@ -29864,11 +30259,13 @@
         "observationCount": 21,
         "lastObservationDay": "2025-08-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2025-09",
@@ -29876,11 +30273,13 @@
         "observationCount": 22,
         "lastObservationDay": "2025-09-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2025-10",
@@ -29888,11 +30287,13 @@
         "observationCount": 22,
         "lastObservationDay": "2025-10-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2025-11",
@@ -29900,11 +30301,13 @@
         "observationCount": 20,
         "lastObservationDay": "2025-11-28",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2025-12",
@@ -29912,11 +30315,13 @@
         "observationCount": 21,
         "lastObservationDay": "2025-12-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2026-01",
@@ -29924,11 +30329,13 @@
         "observationCount": 22,
         "lastObservationDay": "2026-01-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2026-02",
@@ -29936,11 +30343,13 @@
         "observationCount": 20,
         "lastObservationDay": "2026-02-27",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2026-03",
@@ -29948,11 +30357,13 @@
         "observationCount": 22,
         "lastObservationDay": "2026-03-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2026-04",
@@ -29960,11 +30371,13 @@
         "observationCount": 21,
         "lastObservationDay": "2026-04-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2026-05",
@@ -29972,11 +30385,13 @@
         "observationCount": 21,
         "lastObservationDay": "2026-05-29",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2026-06",
@@ -29984,11 +30399,13 @@
         "observationCount": 22,
         "lastObservationDay": "2026-06-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2026-07",
@@ -29996,11 +30413,13 @@
         "observationCount": 23,
         "lastObservationDay": "2026-07-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2026-08",
@@ -30008,11 +30427,13 @@
         "observationCount": 21,
         "lastObservationDay": "2026-08-31",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2026-09",
@@ -30020,11 +30441,13 @@
         "observationCount": 22,
         "lastObservationDay": "2026-09-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2026-10",
@@ -30032,11 +30455,13 @@
         "observationCount": 22,
         "lastObservationDay": "2026-10-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
       },
       {
         "month": "2026-11",
@@ -30044,11 +30469,549 @@
         "observationCount": 21,
         "lastObservationDay": "2026-11-30",
         "completeness": "complete",
-        "samplingCadence": "daily",
+        "samplingCadence": {
+          "cadence": "daily"
+        },
         "originalUnits": "percent_annualized",
         "normalizedUnits": "decimal_annualized_yield",
         "notHoldingPeriodReturn": true,
-        "method": "last_daily_observation_in_month"
+        "method": "last_reference_observation_in_completed_month"
+      }
+    ],
+    "yearEndYield": [
+      {
+        "year": "2010",
+        "value": 0.01,
+        "completeness": "complete_calendar_year",
+        "method": "december_monthly_reference_observation",
+        "referenceMonth": "2010-12",
+        "lastObservationDay": "2010-12-31"
+      },
+      {
+        "year": "2011",
+        "value": 0.01,
+        "completeness": "complete_calendar_year",
+        "method": "december_monthly_reference_observation",
+        "referenceMonth": "2011-12",
+        "lastObservationDay": "2011-12-30"
+      },
+      {
+        "year": "2012",
+        "value": 0.01,
+        "completeness": "complete_calendar_year",
+        "method": "december_monthly_reference_observation",
+        "referenceMonth": "2012-12",
+        "lastObservationDay": "2012-12-31"
+      },
+      {
+        "year": "2013",
+        "value": 0.01,
+        "completeness": "complete_calendar_year",
+        "method": "december_monthly_reference_observation",
+        "referenceMonth": "2013-12",
+        "lastObservationDay": "2013-12-31"
+      },
+      {
+        "year": "2014",
+        "value": 0.01,
+        "completeness": "complete_calendar_year",
+        "method": "december_monthly_reference_observation",
+        "referenceMonth": "2014-12",
+        "lastObservationDay": "2014-12-31"
+      },
+      {
+        "year": "2015",
+        "value": 0.005,
+        "completeness": "complete_calendar_year",
+        "method": "december_monthly_reference_observation",
+        "referenceMonth": "2015-12",
+        "lastObservationDay": "2015-12-31"
+      },
+      {
+        "year": "2016",
+        "value": 0.005,
+        "completeness": "complete_calendar_year",
+        "method": "december_monthly_reference_observation",
+        "referenceMonth": "2016-12",
+        "lastObservationDay": "2016-12-30"
+      },
+      {
+        "year": "2017",
+        "value": 0.01,
+        "completeness": "complete_calendar_year",
+        "method": "december_monthly_reference_observation",
+        "referenceMonth": "2017-12",
+        "lastObservationDay": "2017-12-29"
+      },
+      {
+        "year": "2018",
+        "value": 0.0175,
+        "completeness": "complete_calendar_year",
+        "method": "december_monthly_reference_observation",
+        "referenceMonth": "2018-12",
+        "lastObservationDay": "2018-12-31"
+      },
+      {
+        "year": "2019",
+        "value": 0.0175,
+        "completeness": "complete_calendar_year",
+        "method": "december_monthly_reference_observation",
+        "referenceMonth": "2019-12",
+        "lastObservationDay": "2019-12-31"
+      },
+      {
+        "year": "2020",
+        "value": 0.0025,
+        "completeness": "complete_calendar_year",
+        "method": "december_monthly_reference_observation",
+        "referenceMonth": "2020-12",
+        "lastObservationDay": "2020-12-31"
+      },
+      {
+        "year": "2021",
+        "value": 0.0025,
+        "completeness": "complete_calendar_year",
+        "method": "december_monthly_reference_observation",
+        "referenceMonth": "2021-12",
+        "lastObservationDay": "2021-12-31"
+      },
+      {
+        "year": "2022",
+        "value": 0.0425,
+        "completeness": "complete_calendar_year",
+        "method": "december_monthly_reference_observation",
+        "referenceMonth": "2022-12",
+        "lastObservationDay": "2022-12-30"
+      },
+      {
+        "year": "2023",
+        "value": 0.05,
+        "completeness": "complete_calendar_year",
+        "method": "december_monthly_reference_observation",
+        "referenceMonth": "2023-12",
+        "lastObservationDay": "2023-12-29"
+      },
+      {
+        "year": "2024",
+        "value": 0.0325,
+        "completeness": "complete_calendar_year",
+        "method": "december_monthly_reference_observation",
+        "referenceMonth": "2024-12",
+        "lastObservationDay": "2024-12-31"
+      },
+      {
+        "year": "2025",
+        "value": 0.0225,
+        "completeness": "complete_calendar_year",
+        "method": "december_monthly_reference_observation",
+        "referenceMonth": "2025-12",
+        "lastObservationDay": "2025-12-31"
+      }
+    ],
+    "yearAverageYield": [
+      {
+        "year": "2010",
+        "value": 0.0060416666666666665,
+        "completeness": "complete_calendar_year",
+        "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+        "monthCount": 12,
+        "notHoldingPeriodReturn": true,
+        "note": null
+      },
+      {
+        "year": "2011",
+        "value": 0.009999999999999998,
+        "completeness": "complete_calendar_year",
+        "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+        "monthCount": 12,
+        "notHoldingPeriodReturn": true,
+        "note": null
+      },
+      {
+        "year": "2012",
+        "value": 0.009999999999999998,
+        "completeness": "complete_calendar_year",
+        "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+        "monthCount": 12,
+        "notHoldingPeriodReturn": true,
+        "note": null
+      },
+      {
+        "year": "2013",
+        "value": 0.009999999999999998,
+        "completeness": "complete_calendar_year",
+        "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+        "monthCount": 12,
+        "notHoldingPeriodReturn": true,
+        "note": null
+      },
+      {
+        "year": "2014",
+        "value": 0.009999999999999998,
+        "completeness": "complete_calendar_year",
+        "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+        "monthCount": 12,
+        "notHoldingPeriodReturn": true,
+        "note": null
+      },
+      {
+        "year": "2015",
+        "value": 0.0062499999999999995,
+        "completeness": "complete_calendar_year",
+        "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+        "monthCount": 12,
+        "notHoldingPeriodReturn": true,
+        "note": null
+      },
+      {
+        "year": "2016",
+        "value": 0.004999999999999999,
+        "completeness": "complete_calendar_year",
+        "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+        "monthCount": 12,
+        "notHoldingPeriodReturn": true,
+        "note": null
+      },
+      {
+        "year": "2017",
+        "value": 0.007083333333333333,
+        "completeness": "complete_calendar_year",
+        "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+        "monthCount": 12,
+        "notHoldingPeriodReturn": true,
+        "note": null
+      },
+      {
+        "year": "2018",
+        "value": 0.014375000000000004,
+        "completeness": "complete_calendar_year",
+        "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+        "monthCount": 12,
+        "notHoldingPeriodReturn": true,
+        "note": null
+      },
+      {
+        "year": "2019",
+        "value": 0.017500000000000005,
+        "completeness": "complete_calendar_year",
+        "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+        "monthCount": 12,
+        "notHoldingPeriodReturn": true,
+        "note": null
+      },
+      {
+        "year": "2020",
+        "value": 0.005000000000000002,
+        "completeness": "complete_calendar_year",
+        "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+        "monthCount": 12,
+        "notHoldingPeriodReturn": true,
+        "note": null
+      },
+      {
+        "year": "2021",
+        "value": 0.0024999999999999996,
+        "completeness": "complete_calendar_year",
+        "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+        "monthCount": 12,
+        "notHoldingPeriodReturn": true,
+        "note": null
+      },
+      {
+        "year": "2022",
+        "value": 0.02041666666666667,
+        "completeness": "complete_calendar_year",
+        "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+        "monthCount": 12,
+        "notHoldingPeriodReturn": true,
+        "note": null
+      },
+      {
+        "year": "2023",
+        "value": 0.04770833333333333,
+        "completeness": "complete_calendar_year",
+        "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+        "monthCount": 12,
+        "notHoldingPeriodReturn": true,
+        "note": null
+      },
+      {
+        "year": "2024",
+        "value": 0.04479166666666665,
+        "completeness": "complete_calendar_year",
+        "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+        "monthCount": 12,
+        "notHoldingPeriodReturn": true,
+        "note": null
+      },
+      {
+        "year": "2025",
+        "value": 0.026458333333333334,
+        "completeness": "complete_calendar_year",
+        "method": "arithmetic_mean_of_twelve_monthly_reference_observations",
+        "monthCount": 12,
+        "notHoldingPeriodReturn": true,
+        "note": null
+      }
+    ],
+    "yearMinimumYield": [
+      {
+        "year": "2010",
+        "value": 0.0025,
+        "completeness": "complete_calendar_year",
+        "method": "minimum_of_twelve_monthly_reference_observations",
+        "note": "Minimum of monthly reference observations; not necessarily the lowest daily or weekly print in the year.",
+        "monthCount": 12
+      },
+      {
+        "year": "2011",
+        "value": 0.01,
+        "completeness": "complete_calendar_year",
+        "method": "minimum_of_twelve_monthly_reference_observations",
+        "note": "Minimum of monthly reference observations; not necessarily the lowest daily or weekly print in the year.",
+        "monthCount": 12
+      },
+      {
+        "year": "2012",
+        "value": 0.01,
+        "completeness": "complete_calendar_year",
+        "method": "minimum_of_twelve_monthly_reference_observations",
+        "note": "Minimum of monthly reference observations; not necessarily the lowest daily or weekly print in the year.",
+        "monthCount": 12
+      },
+      {
+        "year": "2013",
+        "value": 0.01,
+        "completeness": "complete_calendar_year",
+        "method": "minimum_of_twelve_monthly_reference_observations",
+        "note": "Minimum of monthly reference observations; not necessarily the lowest daily or weekly print in the year.",
+        "monthCount": 12
+      },
+      {
+        "year": "2014",
+        "value": 0.01,
+        "completeness": "complete_calendar_year",
+        "method": "minimum_of_twelve_monthly_reference_observations",
+        "note": "Minimum of monthly reference observations; not necessarily the lowest daily or weekly print in the year.",
+        "monthCount": 12
+      },
+      {
+        "year": "2015",
+        "value": 0.005,
+        "completeness": "complete_calendar_year",
+        "method": "minimum_of_twelve_monthly_reference_observations",
+        "note": "Minimum of monthly reference observations; not necessarily the lowest daily or weekly print in the year.",
+        "monthCount": 12
+      },
+      {
+        "year": "2016",
+        "value": 0.005,
+        "completeness": "complete_calendar_year",
+        "method": "minimum_of_twelve_monthly_reference_observations",
+        "note": "Minimum of monthly reference observations; not necessarily the lowest daily or weekly print in the year.",
+        "monthCount": 12
+      },
+      {
+        "year": "2017",
+        "value": 0.005,
+        "completeness": "complete_calendar_year",
+        "method": "minimum_of_twelve_monthly_reference_observations",
+        "note": "Minimum of monthly reference observations; not necessarily the lowest daily or weekly print in the year.",
+        "monthCount": 12
+      },
+      {
+        "year": "2018",
+        "value": 0.0125,
+        "completeness": "complete_calendar_year",
+        "method": "minimum_of_twelve_monthly_reference_observations",
+        "note": "Minimum of monthly reference observations; not necessarily the lowest daily or weekly print in the year.",
+        "monthCount": 12
+      },
+      {
+        "year": "2019",
+        "value": 0.0175,
+        "completeness": "complete_calendar_year",
+        "method": "minimum_of_twelve_monthly_reference_observations",
+        "note": "Minimum of monthly reference observations; not necessarily the lowest daily or weekly print in the year.",
+        "monthCount": 12
+      },
+      {
+        "year": "2020",
+        "value": 0.0025,
+        "completeness": "complete_calendar_year",
+        "method": "minimum_of_twelve_monthly_reference_observations",
+        "note": "Minimum of monthly reference observations; not necessarily the lowest daily or weekly print in the year.",
+        "monthCount": 12
+      },
+      {
+        "year": "2021",
+        "value": 0.0025,
+        "completeness": "complete_calendar_year",
+        "method": "minimum_of_twelve_monthly_reference_observations",
+        "note": "Minimum of monthly reference observations; not necessarily the lowest daily or weekly print in the year.",
+        "monthCount": 12
+      },
+      {
+        "year": "2022",
+        "value": 0.0025,
+        "completeness": "complete_calendar_year",
+        "method": "minimum_of_twelve_monthly_reference_observations",
+        "note": "Minimum of monthly reference observations; not necessarily the lowest daily or weekly print in the year.",
+        "monthCount": 12
+      },
+      {
+        "year": "2023",
+        "value": 0.045,
+        "completeness": "complete_calendar_year",
+        "method": "minimum_of_twelve_monthly_reference_observations",
+        "note": "Minimum of monthly reference observations; not necessarily the lowest daily or weekly print in the year.",
+        "monthCount": 12
+      },
+      {
+        "year": "2024",
+        "value": 0.0325,
+        "completeness": "complete_calendar_year",
+        "method": "minimum_of_twelve_monthly_reference_observations",
+        "note": "Minimum of monthly reference observations; not necessarily the lowest daily or weekly print in the year.",
+        "monthCount": 12
+      },
+      {
+        "year": "2025",
+        "value": 0.0225,
+        "completeness": "complete_calendar_year",
+        "method": "minimum_of_twelve_monthly_reference_observations",
+        "note": "Minimum of monthly reference observations; not necessarily the lowest daily or weekly print in the year.",
+        "monthCount": 12
+      }
+    ],
+    "yearMaximumYield": [
+      {
+        "year": "2010",
+        "value": 0.01,
+        "completeness": "complete_calendar_year",
+        "method": "maximum_of_twelve_monthly_reference_observations",
+        "monthCount": 12
+      },
+      {
+        "year": "2011",
+        "value": 0.01,
+        "completeness": "complete_calendar_year",
+        "method": "maximum_of_twelve_monthly_reference_observations",
+        "monthCount": 12
+      },
+      {
+        "year": "2012",
+        "value": 0.01,
+        "completeness": "complete_calendar_year",
+        "method": "maximum_of_twelve_monthly_reference_observations",
+        "monthCount": 12
+      },
+      {
+        "year": "2013",
+        "value": 0.01,
+        "completeness": "complete_calendar_year",
+        "method": "maximum_of_twelve_monthly_reference_observations",
+        "monthCount": 12
+      },
+      {
+        "year": "2014",
+        "value": 0.01,
+        "completeness": "complete_calendar_year",
+        "method": "maximum_of_twelve_monthly_reference_observations",
+        "monthCount": 12
+      },
+      {
+        "year": "2015",
+        "value": 0.0075,
+        "completeness": "complete_calendar_year",
+        "method": "maximum_of_twelve_monthly_reference_observations",
+        "monthCount": 12
+      },
+      {
+        "year": "2016",
+        "value": 0.005,
+        "completeness": "complete_calendar_year",
+        "method": "maximum_of_twelve_monthly_reference_observations",
+        "monthCount": 12
+      },
+      {
+        "year": "2017",
+        "value": 0.01,
+        "completeness": "complete_calendar_year",
+        "method": "maximum_of_twelve_monthly_reference_observations",
+        "monthCount": 12
+      },
+      {
+        "year": "2018",
+        "value": 0.0175,
+        "completeness": "complete_calendar_year",
+        "method": "maximum_of_twelve_monthly_reference_observations",
+        "monthCount": 12
+      },
+      {
+        "year": "2019",
+        "value": 0.0175,
+        "completeness": "complete_calendar_year",
+        "method": "maximum_of_twelve_monthly_reference_observations",
+        "monthCount": 12
+      },
+      {
+        "year": "2020",
+        "value": 0.0175,
+        "completeness": "complete_calendar_year",
+        "method": "maximum_of_twelve_monthly_reference_observations",
+        "monthCount": 12
+      },
+      {
+        "year": "2021",
+        "value": 0.0025,
+        "completeness": "complete_calendar_year",
+        "method": "maximum_of_twelve_monthly_reference_observations",
+        "monthCount": 12
+      },
+      {
+        "year": "2022",
+        "value": 0.0425,
+        "completeness": "complete_calendar_year",
+        "method": "maximum_of_twelve_monthly_reference_observations",
+        "monthCount": 12
+      },
+      {
+        "year": "2023",
+        "value": 0.05,
+        "completeness": "complete_calendar_year",
+        "method": "maximum_of_twelve_monthly_reference_observations",
+        "monthCount": 12
+      },
+      {
+        "year": "2024",
+        "value": 0.05,
+        "completeness": "complete_calendar_year",
+        "method": "maximum_of_twelve_monthly_reference_observations",
+        "monthCount": 12
+      },
+      {
+        "year": "2025",
+        "value": 0.03,
+        "completeness": "complete_calendar_year",
+        "method": "maximum_of_twelve_monthly_reference_observations",
+        "monthCount": 12
+      }
+    ],
+    "partialCalendarYears": [
+      {
+        "year": "2009",
+        "monthCount": 9,
+        "completedMonthCount": 9,
+        "firstMonth": "2009-04",
+        "lastMonth": "2009-12"
+      },
+      {
+        "year": "2026",
+        "monthCount": 11,
+        "completedMonthCount": 11,
+        "firstMonth": "2026-01",
+        "lastMonth": "2026-11"
       }
     ]
   },
@@ -30056,7 +31019,7 @@
     "ok": true,
     "errors": [],
     "warnings": [],
-    "contentFingerprint": "d8979d2bdecdd16b31813b0bfc11249e8f2c6c1e29baa2307f538ee3adb42e5a",
-    "validatedAt": "2026-12-16T09:13:12.969Z"
+    "contentFingerprint": "cdffc993c0d536223ad95ece0f61bc79777eb0d6742e2fb8f2e25e0a8ceb7954",
+    "validatedAt": "2026-12-18T00:46:49.884Z"
   }
 }

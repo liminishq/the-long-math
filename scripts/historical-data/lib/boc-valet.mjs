@@ -328,3 +328,140 @@ export function deriveYieldMonthly(dailyRows, options = {}) {
   }
   return monthly;
 }
+
+/**
+ * Annual summaries from completed monthly month-end yield rows (decimals).
+ */
+function annualMethodsForMonthlyRows(completedRows) {
+  const sample = completedRows[0]?.method ?? "";
+  if (sample.includes("fred_published_monthly_average")) {
+    return {
+      avg: "arithmetic_mean_of_twelve_published_monthly_averages",
+      min: "minimum_of_twelve_published_monthly_averages",
+      max: "maximum_of_twelve_published_monthly_averages",
+      yearEnd: "december_published_monthly_average",
+      avgNote:
+        "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+    };
+  }
+  if (
+    sample.includes("fred_published_monthly_observation") ||
+    sample.includes("published_monthly_statcan") ||
+    sample.includes("statistics_canada")
+  ) {
+    return {
+      avg: "arithmetic_mean_of_twelve_published_monthly_observations",
+      min: "minimum_of_twelve_published_monthly_observations",
+      max: "maximum_of_twelve_published_monthly_observations",
+      yearEnd: "december_published_monthly_observation",
+      avgNote: "Mean of twelve source-published monthly observations; not a daily-weighted annual average.",
+    };
+  }
+  if (sample.includes("volume_weighted_lending")) {
+    return {
+      avg: "arithmetic_mean_of_twelve_monthly_volume_weighted_lending_rates",
+      min: "minimum_of_twelve_monthly_volume_weighted_lending_rates",
+      max: "maximum_of_twelve_monthly_volume_weighted_lending_rates",
+      yearEnd: "december_month_end_volume_weighted_lending_rate",
+      avgNote:
+        "Arithmetic mean of twelve month-end volume-weighted lending rates; not an annual lending-volume-weighted rate.",
+    };
+  }
+  if (
+    sample.includes("last_reference_observation") ||
+    sample.includes("boc_monthly_reference") ||
+    sample.includes("weekly")
+  ) {
+    return {
+      avg: "arithmetic_mean_of_twelve_monthly_reference_observations",
+      min: "minimum_of_twelve_monthly_reference_observations",
+      max: "maximum_of_twelve_monthly_reference_observations",
+      yearEnd: "december_monthly_reference_observation",
+      minNote:
+        "Minimum of monthly reference observations; not necessarily the lowest daily or weekly print in the year.",
+    };
+  }
+  return {
+    avg: "arithmetic_mean_of_twelve_month_end_yields",
+    min: "minimum_of_twelve_month_end_yields",
+    max: "maximum_of_twelve_month_end_yields",
+    yearEnd: "december_month_end_yield",
+    minNote:
+      "Minimum of month-end observations; not necessarily the lowest daily rate during the year.",
+  };
+}
+
+export function deriveYieldAnnualSummaries(monthEndYieldRows) {
+  const byYear = new Map();
+  for (const row of monthEndYieldRows || []) {
+    const year = row.month.slice(0, 4);
+    if (!byYear.has(year)) byYear.set(year, []);
+    byYear.get(year).push(row);
+  }
+  const yearEnd = [];
+  const yearAvg = [];
+  const yearMin = [];
+  const yearMax = [];
+  const partialCalendarYears = [];
+  const years = [...byYear.keys()].sort();
+
+  for (const year of years) {
+    const rows = byYear.get(year).sort((a, b) => (a.month < b.month ? -1 : 1));
+    const completedRows = rows.filter((r) => r.completeness === "complete");
+    const dec = rows.find((r) => r.month === `${year}-12`);
+    const values = completedRows.map((r) => r.value);
+    const isFullCalendarYear =
+      completedRows.length === 12 &&
+      completedRows[0].month.endsWith("-01") &&
+      completedRows[completedRows.length - 1].month.endsWith("-12");
+
+    if (isFullCalendarYear) {
+      const methods = annualMethodsForMonthlyRows(completedRows);
+      const mean = values.reduce((a, b) => a + b, 0) / values.length;
+      yearAvg.push({
+        year,
+        value: mean,
+        completeness: "complete_calendar_year",
+        method: methods.avg,
+        monthCount: 12,
+        notHoldingPeriodReturn: true,
+        note: methods.avgNote ?? null,
+      });
+      yearMin.push({
+        year,
+        value: Math.min(...values),
+        completeness: "complete_calendar_year",
+        method: methods.min,
+        note: methods.minNote ?? null,
+        monthCount: 12,
+      });
+      yearMax.push({
+        year,
+        value: Math.max(...values),
+        completeness: "complete_calendar_year",
+        method: methods.max,
+        monthCount: 12,
+      });
+      if (dec) {
+        yearEnd.push({
+          year,
+          value: dec.value,
+          completeness: "complete_calendar_year",
+          method: methods.yearEnd,
+          referenceMonth: dec.month,
+          lastObservationDay: dec.lastObservationDay ?? null,
+        });
+      }
+    } else {
+      partialCalendarYears.push({
+        year,
+        monthCount: rows.length,
+        completedMonthCount: completedRows.length,
+        firstMonth: rows[0]?.month,
+        lastMonth: rows[rows.length - 1]?.month,
+      });
+    }
+  }
+
+  return { yearEnd, yearAvg, yearMin, yearMax, partialCalendarYears };
+}

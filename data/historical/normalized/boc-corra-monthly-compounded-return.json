@@ -1,0 +1,831 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "boc-corra-monthly-compounded-return",
+  "category": "cash",
+  "assetClass": "cash",
+  "type": "corra_compounded_return",
+  "frequency": "monthly",
+  "currency": "CAD",
+  "returnType": "risk_free_return",
+  "nameEn": "CORRA compounded monthly holding-period return (from official index)",
+  "nameFr": "Rendement mensuel composé CORRA (indice officiel)",
+  "source": "derived_bank_of_canada",
+  "notCommercialIndex": "Derived from overnight-repo compounded index month-end levels; begins 2020-07, not comparable to Libra 3-month T-bill series.",
+  "retrievalTimestamp": "2026-12-17T01:59:15.669Z",
+  "firstObservation": "2020-07",
+  "lastObservation": "2026-11",
+  "observationCount": 77,
+  "seriesType": "return",
+  "methodology": "Completed-calendar-month holding-period return from official CORRA Compounded Index: ratio of last published business-day index values in consecutive completed months. Month-to-date months are excluded. Not annualized; business-day valuation does not imply exact calendar-month interest accrual.",
+  "derivedFromDataset": {
+    "id": "boc-corra-compounded-index-daily",
+    "contentFingerprint": "e77afb4e42b18ca691131cf7e7283776faef3362958b0f35baa706531cd0fec3",
+    "retrievalTimestamp": "2026-12-17T01:58:49.902Z",
+    "sourceFileChecksum": null
+  },
+  "data": [
+    {
+      "month": "2020-07",
+      "return": 0.00020741745174590598
+    },
+    {
+      "month": "2020-08",
+      "return": 0.00020138870033137302
+    },
+    {
+      "month": "2020-09",
+      "return": 0.0001961823846960975
+    },
+    {
+      "month": "2020-10",
+      "return": 0.00018467342613304183
+    },
+    {
+      "month": "2020-11",
+      "return": 0.00017727493175279108
+    },
+    {
+      "month": "2020-12",
+      "return": 0.0001731646475313653
+    },
+    {
+      "month": "2021-01",
+      "return": 0.0001435712479844753
+    },
+    {
+      "month": "2021-02",
+      "return": 0.0001501473710663337
+    },
+    {
+      "month": "2021-03",
+      "return": 0.0001465854345830131
+    },
+    {
+      "month": "2021-04",
+      "return": 0.00013124092998451076
+    },
+    {
+      "month": "2021-05",
+      "return": 0.00015644975739581568
+    },
+    {
+      "month": "2021-06",
+      "return": 0.00014713347711681202
+    },
+    {
+      "month": "2021-07",
+      "return": 0.00015014754287046017
+    },
+    {
+      "month": "2021-08",
+      "return": 0.0001720685932760091
+    },
+    {
+      "month": "2021-09",
+      "return": 0.0001405571531649663
+    },
+    {
+      "month": "2021-10",
+      "return": 0.00015096956093008096
+    },
+    {
+      "month": "2021-11",
+      "return": 0.00015644972399520007
+    },
+    {
+      "month": "2021-12",
+      "return": 0.00008986671588639972
+    },
+    {
+      "month": "2022-01",
+      "return": 0.00013124100110561976
+    },
+    {
+      "month": "2022-02",
+      "return": 0.00013124082578497287
+    },
+    {
+      "month": "2022-03",
+      "return": 0.00034772792802439945
+    },
+    {
+      "month": "2022-04",
+      "return": 0.000551097953260804
+    },
+    {
+      "month": "2022-05",
+      "return": 0.0008364908704376894
+    },
+    {
+      "month": "2022-06",
+      "return": 0.0011732481591737454
+    },
+    {
+      "month": "2022-07",
+      "return": 0.001576222008087269
+    },
+    {
+      "month": "2022-08",
+      "return": 0.0022607466303317114
+    },
+    {
+      "month": "2022-09",
+      "return": 0.0024205315542416006
+    },
+    {
+      "month": "2022-10",
+      "return": 0.002909946210619019
+    },
+    {
+      "month": "2022-11",
+      "return": 0.0030948718576289114
+    },
+    {
+      "month": "2022-12",
+      "return": 0.003400668455458833
+    },
+    {
+      "month": "2023-01",
+      "return": 0.0037734790927621553
+    },
+    {
+      "month": "2023-02",
+      "return": 0.0034619755363207716
+    },
+    {
+      "month": "2023-03",
+      "return": 0.0038288110807547238
+    },
+    {
+      "month": "2023-04",
+      "return": 0.003457577800651368
+    },
+    {
+      "month": "2023-05",
+      "return": 0.004076254325174666
+    },
+    {
+      "month": "2023-06",
+      "return": 0.003856286403346898
+    },
+    {
+      "month": "2023-07",
+      "return": 0.0041664111373587165
+    },
+    {
+      "month": "2023-08",
+      "return": 0.004258881458051533
+    },
+    {
+      "month": "2023-09",
+      "return": 0.0039851731351636666
+    },
+    {
+      "month": "2023-10",
+      "return": 0.004415319184009503
+    },
+    {
+      "month": "2023-11",
+      "return": 0.004146357591176653
+    },
+    {
+      "month": "2023-12",
+      "return": 0.004006270665390055
+    },
+    {
+      "month": "2024-01",
+      "return": 0.004573052180891768
+    },
+    {
+      "month": "2024-02",
+      "return": 0.004007997239680483
+    },
+    {
+      "month": "2024-03",
+      "return": 0.0038523906321130674
+    },
+    {
+      "month": "2024-04",
+      "return": 0.004541960773857268
+    },
+    {
+      "month": "2024-05",
+      "return": 0.00426383233990224
+    },
+    {
+      "month": "2024-06",
+      "return": 0.0037121704069773553
+    },
+    {
+      "month": "2024-07",
+      "return": 0.004300966939252193
+    },
+    {
+      "month": "2024-08",
+      "return": 0.0037316882728855028
+    },
+    {
+      "month": "2024-09",
+      "return": 0.0033369209634372954
+    },
+    {
+      "month": "2024-10",
+      "return": 0.003921406730414523
+    },
+    {
+      "month": "2024-11",
+      "return": 0.0030203973756390834
+    },
+    {
+      "month": "2024-12",
+      "return": 0.0030739933266608066
+    },
+    {
+      "month": "2025-01",
+      "return": 0.0027940756938913403
+    },
+    {
+      "month": "2025-02",
+      "return": 0.002313707544361332
+    },
+    {
+      "month": "2025-03",
+      "return": 0.002438396599021342
+    },
+    {
+      "month": "2025-04",
+      "return": 0.002270896048526261
+    },
+    {
+      "month": "2025-05",
+      "return": 0.0022654050697017425
+    },
+    {
+      "month": "2025-06",
+      "return": 0.002340643792357655
+    },
+    {
+      "month": "2025-07",
+      "return": 0.0023409297858378864
+    },
+    {
+      "month": "2025-08",
+      "return": 0.002197309968439587
+    },
+    {
+      "month": "2025-09",
+      "return": 0.002304109351141559
+    },
+    {
+      "month": "2025-10",
+      "return": 0.002214075023031281
+    },
+    {
+      "month": "2025-11",
+      "return": 0.0017425075127184275
+    },
+    {
+      "month": "2025-12",
+      "return": 0.0020509923297011845
+    },
+    {
+      "month": "2026-01",
+      "return": 0.0018649162213306703
+    },
+    {
+      "month": "2026-02",
+      "return": 0.0017457932856228542
+    },
+    {
+      "month": "2026-03",
+      "return": 0.002002154640987408
+    },
+    {
+      "month": "2026-04",
+      "return": 0.0018860414461572272
+    },
+    {
+      "month": "2026-05",
+      "return": 0.001799860712602186
+    },
+    {
+      "month": "2026-06",
+      "return": 0.0020032522243662587
+    },
+    {
+      "month": "2026-07",
+      "return": 0.001951926703593898
+    },
+    {
+      "month": "2026-08",
+      "return": 0.0019395546087215276
+    },
+    {
+      "month": "2026-09",
+      "return": 0.0018231873511540542
+    },
+    {
+      "month": "2026-10",
+      "return": 0.001936819170963222
+    },
+    {
+      "month": "2026-11",
+      "return": 0.0021583378860068336
+    }
+  ],
+  "derived": {
+    "monthEndIndexBoundaries": [
+      {
+        "month": "2020-06",
+        "day": "2020-06-30",
+        "index": 100.01202804,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2020-07",
+        "day": "2020-07-31",
+        "index": 100.03277228,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2020-08",
+        "day": "2020-08-31",
+        "index": 100.05291775,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2020-09",
+        "day": "2020-09-30",
+        "index": 100.07254637,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2020-10",
+        "day": "2020-10-30",
+        "index": 100.09102711,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2020-11",
+        "day": "2020-11-30",
+        "index": 100.10877074,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2020-12",
+        "day": "2020-12-31",
+        "index": 100.12610604,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2021-01",
+        "day": "2021-01-29",
+        "index": 100.14048127,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2021-02",
+        "day": "2021-02-26",
+        "index": 100.1555171,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2021-03",
+        "day": "2021-03-31",
+        "index": 100.17019844,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2021-04",
+        "day": "2021-04-30",
+        "index": 100.18334487,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2021-05",
+        "day": "2021-05-31",
+        "index": 100.19901853,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2021-06",
+        "day": "2021-06-30",
+        "index": 100.21376116,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2021-07",
+        "day": "2021-07-30",
+        "index": 100.22880801,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2021-08",
+        "day": "2021-08-31",
+        "index": 100.24605424,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2021-09",
+        "day": "2021-09-29",
+        "index": 100.26014454,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2021-10",
+        "day": "2021-10-29",
+        "index": 100.27528077,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2021-11",
+        "day": "2021-11-30",
+        "index": 100.29096881,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2021-12",
+        "day": "2021-12-31",
+        "index": 100.29998163,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2022-01",
+        "day": "2022-01-31",
+        "index": 100.3131451,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2022-02",
+        "day": "2022-02-28",
+        "index": 100.32631028,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2022-03",
+        "day": "2022-03-31",
+        "index": 100.36119654,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2022-04",
+        "day": "2022-04-29",
+        "index": 100.41650539,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2022-05",
+        "day": "2022-05-31",
+        "index": 100.50050288,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2022-06",
+        "day": "2022-06-30",
+        "index": 100.61841491,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2022-07",
+        "day": "2022-07-29",
+        "index": 100.77701187,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2022-08",
+        "day": "2022-08-31",
+        "index": 101.00484316,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2022-09",
+        "day": "2022-09-29",
+        "index": 101.24932857,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2022-10",
+        "day": "2022-10-31",
+        "index": 101.54395867,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2022-11",
+        "day": "2022-11-30",
+        "index": 101.85822421,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2022-12",
+        "day": "2022-12-30",
+        "index": 102.20461026,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2023-01",
+        "day": "2023-01-31",
+        "index": 102.59027722,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2023-02",
+        "day": "2023-02-28",
+        "index": 102.94544225,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2023-03",
+        "day": "2023-03-31",
+        "index": 103.3396009,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2023-04",
+        "day": "2023-04-28",
+        "index": 103.69690561,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2023-05",
+        "day": "2023-05-31",
+        "index": 104.11960057,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2023-06",
+        "day": "2023-06-30",
+        "index": 104.52111557,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2023-07",
+        "day": "2023-07-31",
+        "index": 104.95659351,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2023-08",
+        "day": "2023-08-31",
+        "index": 105.4035912,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2023-09",
+        "day": "2023-09-29",
+        "index": 105.82364276,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2023-10",
+        "day": "2023-10-31",
+        "index": 106.29088792,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2023-11",
+        "day": "2023-11-30",
+        "index": 106.73160795,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2023-12",
+        "day": "2023-12-29",
+        "index": 107.15920366,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2024-01",
+        "day": "2024-01-31",
+        "index": 107.64924829,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2024-02",
+        "day": "2024-02-29",
+        "index": 108.08070618,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2024-03",
+        "day": "2024-03-28",
+        "index": 108.49707528,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2024-04",
+        "day": "2024-04-30",
+        "index": 108.98986474,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2024-05",
+        "day": "2024-05-31",
+        "index": 109.45457925,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2024-06",
+        "day": "2024-06-28",
+        "index": 109.8608933,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2024-07",
+        "day": "2024-07-31",
+        "index": 110.33340137,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2024-08",
+        "day": "2024-08-30",
+        "index": 110.74513123,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2024-09",
+        "day": "2024-09-27",
+        "index": 111.11467898,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2024-10",
+        "day": "2024-10-31",
+        "index": 111.55040483,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2024-11",
+        "day": "2024-11-29",
+        "index": 111.88733138,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2024-12",
+        "day": "2024-12-31",
+        "index": 112.23127229,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2025-01",
+        "day": "2025-01-31",
+        "index": 112.54485496,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2025-02",
+        "day": "2025-02-28",
+        "index": 112.80525084,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2025-03",
+        "day": "2025-03-31",
+        "index": 113.08031478,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2025-04",
+        "day": "2025-04-30",
+        "index": 113.33710842,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2025-05",
+        "day": "2025-05-30",
+        "index": 113.59386288,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2025-06",
+        "day": "2025-06-30",
+        "index": 113.85974565,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2025-07",
+        "day": "2025-07-31",
+        "index": 114.12628332,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2025-08",
+        "day": "2025-08-29",
+        "index": 114.37705414,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2025-09",
+        "day": "2025-09-29",
+        "index": 114.64059138,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2025-10",
+        "day": "2025-10-31",
+        "index": 114.89441425,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2025-11",
+        "day": "2025-11-28",
+        "index": 115.09461863,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2025-12",
+        "day": "2025-12-31",
+        "index": 115.33067681,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2026-01",
+        "day": "2026-01-30",
+        "index": 115.54575886,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2026-02",
+        "day": "2026-02-27",
+        "index": 115.74747787,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2026-03",
+        "day": "2026-03-31",
+        "index": 115.97922222,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2026-04",
+        "day": "2026-04-30",
+        "index": 116.19796384,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2026-05",
+        "day": "2026-05-29",
+        "index": 116.40710399,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2026-06",
+        "day": "2026-06-30",
+        "index": 116.64029678,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2026-07",
+        "day": "2026-07-31",
+        "index": 116.86797009,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2026-08",
+        "day": "2026-08-31",
+        "index": 117.0946419,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2026-09",
+        "day": "2026-09-29",
+        "index": 117.30812737,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2026-10",
+        "day": "2026-10-30",
+        "index": 117.535332,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2026-11",
+        "day": "2026-11-30",
+        "index": 117.78901296,
+        "completeness": "complete_calendar_month"
+      },
+      {
+        "month": "2026-12",
+        "day": "2026-12-16",
+        "index": 117.92368358,
+        "completeness": "month_to_date"
+      }
+    ],
+    "incompleteMonthToDate": [
+      {
+        "month": "2026-12",
+        "lastPublishedDay": "2026-12-16",
+        "index": 117.92368358,
+        "completeness": "month_to_date",
+        "calendarMonthEnd": "2026-12-31"
+      }
+    ],
+    "skippedNonConsecutiveMonths": []
+  },
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "27a3ea9d0e1b7174f64fee4ca95eada90f580de20ea89b676573e60f37d61716",
+    "validatedAt": "2026-12-17T01:59:15.672Z"
+  }
+}

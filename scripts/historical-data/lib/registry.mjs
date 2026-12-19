@@ -70,6 +70,14 @@ export async function buildRegistry() {
   };
 
   await writeJsonAtomic(PATHS.registry, registry);
-  await writeJsonAtomic(path.join(PATHS.public, "registry.json"), registry);
+  const publicDatasets = datasets.filter((row) => row.publicExport);
+  const publicRegistry = {
+    ...registry,
+    datasetCount: publicDatasets.length,
+    datasets: publicDatasets,
+    publicationNote:
+      "Internal-only canonical datasets with publicExport false are listed only in data/historical/registry.json.",
+  };
+  await writeJsonAtomic(path.join(PATHS.public, "registry.json"), publicRegistry);
   return registry;
 }

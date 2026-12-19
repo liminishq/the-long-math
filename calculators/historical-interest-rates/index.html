@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Historical Interest Rates | The Long Math</title>
+  <meta name="description" content="Compare historical Canadian and US interest rates by month or year. Posted mortgages, GICs, prime, policy rates, treasury bills, and government yields, with the source and time convention of each series." />
+  <link rel="canonical" href="https://www.thelongmath.com/calculators/historical-interest-rates/" />
+  <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/historical-interest-rates/" />
+  <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/calculators/historical-interest-rates/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.thelongmath.com/calculators/historical-interest-rates/" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/calc-mobile.css" />
+  <link rel="stylesheet" href="/calculators/historical-interest-rates/styles.css" />
+  <script defer src="/assets/js/site.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="wrap hir-page" id="main">
+    <nav aria-label="Breadcrumb">
+      <ol class="hir-breadcrumb">
+        <li><a href="/">Home</a></li>
+        <li><a href="/calculators/">Calculators</a></li>
+        <li aria-current="page">Historical Interest Rates</li>
+      </ol>
+    </nav>
+
+    <header class="hir-hero">
+      <p class="hero-kicker">Reference tables</p>
+      <h1>Historical Interest Rates</h1>
+      <p>Nominal quoted yields, not investment returns. Up to four series. Each column names the country, the instrument, and that series’ own time convention.</p>
+    </header>
+
+    <section class="hir-toolbar" aria-labelledby="controls-heading">
+      <h2 id="controls-heading" class="visually-hidden">Table controls</h2>
+      <div class="hir-summary" id="selection_summary" aria-live="polite"></div>
+      <div class="hir-presets">
+        <button type="button" class="ghost-btn" data-rate-preset="canada">Canada</button>
+        <button type="button" class="ghost-btn" data-rate-preset="united-states">United States</button>
+        <button type="button" class="ghost-btn" data-rate-preset="canada-united-states">Canada and United States, 10-year</button>
+      </div>
+      <div class="hir-controls-row">
+        <label>
+          View
+          <select id="view_mode">
+            <option value="annual">Annual</option>
+            <option value="monthly">Monthly</option>
+          </select>
+        </label>
+        <label id="annual_agg_label">
+          Annual basis
+          <select id="annual_aggregation">
+            <option value="avg">Average</option>
+            <option value="dec">December</option>
+            <option value="min">Lowest month</option>
+            <option value="max">Highest month</option>
+          </select>
+        </label>
+        <label>
+          Period
+          <select id="period_preset">
+            <option value="all">All available</option>
+            <option value="1990">From 1990</option>
+            <option value="2000">From 2000</option>
+            <option value="2010">From 2010</option>
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+        <div id="date_fields" hidden>
+          <label>
+            From
+            <input type="text" id="start_period" inputmode="numeric" placeholder="1995 or 1995-01" autocomplete="off" />
+          </label>
+          <label>
+            To
+            <input type="text" id="end_period" inputmode="numeric" placeholder="2024 or 2024-12" autocomplete="off" />
+          </label>
+        </div>
+        <label>
+          Jump to period
+          <input type="text" id="jump_period" inputmode="numeric" placeholder="YYYY or YYYY-MM" autocomplete="off" />
+        </label>
+      </div>
+      <div class="hir-inline-actions">
+        <label class="hir-series-option">
+          <input type="checkbox" id="difference_toggle" />
+          Show A − B
+        </label>
+        <button type="button" class="ghost-btn" id="swap_series_btn">Swap A and B</button>
+        <label class="hir-series-option">
+          <input type="checkbox" id="toggle_chart" checked />
+          Chart
+        </label>
+        <button type="button" class="ghost-btn" id="copy_result_link_btn">Copy link</button>
+        <button type="button" class="ghost-btn" id="download_csv" disabled>Download CSV</button>
+        <button type="button" class="ghost-btn" id="retry_btn" hidden>Retry</button>
+      </div>
+      <p class="hir-status" id="status_line" role="status"></p>
+      <p class="hir-basis" id="basis_label"></p>
+      <p class="hir-basis" id="difference_note"></p>
+    </section>
+
+    <div class="hir-chart-wrap" id="chart_section" hidden>
+      <svg class="hir-chart" id="chart_svg" role="img" aria-labelledby="chart_title" tabindex="0" focusable="true"></svg>
+      <p id="chart_title" class="visually-hidden">Line chart of the selected rates. The table below is the accessible equivalent. Arrow keys move the readout.</p>
+      <p class="hir-readout" id="chart_readout" aria-live="polite"></p>
+      <div class="hir-chart-legend" id="chart_legend"></div>
+    </div>
+
+    <section class="hir-table-scroll" aria-labelledby="table-heading">
+      <h2 id="table-heading" class="visually-hidden">Comparison table</h2>
+      <table class="hir-table" id="results_table">
+        <thead id="results_head"></thead>
+        <tbody id="results_body"></tbody>
+      </table>
+    </section>
+
+    <div id="coverage_notes" class="hir-coverage"></div>
+
+    <details class="hir-series-panel" id="series_panel">
+      <summary>Change series</summary>
+      <label for="series_search">Search series</label>
+      <input type="search" id="series_search" autocomplete="off" placeholder="Mortgage, prime, treasury…" />
+      <div class="hir-series-grid" id="series_checkboxes" role="group" aria-label="Interest rate series"></div>
+      <p><button type="button" class="ghost-btn" id="restore_defaults">Restore default series</button></p>
+    </details>
+
+    <section class="section-card" id="source_notices">
+      <h2>Sources in this comparison</h2>
+      <p>Attribution for the selected series appears here after the table loads.</p>
+    </section>
+
+    <section class="section-card">
+      <h2>Methods in brief</h2>
+      <p>Canadian prime (V80691311) is a weekly posted rate. The monthly column uses the last weekly reference in the month. It is not a daily series and it is not the US prime monthly average.</p>
+      <p>A December column means something different for each series: a published December average, a published December observation, the last weekly or daily print in December, or the December rate on funds advanced. The column note states which one applies. A missing complete-year statistic stays blank.</p>
+      <p>A − B is calculated only when exactly two series share a sampling class and a quote convention, and the view is not an annual high or low. The subtraction uses the stored rates before they are rounded for display.</p>
+      <p><a href="/calculators/historical-interest-rates/methodology/">Full methodology and sources</a></p>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>FAQ</h2>
+      <details>
+        <summary>Are these investment returns?</summary>
+        <p>No. These are quoted or published annualized yields. Holding-period returns, CPI, equities, and foreign exchange are outside this table.</p>
+      </details>
+      <details>
+        <summary>Why can two mortgage series differ?</summary>
+        <p>The posted 5-year conventional rate is an advertised term. “Fixed, 5 years and over” is the rate on insured or uninsured funds advanced. The Statistics Canada average 5-year lending rate is a third series. They are labelled separately.</p>
+      </details>
+      <details>
+        <summary>Why is the difference sometimes unavailable?</summary>
+        <p>A weekly month-end reference and a published monthly average are not the same object. Discount-basis US bills, secondary-market Canadian bills, posted rates, and the Freddie Mac survey are not subtracted from one another. Side-by-side rows remain.</p>
+      </details>
+    </section>
+  </main>
+  <div id="footerMount"></div>
+  <script type="module" src="/calculators/historical-interest-rates/ui.js"></script>
+</body>
+</html>

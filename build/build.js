@@ -27,6 +27,11 @@ const {
 const {
   isExcludedFromDistCopy: isPrivateHistoricalDataPath,
 } = require("./lib/market-data-copy-policy.js");
+const {
+  isBlockedPublicAssetRelativePath,
+  publicHistoricalHeadIsBlocked,
+} = require("./lib/historical-public-distribution-policy.js");
+const { fingerprintDistAssets, shouldMirrorGeneratedFrenchHtml } = require("./lib/asset-fingerprint.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
@@ -289,12 +294,32 @@ function isExcludedFromDistCopy(relPosix) {
     if (relPosix === prefix || relPosix.startsWith(prefix + "/")) return true;
   }
   if (/^calculators\/historical-[^/]+/.test(relPosix)) return true;
+  if (/^fr\/calculators\/historical-[^/]+/.test(relPosix)) return true;
   return false;
 }
 
 /**
  * Skip static HTML for sections we generate from i18n JSON.
  */
+function historicalJsonHeadBlocked(srcPath, rel) {
+  if (!rel.endsWith(".json")) return false;
+  if (
+    rel === "data/historical" ||
+    rel.startsWith("data/historical/") ||
+    rel.startsWith("scripts/") ||
+    rel.startsWith("audit-export/") ||
+    rel.startsWith("node_modules/")
+  ) {
+    return false;
+  }
+  try {
+    return publicHistoricalHeadIsBlocked(fs.readFileSync(srcPath, "utf8"));
+  } catch (error) {
+    if (error && error.code === "ENOENT") return false;
+    throw error;
+  }
+}
+
 function shouldCopyToDist(srcPath) {
   const rel = path.relative(ROOT, srcPath).split(path.sep).join("/");
   if (rel === "index.html") return false;
@@ -305,6 +330,8 @@ function shouldCopyToDist(srcPath) {
   if (/^articles\/investing-and-financial-literacy\/[^/]+\/index\.html$/.test(rel)) return false;
   if (isExcludedFromDistCopy(rel)) return false;
   if (isPrivateHistoricalDataPath(rel)) return false;
+  if (isBlockedPublicAssetRelativePath(rel)) return false;
+  if (historicalJsonHeadBlocked(srcPath, rel)) return false;
   return true;
 }
 
@@ -375,46 +402,7 @@ function writeUtf8HtmlWithRetry(absPath, html) {
  * This guarantees each deploy has unique asset URLs and busts stale browser/CDN caches.
  */
 function fingerprintAssetsAndRewriteHtml() {
-  const assetRoots = [path.join(DIST, "assets", "js"), path.join(DIST, "assets", "css")];
-  const map = new Map();
-
-  for (const root of assetRoots) {
-    const ext = root.endsWith(path.sep + "js") ? ".js" : ".css";
-    for (const file of walkFiles(root)) {
-      if (!file.endsWith(ext)) continue;
-      const base = path.basename(file);
-      // Skip already fingerprinted names like foo.1a2b3c4d5e.js
-      if (/\.[0-9a-f]{10}\.(js|css)$/.test(base)) continue;
-
-      const content = fs.readFileSync(file);
-      const hash = shortHash(content);
-      const parsed = path.parse(file);
-      const hashedName = `${parsed.name}.${hash}${parsed.ext}`;
-      const hashedFile = path.join(parsed.dir, hashedName);
-      fs.writeFileSync(hashedFile, content);
-
-      const origWebPath = "/" + toPosixPath(path.relative(DIST, file));
-      const hashedWebPath = "/" + toPosixPath(path.relative(DIST, hashedFile));
-      map.set(origWebPath, hashedWebPath);
-    }
-  }
-
-  const htmlFiles = walkFiles(DIST).filter((f) => f.endsWith(".html"));
-  for (const htmlPath of htmlFiles) {
-    let html = fs.readFileSync(htmlPath, "utf8");
-    for (const [orig, hashed] of map.entries()) {
-      const escaped = orig.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      // Replace both plain refs and refs with old query-strings: /x.js?v=...
-      const re = new RegExp(`${escaped}(?:\\?[^"'\\s>]*)?`, "g");
-      html = html.replace(re, hashed);
-    }
-    writeUtf8HtmlWithRetry(htmlPath, html);
-  }
-
-  const manifest = {};
-  for (const [k, v] of map.entries()) manifest[k] = v;
-  ensureDir(path.join(DIST, "assets", "data"));
-  fs.writeFileSync(path.join(DIST, "assets", "data", "asset-manifest.json"), JSON.stringify(manifest, null, 2), "utf8");
+  fingerprintDistAssets(DIST);
 }
 
 function rewriteDistHtmlToExistingFingerprints() {
@@ -848,6 +836,9 @@ function rewriteHtmlForFrStaticMirror(html) {
   const hrefPairs = [
     ['href="/calculators/advisor-fee/', 'href="/fr/calculators/advisor-fee/'],
     ['href="/calculators/cost-of-waiting-to-invest/', 'href="/fr/calculators/cost-of-waiting-to-invest/'],
+    ['href="/calculators/historical-stock-market-returns/', 'href="/fr/calculators/historical-stock-market-returns/'],
+    ['href="/calculators/historical-dca-vs-lump-sum/', 'href="/fr/calculators/historical-dca-vs-lump-sum/'],
+    ['href="/calculators/historical-interest-rates/', 'href="/fr/calculators/historical-interest-rates/'],
     ['href="/articles/', 'href="/fr/articles/'],
     ['href="/about/', 'href="/fr/about/'],
     ['href="/essays/', 'href="/fr/essays/'],
@@ -970,8 +961,15 @@ function syncFrenchStaticHtmlToSource() {
     path.join("fr", "calculators", "rrsp-deduction-timing", "methodology", "index.html"),
     path.join("fr", "calculators", "cost-of-waiting-to-invest", "index.html"),
     path.join("fr", "calculators", "cost-of-waiting-to-invest", "methodology", "index.html"),
+    path.join("fr", "calculators", "historical-stock-market-returns", "index.html"),
+    path.join("fr", "calculators", "historical-stock-market-returns", "methodology", "index.html"),
+    path.join("fr", "calculators", "historical-dca-vs-lump-sum", "index.html"),
+    path.join("fr", "calculators", "historical-dca-vs-lump-sum", "methodology", "index.html"),
+    path.join("fr", "calculators", "historical-interest-rates", "index.html"),
+    path.join("fr", "calculators", "historical-interest-rates", "methodology", "index.html"),
   ];
   for (const rel of files) {
+    if (!shouldMirrorGeneratedFrenchHtml(rel)) continue;
     const src = path.join(DIST, rel);
     if (!fs.existsSync(src)) continue;
     const dest = path.join(ROOT, rel);

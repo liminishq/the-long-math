@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculateur de rendements historiques des marchés boursiers | The Long Math</title>
+  <meta name="description" content="Explorez les rendements historiques, la fréquence des pertes et l'effet de l'horizon de placement à partir de rendements mensuels observés. Il ne s'agit pas d'une prévision." />
+  <link rel="canonical" href="https://www.thelongmath.com/fr/calculators/historical-stock-market-returns/" />
+  <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/historical-stock-market-returns/" />
+  <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/calculators/historical-stock-market-returns/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.thelongmath.com/calculators/historical-stock-market-returns/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Calculateur de rendements historiques des marchés boursiers | The Long Math" />
+  <meta property="og:description" content="Explorez les rendements historiques, la fréquence des pertes et l'effet de l'horizon de placement à partir de rendements mensuels observés." />
+  <meta property="og:url" content="https://www.thelongmath.com/fr/calculators/historical-stock-market-returns/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Calculateur de rendements historiques des marchés boursiers" />
+  <meta name="twitter:description" content="Résultats boursiers historiques selon la période de détention, avec inflation et conversion en dollars canadiens. Pas une prévision." />
+
+  <script src="/assets/js/theme-init.40fc21015f.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.17cbe96f9e.css" />
+  <link rel="stylesheet" href="/assets/css/calc-mobile.b65b13bb36.css" />
+  <link rel="stylesheet" href="/calculators/historical-stock-market-returns/styles.css" />
+  <script defer src="/assets/js/site.c49e2e0428.js"></script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KPJPTHY30"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculateur de rendements historiques des marchés boursiers",
+    "url": "https://www.thelongmath.com/fr/calculators/historical-stock-market-returns/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "Analyse les résultats historiques de placements en actions selon la période de détention, à partir de rendements mensuels observés, y compris la fréquence des pertes, l'ajustement à l'inflation et la conversion non couverte en dollars canadiens."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.thelongmath.com/fr/" },
+      { "@type": "ListItem", "position": 2, "name": "Calculateurs", "item": "https://www.thelongmath.com/fr/calculators/" },
+      { "@type": "ListItem", "position": 3, "name": "Rendements historiques des marchés boursiers", "item": "https://www.thelongmath.com/fr/calculators/historical-stock-market-returns/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Ce calculateur prévoit-il les rendements boursiers futurs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Il présente des résultats qui se sont réellement produits dans l'échantillon historique choisi. Les fréquences historiques ne sont pas des probabilités de résultats futurs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "La série de marché élargi de Kenneth French est-elle le S&P 500?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Il s'agit d'un portefeuille de recherche universitaire avec distributions réinvesties. Le S&P 500 moderne n'existait pas en 1926. Le calculateur offre aussi une série distincte de rendement total du S&P 500, qui commence plus tard."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Pourquoi le chevauchement des fenêtres compte-t-il?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Chaque fenêtre avance d'un mois, de sorte que les fenêtres voisines partagent la plupart des mêmes rendements mensuels. Ce ne sont pas des observations indépendantes, et la taille de l'échantillon diminue pour les longues périodes de détention."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Que signifient les valeurs finales rajustées à l'inflation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Elles représentent le pouvoir d'achat en dollars du début de cette fenêtre de placement, selon l'IPC de la monnaie choisie. Elles ne sont pas automatiquement converties en dollars d'aujourd'hui."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment les rendements en dollars canadiens sont-ils calculés?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Les résultats en CAD représentent un placement américain non couvert converti avec les taux de change CAD par USD de fin de mois complets au début et à la fin de chaque fenêtre. Une observation de change manquante en cours de période n'exclut pas à elle seule la fenêtre."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="wrap" data-tlm-decimal-inputs>
+    <header class="hsr-hero">
+      <nav aria-label="Fil d'Ariane">
+        <ol class="hsr-breadcrumb">
+          <li><a href="/fr/">Accueil</a></li>
+          <li><a href="/fr/calculators/">Calculateurs</a></li>
+          <li aria-current="page">Rendements historiques des marchés boursiers</li>
+        </ol>
+      </nav>
+      <p class="hero-kicker">Calculateur de résultats boursiers historiques</p>
+      <h1>Calculateur de rendements historiques des marchés boursiers</h1>
+      <p class="lead">Explorez les rendements historiques, la fréquence des pertes et l'effet de votre horizon de placement.</p>
+      <p class="lead">Le calculateur utilise des rendements mensuels observés. Il ne simule pas de trajectoires futures et ne traite pas une fréquence historique comme une probabilité de ce qui arrivera ensuite.</p>
+      <p class="lead"><strong>Pas d'opinions. Pas d'hypothèses cachées. Juste de l'arithmétique.</strong></p>
+      <div class="hero-actions">
+        <a class="inspect-arithmetic-btn" href="/fr/calculators/historical-stock-market-returns/methodology/">Inspecter l'arithmétique</a>
+      </div>
+    </header>
+
+    <section class="calc-shell" aria-label="Calculateur de rendements historiques des marchés boursiers">
+      <article class="calc-panel" aria-labelledby="inputs-heading">
+        <h2 id="inputs-heading" class="panel-heading">Entrées</h2>
+
+        <div class="input-group">
+          <h3 class="input-group-title">Marché et perspective de rendement</h3>
+          <div class="input-grid">
+            <div class="field">
+              <label for="market">Marché boursier</label>
+              <select id="market"></select>
+              <p id="market_source" class="help-text"></p>
+              <p id="market_history" class="help-text"></p>
+            </div>
+            <div class="field">
+              <label for="currency">Monnaie principale des rendements</label>
+              <select id="currency">
+                <option value="USD" selected>USD</option>
+                <option value="CAD">CAD (non couvert)</option>
+              </select>
+              <p class="help-text">Le CAD représente un placement américain non couvert converti avec les taux historiques de fin de mois en CAD par USD. 10 000 $ CA et 10 000 $ US ne sont pas le même capital de départ.</p>
+            </div>
+            <div class="field toggle-field">
+              <div class="toggle-row">
+                <input id="inflation_adjusted" type="checkbox" />
+                <label for="inflation_adjusted">Rendements rajustés à l'inflation (réels)</label>
+              </div>
+              <p class="help-text">Désactivé : nominal. Activé : déflation avec l'IPC américain pour le USD et l'IPC canadien pour le CAD. La valeur par défaut est nominale.</p>
+            </div>
+            <div class="field">
+              <label for="comparison">Perspective de comparaison</label>
+              <select id="comparison">
+                <option value="none">Aucune</option>
+                <option value="usd_nominal">USD nominal</option>
+                <option value="usd_real" selected>USD rajusté à l'inflation</option>
+                <option value="cad_nominal">CAD nominal</option>
+                <option value="cad_real">CAD rajusté à l'inflation</option>
+              </select>
+              <p class="help-text">Utilise le même marché. Les perspectives identiques sont désactivées. Activer une comparaison peut modifier l'échantillon principal, car seules les fenêtres valides dans les deux perspectives sont conservées.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <h3 class="input-group-title">Fenêtre de placement</h3>
+          <div class="input-grid">
+            <div class="field">
+              <label for="initial_investment">Placement initial</label>
+              <input id="initial_investment" type="text" inputmode="decimal" value="10000" />
+              <p class="help-text">Interprété dans la monnaie de chaque perspective. Les valeurs finales rajustées à l'inflation sont le pouvoir d'achat des dollars du début de la fenêtre.</p>
+            </div>
+            <div class="field">
+              <label for="holding_years">Période de détention (années entières)</label>
+              <input id="holding_years" type="number" inputmode="numeric" min="1" max="40" step="1" value="10" data-integer="true" />
+              <p class="help-text">Les calculs internes utilisent des rendements mensuels. Les horizons d'une fraction d'année ne sont pas pris en charge dans cette version.</p>
+            </div>
+            <div class="field">
+              <label for="period_preset">Période d'analyse historique</label>
+              <select id="period_preset">
+                <option value="all" selected>Tout l'historique disponible</option>
+                <option value="1950">Depuis 1950</option>
+                <option value="1970">Depuis 1970</option>
+                <option value="1990">Depuis 1990</option>
+                <option value="2000">Depuis 2000</option>
+                <option value="custom">Plage de dates personnalisée</option>
+              </select>
+              <p class="help-text">Cette plage contient des fenêtres de placement complètes. Une fenêtre qui déborderait des mois choisis est exclue. Le premier mois inclus est le premier rendement mensuel; la valorisation initiale se situe immédiatement avant ce mois.</p>
+            </div>
+            <div id="custom_dates" class="custom-dates" hidden>
+              <div class="field">
+                <label for="custom_start">Premier mois de rendement inclus</label>
+                <input id="custom_start" type="month" />
+              </div>
+              <div class="field">
+                <label for="custom_end">Dernier mois de rendement inclus</label>
+                <input id="custom_end" type="month" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="annualized_threshold">Seuil de rendement annualisé (%)</label>
+              <input id="annualized_threshold" type="number" inputmode="decimal" step="any" value="0" />
+              <p class="help-text">0 % est la fréquence historique des pertes. 4 % est la fréquence des rendements annualisés historiques inférieurs à 4 %. Le seuil est réel lorsque les rendements rajustés à l'inflation sont sélectionnés.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="calc-panel calc-results-summary" aria-labelledby="results-heading">
+        <h2 id="results-heading" class="panel-heading">Résultats</h2>
+        <p id="status_banner" class="status-banner" hidden></p>
+        <p id="empty_state" class="empty-state" hidden></p>
+        <div id="horizon_unavailable" class="horizon-unavailable" hidden>
+          <p id="horizon_unavailable_text"></p>
+          <button type="button" class="ghost-btn" id="horizon_recovery_btn" hidden></button>
+        </div>
+        <div id="results_stack">
+          <div class="perspective-banner" id="perspective_banner" hidden>
+            <p class="perspective-primary"><span class="perspective-kicker">Principale</span> <strong id="primary_perspective_label"></strong></p>
+            <p class="perspective-compare" id="comparison_perspective_row" hidden><span class="perspective-kicker">Comparaison</span> <strong id="comparison_perspective_label"></strong></p>
+          </div>
+          <p class="headline-context" id="headline_context"></p>
+          <p class="results-shared-note" id="results_shared_note" hidden></p>
+          <div class="headline-grid">
+            <div class="metric-card">
+              <p class="metric-label">Fréquence historique des pertes</p>
+              <p class="metric-value" id="metric_loss">–</p>
+              <p class="metric-compare" id="metric_loss_compare" hidden></p>
+              <p class="metric-note" id="metric_loss_note"></p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-label">Rendement annualisé médian</p>
+              <p class="metric-value" id="metric_median">–</p>
+              <p class="metric-compare" id="metric_median_compare" hidden></p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-label">Pire rendement annualisé</p>
+              <p class="metric-value" id="metric_worst">–</p>
+              <p class="metric-compare" id="metric_worst_compare" hidden></p>
+              <p class="metric-note" id="metric_worst_note"></p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-label">Meilleur rendement annualisé</p>
+              <p class="metric-value" id="metric_best">–</p>
+              <p class="metric-compare" id="metric_best_compare" hidden></p>
+              <p class="metric-note" id="metric_best_note"></p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-label">Valeur finale médiane du placement</p>
+              <p class="metric-value" id="metric_ending">–</p>
+              <p class="metric-compare" id="metric_ending_compare" hidden></p>
+              <p class="metric-note" id="metric_ending_note"></p>
+            </div>
+          </div>
+          <ul class="meta-list" id="result_meta"></ul>
+          <p class="sample-note" id="sample_note" hidden></p>
+          <ul class="meta-list dataset-fingerprints" id="dataset_fingerprints" hidden></ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="calc-detail-wide" id="results_detail" aria-label="Graphiques et résultats détaillés" hidden>
+          <section class="chart-block" aria-labelledby="chart_distribution_title">
+            <h3 id="chart_distribution_title" class="panel-heading">Distribution historique des rendements selon la période de détention</h3>
+            <div class="chart-legend" id="chart_distribution_legend">
+              <span data-legend-outer><i class="swatch swatch-outer" aria-hidden="true"></i> Étendue meilleur–pire</span>
+              <span><i class="swatch swatch-band" aria-hidden="true"></i> <span id="legend_primary_label">Principale</span> 10e–90e</span>
+              <span><i class="swatch swatch-median" aria-hidden="true"></i> <span id="legend_median_label">Principale</span> médiane</span>
+              <span data-legend-compare hidden><i class="swatch swatch-compare" aria-hidden="true"></i> <span id="legend_compare_label">Comparaison</span></span>
+              <span><i class="swatch swatch-zero" aria-hidden="true"></i> Rendement nul</span>
+            </div>
+            <label class="chart-toggle">
+              <input type="checkbox" id="show_outer_range" checked />
+              Afficher l'étendue meilleur–pire
+            </label>
+            <div class="chart-wrap">
+              <canvas id="chart_distribution" role="img" aria-labelledby="chart_distribution_title chart_distribution_readout"></canvas>
+            </div>
+            <p id="chart_distribution_readout" class="chart-readout" aria-live="polite"></p>
+          </section>
+
+          <section class="chart-block" aria-labelledby="chart_frequency_title">
+            <h3 id="chart_frequency_title" class="panel-heading">Fréquence historique des pertes ou des insuffisances</h3>
+            <div class="chart-legend" id="chart_frequency_legend"></div>
+            <div class="chart-wrap">
+              <canvas id="chart_frequency" role="img" aria-labelledby="chart_frequency_title chart_frequency_readout"></canvas>
+            </div>
+            <p id="chart_frequency_readout" class="chart-readout" aria-live="polite"></p>
+          </section>
+
+          <section class="chart-block" aria-labelledby="horizon_ref_heading">
+            <h3 id="horizon_ref_heading" class="panel-heading">Fréquence des pertes ou insuffisances par période de détention</h3>
+            <p class="help-text">Référence compacte utilisant les mêmes sommaires par horizon que les graphiques ci-dessus. Les horizons non disponibles n'ont aucune fenêtre valide pour les paramètres actuels.</p>
+            <div class="stats-table-wrap">
+              <table class="stats-table horizon-ref-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Période de détention</th>
+                    <th scope="col">Fenêtres valides</th>
+                    <th scope="col" id="horizon_ref_primary_col">Fréquence principale</th>
+                    <th scope="col" data-compare-col id="horizon_ref_compare_col">Fréquence, comparaison</th>
+                  </tr>
+                </thead>
+                <tbody id="horizon_ref_body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="chart-block" aria-labelledby="chart_rolling_title">
+            <h3 id="chart_rolling_title" class="panel-heading">Résultats historiques glissants</h3>
+            <div class="chart-legend" id="chart_rolling_legend"></div>
+            <div class="chart-wrap">
+              <canvas id="chart_rolling" role="img" aria-labelledby="chart_rolling_title chart_rolling_readout"></canvas>
+            </div>
+            <p id="chart_rolling_readout" class="chart-readout" aria-live="polite"></p>
+          </section>
+
+          <section class="chart-block" aria-labelledby="stats-heading">
+            <h3 id="stats-heading" class="panel-heading">Sommaire statistique détaillé</h3>
+            <p class="help-text">Les rangs de centiles peuvent être interpolés; les valeurs finales de ces rangs correspondent au rendement du centile. Les rangs meilleur et pire montrent les dates réelles de chaque perspective.</p>
+            <div class="stats-table-wrap">
+              <table class="stats-table stats-comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Statistique</th>
+                    <th scope="colgroup" colspan="4" id="stats_primary_group">Principale</th>
+                    <th scope="colgroup" colspan="4" data-compare-col id="stats_comparison_group">Comparaison</th>
+                  </tr>
+                  <tr>
+                    <th scope="col"></th>
+                    <th scope="col">Annualisé</th>
+                    <th scope="col">Cumulatif</th>
+                    <th scope="col">Valeur finale</th>
+                    <th scope="col">Dates</th>
+                    <th scope="col" data-compare-col>Annualisé</th>
+                    <th scope="col" data-compare-col>Cumulatif</th>
+                    <th scope="col" data-compare-col>Valeur finale</th>
+                    <th scope="col" data-compare-col>Dates</th>
+                  </tr>
+                </thead>
+                <tbody id="stats_table_body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="chart-block" aria-labelledby="windows-heading">
+            <h3 id="windows-heading" class="panel-heading">Résultats des fenêtres historiques</h3>
+            <div class="windows-toolbar">
+              <button type="button" class="ghost-btn" id="download_csv">Télécharger le CSV</button>
+              <button type="button" class="ghost-btn" id="copy_result_link_btn">Copier le lien partageable</button>
+            </div>
+            <details>
+              <summary>Afficher le tableau des fenêtres glissantes</summary>
+              <div class="stats-table-wrap">
+                <table class="stats-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Premier mois de rendement</th>
+                      <th scope="col">Dernier mois de rendement</th>
+                      <th scope="col">Annualisé</th>
+                      <th scope="col">Cumulatif</th>
+                      <th scope="col">Valeur finale</th>
+                      <th scope="col" data-compare-col>Comparaison annualisée</th>
+                      <th scope="col" data-compare-col>Valeur finale, comparaison</th>
+                    </tr>
+                  </thead>
+                  <tbody id="windows_table_body"></tbody>
+                </table>
+              </div>
+              <div class="pager">
+                <button type="button" class="ghost-btn" id="windows_prev">Précédent</button>
+                <span id="windows_pager"></span>
+                <button type="button" class="ghost-btn" id="windows_next">Suivant</button>
+              </div>
+            </details>
+          </section>
+    </section>
+
+    <section class="calc-panel detail-section" aria-labelledby="explain-heading">
+      <h2 id="explain-heading">Comment lire ces résultats historiques</h2>
+      <h3>Fenêtres de placement glissantes</h3>
+      <p>Pour une période de détention de Y années, chaque fenêtre contient exactement 12 × Y rendements mensuels consécutifs. La fenêtre suivante commence un mois plus tard. Les fenêtres voisines se chevauchent. C'est pourquoi un nombre de fenêtres n'est pas un nombre d'épisodes historiques indépendants.</p>
+      <h3>Rendements cumulatifs et annualisés</h3>
+      <p>Le rendement cumulatif est la croissance totale d'un placement forfaitaire conservé pendant toute la fenêtre. Le rendement annualisé est le taux annuel constant qui produit le même facteur de croissance final : facteurDeCroissance^(1 / années) − 1.</p>
+      <pre class="formula-box">facteurDeCroissanceUSD = produit(1 + rendementMensuel)
+rendementAnnualisé = facteurDeCroissance^(1 / annéesDeDétention) − 1</pre>
+      <h3>Rendements nominaux et rajustés à l'inflation</h3>
+      <p>Les résultats nominaux ignorent la variation du pouvoir d'achat. Les résultats rajustés à l'inflation utilisent les niveaux d'IPC mensuels au début et à la fin de la fenêtre : croissanceRéelle = croissanceNominale × IPCDébut / IPCFin. Le USD utilise l'IPC américain. Le CAD utilise l'IPC canadien. Les niveaux d'IPC mensuels sont des mesures du niveau des prix du mois, et non des cotations exactes de fin de mois.</p>
+      <h3>Conversion de devise pour les investisseurs canadiens</h3>
+      <p>Les résultats en CAD convertissent un placement américain non couvert avec les taux CAD par USD de fin de mois aux extrémités : croissanceCAD = croissanceUSD × changeFin / changeDébut. L'observation de change initiale est celle du mois précédant le premier rendement inclus.</p>
+      <h3>Portefeuille de recherche Kenneth French et S&amp;P 500</h3>
+      <p>La série par défaut est un portefeuille de recherche du marché américain élargi de Kenneth French, avec distributions réinvesties. Ce n'est pas le S&amp;P 500, et le S&amp;P 500 moderne n'existait pas en 1926. L'option de rendement total du S&amp;P 500 est un indice commercial distinct, dont l'historique commence plus tard.</p>
+      <p class="help-text"><a href="/fr/calculators/historical-stock-market-returns/methodology/">Page de méthodologie complète</a></p>
+    </section>
+
+    <section class="calc-panel detail-section" aria-labelledby="provenance-heading">
+      <h2 id="provenance-heading">Sources de données et mentions</h2>
+      <ul class="disclosure-list">
+        <li>Rendements de recherche du marché américain élargi : Kenneth French Data Library. Portefeuille de recherche, et non un indice commercial.</li>
+        <li>Série de rendement total du S&amp;P 500 : rendements totaux mensuels dérivés d'un historique d'indice de rendement total de S&amp;P Dow Jones Indices conservé à titre privé. Les niveaux d'indice bruts ne sont pas republies ici. La redistribution des niveaux d'indice du fournisseur peut être restreinte.</li>
+        <li>IPC américain : U.S. Bureau of Labor Statistics, IPC-U ensemble, non désaisonnalisé (CUUR0000SA0).</li>
+        <li>IPC canadien : tableau 18-10-0004-01 de Statistique Canada, ensemble, non désaisonnalisé.</li>
+        <li>USD/CAD de fin de mois : tableau 10-10-0009-01 de Statistique Canada (taux mensuels archivés de la Banque du Canada) et taux indicatifs quotidiens Valet de la Banque du Canada. Observations de fin de mois complètes seulement.</li>
+        <li>Les distributions sont traitées comme réinvesties dans les séries d'actions utilisées ici.</li>
+        <li>Les résultats excluent les impôts et frais propres à l'investisseur.</li>
+        <li>Les résultats supposent un placement forfaitaire conservé, sans cotisations ni retraits.</li>
+        <li>Les rendements convertis en CAD sont non couverts.</li>
+        <li>L'IPC historique sert à estimer le changement de pouvoir d'achat; ce n'est pas votre taux d'inflation personnel.</li>
+        <li>Le trou documenté d'octobre 2025 dans l'IPC américain n'est pas comblé. Les fenêtres qui ont besoin d'octobre 2025 comme extrémité d'IPC sont exclues; celles qui ne font que contenir ce mois à l'interne sont conservées.</li>
+        <li>Les résultats historiques ne sont pas des prévisions. L'absence de perte observée n'implique pas qu'une perte future soit impossible.</li>
+        <li>La validation arithmétique de ces séries n'établit pas l'autorisation de redistribuer des fichiers sources sous licence.</li>
+      </ul>
+    </section>
+
+    <section class="calc-panel detail-section faq-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">FAQ</h2>
+      <details>
+        <summary>Ce calculateur prévoit-il les rendements boursiers futurs?</summary>
+        <p>Non. Il présente des résultats qui se sont réellement produits dans l'échantillon historique choisi. Les fréquences historiques ne sont pas des probabilités de résultats futurs.</p>
+      </details>
+      <details>
+        <summary>La série de marché élargi de Kenneth French est-elle le S&amp;P 500?</summary>
+        <p>Non. Il s'agit d'un portefeuille de recherche universitaire avec distributions réinvesties. Le S&amp;P 500 moderne n'existait pas en 1926. Le calculateur offre aussi une série distincte de rendement total du S&amp;P 500, qui commence plus tard.</p>
+      </details>
+      <details>
+        <summary>Pourquoi le chevauchement des fenêtres compte-t-il?</summary>
+        <p>Chaque fenêtre avance d'un mois, de sorte que les fenêtres voisines partagent la plupart des mêmes rendements mensuels. Ce ne sont pas des observations indépendantes, et la taille de l'échantillon diminue pour les longues périodes de détention.</p>
+      </details>
+      <details>
+        <summary>Que signifient les valeurs finales rajustées à l'inflation?</summary>
+        <p>Elles représentent le pouvoir d'achat en dollars du début de cette fenêtre de placement, selon l'IPC de la monnaie choisie. Elles ne sont pas automatiquement converties en dollars d'aujourd'hui.</p>
+      </details>
+      <details>
+        <summary>Comment les rendements en dollars canadiens sont-ils calculés?</summary>
+        <p>Les résultats en CAD représentent un placement américain non couvert converti avec les taux de change CAD par USD de fin de mois complets au début et à la fin de chaque fenêtre. Une observation de change manquante en cours de période n'exclut pas à elle seule la fenêtre.</p>
+      </details>
+    </section>
+
+    <section class="card calc-related-bottom" aria-labelledby="related-heading">
+      <h2 id="related-heading" class="section-title">Calculateurs et articles connexes</h2>
+      <ul>
+        <li><a href="/fr/articles/investing-and-financial-literacy/real-returns-vs-nominal-returns/">Rendements réels et rendements nominaux</a></li>
+        <li><a href="/fr/articles/investing-and-financial-literacy/inflation/">L'inflation : les mathématiques qui rétrécissent l'argent de demain</a></li>
+        <li><a href="/fr/articles/investing-and-financial-literacy/what-is-the-stock-market/">Qu'est-ce que le marché boursier?</a></li>
+        <li><a href="/fr/articles/investing-and-financial-literacy/sequence-of-returns-risk/">Le risque lié à la séquence des rendements</a></li>
+        <li><a href="/calculators/inflation-time-machine/">Machine à remonter l'inflation</a></li>
+        <li><a href="/calculators/investment-calculator-inflation-adjusted/">Calculateur de placement rajusté à l'inflation</a></li>
+      </ul>
+    </section>
+
+    <div class="disclaimer">
+      <p><strong>Avis de non-responsabilité :</strong> L'ensemble du contenu de The Long Math — articles, textes, calculateurs, outils ou tout autre matériel — est fourni à des fins éducatives et d'information uniquement et ne constitue pas un conseil financier, fiscal, juridique ou en placement. Les résultats ou projections reposent sur des modèles simplifiés, des hypothèses et des données fournies par l'utilisateur et peuvent ne pas refléter la réalité. Il vous appartient d'évaluer l'exactitude et la pertinence des renseignements et de faire votre propre diligence raisonnable. Avant de prendre des décisions financières, consultez un professionnel qualifié.</p>
+    </div>
+  </main>
+
+  <div id="footerMount"></div>
+  <script type="module" src="/calculators/historical-stock-market-returns/ui.js"></script>
+</body>
+</html>

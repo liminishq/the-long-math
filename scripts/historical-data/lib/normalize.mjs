@@ -19,8 +19,16 @@ import {
   fetchBocSeries,
   deriveFxAggregates,
   deriveYieldMonthly,
+  deriveYieldAnnualSummaries,
   inferObservationCadence,
 } from "./boc-valet.mjs";
+import {
+  ensureStatCanInterestZip,
+  loadStatCanInterestCsvText,
+  parseStatCanInterestRows,
+  statcanInterestSourceMeta,
+  DEFAULT_STATCAN_INTEREST_ZIP,
+} from "./statcan-interest-ingest.mjs";
 import { fetchFredCsv } from "./fred.mjs";
 import {
   fetchBlsCpiMonthly,
@@ -31,6 +39,19 @@ import {
 import { attachValidationStamp } from "./publication-gate.mjs";
 import { parseStatCanFxSeries, STATCAN_FX_SERIES_LABELS } from "./statcan-fx-ingest.mjs";
 import { mergeStatCanWithBocDaily } from "./fx-extended.mjs";
+import {
+  defaultLibraTbillSourcePath,
+  loadLibraTbillIndexFromFile,
+  reconcileReturnsToIndexLevels,
+  LIBRA_TBILL_SOURCE_URL,
+} from "./libra-tbill-ingest.mjs";
+import {
+  CORRA_SOURCE_HISTORY,
+  fetchCorraCompoundedIndexDaily,
+  monthEndCorraIndexLevels,
+  monthlyReturnsFromCorraIndex,
+  corraMonthCompletionStatus,
+} from "./corra-ingest.mjs";
 
 function periodFieldForFrequency(frequency) {
   return frequency === "daily" ? "day" : "month";
@@ -78,6 +99,7 @@ function wrapEnvelope(dataset, body) {
     returnType: body.returnType,
     nameEn: dataset.nameEn,
     nameFr: dataset.nameFr,
+    financialClassification: dataset.financialClassification ?? body.financialClassification ?? null,
     source: dataset.source,
     orientation: dataset.orientation,
     quote: dataset.quote,
@@ -86,6 +108,11 @@ function wrapEnvelope(dataset, body) {
     firstObservation: first?.[periodField] || first?.period || first?.month || first?.day || null,
     lastObservation: last?.[periodField] || last?.period || last?.month || last?.day || null,
     observationCount: body.observationCount ?? count,
+    nativeSourceFrequency:
+      dataset.nativeSourceFrequency ??
+      dataset.expectedSourceCadence ??
+      (dataset.frequency === "daily" ? "daily" : dataset.frequency),
+    canonicalStorageFrequency: dataset.frequency,
     ...body,
   };
 }
@@ -305,10 +332,35 @@ async function normalizeBocFx(dataset, options = {}) {
   });
 }
 
+function yieldDerivedFromMonthEnd(monthEndYield) {
+  const annual = deriveYieldAnnualSummaries(monthEndYield);
+  return {
+    monthEndYield,
+    yearEndYield: annual.yearEnd,
+    yearAverageYield: annual.yearAvg,
+    yearMinimumYield: annual.yearMin,
+    yearMaximumYield: annual.yearMax,
+    partialCalendarYears: annual.partialCalendarYears,
+  };
+}
+
+export function buildYieldDerivedFromDailyRows(dailyPercentRows, cadence) {
+  if (typeof cadence !== "string" || cadence.length === 0) {
+    throw new TypeError(
+      "buildYieldDerivedFromDailyRows expects a cadence string such as 'daily' or 'weekly'"
+    );
+  }
+  const monthly = deriveYieldMonthly(dailyPercentRows, { cadence });
+  return yieldDerivedFromMonthEnd(monthly);
+}
+
 async function normalizeBocYield(dataset) {
   const daily = await fetchBocSeries(dataset.seriesId, { seriesKind: "yield" });
-  const observationCadence = dataset.expectedSourceCadence || daily.observationCadence || "daily";
-  const monthly = deriveYieldMonthly(daily, { cadence: observationCadence });
+  const observationCadence =
+    dataset.expectedSourceCadence ||
+    daily.observationCadence ||
+    inferObservationCadence(daily.map((row) => row.day));
+  const derived = buildYieldDerivedFromDailyRows(daily, observationCadence);
   return wrapEnvelope(dataset, {
     observationCadence,
     expectedSourceCadence: dataset.expectedSourceCadence ?? observationCadence,
@@ -318,17 +370,117 @@ async function normalizeBocYield(dataset) {
       value: row.value / 100,
       originalUnits: "percent_annualized",
       normalizedUnits: "decimal_annualized_yield",
+      notHoldingPeriodReturn: true,
     })),
-    derived: { monthEndYield: monthly },
+    derived,
     observationCount: daily.length,
+    sourceSeriesId: dataset.seriesId,
+    discontinuedValetSeriesId: dataset.discontinuedValetSeriesId ?? null,
+  });
+}
+
+async function normalizeBocMonthlyReferenceRate(dataset) {
+  const rows = await fetchBocSeries(dataset.seriesId, { seriesKind: "yield" });
+  const rowMethod = dataset.lendingFundsAdvanced
+    ? "boc_month_end_volume_weighted_lending_rate"
+    : "boc_monthly_reference_observation";
+  const data = rows.map((row) => ({
+    month: row.day.slice(0, 7),
+    referenceDay: row.day,
+    value: row.value / 100,
+    originalUnits: "percent_annualized",
+    normalizedUnits: "decimal_annualized_yield",
+    notHoldingPeriodReturn: true,
+    method: rowMethod,
+  }));
+  const monthEndYield = data.map((row) => ({
+    month: row.month,
+    value: row.value,
+    completeness: "complete",
+    lastObservationDay: row.referenceDay,
+    samplingCadence: "monthly",
+    originalUnits: row.originalUnits,
+    normalizedUnits: row.normalizedUnits,
+    notHoldingPeriodReturn: true,
+    method: row.method,
+  }));
+  return wrapEnvelope(dataset, {
+    data,
+    derived: yieldDerivedFromMonthEnd(monthEndYield),
+    observationCount: data.length,
+    sourceSeriesId: dataset.seriesId,
+    frequencyNote: dataset.frequencyNote ?? null,
+  });
+}
+
+async function normalizeStatCanMonthlyInterest(dataset, options = {}) {
+  const zipPath = options.sourcePath || (await ensureStatCanInterestZip());
+  const text = await loadStatCanInterestCsvText(zipPath);
+  const parsed = parseStatCanInterestRows(text, dataset.statcanRateLabel);
+  const monthEndYield = parsed.map((row) => ({
+    month: row.month,
+    value: row.value,
+    completeness: "complete",
+    samplingCadence: "monthly",
+    originalUnits: row.originalUnits,
+    normalizedUnits: row.normalizedUnits,
+    notHoldingPeriodReturn: true,
+    method: row.method,
+  }));
+  return wrapEnvelope(dataset, {
+    data: parsed,
+    derived: yieldDerivedFromMonthEnd(monthEndYield),
+    observationCount: parsed.length,
+    sourceHistory: [statcanInterestSourceMeta()],
+    statcanTableId: dataset.statcanTableId,
+    statcanRateLabel: dataset.statcanRateLabel,
+    frequencyNote: dataset.frequencyNote ?? null,
+  });
+}
+
+async function normalizeFredMonthlyYield(dataset) {
+  const rows = await fetchFredCsv(dataset.fredSeriesId);
+  const rowMethod =
+    dataset.fredPublishedMonthlyMethod === "observation"
+      ? "fred_published_monthly_observation"
+      : "fred_published_monthly_average";
+  const data = rows.map((row) => ({
+    month: row.day.slice(0, 7),
+    value: row.value / 100,
+    originalUnits: row.originalUnits,
+    normalizedUnits: row.normalizedUnits,
+    notHoldingPeriodReturn: true,
+    samplingCadence: "monthly",
+    method: rowMethod,
+    observationConvention:
+      rowMethod === "fred_published_monthly_average"
+        ? "fred_published_monthly_average"
+        : "fred_published_monthly_observation",
+  }));
+  const monthEndYield = data.map((row) => ({
+    month: row.month,
+    value: row.value,
+    completeness: "complete",
+    samplingCadence: "monthly",
+    originalUnits: row.originalUnits,
+    normalizedUnits: row.normalizedUnits,
+    notHoldingPeriodReturn: true,
+    method: row.method,
+  }));
+  return wrapEnvelope(dataset, {
+    data,
+    derived: yieldDerivedFromMonthEnd(monthEndYield),
+    observationCount: data.length,
+    fredSeriesId: dataset.fredSeriesId,
+    frequencyNote: dataset.frequencyNote ?? null,
   });
 }
 
 async function normalizeFredYield(dataset) {
   const daily = await fetchFredCsv(dataset.fredSeriesId);
-  const monthly = deriveYieldMonthly(
+  const derived = buildYieldDerivedFromDailyRows(
     daily.map((row) => ({ day: row.day, value: row.value })),
-    { cadence: "daily" }
+    dataset.expectedSourceCadence || "daily"
   );
   return wrapEnvelope(dataset, {
     data: daily.map((row) => ({
@@ -336,9 +488,13 @@ async function normalizeFredYield(dataset) {
       value: row.value / 100,
       originalUnits: row.originalUnits,
       normalizedUnits: row.normalizedUnits,
+      notHoldingPeriodReturn: true,
     })),
-    derived: { monthEndYield: monthly },
+    derived,
     observationCount: daily.length,
+    fredSeriesId: dataset.fredSeriesId,
+    expectedSourceCadence: dataset.expectedSourceCadence ?? "daily",
+    frequencyNote: dataset.frequencyNote ?? null,
   });
 }
 
@@ -353,6 +509,145 @@ export async function resolveParentDatasetPath(parentId, options = {}) {
     }
   }
   return path.join(PATHS.normalized, `${parentId}.json`);
+}
+
+async function normalizeLibraTbillTotalReturn(dataset, options = {}) {
+  const sourcePath = options.sourcePath || defaultLibraTbillSourcePath(PATHS.sources);
+  const parsed = await loadLibraTbillIndexFromFile(sourcePath);
+  const reconciliation = reconcileReturnsToIndexLevels(parsed.indexLevels, parsed.monthlyReturns);
+  if (!reconciliation.ok) {
+    throw new Error(`Libra return reconciliation failed: ${reconciliation.errors.slice(0, 3).join("; ")}`);
+  }
+  const data = parsed.monthlyReturns.map((row) => ({
+    month: row.month,
+    return: row.return,
+  }));
+  return wrapEnvelope(dataset, {
+    returnType: "risk_free_return",
+    seriesType: "return",
+    methodology:
+      "Monthly holding-period return = current month-end total-return index / prior consecutive calendar month-end index − 1. ODS numeric cells use office:value precision. Nonconsecutive source month-ends do not produce single-month returns. Underlying index assumes equal allocation across outstanding 3-month Canada T-bills held to maturity, normalized to 100 at 1985-12-31.",
+    sourceUrl: dataset.sourceUrl || LIBRA_TBILL_SOURCE_URL,
+    sourceHistory: [
+      {
+        organization: "Libra Investment Management Inc.",
+        url: LIBRA_TBILL_SOURCE_URL,
+        researchPage: "https://libra-investments.com/re01.htm",
+        inputSeries: [
+          "Statistics Canada CANSIM V121760 (1947-03-13 through 1992-11-17)",
+          "Statistics Canada CANSIM V121799 (1992-11-24 through 1993-12-28)",
+          "Bank of Canada (1994-01-04 through present)",
+        ],
+        redistribution:
+          "Public download is offered for research; explicit redistribution permission for third-party republication has not been confirmed.",
+      },
+    ],
+    data,
+    derived: {
+      indexLevels: parsed.indexLevels.map((row) => ({ day: row.day, index: row.level })),
+      methodologyNotes: parsed.methodologyParagraphs,
+      indexNormalizationDate: "1985-12-31",
+      indexNormalizationLevel: 100,
+      firstIndexObservationDay: parsed.indexLevels[0]?.day ?? null,
+      missingIndexMonths: parsed.missingIndexMonths,
+      excludedSingleMonthReturnPeriods: parsed.excludedSingleMonthReturnPeriods,
+      multiMonthCumulativeReturns: parsed.multiMonthCumulativeReturns,
+      missingIndexNote:
+        parsed.missingIndexMonths?.length > 0
+          ? "Source index rows skip one or more calendar month-ends; no single-month return is assigned across missing months."
+          : null,
+    },
+    observationCount: data.length,
+  });
+}
+
+async function normalizeBocCorraIndex(dataset, options = {}) {
+  let daily;
+  if (options.localOnly) {
+    const existing = await readCanonicalPayload(dataset.id);
+    daily = existing.data || [];
+  } else {
+    daily = await fetchCorraCompoundedIndexDaily();
+  }
+  return wrapEnvelope(dataset, {
+    type: "corra_compounded_index",
+    seriesType: "index",
+    methodology:
+      "Official Bank of Canada CORRA Compounded Index; base value 100 on 2020-06-12. Index for business day i compounds prior CORRA over calendar days since prior business day.",
+    sourceHistory: CORRA_SOURCE_HISTORY,
+    data: daily.map((row) => ({
+      day: row.day,
+      index: row.index,
+    })),
+    derived: {
+      monthEndLevels: monthEndCorraIndexLevels(daily).map((row) => ({
+        day: row.day,
+        index: row.index,
+      })),
+    },
+    observationCount: daily.length,
+  });
+}
+
+async function normalizeDerivedCorraMonthly(dataset, options = {}) {
+  const parent = getDatasetById(dataset.derivedFrom);
+  const parentPath = await resolveParentDatasetPath(parent.id, options);
+  const parentPayload = await readJson(parentPath);
+  if (!parentPayload.validation?.ok || !parentPayload.validation?.contentFingerprint) {
+    throw new Error(
+      `Parent dataset ${parent.id} must be validated and stamped before deriving ${dataset.id}`
+    );
+  }
+  const dailyRows = parentPayload.data || [];
+  const seriesLastDay = dailyRows.length ? dailyRows[dailyRows.length - 1].day : null;
+  const monthEndLevels =
+    parentPayload.derived?.monthEndLevels ||
+    monthEndCorraIndexLevels(
+      dailyRows.map((row) => ({ day: row.day, index: row.index }))
+    );
+  const enrichedMonthEnds = monthEndLevels.map((row) => ({
+    ...row,
+    month: row.month || row.day.slice(0, 7),
+    completion: corraMonthCompletionStatus(row, { seriesLastDay }),
+  }));
+  const { monthlyReturns, skippedNonConsecutive } = monthlyReturnsFromCorraIndex(enrichedMonthEnds, {
+    seriesLastDay,
+  });
+  const incompleteMonthEnds = enrichedMonthEnds.filter((row) => !row.completion.complete);
+  const rows = monthlyReturns.map((row) => ({
+    month: row.month,
+    return: row.return,
+  }));
+  return wrapEnvelope(dataset, {
+    returnType: "risk_free_return",
+    seriesType: "return",
+    methodology:
+      "Completed-calendar-month holding-period return from official CORRA Compounded Index: ratio of last published business-day index values in consecutive completed months. Month-to-date months are excluded. Not annualized; business-day valuation does not imply exact calendar-month interest accrual.",
+    derivedFromDataset: {
+      id: parent.id,
+      contentFingerprint: parentPayload.validation?.contentFingerprint ?? null,
+      retrievalTimestamp: parentPayload.retrievalTimestamp ?? null,
+      sourceFileChecksum: parentPayload.sourceFileChecksum ?? null,
+    },
+    data: rows,
+    derived: {
+      monthEndIndexBoundaries: enrichedMonthEnds.map((row) => ({
+        month: row.month,
+        day: row.day,
+        index: row.index,
+        completeness: row.completion.completeness,
+      })),
+      incompleteMonthToDate: incompleteMonthEnds.map((row) => ({
+        month: row.month,
+        lastPublishedDay: row.day,
+        index: row.index,
+        completeness: row.completion.completeness,
+        calendarMonthEnd: row.completion.calendarMonthEnd,
+      })),
+      skippedNonConsecutiveMonths: skippedNonConsecutive,
+    },
+    observationCount: rows.length,
+  });
 }
 
 async function normalizeDerivedFromFrench(dataset, options = {}) {
@@ -407,22 +702,19 @@ async function renormalizeBocYieldFromRetained(dataset) {
   const daily = existing.data || [];
   const observationCadence =
     dataset.expectedSourceCadence || existing.expectedSourceCadence || existing.observationCadence || "daily";
-  const monthly = deriveYieldMonthly(
+  const derived = buildYieldDerivedFromDailyRows(
     daily.map((row) => ({
       day: row.day,
       value: row.originalUnits === "percent_annualized" ? row.value * 100 : row.value,
     })),
-    {
-      cadence:
-        dataset.expectedSourceCadence || existing.expectedSourceCadence || existing.observationCadence || "daily",
-    }
+    dataset.expectedSourceCadence || existing.expectedSourceCadence || existing.observationCadence || "daily"
   );
   return wrapEnvelope(dataset, {
     observationCadence,
     expectedSourceCadence: dataset.expectedSourceCadence ?? existing.expectedSourceCadence ?? observationCadence,
     frequencyNote: dataset.frequencyNote ?? existing.frequencyNote ?? null,
     data: daily,
-    derived: { monthEndYield: monthly },
+    derived,
     observationCount: daily.length,
   });
 }
@@ -430,7 +722,7 @@ async function renormalizeBocYieldFromRetained(dataset) {
 async function renormalizeFredYieldFromRetained(dataset) {
   const existing = await readCanonicalPayload(dataset.id);
   const daily = existing.data || [];
-  const monthly = deriveYieldMonthly(
+  const derived = buildYieldDerivedFromDailyRows(
     daily.map((row) => ({
       day: row.day,
       value:
@@ -438,12 +730,33 @@ async function renormalizeFredYieldFromRetained(dataset) {
           ? row.value * 100
           : row.value,
     })),
-    { cadence: "daily" }
+    dataset.expectedSourceCadence || existing.expectedSourceCadence || "daily"
   );
   return wrapEnvelope(dataset, {
     data: daily,
-    derived: { monthEndYield: monthly },
+    derived,
     observationCount: daily.length,
+  });
+}
+
+async function renormalizeMonthlyYieldFromRetained(dataset) {
+  const existing = await readCanonicalPayload(dataset.id);
+  const monthEndYield =
+    existing.derived?.monthEndYield ||
+    (existing.data || []).map((row) => ({
+      month: row.month,
+      value: row.value,
+      completeness: "complete",
+      lastObservationDay: row.referenceDay ?? null,
+      method: row.method ?? "retained_monthly",
+      notHoldingPeriodReturn: true,
+    }));
+  return wrapEnvelope(dataset, {
+    data: existing.data,
+    derived: yieldDerivedFromMonthEnd(monthEndYield),
+    observationCount: existing.data?.length ?? 0,
+    frequencyNote: dataset.frequencyNote ?? existing.frequencyNote ?? null,
+    sourceHistory: existing.sourceHistory ?? null,
   });
 }
 
@@ -530,6 +843,21 @@ export async function normalizeDataset(datasetId, options = {}) {
         ? await renormalizeFredYieldFromRetained(dataset)
         : await normalizeFredYield(dataset);
       break;
+    case "fred_monthly_yield":
+      payload = options.localOnly
+        ? await renormalizeMonthlyYieldFromRetained(dataset)
+        : await normalizeFredMonthlyYield(dataset);
+      break;
+    case "boc_monthly_reference_rate":
+      payload = options.localOnly
+        ? await renormalizeMonthlyYieldFromRetained(dataset)
+        : await normalizeBocMonthlyReferenceRate(dataset);
+      break;
+    case "statcan_monthly_interest":
+      payload = options.localOnly
+        ? await renormalizeMonthlyYieldFromRetained(dataset)
+        : await normalizeStatCanMonthlyInterest(dataset, options);
+      break;
     case "statcan_cpi":
     case "bls_cpi":
       payload = await normalizeCpi(dataset, options);
@@ -537,6 +865,16 @@ export async function normalizeDataset(datasetId, options = {}) {
     case "derived_market":
     case "derived_rf":
       payload = await normalizeDerivedFromFrench(dataset, options);
+      break;
+    case "libra_tbill_tr_index":
+      payload = await normalizeLibraTbillTotalReturn(dataset, options);
+      sourcePath = sourcePath || defaultLibraTbillSourcePath(PATHS.sources);
+      break;
+    case "boc_corra_index":
+      payload = await normalizeBocCorraIndex(dataset, options);
+      break;
+    case "derived_corra_monthly":
+      payload = await normalizeDerivedCorraMonthly(dataset, options);
       break;
     default:
       throw new Error(`Unsupported parser ${dataset.parser} for ${datasetId}`);
@@ -547,6 +885,9 @@ export async function normalizeDataset(datasetId, options = {}) {
   }
   if (!sourcePath && dataset.parser === "boc_fx") {
     sourcePath = path.join(PATHS.sources, "statcan-fx-10100009.zip");
+  }
+  if (!sourcePath && dataset.parser === "statcan_monthly_interest") {
+    sourcePath = DEFAULT_STATCAN_INTEREST_ZIP;
   }
   if (sourcePath) {
     try {

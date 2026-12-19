@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Historical Interest Rates — Methodology | The Long Math</title>
+  <meta name="description" content="How the Historical Interest Rates table builds monthly and annual rows, when a difference is shown, and which source terms apply to each published family." />
+  <link rel="canonical" href="https://www.thelongmath.com/calculators/historical-interest-rates/methodology/" />
+  <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/historical-interest-rates/methodology/" />
+  <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/calculators/historical-interest-rates/methodology/" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/calculators/historical-interest-rates/styles.css" />
+  <script defer src="/assets/js/site.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="wrap article-content">
+    <nav aria-label="Breadcrumb">
+      <ol class="hir-breadcrumb">
+        <li><a href="/">Home</a></li>
+        <li><a href="/calculators/">Calculators</a></li>
+        <li><a href="/calculators/historical-interest-rates/">Historical Interest Rates</a></li>
+        <li aria-current="page">Methodology</li>
+      </ol>
+    </nav>
+    <h1>Historical Interest Rates — methodology</h1>
+    <p><a href="/calculators/historical-interest-rates/">Back to the reference table</a></p>
+
+    <h2>What the numbers are</h2>
+    <p>Stored values are annualized decimals. 0.0619 is 6.19%. The table shows percent. A difference is percentage points, A minus B, taken from the unrounded stored rates and then scaled once. These are quoted or published yields. They are not holding-period returns.</p>
+
+    <h2>Monthly rows</h2>
+    <ul>
+      <li>Canadian prime (V80691311) is weekly. The monthly row is the last weekly reference in that month.</li>
+      <li>Other weekly posted mortgage, GIC, savings, Bank Rate, and treasury-bill series use the same last-in-month weekly reference.</li>
+      <li>Daily policy targets and daily US Treasury yields use the last dated observation in the month. That is not the same object as a published monthly average.</li>
+      <li>Statistics Canada table 10-10-0122-01, Bank of Canada monthly vectors, and FRED monthly averages are used as published. The month key labels the period. It is not necessarily a quote date.</li>
+    </ul>
+    <p>Bank of Canada treasury bill yields are described by the Bank as an average of sample secondary-market yields taken through the business day. The series detail does not call them a discount basis. US TB3MS and DTB3 are discount-basis yields. Those labels are kept apart.</p>
+
+    <h2>Annual rows</h2>
+    <p>Average is the equal-weighted mean of twelve completed monthly values. Minimum and maximum are the lowest and highest of those twelve monthly values, not a daily extreme. An incomplete calendar year is omitted. The table does not invent a value for a missing year.</p>
+    <p>December follows the series, not a single site-wide rule:</p>
+    <ul>
+      <li>A published monthly average: December is that source’s published December average.</li>
+      <li>A published monthly observation: December is the published December observation.</li>
+      <li>A weekly or daily reference: December is the last reference observation in December.</li>
+      <li>Funds advanced: December is the published December rate on funds advanced.</li>
+      <li>The Freddie Mac survey: December is the last weekly survey observation in December.</li>
+    </ul>
+
+    <h2>Mortgage labels</h2>
+    <p>The posted 5-year conventional rate stays separate from funds advanced. V122667780 is the Bank of Canada series “Fixed rate, 5 years and over” for insured residential mortgage funds advanced. V122667786 is the same term for uninsured funds advanced. The labels on this site are “Fixed, 5 years and over” and “Taux fixe, 5 ans et plus”, with the insurance and funds-advanced wording. The Statistics Canada average 5-year conventional lending rate is a different series again.</p>
+
+    <h2>Gaps and comparison</h2>
+    <p>The calendar runs from the earliest selected coverage to the latest, cut by the chosen range. A month that no selected series published still occupies a row. The chart does not connect across that gap. An isolated point is drawn. Zero stays zero. A failed load is marked as a failed request, not as an unpublished month.</p>
+    <p>A − B is shown only for exactly two series that share a sampling class and a quote convention, and not for annual minimum or maximum. A weekly Canadian prime and the US monthly-average prime are shown side by side and are not subtracted. Missing cells are not subtracted.</p>
+
+    <h2>Non-chequable savings</h2>
+    <p>The savings series is Bank of Canada V80691338, “Non-chequable savings deposits”, weekly, in percent. The Valet description text also refers to the total value of savings deposits. The observations used here are rates. The series is not replaced by a chequable account, and it is not the Statistics Canada savings id that has no calculator definition.</p>
+
+    <h2>Families that are published</h2>
+    <p>A link to a terms page is not itself permission. The build copies a file only when the distribution policy allows that file. The series picker is not what decides the copy.</p>
+    <h3>Bank of Canada — own series</h3>
+    <p>Provider: Bank of Canada. Page, JSON, and CSV, with attribution. Terms section 1 allows copying Bank content with attribution, without implying endorsement, and with the figures kept accurate. If the figures are placed in a paid service, say that the Bank publishes them free of charge. Section 2.3 does not allow reuse of third-party content. These Valet series do not name a third-party licensor. <a href="https://www.bankofcanada.ca/terms/">Bank of Canada terms</a>.</p>
+    <h3>Bank of Canada — treasury bills</h3>
+    <p>Provider: Bank of Canada, selected treasury bill yields (V80691342, V80691344, V80691345, V80691346). The Bank’s description of the secondary-market sample is part of the notice. Same section 1 terms. Not labelled as a discount basis. <a href="https://www.bankofcanada.ca/rates/interest-rates/t-bill-yields/">Treasury bill yields</a>.</p>
+    <h3>Statistics Canada</h3>
+    <p>Provider: Statistics Canada, Table 10-10-0122-01 Financial market statistics. Page, JSON, and CSV.</p>
+    <p>Adapted from Statistics Canada, Table 10-10-0122-01 Financial market statistics. This does not constitute an endorsement by Statistics Canada of this product.</p>
+    <p>Source: Statistics Canada, Table 10-10-0122-01 Financial market statistics. Reproduced and distributed on an "as is" basis with the permission of Statistics Canada.</p>
+    <p>Where the table compiles chartered-bank or Government of Canada rates, Statistics Canada is the publisher of the extract. It is not relabelled as a Bank of Canada Valet file. The calculator acknowledgement names the product, the vector, and the source reference period of the observations shown. That period is not the requested range. <a href="https://www.statcan.gc.ca/en/terms-conditions/open-licence">Open Licence</a>.</p>
+    <h3>FRED — policy, prime, and Treasury</h3>
+    <p>Provider: Federal Reserve Bank of St. Louis (FRED), with the underlying source named on the series (Board of Governors for the policy, prime, and Treasury series used here). Page, JSON, and CSV, with a citation of the underlying source and of FRED. The generic <a href="https://fred.stlouisfed.org/legal/">FRED legal page</a> is not a licence to every underlying series. This family is not the Freddie Mac survey.</p>
+    <h3>Freddie Mac Primary Mortgage Market Survey</h3>
+    <p>This table does not include the 15-year or 30-year survey series. Freddie Mac publishes the historical weekly survey separately: <a href="https://www.freddiemac.com/pmms/pmms_archives">Freddie Mac historical mortgage rate archive</a>.</p>
+
+    <h2>Withheld</h2>
+    <p>The four CanDeal benchmark parents (2-year, 5-year, 10-year, and long) and every calculator derivative, including the earlier short filenames, stay internal. A file that can be downloaded from a vendor feed is not permission to republish it. Separately sourced Statistics Canada benchmark series remain eligible. They are not those CanDeal files.</p>
+  </main>
+  <div id="footerMount"></div>
+</body>
+</html>

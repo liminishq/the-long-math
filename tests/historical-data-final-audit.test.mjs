@@ -517,12 +517,21 @@ test("verification recomputes the export fingerprint instead of trusting the emb
       ],
     };
     await writeJsonAtomic(path.join(PATHS.repoRoot, "assets/data/historical/calculator-manifest.json"), manifest);
-    const aligned = await verifyCalculatorManifestAlignment();
+    const fixtureDefinitions = [
+      {
+        id: "calc-ff-us-broad-market-monthly",
+        parentDatasetId: "ff-us-broad-market-monthly",
+        kind: "monthly_returns",
+        category: "equities",
+        nameEn: "Fixture broad market",
+      },
+    ];
+    const aligned = await verifyCalculatorManifestAlignment({ definitions: fixtureDefinitions });
     assert.equal(aligned.ok, true, JSON.stringify(aligned.mismatches));
 
     payload.data[0].return = 0.99;
     await writeFile(exportPath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
-    const tampered = await verifyCalculatorManifestAlignment();
+    const tampered = await verifyCalculatorManifestAlignment({ definitions: fixtureDefinitions });
     assert.equal(tampered.ok, false);
     assert.equal(tampered.mismatches[0].kind, "content_fingerprint_mismatch");
     assert.notEqual(tampered.mismatches[0].recomputed, payload.validation.contentFingerprint);

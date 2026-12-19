@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-boc-mortgage-lending-insured-variable-monthly-year-end-yield",
+  "parentCanonicalDatasetId": "boc-mortgage-lending-insured-variable-monthly",
+  "parentContentFingerprint": "bc8d1acfe2f64977d32e9bc2d7b6f4916efade12e2ed3c49420f50dd667d5568",
+  "nameEn": "Actual mortgage lending rate — funds advanced (insured, variable)",
+  "category": "interest_rates",
+  "frequency": "annual",
+  "units": "decimal_annualized_yield",
+  "currency": "CAD",
+  "classification": "annualized_yield_not_return",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": true,
+  "nativeSourceFrequency": "monthly",
+  "derivedFrequency": "annual",
+  "financialClassification": "contracted_mortgage_lending_rate_funds_advanced",
+  "preferredBrowserExport": true,
+  "usageLimitations": [
+    "Annualized yield or quoted rate series; not a realized monthly investment return."
+  ],
+  "coverage": {
+    "firstObservation": "2013",
+    "lastObservation": "2025",
+    "lastCompletedObservation": "2025",
+    "observationCount": 13,
+    "partialCalendarYears": [
+      "2026"
+    ]
+  },
+  "partialCalendarYears": [
+    {
+      "year": "2026",
+      "monthCount": 10,
+      "completedMonthCount": 10,
+      "firstMonth": "2026-01",
+      "lastMonth": "2026-10"
+    }
+  ],
+  "provenance": {
+    "source": "bank_of_canada_valet",
+    "sourceHistory": null,
+    "sourceFileChecksum": null,
+    "retrievalTimestamp": "2026-12-18T00:46:37.918Z",
+    "orientation": null,
+    "notCommercialIndex": null,
+    "fxTransitionMonth": null,
+    "mixedFrequencyCanonical": null,
+    "dataFrequencyProfile": null,
+    "parentTransition": null,
+    "derivedFromDataset": null
+  },
+  "data": [
+    {
+      "year": "2013",
+      "value": 0.0286,
+      "method": "december_month_end_volume_weighted_lending_rate",
+      "referenceMonth": "2013-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2014",
+      "value": 0.0276,
+      "method": "december_month_end_volume_weighted_lending_rate",
+      "referenceMonth": "2014-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2015",
+      "value": 0.0246,
+      "method": "december_month_end_volume_weighted_lending_rate",
+      "referenceMonth": "2015-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2016",
+      "value": 0.0273,
+      "method": "december_month_end_volume_weighted_lending_rate",
+      "referenceMonth": "2016-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2017",
+      "value": 0.029300000000000003,
+      "method": "december_month_end_volume_weighted_lending_rate",
+      "referenceMonth": "2017-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2018",
+      "value": 0.034,
+      "method": "december_month_end_volume_weighted_lending_rate",
+      "referenceMonth": "2018-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2019",
+      "value": 0.0395,
+      "method": "december_month_end_volume_weighted_lending_rate",
+      "referenceMonth": "2019-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2020",
+      "value": 0.019799999999999998,
+      "method": "december_month_end_volume_weighted_lending_rate",
+      "referenceMonth": "2020-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2021",
+      "value": 0.0146,
+      "method": "december_month_end_volume_weighted_lending_rate",
+      "referenceMonth": "2021-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2022",
+      "value": 0.0603,
+      "method": "december_month_end_volume_weighted_lending_rate",
+      "referenceMonth": "2022-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2023",
+      "value": 0.0681,
+      "method": "december_month_end_volume_weighted_lending_rate",
+      "referenceMonth": "2023-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2024",
+      "value": 0.0483,
+      "method": "december_month_end_volume_weighted_lending_rate",
+      "referenceMonth": "2024-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2025",
+      "value": 0.038,
+      "method": "december_month_end_volume_weighted_lending_rate",
+      "referenceMonth": "2025-12",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    }
+  ],
+  "generatedAt": "2026-12-19T10:05:42.159Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "e241fa3fcc632074c84e09556563212a908f44a654d31e2ccce3cc0f34f800d1",
+    "validatedAt": "2026-12-19T10:05:42.159Z"
+  }
+}

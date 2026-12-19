@@ -1,0 +1,892 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-fred-us-treasury-3m-yield-monthly-annual-avg-yield",
+  "parentCanonicalDatasetId": "fred-us-treasury-3m-yield-monthly",
+  "parentContentFingerprint": "2ffe4338b8b38314dbc22e85bf54fbf71fa6e6bda814fc81db87220624fff338",
+  "nameEn": "US 3-month Treasury bill yield (FRED TB3MS average of business days, discount basis)",
+  "category": "interest_rates",
+  "frequency": "annual",
+  "units": "decimal_annualized_yield",
+  "currency": "USD",
+  "classification": "annualized_yield_not_return",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": true,
+  "nativeSourceFrequency": "monthly",
+  "derivedFrequency": "annual",
+  "financialClassification": "discount_basis_treasury_bill_yield_monthly_average",
+  "preferredBrowserExport": false,
+  "usageLimitations": [
+    "Annualized yield or quoted rate series; not a realized monthly investment return."
+  ],
+  "coverage": {
+    "firstObservation": "1934",
+    "lastObservation": "2025",
+    "lastCompletedObservation": "2025",
+    "observationCount": 92,
+    "partialCalendarYears": [
+      "2026"
+    ]
+  },
+  "partialCalendarYears": [
+    {
+      "year": "2026",
+      "monthCount": 11,
+      "completedMonthCount": 11,
+      "firstMonth": "2026-01",
+      "lastMonth": "2026-11"
+    }
+  ],
+  "provenance": {
+    "source": "fred",
+    "sourceHistory": null,
+    "sourceFileChecksum": null,
+    "retrievalTimestamp": "2026-12-18T01:23:28.998Z",
+    "orientation": null,
+    "notCommercialIndex": null,
+    "fxTransitionMonth": null,
+    "mixedFrequencyCanonical": null,
+    "dataFrequencyProfile": null,
+    "parentTransition": null,
+    "derivedFromDataset": null
+  },
+  "data": [
+    {
+      "year": "1934",
+      "value": 0.0027833333333333334,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1935",
+      "value": 0.0016750000000000003,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1936",
+      "value": 0.001725,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1937",
+      "value": 0.0027583333333333327,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1938",
+      "value": 0.0006500000000000001,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1939",
+      "value": 0.0004583333333333334,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1940",
+      "value": 0.00035833333333333333,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1941",
+      "value": 0.0012916666666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1942",
+      "value": 0.0034249999999999997,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1943",
+      "value": 0.0037999999999999996,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1944",
+      "value": 0.0037999999999999996,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1945",
+      "value": 0.0037999999999999996,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1946",
+      "value": 0.0037999999999999996,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1947",
+      "value": 0.006008333333333333,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1948",
+      "value": 0.010450000000000001,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1949",
+      "value": 0.01115,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1950",
+      "value": 0.012033333333333333,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1951",
+      "value": 0.015175000000000001,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1952",
+      "value": 0.017225,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1953",
+      "value": 0.018908333333333333,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1954",
+      "value": 0.009383333333333334,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1955",
+      "value": 0.01725,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1956",
+      "value": 0.026274999999999996,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1957",
+      "value": 0.03225,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1958",
+      "value": 0.017708333333333333,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1959",
+      "value": 0.03385833333333333,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1960",
+      "value": 0.028833333333333336,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1961",
+      "value": 0.02354166666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1962",
+      "value": 0.027733333333333332,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1963",
+      "value": 0.031591666666666664,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1964",
+      "value": 0.03546666666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1965",
+      "value": 0.03949166666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1966",
+      "value": 0.048624999999999995,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1967",
+      "value": 0.04306666666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1968",
+      "value": 0.05338333333333333,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1969",
+      "value": 0.06666666666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1970",
+      "value": 0.06391666666666666,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1971",
+      "value": 0.043325,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1972",
+      "value": 0.040725000000000004,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1973",
+      "value": 0.07031666666666668,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1974",
+      "value": 0.0783,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1975",
+      "value": 0.05775,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1976",
+      "value": 0.04974166666666666,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1977",
+      "value": 0.05269166666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1978",
+      "value": 0.07188333333333334,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1979",
+      "value": 0.10069166666666668,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1980",
+      "value": 0.11434166666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1981",
+      "value": 0.14025,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1982",
+      "value": 0.10614166666666665,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1983",
+      "value": 0.08610833333333334,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1984",
+      "value": 0.095225,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1985",
+      "value": 0.07479166666666666,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1986",
+      "value": 0.05978333333333333,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1987",
+      "value": 0.057749999999999996,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1988",
+      "value": 0.066675,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1989",
+      "value": 0.08111666666666666,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1990",
+      "value": 0.07493333333333334,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1991",
+      "value": 0.05374999999999999,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1992",
+      "value": 0.03431666666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1993",
+      "value": 0.029975000000000005,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1994",
+      "value": 0.04246666666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1995",
+      "value": 0.0549,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1996",
+      "value": 0.05005833333333334,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1997",
+      "value": 0.05060833333333333,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1998",
+      "value": 0.04776666666666666,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "1999",
+      "value": 0.04638333333333334,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2000",
+      "value": 0.05816666666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2001",
+      "value": 0.03388333333333333,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2002",
+      "value": 0.016025,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2003",
+      "value": 0.010108333333333332,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2004",
+      "value": 0.013716666666666669,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2005",
+      "value": 0.03146666666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2006",
+      "value": 0.04726666666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2007",
+      "value": 0.043533333333333334,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2008",
+      "value": 0.013650000000000002,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2009",
+      "value": 0.0014999999999999998,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2010",
+      "value": 0.0013666666666666669,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2011",
+      "value": 0.0005250000000000001,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2012",
+      "value": 0.0008583333333333333,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2013",
+      "value": 0.0005833333333333333,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2014",
+      "value": 0.00032500000000000004,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2015",
+      "value": 0.000525,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2016",
+      "value": 0.0031750000000000003,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2017",
+      "value": 0.009308333333333333,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2018",
+      "value": 0.019391666666666668,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2019",
+      "value": 0.02060833333333333,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2020",
+      "value": 0.003649999999999999,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2021",
+      "value": 0.00044166666666666676,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2022",
+      "value": 0.02021666666666667,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2023",
+      "value": 0.05068333333333333,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2024",
+      "value": 0.049666666666666665,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    },
+    {
+      "year": "2025",
+      "value": 0.04066666666666666,
+      "method": "arithmetic_mean_of_twelve_published_monthly_averages",
+      "monthCount": 12,
+      "note": "Arithmetic mean of twelve FRED published monthly averages; not a daily-weighted annual average.",
+      "completeness": "complete_calendar_year",
+      "notHoldingPeriodReturn": true
+    }
+  ],
+  "generatedAt": "2026-12-19T10:05:49.977Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "bb83955f771f5c9db14e6008018fa250300380e1240e74ff3b3fe783415a80c2",
+    "validatedAt": "2026-12-19T10:05:49.978Z"
+  }
+}

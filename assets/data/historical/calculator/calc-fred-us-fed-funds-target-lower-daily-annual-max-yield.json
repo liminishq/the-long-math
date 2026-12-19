@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-fred-us-fed-funds-target-lower-daily-annual-max-yield",
+  "parentCanonicalDatasetId": "fred-us-fed-funds-target-lower-daily",
+  "parentContentFingerprint": "c012cf1a79c9e544ad4320d8bcd1b0b9252a5681f2f80c5c760adb3e9453a464",
+  "nameEn": "US federal funds target range — lower bound",
+  "category": "interest_rates",
+  "frequency": "annual",
+  "units": "decimal_annualized_yield",
+  "currency": "USD",
+  "classification": "annualized_yield_not_return",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": true,
+  "nativeSourceFrequency": "daily",
+  "derivedFrequency": "annual",
+  "financialClassification": "monetary_policy_target_lower_bound",
+  "preferredBrowserExport": true,
+  "usageLimitations": [
+    "Annualized yield or quoted rate series; not a realized monthly investment return."
+  ],
+  "coverage": {
+    "firstObservation": "2009",
+    "lastObservation": "2025",
+    "lastCompletedObservation": "2025",
+    "observationCount": 17
+  },
+  "provenance": {
+    "source": "fred",
+    "sourceHistory": null,
+    "sourceFileChecksum": null,
+    "retrievalTimestamp": "2026-12-18T01:20:17.655Z",
+    "orientation": null,
+    "notCommercialIndex": null,
+    "fxTransitionMonth": null,
+    "mixedFrequencyCanonical": null,
+    "dataFrequencyProfile": null,
+    "parentTransition": null,
+    "derivedFromDataset": null
+  },
+  "data": [
+    {
+      "year": "2009",
+      "value": 0,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2010",
+      "value": 0,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2011",
+      "value": 0,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2012",
+      "value": 0,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2013",
+      "value": 0,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2014",
+      "value": 0,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2015",
+      "value": 0.0025,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2016",
+      "value": 0.005,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2017",
+      "value": 0.0125,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2018",
+      "value": 0.0225,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2019",
+      "value": 0.0225,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2020",
+      "value": 0.015,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2021",
+      "value": 0,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2022",
+      "value": 0.0425,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2023",
+      "value": 0.0525,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2024",
+      "value": 0.0525,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2025",
+      "value": 0.0425,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    }
+  ],
+  "generatedAt": "2026-12-19T10:05:46.251Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "9cae11cdfa94535707e62bc1877a953165701e63b4c5e01eb18099b04cbf0173",
+    "validatedAt": "2026-12-19T10:05:46.251Z"
+  }
+}

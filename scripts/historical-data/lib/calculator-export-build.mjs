@@ -7,6 +7,7 @@ import { monthToOrdinal, ordinalToMonth } from "./dates.mjs";
 import {
   assessExportEligibility,
   payloadContentFingerprint,
+  calculatorExportContentFingerprint,
   assertDerivedParentConsistency,
 } from "./publication-gate.mjs";
 import { validateCalculatorFacingExport } from "./validation.mjs";
@@ -214,6 +215,8 @@ export async function buildCalculatorExportPayload(definition) {
     throw new Error(`Parent consistency failed: ${parentCheck.reason}`);
   }
   const parentFp = parent.validation.contentFingerprint;
+  const nativeSourceFrequency =
+    parent.nativeSourceFrequency ?? parent.expectedSourceCadence ?? parent.observationCadence ?? null;
 
   let frequency = "monthly";
   let units = "decimal";
@@ -340,21 +343,103 @@ export async function buildCalculatorExportPayload(definition) {
         }));
       break;
     }
-    case "monthly_yield": {
+    case "monthly_yield":
+    case "monthly_yield_published_average":
+    case "monthly_yield_official_reference": {
       frequency = "monthly";
       units = "decimal_annualized_yield";
-      classification = "annualized_yield_not_return";
-      data = (parent.derived?.monthEndYield || [])
-        .filter((row) => row.completeness === "complete")
+      classification =
+        definition.kind === "monthly_yield_published_average"
+          ? "published_monthly_average_not_return"
+          : definition.kind === "monthly_yield_official_reference"
+            ? "official_monthly_reference_not_return"
+            : "last_in_month_reference_yield_not_return";
+      const sourceRows =
+        definition.kind === "monthly_yield_published_average" ||
+        definition.kind === "monthly_yield_official_reference"
+          ? parent.data || []
+          : parent.derived?.monthEndYield || [];
+      data = sourceRows
+        .filter((row) => row.completeness == null || row.completeness === "complete")
         .map((row) => ({
-        month: row.month,
-        value: row.value,
-        completeness: row.completeness,
-        notHoldingPeriodReturn: true,
-      }));
-      incompletePeriods = (parent.derived?.monthEndYield || []).filter(
-        (row) => row.completeness !== "complete"
-      );
+          month: row.month,
+          value: row.value,
+          completeness: row.completeness ?? "complete",
+          method: row.method ?? null,
+          observationConvention: row.observationConvention ?? row.method ?? null,
+          lastObservationDay: row.lastObservationDay ?? row.referenceDay ?? null,
+          samplingCadence: row.samplingCadence ?? parent.expectedSourceCadence ?? null,
+          notHoldingPeriodReturn: true,
+        }));
+      incompletePeriods =
+        definition.kind === "monthly_yield"
+          ? (parent.derived?.monthEndYield || []).filter((row) => row.completeness !== "complete")
+          : [];
+      break;
+    }
+    case "annual_yield_average": {
+      frequency = "annual";
+      units = "decimal_annualized_yield";
+      classification = "annualized_yield_not_return";
+      data = (parent.derived?.yearAverageYield || [])
+        .filter((row) => row.completeness === "complete_calendar_year")
+        .map((row) => ({
+          year: row.year,
+          value: row.value,
+          method: row.method,
+          monthCount: row.monthCount ?? null,
+          note: row.note ?? null,
+          completeness: row.completeness,
+          notHoldingPeriodReturn: true,
+        }));
+      partialCalendarYears = parent.derived?.partialCalendarYears || [];
+      break;
+    }
+    case "annual_yield_year_end": {
+      frequency = "annual";
+      units = "decimal_annualized_yield";
+      classification = "annualized_yield_not_return";
+      data = (parent.derived?.yearEndYield || [])
+        .filter((row) => row.completeness === "complete_calendar_year")
+        .map((row) => ({
+          year: row.year,
+          value: row.value,
+          method: row.method,
+          referenceMonth: row.referenceMonth ?? null,
+          completeness: row.completeness,
+          notHoldingPeriodReturn: true,
+        }));
+      partialCalendarYears = parent.derived?.partialCalendarYears || [];
+      break;
+    }
+    case "annual_yield_minimum": {
+      frequency = "annual";
+      units = "decimal_annualized_yield";
+      classification = "annualized_yield_not_return";
+      data = (parent.derived?.yearMinimumYield || [])
+        .filter((row) => row.completeness === "complete_calendar_year")
+        .map((row) => ({
+          year: row.year,
+          value: row.value,
+          method: row.method,
+          monthCount: row.monthCount ?? null,
+          note: row.note ?? null,
+          completeness: row.completeness,
+        }));
+      break;
+    }
+    case "annual_yield_maximum": {
+      frequency = "annual";
+      units = "decimal_annualized_yield";
+      classification = "annualized_yield_not_return";
+      data = (parent.derived?.yearMaximumYield || [])
+        .filter((row) => row.completeness === "complete_calendar_year")
+        .map((row) => ({
+          year: row.year,
+          value: row.value,
+          method: row.method,
+          completeness: row.completeness,
+        }));
       break;
     }
     default:
@@ -404,6 +489,10 @@ export async function buildCalculatorExportPayload(definition) {
     coverage,
     provenance: slimProvenance(parent),
     parentContentFingerprint: parentFp,
+    nativeSourceFrequency,
+    financialClassification:
+      definition.financialClassification ?? parent.financialClassification ?? null,
+    preferredBrowserExport: definition.preferredBrowserExport ?? true,
   });
 }
 
@@ -423,12 +512,20 @@ function wrapExport(definition, parent, body) {
     researchNotCommercial: definition.researchNotCommercial ?? false,
     commercialIndex: definition.commercialIndex ?? false,
     notHoldingPeriodReturn: definition.notHoldingPeriodReturn ?? false,
+    nativeSourceFrequency: body.nativeSourceFrequency ?? null,
+    derivedFrequency: body.frequency,
+    financialClassification: body.financialClassification ?? null,
+    preferredBrowserExport: body.preferredBrowserExport ?? null,
     usageLimitations: [
       definition.researchNotCommercial
-        ? "Research portfolio from Kenneth French data; not a commercial benchmark."
+        ? (definition.researchNote ??
+          "Research portfolio from Kenneth French data; not a commercial benchmark.")
         : null,
       definition.notHoldingPeriodReturn
-        ? "Annualized yield series; not a realized monthly investment return."
+        ? "Annualized yield or quoted rate series; not a realized monthly investment return."
+        : null,
+      body.classification === "published_monthly_average_not_return"
+        ? "Source-published monthly average; not a last daily or weekly observation in the month."
         : null,
       definition.kind === "fx_daily"
         ? "Daily segment only; historical StatCan monthly placeholders excluded."
@@ -459,7 +556,7 @@ export async function validateAndStampCalculatorExport(payload) {
   };
   payload.validation = {
     ...validation,
-    contentFingerprint: payloadContentFingerprint(payload),
+    contentFingerprint: calculatorExportContentFingerprint(payload),
     validatedAt: new Date().toISOString(),
   };
   return validation;

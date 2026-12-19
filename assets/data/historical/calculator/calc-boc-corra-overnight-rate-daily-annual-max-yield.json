@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "exportKind": "calculator_facing",
+  "exportId": "calc-boc-corra-overnight-rate-daily-annual-max-yield",
+  "parentCanonicalDatasetId": "boc-corra-overnight-rate-daily",
+  "parentContentFingerprint": "c3950635d735ac63b4dee73e07c0a20af500a38b27dc88173ecf74f41e49828b",
+  "nameEn": "CORRA weighted mean overnight rate (annualized)",
+  "category": "interest_rates",
+  "frequency": "annual",
+  "units": "decimal_annualized_yield",
+  "currency": "CAD",
+  "classification": "annualized_yield_not_return",
+  "researchNotCommercial": false,
+  "commercialIndex": false,
+  "notHoldingPeriodReturn": true,
+  "nativeSourceFrequency": "daily",
+  "derivedFrequency": "annual",
+  "financialClassification": "effective_overnight_repo_rate_not_holding_period_return",
+  "preferredBrowserExport": true,
+  "usageLimitations": [
+    "Annualized yield or quoted rate series; not a realized monthly investment return."
+  ],
+  "coverage": {
+    "firstObservation": "2021",
+    "lastObservation": "2025",
+    "lastCompletedObservation": "2025",
+    "observationCount": 5
+  },
+  "provenance": {
+    "source": "bank_of_canada_valet",
+    "sourceHistory": null,
+    "sourceFileChecksum": null,
+    "retrievalTimestamp": "2026-12-18T00:46:41.229Z",
+    "orientation": null,
+    "notCommercialIndex": null,
+    "fxTransitionMonth": null,
+    "mixedFrequencyCanonical": null,
+    "dataFrequencyProfile": null,
+    "parentTransition": null,
+    "derivedFromDataset": null
+  },
+  "data": [
+    {
+      "year": "2021",
+      "value": 0.001964,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2022",
+      "value": 0.042667000000000004,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2023",
+      "value": 0.050681000000000004,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2024",
+      "value": 0.050602999999999995,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    },
+    {
+      "year": "2025",
+      "value": 0.030548000000000002,
+      "method": "maximum_of_twelve_month_end_yields",
+      "completeness": "complete_calendar_year"
+    }
+  ],
+  "generatedAt": "2026-12-19T10:05:42.035Z",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "contentFingerprint": "8571bb93052485de160539cd0e1b707c4bc21b852fd3a32996a492d1e9ced02e",
+    "validatedAt": "2026-12-19T10:05:42.035Z"
+  }
+}
