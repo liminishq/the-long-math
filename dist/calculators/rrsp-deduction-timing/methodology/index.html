@@ -4,15 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Inspect the Arithmetic: RRSP Deduction Timing Calculator | The Long Math</title>
-  <meta name="description" content="Inspect the formulas, assumptions, and shared tax and investment engines behind the RRSP Deduction Timing Calculator." />
+  <meta name="description" content="Inspect the formulas, assumptions, and shared tax, benefit, and investment engines behind the RRSP Deduction Timing Calculator." />
   <link rel="canonical" href="https://www.thelongmath.com/calculators/rrsp-deduction-timing/methodology/" />
   <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/rrsp-deduction-timing/methodology/" />
   <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/calculators/rrsp-deduction-timing/methodology/" />
   <link rel="alternate" hreflang="x-default" href="https://www.thelongmath.com/calculators/rrsp-deduction-timing/methodology/" />
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css" />
+  <link rel="stylesheet" href="/assets/css/styles.17cbe96f9e.css" />
   <link rel="stylesheet" href="/calculators/rrsp-deduction-timing/styles.css" />
-  <script defer src="/assets/js/site.945b62d627.js"></script>
+  <script defer src="/assets/js/site.6653a7ef6f.js"></script>
 </head>
 <body>
   <div id="site-header"></div>
@@ -21,7 +21,7 @@
     <header class="deduction-hero">
       <p class="hero-kicker">Inspect the arithmetic</p>
       <h1>RRSP Deduction Timing Calculator</h1>
-      <p class="lead">This page documents the formulas, assumptions, and shared engines used to compare claiming an RRSP deduction now with saving it for a future year, including partial splits and projected tax tables.</p>
+      <p class="lead">This page documents the formulas, assumptions, and shared engines used to compare claiming an RRSP deduction now with saving it for a future year—including income-tax savings, supported federal income-tested benefits, cash-flow timing, and projected tax and benefit tables.</p>
       <p class="lead"><strong>No opinions. No hidden assumptions. Just arithmetic.</strong></p>
       <p><a class="inspect-arithmetic-btn" href="/calculators/rrsp-deduction-timing/">Back to Calculator</a></p>
     </header>
@@ -29,16 +29,24 @@
     <article class="calc-panel methodology-content">
       <section>
         <h2>1. What the calculator answers</h2>
-        <p>The calculator compares uses of the same RRSP deduction amount D:</p>
+        <p>The contribution is already available. The question is only when to claim the deduction:</p>
         <ul>
-          <li><strong>Claim all now:</strong> claim D against current employment income, then compound that tax saving for the waiting period.</li>
-          <li><strong>Claim all later:</strong> claim D against expected future employment income.</li>
-          <li><strong>Optimized split:</strong> claim x now and carry D − x forward, choosing x to maximize future-dated value.</li>
+          <li><strong>Claim all now:</strong> claim D against current employment income, then grow each resulting tax and benefit cash flow from its assumed receipt date to the comparison endpoint.</li>
+          <li><strong>Claim all later:</strong> claim D against expected future employment income, with the same cash-flow timing rules for that later claim year.</li>
+          <li><strong>Optimized split:</strong> claim x now and carry D − x forward, choosing x to maximize value at the comparison endpoint.</li>
         </ul>
-        <p>All strategy values are expressed at the future date in nominal dollars:</p>
-        <pre><code>Value(x) = TaxSavingNow(x) × (1 + r)^n + TaxSavingLater(D − x)
+        <p>For each claim year, economic value is a full before/after comparison:</p>
+        <pre><code>TaxSaving = tax(before) − tax(after)
+AdditionalBenefits = benefits(after) − benefits(before)
+NominalEconomicValue = TaxSaving + AdditionalBenefits</code></pre>
+        <p>Those amounts are not compared as lump sums on filing day. Each cash flow is timed, then grown to a common endpoint:</p>
+        <pre><code>Value at comparison date =
+  Σ  cashFlow_i × (1 + r)^yearsBetween(receipt_i, comparisonEndpoint)
 
-Deferral Advantage (corners) = TaxSavingLater(D) − TaxSavingNow(D) × (1 + r)^n</code></pre>
+comparisonEndpoint = 30 June of (futureTaxYear + 2)
+
+Deferral Advantage (corners) =
+  Value_later(D) − Value_now(D)</code></pre>
       </section>
 
       <section>
@@ -49,111 +57,105 @@ Deferral Advantage (corners) = TaxSavingLater(D) − TaxSavingNow(D) × (1 + r)^
           <li><strong>RRSP deduction amount:</strong> contribution amount already available to deduct.</li>
           <li><strong>Current employment income:</strong> before claiming the deduction now.</li>
           <li><strong>Expected future employment income:</strong> nominal dollars in the future claim year.</li>
-          <li><strong>Years until future income:</strong> whole tax years only (integer 1–40 in the calculator UI). Fractional values are rejected, not rounded or truncated. Future tax year = current year + years (same integer used for compounding). A zero-year delay is not offered as a normal input because both claims would belong to the same tax year.</li>
+          <li><strong>Years until future income:</strong> whole tax years only (integer 1–40 in the calculator UI). Fractional values are rejected. Future tax year = current year + years. A zero-year delay is not a normal timing decision.</li>
+          <li><strong>Household (optional):</strong> marital status, spouse net income and working income, optional different spouse incomes in the future year, number of children, and child ages. Used for federal income-tested benefits.</li>
           <li><strong>Expected inflation:</strong> used only to project indexed tax parameters when an official future table is unavailable.</li>
-          <li><strong>Annual return or debt-interest savings:</strong> rate actually retained on today’s refund after fees and investment taxes, or debt interest avoided.</li>
+          <li><strong>Annual return or debt-interest savings:</strong> rate retained on cash flows received sooner.</li>
         </ul>
       </section>
 
       <section>
-        <h2>3. Shared tax engine</h2>
-        <p>The calculator uses the existing Canadian personal income tax engine:</p>
+        <h2>3. Shared tax and benefit engines</h2>
+        <p>Income tax uses the existing Canadian personal income tax engine:</p>
         <pre><code>calculators/canada-income-tax/js/tax.engine.js
 computePersonalTax(input, { dataOverride })</code></pre>
-        <p>Official year folders load through <code>tax.data.js</code>. Future unpublished years resolve through:</p>
-        <pre><code>calculators/canada-income-tax/js/tax.projection.js
-resolveTaxDataForYear(year, { loadOfficialYear, federalInflationRate, ... })</code></pre>
-        <p>Indexation rules live in <code>tax.indexation.js</code>. Official folders always override projections.</p>
-      </section>
-
-      <section>
-        <h2>4. Tax saving</h2>
-        <pre><code>TaxSaving(income, deduction) =
-  tax(income, RRSP = 0) − tax(income, RRSP = deduction)</code></pre>
+        <p>Federal income-tested benefits use the shared benefits layer (no duplicated formulas in this calculator):</p>
+        <pre><code>calculators/canada-income-tax/js/tax.benefits.js
+compareIncomeReduction({ baselineInput, deductionAmount, ... })</code></pre>
+        <p>Programs included where supported: Canada workers benefit (CWB), Canada child benefit (CCB), and GST/HST credit / Canada Groceries and Essentials Benefit (CGEB).</p>
         <p>The comparison uses federal plus provincial or territorial income tax. CPP, EI, QPP, Quebec EI, and QPIP are excluded because an RRSP deduction does not reduce those contributions. For Quebec, the shared engine applies the federal Quebec abatement and computes Quebec tax from Quebec taxable income after the deduction for workers.</p>
+        <p>Official year folders load through <code>tax.data.js</code>. Future unpublished tax years resolve through mechanical indexation in <code>tax.projection.js</code>. Official folders always override projections.</p>
       </section>
 
       <section>
-        <h2>5. Future tax tables</h2>
+        <h2>4. Federal benefits: published vs projected current-rules</h2>
+        <p>Benefit parameters follow the same policy as the Canada Personal Income Tax Calculator:</p>
+        <ol>
+          <li><strong>Published mode:</strong> use officially published parameters for the applicable tax/benefit year when they exist.</li>
+          <li><strong>Projected current-rules mode:</strong> when future benefit-year parameters are not yet published, apply the latest currently published CCB/CGEB/CWB rules and parameters to the projected future household income. Thresholds are not invented or inflation-indexed beyond what the published table already contains.</li>
+        </ol>
+        <p>When projected current-rules mode is used, the UI discloses it. Actual future benefits may differ when CRA publishes new parameters.</p>
+      </section>
+
+      <section>
+        <h2>5. Cash-flow timing</h2>
+        <p>For a claim in tax year T, cash flows are assumed as follows:</p>
+        <ul>
+          <li><strong>Income-tax savings and CWB:</strong> received 1 July of T+1 (post-filing approximation).</li>
+          <li><strong>CCB:</strong> 12 equal monthly payments on the 1st of each month, July (T+1) through June (T+2).</li>
+          <li><strong>CGEB:</strong> 4 equal quarterly payments on 1 July, 1 October, 1 January, and 1 April across the July (T+1)–June (T+2) benefit period.</li>
+        </ul>
+        <p>Each flow is grown from its receipt date to 30 June of (future tax year + 2) at the user rate. When 1 + r ≤ 0 and growth years &gt; 0, compounding is treated as undefined.</p>
+      </section>
+
+      <section>
+        <h2>6. Child aging and household assumptions</h2>
+        <p>Future household structure is assumed unchanged except that child ages advance by the years until the future claim. Spouse marital status and number of children do not change mid-scenario. Optional spouse future-income fields override only spouse income amounts when enabled.</p>
+      </section>
+
+      <section>
+        <h2>7. Future tax tables</h2>
         <ol>
           <li>If The Long Math has an official <code>data/{year}/</code> folder, that folder is used unchanged.</li>
-          <li>Otherwise the latest official year is projected mechanically:
-            <ul>
-              <li>indexed dollar parameters grow by the inflation factor;</li>
-              <li>tax rates and non-indexed parameters stay fixed;</li>
-              <li>the federal top-up tax credit remains available only for projected years 2027 through 2030, and its threshold is reconciled to the projected federal first-bracket threshold;</li>
-              <li>the top-up credit is disabled after 2030 unless later enacted legislation extends it;</li>
-              <li>the Saskatchewan senior supplementary amount is indexed with other Saskatchewan credit amounts; remaining Affordability Act $500 increments for 2027–2028 are not invented by mechanical projection;</li>
-              <li>payroll maxima are recomputed from rates × indexed bases where applicable;</li>
-              <li>Ontario Health Premium statutory bands in the engine stay fixed.</li>
-            </ul>
-          </li>
+          <li>Otherwise the latest official year is projected mechanically: indexed dollar parameters grow by the inflation factor; tax rates and non-indexed parameters stay fixed.</li>
+          <li>The federal top-up tax credit remains available only for projected years 2027 through 2030, and its threshold is reconciled to the projected federal first-bracket threshold.</li>
+          <li>The top-up credit is disabled after 2030 unless later enacted legislation extends it.</li>
+          <li>The Saskatchewan senior supplementary amount is indexed with other Saskatchewan credit amounts; remaining Affordability Act $500 increments for 2027–2028 are not invented by mechanical projection.</li>
         </ol>
-        <p>Federal and provincial inflation factors may differ in the projection API. The calculator UI currently applies one user inflation rate to both unless a caller overrides provincial rates in tests.</p>
         <p>This is not a prediction of future tax policy.</p>
       </section>
 
       <section>
-        <h2>6. Refund opportunity cost</h2>
-        <pre><code>Future Value of Current Refund = Current Tax Saving × (1 + r)^n</code></pre>
-        <p>When n = 0, future value equals the current tax saving. When 1 + r ≤ 0, compounding is treated as undefined.</p>
-        <p>Compare only amounts at the same date in the same dollar units. Do not compare a compounded nominal refund with an inflation-discounted present value of a future refund.</p>
+        <h2>8. Partial-deduction optimizer</h2>
+        <p>Canadian tax and benefit schedules are piecewise in deduction space. The optimizer evaluates economically meaningful breakpoints (corners, tax kink points, and benefit phase-out/phase-in incomes from published or projected parameters), then collapses tiny splits that do not beat both corners by a meaningful dollar threshold.</p>
       </section>
 
       <section>
-        <h2>7. Partial-deduction optimizer</h2>
-        <p>Canadian tax is piecewise in deduction space. The optimizer evaluates economically meaningful breakpoints:</p>
-        <ul>
-          <li>x = 0 and x = D;</li>
-          <li>deduction amounts that land current taxable income on federal/provincial/OHP kink points;</li>
-          <li>deduction amounts that land future taxable income on those kink points;</li>
-          <li>a deterministic coarse grid as a safety net.</li>
-        </ul>
-        <p>Each candidate uses the shared tax engine for actual incremental tax savings. Tiny splits that do not beat both corners by a meaningful dollar threshold are collapsed to the better corner.</p>
-      </section>
-
-      <section>
-        <h2>8. Break-even return</h2>
-        <pre><code>Break-Even Annual Return =
+        <h2>9. Break-even return</h2>
+        <p>The UI still reports a tax-only corner break-even for inspectability:</p>
+        <pre><code>Break-Even Annual Return (tax-only corner) =
   (Future Tax Saving ÷ Current Tax Saving)^(1 ÷ n) − 1</code></pre>
-        <p>Defined only when n &gt; 0 and current tax saving &gt; 0. If future tax saving is 0, the break-even rate is −100%.</p>
-        <p>Invariant at the break-even rate: FV(current tax saving) ≈ future tax saving.</p>
+        <p>The primary recommendation uses timed economic values at the comparison endpoint, not this tax-only corner alone.</p>
       </section>
 
       <section>
-        <h2>9. Assumptions and limitations</h2>
-        <h3>Included in the income-tax difference</h3>
+        <h2>10. Assumptions and limitations</h2>
+        <h3>Included</h3>
         <ul>
-          <li>Federal and provincial/territorial bracket tax on employment income.</li>
-          <li>Federal enhanced Basic Personal Amount with income-dependent phase-out.</li>
-          <li>Provincial/territorial BPA and other non-refundable credits modeled by the shared engine (employment path).</li>
-          <li>Ontario surtax, Ontario Tax Reduction (basic amount only; no dependants), and Ontario Health Premium.</li>
-          <li>Yukon-style enhanced territorial BPA where configured.</li>
+          <li>Federal and provincial/territorial income tax on the employment-income path.</li>
+          <li>Supported federal income-tested benefits: CWB, CCB, CGEB/GST/HST credit, via the shared benefits engine.</li>
+          <li>Federal enhanced Basic Personal Amount with income-dependent phase-out, and provincial reductions modeled by the shared engine where applicable.</li>
         </ul>
-        <h3>Not included (benefits / transfers — not the same as omitted income-tax lines)</h3>
+        <h3>Not modeled</h3>
         <ul>
-          <li>Canada Child Benefit, GST/HST credit, GIS, and other income-tested benefits or clawbacks.</li>
-          <li>OAS recovery tax.</li>
-        </ul>
-        <h3>Income-tax engine limitations</h3>
-        <ul>
-          <li>Employment income path only.</li>
-          <li>Specialized credits out of scope (for example BC tax reduction, Alberta supplemental credit, tuition, medical, spousal, AMT).</li>
-          <li>RRSP contribution room is not calculated here.</li>
-          <li>Future tax legislation is not predicted; only mechanical indexation of current rules when official tables are missing.</li>
-          <li>Multi-year allocation across several future incomes is not in this release.</li>
+          <li>Provincial and territorial income-tested benefits.</li>
+          <li>OAS recovery, GIS, disability supplements, child disability benefit, shared custody.</li>
+          <li>Specialized income-tax credits out of scope on the employment path (for example tuition, medical, spousal, AMT).</li>
+          <li>RRSP contribution room.</li>
+          <li>Multi-year allocation across several future incomes.</li>
+          <li>Quebec prescription-drug premiums, solidarity and family credits, and spouse or dependant amounts. The shared engine still applies the federal Quebec abatement and Quebec taxable income after the deduction for workers; this is not a complete TP-1.</li>
         </ul>
       </section>
 
       <section>
-        <h2>10. Sources and related implementation</h2>
+        <h2>11. Sources and related implementation</h2>
         <ul>
-          <li><a href="/calculators/canada-income-tax/">Canada Personal Income Tax Calculator</a> — shared tax engine and tax data.</li>
+          <li><a href="/calculators/canada-income-tax/">Canada Personal Income Tax Calculator</a> — shared tax engine, benefits engine, and tax data.</li>
+          <li><a href="/calculators/canada-income-tax/methodology/">Canada income tax methodology</a> — benefit parameter and projection policy detail.</li>
           <li><a href="/calculators/investment-calculator-inflation-adjusted/">Inflation-Adjusted Investment Calculator</a> — shared investment growth engine.</li>
           <li><a href="/articles/investing-and-financial-literacy/rrsp-deduction-timing/">RRSP Deduction Timing: Claim Now or Save It for Later?</a> — article explaining the decision framework.</li>
           <li><a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s7.html" target="_blank" rel="noopener noreferrer">CRA Schedule 7</a> — RRSP contributions and unused contributions.</li>
           <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-20800-rrsp-deduction.html" target="_blank" rel="noopener noreferrer">CRA line 20800</a> — RRSP deduction.</li>
-          <li><a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032on-jan/t4032on-january-general-information.html" target="_blank" rel="noopener noreferrer">CRA T4032-ON 2026</a> — Ontario brackets, BPA, surtax, health premium.</li>
         </ul>
       </section>
     </article>

@@ -26,6 +26,7 @@ import {
   calculateCanadaChildBenefit,
   calculateIncomeTestedBenefits,
   computeIncomeMeasures,
+  normalizeHousehold,
   resolveBenefitsDataForCalculation,
   CURRENT_RULES_PROJECTION_METHOD,
   FUTURE_BENEFIT_PROJECTION_DISCLOSURE,
@@ -487,4 +488,22 @@ test('province change does not alter federal CCB formula', () => {
     });
   approx(mk('ON').programs.canadaChildBenefit.annualAmount, 7683.59, 'ON');
   approx(mk('BC').programs.canadaChildBenefit.annualAmount, 7683.59, 'BC');
+});
+
+test('normalizeHousehold is idempotent: married_or_common_law keeps spouse NI in AFNI', () => {
+  const once = normalizeHousehold({
+    maritalStatus: 'married',
+    spouseNetIncome: 80000,
+    numberOfChildren: 0,
+  });
+  assert.equal(once.isCouple, true);
+  assert.equal(once.spouseNetIncome, 80000);
+  const twice = normalizeHousehold(once);
+  assert.equal(twice.isCouple, true);
+  assert.equal(twice.spouseNetIncome, 80000);
+  const measures = computeIncomeMeasures({
+    individualNetIncome: 40000,
+    household: twice,
+  });
+  assert.equal(measures.adjustedFamilyNetIncome, 120000);
 });

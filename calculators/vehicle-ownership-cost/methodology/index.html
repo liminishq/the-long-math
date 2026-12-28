@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inspectable Arithmetic — Vehicle Ownership Cost Calculator | The Long Math</title>
+  <meta name="description" content="Formulae, payment-frequency conventions, and ownership-cost accounting for the Vehicle Purchase &amp; Ownership Cost Calculator (Canada, V1)." />
+  <link rel="canonical" href="https://www.thelongmath.com/calculators/vehicle-ownership-cost/methodology/" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/calculators/vehicle-ownership-cost/styles.css" />
+  <script defer src="/assets/js/site.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <div class="wrap voc-wrap">
+    <header>
+      <h1>Inspectable arithmetic</h1>
+      <p>Vehicle Purchase &amp; Ownership Cost Calculator — methodology (V1)</p>
+      <p><a class="inspect-arithmetic-btn" href="/calculators/vehicle-ownership-cost/">Back to calculator</a></p>
+    </header>
+
+    <article class="panel">
+      <h2>Source code</h2>
+      <p>All calculations live in a single engine module:</p>
+      <pre class="formula-box">calculators/vehicle-ownership-cost/engine.js</pre>
+      <p>Automated tests: <code>tests/vehicle-ownership-cost.golden.test.mjs</code> and <code>tests/vehicle-ownership-cost.regression.test.mjs</code>.</p>
+    </article>
+
+    <article class="panel">
+      <h2>Payment frequency normalization</h2>
+      <p>Biweekly means 26 payments per year; semi-monthly means 24. Average monthly equivalent:</p>
+      <pre class="formula-box">P_monthly_equiv = P_period × (payments_per_year ÷ 12)</pre>
+      <p>Example: $450 biweekly → $450 × 26 ÷ 12 = $975/month.</p>
+    </article>
+
+    <article class="panel">
+      <h2>Loan amortization</h2>
+      <p>Nominal annual rate <em>r</em>, periodic rate <em>i = r / m</em>, payments <em>N = round(termMonths × m / 12)</em>. Payment <em>k</em> occurs at month <em>k × 12 / m</em>. If the last regular date falls beyond the stated term, the last installment is placed at maturity. Each installment uses the periodic interest rate. Payments through the horizon count; the modeled loan balance is measured after the last counted installment. Terms and horizons are whole months from 1 to 600.</p>
+      <p>For a quote within $0.50 of the modeled installment, the last payment is capped or adjusted to close out the balance; material adjustments are flagged. For a differing quote, confirm its level payments and verified loan balance for the horizon. The calculator uses that schedule without reporting modeled interest. Changes to loan terms or horizon invalidate the confirmation. An ordinary loan must close at maturity.</p>
+      <p>V1 does <strong>not</strong> use Canadian mortgage semi-annual compounding for auto loans.</p>
+    </article>
+
+    <article class="panel">
+      <h2>Purchased vehicles</h2>
+      <pre class="formula-box">Net cost = initial economic outlay + payments in horizon + operating − ending net equity
+Ending net equity = resale − remaining loan balance
+Initial economic outlay = initial cash expenditure + max(0, trade-in equity)</pre>
+      <p>Signing cash is out-of-pocket cash after trade. A cash purchase must fund the full amount owed. For a financed purchase, signing cash covers cash down and separate signing fees; only cash down reduces principal. Fees entered separately must not already be included in the price. Negative trade equity increases the amount due or financed once.</p>
+    </article>
+
+    <article class="panel">
+      <h2>Leases</h2>
+      <pre class="formula-box">Net cost = initial economic outlay + lease payments after signing + operating + return charges − refundable deposits</pre>
+      <p>Lease term must equal the comparison horizon in V1. If the first regular payment is due at signing, it is included in signing cash and the rest follow one payment period apart. Do not add a signing total to separate charges. It must reconcile with the tax-inclusive fees, any refundable deposit, first payment if due, and any legacy debt paid at signing. Use the actual quote after trade; legacy debt already in the payments is not added again.</p>
+      <p><strong>V1 limitation:</strong> Lease payments are entered as quoted only — the engine does not calculate payments from cap cost, residual, or lease APR.</p>
+    </article>
+
+    <article class="panel">
+      <h2>Tax and discounting</h2>
+      <p>For tax-exclusive quotes, enter an effective rate or actual tax amount (zero is valid). Manual tax is the total purchase tax or the tax per periodic lease payment. Signing charges and separate cash fees are already tax-inclusive. Rate-based tax applies to the purchase subtotal or quoted periodic lease payment; no taxable-base override or provincial tax engine is provided.</p>
+      <p>Discounting uses the annual effective rate and each flow’s month, including any noncash trade equity at signing. Zero discount reproduces nominal cost. Ranking always uses nominal cost. Break-even resale equals the same purchase calculation at zero resale minus the reference scenario’s nominal cost.</p>
+    </article>
+
+    <article class="panel">
+      <h2>Golden examples</h2>
+      <ul>
+        <li><strong>A — Cash:</strong> $30,000 purchase, $18,000 resale, 36 months → $12,000 net ($333.33/mo effective).</li>
+        <li><strong>B — 0% finance:</strong> $30,000, 60-month term, 36-month horizon → $18,000 paid, $12,000 balance, $6,000 equity, $12,000 net (matches A).</li>
+        <li><strong>C — Lease:</strong> $400/mo × 36 + $1,000 upfront → $15,400 net ($427.78/mo effective).</li>
+      </ul>
+    </article>
+  </div>
+  <div id="site-footer"></div>
+</body>
+</html>

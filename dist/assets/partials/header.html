@@ -1,11 +1,37 @@
 <header class="sitehead">
   <div class="sitehead-top">
-    <a href="/" class="brandstack" aria-label="The Long Math home">
-      <div class="brand">The Long Math</div>
-      <div class="sigil">$ = P(1 + r/n)<sup>nt</sup></div>
+    <a href="/" class="brandstack" data-locale-path="/" aria-label="The Long Math home" data-i18n-attr="aria-label:common.brand.homeAria">
+      <span class="logo-lockup">
+        <span class="logo-wordmark">
+          <span class="logo-kicker">
+            <span class="logo-rule" aria-hidden="true"></span>
+            <span class="logo-the">THE</span>
+            <span class="logo-rule" aria-hidden="true"></span>
+          </span>
+          <span class="logo-name"><span class="logo-long">LONG</span><span class="logo-math">MATH</span></span>
+          <span class="logo-tagline">No opinions. No hidden assumptions. <span class="logo-tagline-em">Just arithmetic.</span></span>
+        </span>
+        <span class="logo-split" aria-hidden="true"></span>
+        <span class="logo-sigil" aria-hidden="true">
+          <span class="logo-formula">
+            <span class="logo-dollar">$</span><span class="logo-eq">=</span><span class="logo-p">P</span><span class="logo-group"><span class="logo-paren">(</span><span>1</span><span class="logo-plus">+</span><span class="logo-frac"><span class="logo-num">r</span><span class="logo-den">n</span></span><span class="logo-paren">)</span></span><sup class="logo-exp">nt</sup>
+          </span>
+        </span>
+      </span>
     </a>
 
     <div class="sitehead-right">
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="primary-nav-list">
+          <li><a href="/" data-locale-path="/" data-i18n="common.nav.home">Home</a></li>
+          <li><a href="/calculators/" data-locale-path="/calculators/">Calculators</a></li>
+          <li><a href="/articles/investing-and-financial-literacy/" data-locale-path="/articles/investing-and-financial-literacy/">Understanding</a></li>
+          <li><a href="/essays/" data-locale-path="/essays/">Beyond the Numbers</a></li>
+          <li><a href="/about/" data-locale-path="/about/" data-i18n="common.nav.about">About</a></li>
+          <li><a href="/contact/" data-locale-path="/contact/" data-i18n="common.nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
       <div class="sitehead-search-row">
         <button type="button" id="searchBtn" class="nav-search-btn" aria-label="Open search">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -19,8 +45,8 @@
 
       <div class="head-actions sitehead-meta">
         <div class="themebox">
-          <div class="tlabel" id="theme_label">Dark</div>
-          <label class="switch" aria-label="Toggle light/dark mode">
+          <div class="tlabel" id="theme_label" data-i18n="common.theme.dark">Dark</div>
+          <label class="switch" aria-label="Toggle light/dark mode" data-i18n-attr="aria-label:common.theme.toggle">
             <input id="theme_toggle" type="checkbox" />
             <span class="knob"></span>
           </label>
@@ -30,7 +56,7 @@
           <a id="lang-link-en" href="#">English</a><span class="lang-sep" aria-hidden="true"> | </span><a id="lang-link-fr" href="#">Français</a>
         </div>
 
-        <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">
+        <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu" data-i18n-attr="aria-label:common.nav.openMenu">
           ☰
         </button>
       </div>
@@ -40,13 +66,16 @@
 
 <div id="menuOverlay" class="menu-overlay"></div>
 
-<nav id="menuPanel" class="menu-panel" aria-label="Menu">
+<nav id="menuPanel" class="menu-panel" aria-label="Menu" data-i18n-attr="aria-label:common.nav.menu">
   <div class="menu-top">
-    <div class="menu-title">Menu</div>
-    <button id="menuClose" class="menu-close" aria-label="Close menu">×</button>
+    <div class="menu-title" data-i18n="common.nav.menu">Menu</div>
+    <button id="menuClose" class="menu-close" aria-label="Close menu" data-i18n-attr="aria-label:common.nav.closeMenu">×</button>
   </div>
 
-  <a class="menu-link" href="/">Home</a>
-  <a class="menu-link" href="/about/">About</a>
-  <a class="menu-link" href="/contact/">Contact</a>
+  <a class="menu-link" href="/" data-locale-path="/" data-i18n="common.nav.home">Home</a>
+  <a class="menu-link" href="/calculators/" data-locale-path="/calculators/">Calculators</a>
+  <a class="menu-link" href="/articles/investing-and-financial-literacy/" data-locale-path="/articles/investing-and-financial-literacy/">Understanding</a>
+  <a class="menu-link" href="/essays/" data-locale-path="/essays/">Beyond the Numbers</a>
+  <a class="menu-link" href="/about/" data-locale-path="/about/" data-i18n="common.nav.about">About</a>
+  <a class="menu-link" href="/contact/" data-locale-path="/contact/" data-i18n="common.nav.contact">Contact</a>
 </nav>

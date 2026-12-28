@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en-CA" data-tlm-local-calculator>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vehicle Purchase &amp; Ownership Cost Calculator — Compare Buying, Financing and Leasing in Canada | The Long Math</title>
+  <meta name="description" content="Compare dealership quotes side by side: cash, finance, and lease over the same ownership horizon. See net ownership cost, not just monthly payments — explicit assumptions, Canadian context." />
+  <meta name="keywords" content="car payment calculator Canada, lease versus finance calculator Canada, vehicle total cost of ownership calculator, car dealership quote comparison, car financing comparison calculator" />
+  <link rel="canonical" href="https://www.thelongmath.com/calculators/vehicle-ownership-cost/" />
+
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/calc-mobile.css" />
+  <link rel="stylesheet" href="/calculators/vehicle-ownership-cost/styles.css" />
+  <script defer src="/assets/js/site.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Vehicle Purchase & Ownership Cost Calculator",
+    "url": "https://www.thelongmath.com/calculators/vehicle-ownership-cost/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "Compare vehicle purchase, financing, and lease quotes over an identical ownership horizon with net ownership cost and optional discounting."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why are monthly payments alone insufficient for comparing vehicles?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Monthly payment is a cash-flow schedule, not total economic cost. Resale value, amount financed, term length, upfront cash, trade-in equity, and operating expenses can make a lower payment more expensive over the same ownership period."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why must comparisons use the same ownership horizon?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Costs spread over different periods are not comparable. This calculator holds a single comparison horizon and measures payments, operating costs, and ending equity through that same month count."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this calculator recommend the cheapest option?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It highlights the lowest net ownership cost under your inputs and assumptions. That is arithmetic, not a purchase recommendation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this model provincial vehicle sales tax rules automatically?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. V1 uses an effective tax rate and/or manual tax amount, plus whether quotes are tax-inclusive. Provincial trade-in credits and lease tax bases may require manual adjustment."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <div class="wrap voc-wrap">
+    <header class="voc-page-header">
+      <h1>Vehicle Purchase &amp; Ownership Cost Calculator</h1>
+      <p class="lead">Compare buying, financing, and leasing in Canada over the <strong>same ownership horizon</strong> — with net ownership cost, not just monthly payments.</p>
+      <p>No opinions. No hidden assumptions. Just arithmetic.</p>
+      <div class="inspect-bar">
+        <a class="inspect-arithmetic-btn" href="/calculators/vehicle-ownership-cost/methodology/">Inspect the arithmetic</a>
+      </div>
+    </header>
+
+    <div class="storage-bar">
+      <span id="save_status" aria-live="polite">Data stays in your browser.</span>
+      <button type="button" class="btn-secondary" id="reset_btn">Reset all data</button>
+    </div>
+
+    <article class="panel">
+      <h2 class="section-title">Comparison horizon &amp; shared assumptions</h2>
+      <p class="field-hint">The horizon is independent of loan amortization. For leases, V1 requires the lease term to match this horizon for a full ownership-cost comparison.</p>
+      <div class="field-grid">
+        <div class="field">
+          <label for="comparison_horizon">Comparison horizon</label>
+          <input id="comparison_horizon" type="text" inputmode="decimal" value="36" />
+        </div>
+        <div class="field">
+          <label for="comparison_horizon_unit">Unit</label>
+          <select id="comparison_horizon_unit">
+            <option value="months">Months</option>
+            <option value="years">Years</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="annual_insurance">Annual insurance (shared)</label>
+          <input id="annual_insurance" type="text" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="annual_maintenance">Annual maintenance &amp; repair (shared)</label>
+          <input id="annual_maintenance" type="text" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="annual_other">Other annual operating (shared)</label>
+          <input id="annual_other" type="text" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="annual_km">Annual driving distance (km)</label>
+          <input id="annual_km" type="text" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="fuel_l100">Fuel consumption (L/100 km)</label>
+          <input id="fuel_l100" type="text" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="fuel_price">Fuel price ($/L)</label>
+          <input id="fuel_price" type="text" inputmode="decimal" />
+        </div>
+      </div>
+      <details class="voc-details">
+        <summary>Advanced settings</summary>
+        <div class="field-grid">
+          <div class="field">
+            <label for="discount_rate">Annual discount rate (%)</label>
+            <input id="discount_rate" type="text" inputmode="decimal" value="0" />
+            <p class="field-hint">Optional opportunity-cost discounting. Default is zero. Undiscounted costs are always shown.</p>
+          </div>
+          <div class="field">
+            <label for="depr_sensitivity_pct">Depreciation sensitivity band (±% around baseline resale)</label>
+            <input id="depr_sensitivity_pct" type="text" inputmode="decimal" value="15" />
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <div class="scenario-toolbar">
+      <span class="sr-only">Scenario tabs</span>
+      <div id="scenario_tabs" role="tablist" aria-label="Scenarios"></div>
+      <button type="button" class="btn-secondary" id="add_scenario_btn">Add scenario</button>
+      <button type="button" class="btn-secondary" id="duplicate_scenario_btn">Duplicate active</button>
+      <button type="button" class="btn-secondary btn-danger" id="delete_scenario_btn">Delete active</button>
+    </div>
+
+    <div id="scenario_panels"></div>
+
+    <div id="blocking_messages" class="error-banner hidden" role="alert"></div>
+    <div id="warning_messages" class="warning-banner hidden" role="status"></div>
+
+    <article class="panel">
+      <h2 class="section-title">Side-by-side comparison</h2>
+      <p class="field-hint">Contractual payments differ from <strong>effective monthly ownership cost</strong> (total net cost ÷ horizon months). Rankings always use <strong>nominal</strong> net ownership cost. Discounted costs are shown separately when enabled.</p>
+      <p id="trade_in_notice" class="hidden" role="status"></p>
+      <div class="compare-table-wrap">
+        <table class="compare-table" id="comparison_table" aria-describedby="comparison_caption trade_in_notice"></table>
+      </div>
+      <p id="comparison_caption" class="field-hint">Scroll horizontally on small screens. Lowest-cost valid scenario is highlighted when a complete comparison is available.</p>
+    </article>
+
+    <div class="chart-row">
+      <div class="panel chart-panel">
+        <h2 class="section-title">Total ownership cost by scenario</h2>
+        <canvas id="cost_chart" role="img" aria-label="Bar chart of total net ownership cost by scenario"></canvas>
+      </div>
+      <div class="panel chart-panel">
+        <h2 class="section-title">Depreciation sensitivity</h2>
+        <div class="field">
+          <label for="sensitivity_scenario">Purchase scenario to vary</label>
+          <select id="sensitivity_scenario" aria-label="Purchase scenario for resale sensitivity"></select>
+        </div>
+        <canvas id="sensitivity_chart" role="img" aria-label="Bar chart of net ownership cost under pessimistic, baseline, and optimistic resale"></canvas>
+        <div id="sensitivity_output" class="field-hint"></div>
+      </div>
+    </div>
+
+    <details class="voc-details panel">
+      <summary>Break-even resale value (optional)</summary>
+      <p class="field-hint">For a <strong>purchase</strong> scenario, what resale value at the horizon would match another scenario’s net ownership cost?</p>
+      <div class="field-grid">
+        <div class="field">
+          <label for="be_purchase">Purchase scenario</label>
+          <select id="be_purchase"></select>
+        </div>
+        <div class="field">
+          <label for="be_reference">Reference scenario</label>
+          <select id="be_reference"></select>
+        </div>
+      </div>
+      <p id="be_result" aria-live="polite"></p>
+    </details>
+
+    <article class="panel">
+      <h2>How this comparison works</h2>
+      <p>Dealership quotes emphasize <strong>payment</strong>. Ownership cost arithmetic needs the same clock for every quote: upfront cash, contractual payments through your horizon, operating expenses, and what you keep (or owe) at the end.</p>
+      <h3>Net ownership cost (purchased vehicles)</h3>
+      <p class="formula-box">Net cost = initial economic outlay + payments in horizon + operating − ending net vehicle equity</p>
+      <p>Ending net equity = estimated resale − remaining loan balance. Trade-in allowance minus outstanding trade debt is <strong>equity contributed</strong>, not a free discount.</p>
+      <h3>Leases (V1)</h3>
+      <p>Assume return at lease maturity. Net cost = economic signing outlay + lease payments after signing + operating + return charges − refundable deposits. The first payment, if made at signing, counts once. Residual value is not treated as an asset you keep.</p>
+      <h3>Limitations</h3>
+      <ul>
+        <li>No automated provincial tax engine; adjust for trade-in tax credits and lease tax treatment manually.</li>
+        <li>No lease buyout, early termination, extensions, or replacement-vehicle modelling.</li>
+        <li>Resale values are your estimates — not market forecasts.</li>
+        <li>Financed quotes with payment overrides require a verified remaining balance when amortization does not reconcile.</li>
+      </ul>
+      <p><strong>Educational only.</strong> This tool does not provide buying, financing, or leasing advice.</p>
+      <p class="site-footer-signature">No opinions. No hidden assumptions. Just arithmetic.</p>
+    </article>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="/calculators/vehicle-ownership-cost/engine.js"></script>
+  <script src="/calculators/vehicle-ownership-cost/ui.js"></script>
+</body>
+</html>

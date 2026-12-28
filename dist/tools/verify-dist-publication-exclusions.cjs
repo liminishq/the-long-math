@@ -17,7 +17,10 @@ const FORBIDDEN_DIST_PREFIXES = [
   "calculators/vehicle-ownership-cost",
 ];
 
-const FORBIDDEN_DIST_GLOBS = [/^calculators\/historical-[^/]+/];
+const FORBIDDEN_DIST_GLOBS = [
+  /^calculators\/historical-[^/]+/,
+  /^fr\/calculators\/historical-[^/]+/,
+];
 
 function walkRelPaths(dir, base = "", out = []) {
   if (!fs.existsSync(dir)) return out;

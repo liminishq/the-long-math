@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>RRSP Deduction Timing Calculator: Claim Now or Later? | The Long Math</title>
-  <meta name="description" content="Compare claiming an RRSP deduction now versus saving it for a higher-income year using Canadian income tax math and the compounded value of today's refund." />
+  <meta name="description" content="Compare claiming an RRSP deduction now versus carrying it forward using Canadian income tax plus supported federal income-tested benefits, timed to a common comparison date." />
   <link rel="canonical" href="https://www.thelongmath.com/calculators/rrsp-deduction-timing/" />
   <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/rrsp-deduction-timing/" />
   <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/calculators/rrsp-deduction-timing/" />
@@ -12,17 +12,17 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="RRSP Deduction Timing Calculator: Claim Now or Later?" />
-  <meta property="og:description" content="Use Canadian tax brackets to compare an RRSP deduction claimed now with the same deduction saved for a future higher-income year." />
+  <meta property="og:description" content="Compare claim-now versus carry-forward using tax savings plus supported federal benefits, valued at a common comparison date." />
   <meta property="og:url" content="https://www.thelongmath.com/calculators/rrsp-deduction-timing/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="RRSP Deduction Timing Calculator: Claim Now or Later?" />
-  <meta name="twitter:description" content="Compare current tax savings, future tax savings, and the opportunity cost of waiting." />
+  <meta name="twitter:description" content="Compare economic value of claiming an RRSP deduction now or later under explicit assumptions." />
 
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css" />
+  <link rel="stylesheet" href="/assets/css/styles.17cbe96f9e.css" />
   <link rel="stylesheet" href="/assets/css/calc-mobile.b65b13bb36.css" />
   <link rel="stylesheet" href="/calculators/rrsp-deduction-timing/styles.css" />
-  <script defer src="/assets/js/site.945b62d627.js"></script>
+  <script defer src="/assets/js/site.6653a7ef6f.js"></script>
 
   <script type="application/ld+json">
   {
@@ -32,7 +32,7 @@
     "url": "https://www.thelongmath.com/calculators/rrsp-deduction-timing/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Any",
-    "description": "Compare claiming an RRSP deduction now versus saving it for a future higher-income year using Canadian personal income tax calculations and refund opportunity cost."
+    "description": "Compare claiming an RRSP deduction now versus carrying it forward using Canadian personal income tax and supported federal income-tested benefits."
   }
   </script>
   <script type="application/ld+json">
@@ -45,7 +45,7 @@
         "name": "Should I claim my RRSP deduction now or save it for later?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Claiming now is favoured when the compounded value of today's refund is greater than the future tax saving. Saving the deduction is favoured when the future tax saving is larger than the compounded value of using the refund now."
+          "text": "Within the calculator’s assumptions, claiming now is favoured when the timed economic value of today’s tax and benefit cash flows at the comparison date exceeds the value of claiming later. Carrying the deduction forward is favoured when the later claim’s timed economic value is larger."
         }
       },
       {
@@ -58,10 +58,10 @@
       },
       {
         "@type": "Question",
-        "name": "What tax rate matters for RRSP deduction timing?",
+        "name": "What rate matters for RRSP deduction timing?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The useful rate is the blended tax saving on the whole deduction, not only the marginal rate on the last dollar. A large deduction can cross more than one federal or provincial bracket."
+          "text": "The useful rate is the effective economic value of the whole deduction—income-tax savings plus supported federal benefit increases—divided by the deduction amount, not only the marginal tax rate on the last dollar."
         }
       }
     ]
@@ -77,7 +77,7 @@
       <p class="hero-kicker">Canadian RRSP tax planning calculator</p>
       <h1>RRSP Deduction Timing Calculator: Claim Now or Save It for Later?</h1>
       <p class="lead">
-        Compare claiming an RRSP deduction this year with carrying it forward. The question is whether a larger future tax saving beats what today’s refund could earn or pay down while you wait.
+        Compare claiming an RRSP deduction this year with carrying it forward. Economic value here means income-tax savings plus supported federal income-tested benefits, each timed to a common comparison date. The contribution is already available—this is a claim-timing question, not a contribution-room question.
       </p>
       <p class="lead"><strong>No opinions. No hidden assumptions. Just arithmetic.</strong></p>
       <div class="hero-actions">
@@ -131,6 +131,55 @@
         </div>
 
         <div class="input-group">
+          <h3 class="input-group-title">Household (for federal benefits)</h3>
+          <p class="help-text" style="margin:0 0 10px;">
+            Optional. Used for supported federal income-tested benefits (Canada workers benefit, Canada child benefit, and GST/HST credit / Canada Groceries and Essentials Benefit). Income-tax brackets still apply when these fields are blank.
+          </p>
+          <div class="input-grid">
+            <div class="field">
+              <label for="marital_status">Marital status</label>
+              <select id="marital_status">
+                <option value="single" selected>Single (or separated / divorced / widowed for benefit purposes)</option>
+                <option value="married">Married or common-law</option>
+              </select>
+            </div>
+            <div class="field" id="spouse_net_income_field" hidden>
+              <label for="spouse_net_income">Spouse / common-law net income (line 23600)</label>
+              <input id="spouse_net_income" type="text" inputmode="decimal" value="" placeholder="0" />
+              <p class="help-text">Their net income for the claim-now tax year. Leave blank if zero.</p>
+            </div>
+            <div class="field" id="spouse_working_income_field" hidden>
+              <label for="spouse_working_income">Spouse / common-law working income (optional)</label>
+              <input id="spouse_working_income" type="text" inputmode="decimal" value="" placeholder="0" />
+              <p class="help-text">Employment + self-employment working income for the Canada workers benefit. If blank, only your working income is used for CWB phase-in.</p>
+            </div>
+            <div class="field checkbox-field" id="use_same_spouse_income_future_field" hidden>
+              <label class="checkbox-label" for="use_same_spouse_income_future">
+                <input id="use_same_spouse_income_future" type="checkbox" checked />
+                Use the same spouse income in the future claim year
+              </label>
+            </div>
+            <div class="field" id="spouse_future_net_income_field" hidden>
+              <label for="spouse_future_net_income">Spouse net income in future claim year</label>
+              <input id="spouse_future_net_income" type="text" inputmode="decimal" value="" placeholder="0" />
+            </div>
+            <div class="field" id="spouse_future_working_income_field" hidden>
+              <label for="spouse_future_working_income">Spouse working income in future claim year</label>
+              <input id="spouse_future_working_income" type="text" inputmode="decimal" value="" placeholder="0" />
+            </div>
+            <div class="field">
+              <label for="number_of_children">Number of eligible children</label>
+              <input id="number_of_children" type="number" inputmode="numeric" min="0" max="12" step="1" value="0" />
+              <p class="help-text">Children under 19 for the GST/HST credit / CGEB; under 18 for the Canada child benefit. Shared custody is not modeled.</p>
+            </div>
+          </div>
+          <div id="child_ages_container" class="child-ages" hidden>
+            <p class="help-text" style="margin:10px 0 8px;">Child ages at the start of the claim-now benefit period. Ages advance automatically for the future claim year.</p>
+            <div id="child_age_fields" class="input-grid"></div>
+          </div>
+        </div>
+
+        <div class="input-group">
           <h3 class="input-group-title">Assumptions</h3>
           <div class="input-grid">
             <div class="field">
@@ -139,7 +188,7 @@
               <p class="help-text">Used only to project future tax thresholds when official tables are unavailable.</p>
             </div>
             <div class="field">
-              <label for="refund_use">What would you do with a refund received now?</label>
+              <label for="refund_use">What would you do with cash received sooner?</label>
               <select id="refund_use">
                 <option value="invest">Invest it</option>
                 <option value="debt">Pay down debt</option>
@@ -170,6 +219,110 @@
           <p id="verdict_why" class="verdict-why" hidden></p>
         </section>
 
+        <section class="compare-block" aria-labelledby="endpoint-heading">
+          <h3 id="endpoint-heading" class="block-heading">Value at comparison date</h3>
+          <p id="endpoint_label_note" class="help-text" style="margin:0 0 10px;"></p>
+          <dl class="why-list endpoint-summary">
+            <div class="why-row">
+              <dt>Claim now</dt>
+              <dd id="out_claim_now_at_endpoint">$–</dd>
+            </div>
+            <div class="why-row">
+              <dt>Claim later</dt>
+              <dd id="out_claim_later_at_endpoint">$–</dd>
+            </div>
+            <div class="why-row is-total">
+              <dt id="endpoint_diff_label">Difference (later − now)</dt>
+              <dd id="out_endpoint_difference">$–</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="why-block" aria-labelledby="breakdown-heading">
+          <h3 id="breakdown-heading" class="block-heading">Scenario breakdown</h3>
+          <div class="why-grid">
+            <dl class="why-list" aria-labelledby="breakdown_now_title">
+              <div class="why-row is-total">
+                <dt id="breakdown_now_title">Claim now</dt>
+                <dd></dd>
+              </div>
+              <div class="why-row">
+                <dt>Income-tax savings</dt>
+                <dd id="out_now_tax_saved">$–</dd>
+              </div>
+              <div class="why-row">
+                <dt>Additional federal benefits</dt>
+                <dd id="out_now_additional_benefits">$–</dd>
+              </div>
+              <div class="why-row">
+                <dt>Total nominal economic value</dt>
+                <dd id="out_now_nominal_economic">$–</dd>
+              </div>
+              <div class="why-row">
+                <dt id="out_now_endpoint_label">Value at comparison date</dt>
+                <dd id="out_now_value_at_endpoint">$–</dd>
+              </div>
+            </dl>
+            <dl class="why-list" aria-labelledby="breakdown_later_title">
+              <div class="why-row is-total">
+                <dt id="breakdown_later_title">Claim later</dt>
+                <dd></dd>
+              </div>
+              <div class="why-row">
+                <dt>Income-tax savings</dt>
+                <dd id="out_later_tax_saved">$–</dd>
+              </div>
+              <div class="why-row">
+                <dt>Additional federal benefits</dt>
+                <dd id="out_later_additional_benefits">$–</dd>
+              </div>
+              <div class="why-row">
+                <dt>Total nominal economic value</dt>
+                <dd id="out_later_nominal_economic">$–</dd>
+              </div>
+              <div class="why-row">
+                <dt id="out_later_endpoint_label">Value at comparison date</dt>
+                <dd id="out_later_value_at_endpoint">$–</dd>
+              </div>
+            </dl>
+          </div>
+
+          <details id="program_breakdown" class="program-breakdown" hidden>
+            <summary>Program breakdown (CWB / CCB / CGEB)</summary>
+            <div class="why-grid" style="margin-top:10px;">
+              <dl class="why-list">
+                <div class="why-row is-total"><dt>Claim now</dt><dd></dd></div>
+                <div class="why-row"><dt>CWB increase</dt><dd id="out_now_cwb">$–</dd></div>
+                <div class="why-row"><dt>CCB increase</dt><dd id="out_now_ccb">$–</dd></div>
+                <div class="why-row"><dt>CGEB increase</dt><dd id="out_now_cgeb">$–</dd></div>
+              </dl>
+              <dl class="why-list">
+                <div class="why-row is-total"><dt>Claim later</dt><dd></dd></div>
+                <div class="why-row"><dt>CWB increase</dt><dd id="out_later_cwb">$–</dd></div>
+                <div class="why-row"><dt>CCB increase</dt><dd id="out_later_ccb">$–</dd></div>
+                <div class="why-row"><dt>CGEB increase</dt><dd id="out_later_cgeb">$–</dd></div>
+              </dl>
+            </div>
+          </details>
+
+          <div class="why-grid" style="margin-top:14px;">
+            <dl class="why-list">
+              <div class="why-row">
+                <dt id="rate_now_label">Effective economic value rate, now</dt>
+                <dd id="out_current_blended_rate">–</dd>
+              </div>
+              <div class="why-row">
+                <dt id="rate_later_label">Effective economic value rate, later</dt>
+                <dd id="out_future_blended_rate">–</dd>
+              </div>
+              <div class="why-row">
+                <dt>Break-even annual return (tax-only corner)</dt>
+                <dd id="out_break_even_return">–</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
         <section class="compare-block" aria-labelledby="compare-heading">
           <h3 id="compare-heading" class="block-heading">Compare your options</h3>
           <div class="table-wrap">
@@ -179,7 +332,7 @@
                   <th scope="col">Strategy</th>
                   <th scope="col">Deduction now</th>
                   <th scope="col" id="compare_later_heading">Deduction later</th>
-                  <th scope="col" id="compare_value_heading">Value later</th>
+                  <th scope="col" id="compare_value_heading">Value at comparison date</th>
                 </tr>
               </thead>
               <tbody id="compare_table_body"></tbody>
@@ -188,46 +341,10 @@
           <p id="optimal_note" class="optimal-note" hidden></p>
         </section>
 
-        <section class="why-block" aria-labelledby="why-heading">
-          <h3 id="why-heading" class="block-heading">Why this result</h3>
-          <div class="why-grid">
-            <dl class="why-list">
-              <div class="why-row">
-                <dt id="why_tax_now_label">Tax saved if claimed now</dt>
-                <dd id="out_claim_now_tax_saved">$–</dd>
-              </div>
-              <div class="why-row">
-                <dt id="why_tax_later_label">Tax saved if claimed later</dt>
-                <dd id="out_defer_tax_saved">$–</dd>
-              </div>
-              <div class="why-row">
-                <dt id="why_fv_label">Value of today’s tax savings later</dt>
-                <dd id="out_claim_now_future_value">$–</dd>
-              </div>
-              <div class="why-row is-total">
-                <dt id="why_advantage_label">Advantage</dt>
-                <dd id="out_advantage">$–</dd>
-              </div>
-            </dl>
-            <dl class="why-list">
-              <div class="why-row">
-                <dt id="rate_now_label">Effective deduction rate, now</dt>
-                <dd id="out_current_blended_rate">–</dd>
-              </div>
-              <div class="why-row">
-                <dt id="rate_later_label">Effective deduction rate, later</dt>
-                <dd id="out_future_blended_rate">–</dd>
-              </div>
-              <div class="why-row">
-                <dt>Break-even annual return</dt>
-                <dd id="out_break_even_return">–</dd>
-              </div>
-            </dl>
-          </div>
-        </section>
-
         <div class="notice-list">
-          <p id="tax_only_notice" class="notice">Tax-only comparison. Income-tested benefits and clawbacks are not included.</p>
+          <p id="benefits_included_notice" class="notice">Federal income-tested benefits are included where supported (CWB, CCB, CGEB). Provincial and territorial income-tested benefits are not modeled.</p>
+          <p id="benefit_projection_notice" class="notice" hidden></p>
+          <p id="household_assumption_notice" class="notice">Future household structure is assumed unchanged except that child ages advance by the years until the future claim.</p>
           <p id="projection_warning" class="notice" hidden></p>
           <p id="quebec_notice" class="notice qc" hidden>Quebec limitation: results use the shared annual-return model, including the federal Quebec abatement, QPP, Quebec EI, QPIP, and the deduction for workers on employment income. This is not a complete TP-1.</p>
         </div>
@@ -244,17 +361,20 @@
       <div class="assumptions-body">
         <ul class="detail-list">
           <li>Employment-income path using the shared Canadian personal income tax engine (brackets, non-refundable credits including the federal enhanced BPA phase-out, and modeled provincial reductions such as Ontario Tax Reduction and B.C. tax reduction where applicable).</li>
-          <li>The effective deduction rate is the tax saving divided by the deduction—a blended rate across every bracket the deduction crosses.</li>
+          <li>Economic value for each claim year is income-tax savings plus supported federal income-tested benefit increases (CWB, CCB, and GST/HST credit / CGEB), each grown from its assumed receipt date to the comparison endpoint.</li>
+          <li>The effective economic value rate is total nominal economic value divided by the deduction—a blended rate across tax brackets and benefit phase-outs the deduction crosses.</li>
           <li>When official future-year tax tables are unavailable, indexed thresholds are projected mechanically from the latest official year using the inflation input. Rates and non-indexed parameters stay unchanged.</li>
-          <li>Income-tested benefits and clawbacks (CCB, GST/HST credit, OAS recovery, GIS, and similar) are not modelled.</li>
+          <li>When future benefit-year parameters are unpublished, the calculator applies the latest published CCB/CGEB/CWB rules to the projected household income (projected current-rules), and discloses that mode.</li>
+          <li>Provincial and territorial income-tested benefits are not modeled. OAS recovery, GIS, disability supplements, child disability benefit, and shared custody are out of scope.</li>
           <li>The RRSP contribution is assumed already made. This calculator compares deduction timing, not contribution room.</li>
-          <li>Strategy values are compared at the future claim date in nominal dollars. CPP, EI, QPP, Quebec EI, and QPIP are excluded because an RRSP deduction does not reduce those contributions.</li>
+          <li>Strategy values are compared at 30 June of (future tax year + 2) in nominal dollars. CPP, EI, QPP, Quebec EI, and QPIP are excluded because an RRSP deduction does not reduce those contributions.</li>
+          <li>Future household structure is assumed unchanged except that child ages advance by the waiting period.</li>
           <li>Quebec uses the shared annual-return model, including the federal Quebec abatement and distinct Quebec taxable income after the deduction for workers. It is not a complete TP-1: prescription-drug premiums, solidarity and family credits, and spouse or dependant amounts are not modelled.</li>
         </ul>
         <p class="help-text"><a href="/calculators/rrsp-deduction-timing/methodology/">Full methodology page</a></p>
-        <h3 class="block-heading">Break-even arithmetic</h3>
+        <h3 class="block-heading">Cash-flow timing &amp; Show the Math</h3>
         <p class="help-text">
-          The <span id="formula_use_label">investment return</span> is applied to the refund you could receive now. The future tax saving is not compounded because it is received only in the future year.
+          The <span id="formula_use_label">investment return</span> is applied to each tax and benefit cash flow from its assumed receipt date to the comparison endpoint. Tax savings and CWB are timed to 1 July of the year after the claim year; CCB monthly and CGEB quarterly payments span the July (T+1)–June (T+2) benefit period.
         </p>
         <pre id="formula_output" class="formula-box" aria-live="polite"></pre>
         <h3 class="block-heading">Tax calculation detail</h3>
@@ -288,15 +408,15 @@
       <h2 id="faq-heading" class="panel-heading">FAQ</h2>
       <details>
         <summary>Should I claim my RRSP deduction now or save it for later?</summary>
-        <p>Claim now when the compounded value of today’s refund is larger than the future tax saving. Carry the deduction forward when the higher-income year produces enough extra tax saving to beat that opportunity cost.</p>
+        <p>Within these assumptions, claim now when the timed economic value of today’s tax and benefit cash flows at the comparison date is larger than claiming later. Carry the deduction forward when the later claim’s timed economic value is larger.</p>
       </details>
       <details>
         <summary>Is the marginal tax rate enough for this decision?</summary>
-        <p>No. The calculator uses the full tax difference before and after the deduction—the effective deduction rate across every bracket crossed.</p>
+        <p>No. The calculator uses the full before/after difference in income tax plus supported federal benefits—the effective economic value rate across every tax bracket and benefit phase-out the deduction crosses.</p>
       </details>
       <details>
         <summary>Does this calculate my official CRA refund?</summary>
-        <p>No. It estimates the tax difference created by the RRSP deduction under explicit assumptions. Your actual refund also depends on withholding, credits, other deductions, benefits, and other return details.</p>
+        <p>No. It estimates the economic-value difference created by the RRSP deduction under explicit assumptions. Your actual refund and benefits also depend on withholding, credits, other deductions, provincial benefits, custody arrangements, and other return details.</p>
       </details>
     </section>
 

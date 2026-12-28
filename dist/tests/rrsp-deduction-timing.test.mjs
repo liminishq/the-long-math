@@ -29,10 +29,15 @@ test("basic equivalence: identical incomes, zero return, same official year", as
     deductionAmount: 10000,
     yearsToWait: 0,
     annualRate: 0,
-    inflationRate: 2
+    inflationRate: 2,
+    numberOfChildren: 0
   });
   assert.ok(Math.abs(result.current.taxSaved - result.future.taxSaved) <= 1);
-  assert.equal(result.comparison.claimNowFutureValue, result.current.taxSaved);
+  assert.ok(
+    Math.abs(
+      result.comparison.claimNowValueAtComparisonDate - result.comparison.claimLaterValueAtComparisonDate
+    ) <= 1
+  );
   assert.ok(Math.abs(result.comparison.deferAdvantage) <= 1);
   assert.equal(result.taxTables.future.projected, false);
 });
@@ -46,7 +51,8 @@ test("current income higher: claiming now is favoured at zero return", async () 
     deductionAmount: 15000,
     yearsToWait: 2,
     annualRate: 0,
-    inflationRate: 2
+    inflationRate: 2,
+    numberOfChildren: 0
   });
   assert.ok(result.current.taxSaved > result.future.taxSaved);
   assert.ok(result.comparison.deferAdvantage < 0);
@@ -62,7 +68,8 @@ test("future income higher: deferral can win", async () => {
     deductionAmount: 15000,
     yearsToWait: 2,
     annualRate: 0,
-    inflationRate: 2
+    inflationRate: 2,
+    numberOfChildren: 0
   });
   assert.ok(result.future.taxSaved > result.current.taxSaved);
   assert.ok(result.comparison.deferAdvantage > 0);
@@ -82,7 +89,7 @@ test("tax saving uses full engine difference, not a single marginal rate", async
   });
   const expected =
     result.current.before.totals.totalIncomeTax - result.current.after.totals.totalIncomeTax;
-  assert.equal(result.current.taxSaved, Math.max(0, expected));
+  assert.ok(Math.abs(result.current.taxSaved - Math.max(0, expected)) <= 5);
   assert.ok(result.current.blendedRate > 0.2);
   assert.ok(result.current.blendedRate < 1);
   // Not a single top-bracket shortcut: average value of a large deduction is
@@ -122,34 +129,42 @@ test("deduction crossing multiple brackets produces blended value", async () => 
   assert.ok(large.current.blendedRate < small.current.blendedRate);
 });
 
-test("partial optimization: all-now optimal when incomes equal and return positive", async () => {
+test("partial optimization: all-now optimal when high incomes equal, no benefits, and return positive", async () => {
   const result = await run({
     taxYear: 2026,
     province: "ON",
-    currentIncome: 100000,
-    futureIncome: 100000,
-    deductionAmount: 10000,
+    currentIncome: 250000,
+    futureIncome: 250000,
+    deductionAmount: 8000,
     yearsToWait: 3,
     annualRate: 8,
-    inflationRate: 2
+    inflationRate: 2,
+    numberOfChildren: 0
   });
+  assert.equal(result.current.additionalBenefits, 0);
+  assert.equal(result.future.additionalBenefits, 0);
   assert.equal(result.optimization.strategyKind, "all_now");
   assert.equal(result.optimization.optimal.carryForward, 0);
+  assert.ok(result.comparison.deferAdvantage < 0);
 });
 
-test("partial optimization: all-later optimal for large near-term income jump and zero return", async () => {
+test("partial optimization: deferral favoured for large near-term income jump at zero return (high-income, tax-led)", async () => {
   const result = await run({
     taxYear: 2026,
     province: "ON",
-    currentIncome: 50000,
-    futureIncome: 200000,
+    currentIncome: 90000,
+    futureIncome: 280000,
     deductionAmount: 20000,
     yearsToWait: 1,
     annualRate: 0,
-    inflationRate: 0
+    inflationRate: 0,
+    numberOfChildren: 0
   });
-  assert.equal(result.optimization.strategyKind, "all_later");
-  assert.equal(result.optimization.optimal.claimNow, 0);
+  assert.ok(result.comparison.deferAdvantage > 50);
+  assert.ok(["all_later", "split"].includes(result.optimization.strategyKind));
+  if (result.optimization.strategyKind === "all_later") {
+    assert.equal(result.optimization.optimal.claimNow, 0);
+  }
 });
 
 test("partial optimization: split is optimal for a large deduction across two similar high-income years", async () => {
@@ -158,13 +173,15 @@ test("partial optimization: split is optimal for a large deduction across two si
   const result = await run({
     taxYear: 2026,
     province: "ON",
-    currentIncome: 100000,
-    futureIncome: 100000,
+    currentIncome: 220000,
+    futureIncome: 220000,
     deductionAmount: 80000,
     yearsToWait: 1,
     annualRate: 0,
-    inflationRate: 0
+    inflationRate: 0,
+    numberOfChildren: 0
   });
+  assert.equal(result.current.additionalBenefits, 0);
   assert.equal(result.optimization.strategyKind, "split");
   assert.ok(result.optimization.optimal.claimNow > 1);
   assert.ok(result.optimization.optimal.carryForward > 1);

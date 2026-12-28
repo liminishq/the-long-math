@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Calculateur de calendrier de déduction REER : réclamer maintenant ou plus tard? | The Long Math</title>
-  <meta name="description" content="Comparez la réclamation d'une déduction REER maintenant avec son report à une année de revenu plus élevé, à partir de l'impôt canadien et du coût d'opportunité du remboursement." />
+  <meta name="description" content="Comparez la réclamation d'une déduction REER maintenant avec son report, à partir de l'impôt canadien et des prestations fédérales fondées sur le revenu prises en charge, évaluées à une date commune." />
   <link rel="canonical" href="https://www.thelongmath.com/fr/calculators/rrsp-deduction-timing/" />
   <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/rrsp-deduction-timing/" />
   <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/calculators/rrsp-deduction-timing/" />
@@ -12,18 +12,18 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Calculateur de calendrier de déduction REER" />
-  <meta property="og:description" content="Comparez une déduction REER réclamée maintenant avec la même déduction gardée pour une année future à revenu plus élevé." />
+  <meta property="og:description" content="Comparez réclamer maintenant ou reporter une déduction REER : économie d'impôt plus prestations fédérales prises en charge, à une date de comparaison commune." />
   <meta property="og:url" content="https://www.thelongmath.com/fr/calculators/rrsp-deduction-timing/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Calculateur de calendrier de déduction REER" />
-  <meta name="twitter:description" content="Comparez l'économie d'impôt actuelle, l'économie future et le coût d'opportunité de l'attente." />
+  <meta name="twitter:description" content="Comparez la valeur économique de réclamer une déduction REER maintenant ou plus tard, selon des hypothèses explicites." />
 
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css" />
+  <link rel="stylesheet" href="/assets/css/styles.17cbe96f9e.css" />
   <link rel="stylesheet" href="/assets/css/calc-mobile.b65b13bb36.css" />
   <link rel="stylesheet" href="/calculators/rrsp-deduction-timing/styles.css" />
   <script src="/assets/js/i18n.d1b7173a68.js"></script>
-  <script defer src="/assets/js/site.945b62d627.js"></script>
+  <script defer src="/assets/js/site.6653a7ef6f.js"></script>
 
   <script type="application/ld+json">
   {
@@ -33,7 +33,7 @@
     "url": "https://www.thelongmath.com/fr/calculators/rrsp-deduction-timing/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Any",
-    "description": "Compare la réclamation d'une déduction REER maintenant avec son report à une année future à revenu plus élevé, à partir de l'impôt canadien et du coût d'opportunité du remboursement."
+    "description": "Compare la réclamation d'une déduction REER maintenant avec son report, à partir de l'impôt canadien et des prestations fédérales fondées sur le revenu prises en charge."
   }
   </script>
   <script type="application/ld+json">
@@ -46,7 +46,7 @@
         "name": "Devrais-je réclamer ma déduction REER maintenant ou la garder pour plus tard?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Réclamer maintenant est favorisé lorsque la valeur capitalisée du remboursement d'aujourd'hui dépasse l'économie d'impôt future. Garder la déduction est favorisé lorsque l'économie d'impôt future dépasse cette valeur capitalisée."
+          "text": "Dans les hypothèses du calculateur, réclamer maintenant est favorisé lorsque la valeur économique actualisée des flux d'impôt et de prestations d'aujourd'hui à la date de comparaison dépasse la valeur de réclamer plus tard. Reporter la déduction est favorisé lorsque la valeur économique actualisée de la réclamation future est plus élevée."
         }
       },
       {
@@ -59,10 +59,10 @@
       },
       {
         "@type": "Question",
-        "name": "Quel taux d'impôt compte pour le calendrier de déduction REER?",
+        "name": "Quel taux compte pour le calendrier de déduction REER?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Le taux utile est l'économie d'impôt mixte sur l'ensemble de la déduction, et non seulement le taux marginal du dernier dollar. Une grande déduction peut traverser plus d'une tranche fédérale ou provinciale."
+          "text": "Le taux utile est la valeur économique effective de l'ensemble de la déduction — économie d'impôt plus hausses de prestations fédérales prises en charge — divisée par le montant de la déduction, et non seulement le taux marginal du dernier dollar."
         }
       }
     ]
@@ -78,7 +78,7 @@
       <p class="hero-kicker">Calculateur fiscal canadien REER</p>
       <h1>Calculateur de calendrier de déduction REER : réclamer maintenant ou plus tard?</h1>
       <p class="lead">
-        Comparez une déduction REER réclamée cette année avec un report. La question est de savoir si une économie d'impôt future plus élevée dépasse ce que le remboursement d'aujourd'hui pourrait rapporter ou rembourser pendant l'attente.
+        Comparez une déduction REER réclamée cette année avec un report. La valeur économique désigne ici l'économie d'impôt plus les prestations fédérales fondées sur le revenu prises en charge, chacune actualisée à une date de comparaison commune. La cotisation est déjà disponible — c'est une question de calendrier de réclamation, pas d'espace de cotisation.
       </p>
       <p class="lead"><strong>Pas d'opinions. Pas d'hypothèses cachées. Juste de l'arithmétique.</strong></p>
       <div class="hero-actions">
@@ -121,13 +121,62 @@
             <div class="field">
               <label for="future_income" id="label_future_income">Revenu prévu l'année future</label>
               <input id="future_income" type="text" inputmode="decimal" value="96000" />
-              <p class="help-text">Entrez le revenu prévu en dollars de cette année-là.</p>
+              <p class="help-text">Entrez le revenu d'emploi prévu en dollars de cette année-là (modélisé comme revenu d'emploi pour le RPC/AE).</p>
             </div>
             <div class="field">
               <label for="years_to_wait">Années avant la réclamation future</label>
               <input id="years_to_wait" type="number" inputmode="numeric" min="1" max="40" step="1" value="1" />
               <p class="help-text">Entrez un nombre entier d'années (1–40).</p>
             </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <h3 class="input-group-title">Ménage (pour les prestations fédérales)</h3>
+          <p class="help-text" style="margin:0 0 10px;">
+            Facultatif. Sert aux prestations fédérales fondées sur le revenu prises en charge (allocation canadienne pour les travailleurs, Allocation canadienne pour enfants, et crédit pour la TPS/TVH / Prestation canadienne pour l'épicerie et les essentiels). Les tranches d'impôt s'appliquent même si ces champs sont vides.
+          </p>
+          <div class="input-grid">
+            <div class="field">
+              <label for="marital_status">État matrimonial</label>
+              <select id="marital_status">
+                <option value="single" selected>Célibataire (ou séparé / divorcé / veuf aux fins des prestations)</option>
+                <option value="married">Marié ou conjoint de fait</option>
+              </select>
+            </div>
+            <div class="field" id="spouse_net_income_field" hidden>
+              <label for="spouse_net_income">Revenu net du conjoint (ligne 23600)</label>
+              <input id="spouse_net_income" type="text" inputmode="decimal" value="" placeholder="0" />
+              <p class="help-text">Leur revenu net pour l'année de réclamation maintenant. Laissez vide si zéro.</p>
+            </div>
+            <div class="field" id="spouse_working_income_field" hidden>
+              <label for="spouse_working_income">Revenu de travail du conjoint (facultatif)</label>
+              <input id="spouse_working_income" type="text" inputmode="decimal" value="" placeholder="0" />
+              <p class="help-text">Revenu d'emploi + travail autonome pour l'allocation canadienne pour les travailleurs. Si vide, seul votre revenu de travail est utilisé pour la phase d'entrée.</p>
+            </div>
+            <div class="field checkbox-field" id="use_same_spouse_income_future_field" hidden>
+              <label class="checkbox-label" for="use_same_spouse_income_future">
+                <input id="use_same_spouse_income_future" type="checkbox" checked />
+                Utiliser le même revenu du conjoint pour l'année de réclamation future
+              </label>
+            </div>
+            <div class="field" id="spouse_future_net_income_field" hidden>
+              <label for="spouse_future_net_income">Revenu net du conjoint l'année future</label>
+              <input id="spouse_future_net_income" type="text" inputmode="decimal" value="" placeholder="0" />
+            </div>
+            <div class="field" id="spouse_future_working_income_field" hidden>
+              <label for="spouse_future_working_income">Revenu de travail du conjoint l'année future</label>
+              <input id="spouse_future_working_income" type="text" inputmode="decimal" value="" placeholder="0" />
+            </div>
+            <div class="field">
+              <label for="number_of_children">Nombre d'enfants admissibles</label>
+              <input id="number_of_children" type="number" inputmode="numeric" min="0" max="12" step="1" value="0" />
+              <p class="help-text">Enfants de moins de 19 ans pour le crédit TPS/TVH / PCE; de moins de 18 ans pour l'ACE. La garde partagée n'est pas modélisée.</p>
+            </div>
+          </div>
+          <div id="child_ages_container" class="child-ages" hidden>
+            <p class="help-text" style="margin:10px 0 8px;">Âges des enfants au début de la période de prestations de la réclamation maintenant. Les âges avancent automatiquement pour l'année future.</p>
+            <div id="child_age_fields" class="input-grid"></div>
           </div>
         </div>
 
@@ -140,9 +189,9 @@
               <p class="help-text">Sert seulement à projeter les seuils fiscaux futurs lorsque les tables officielles sont absentes.</p>
             </div>
             <div class="field">
-              <label for="refund_use">Que feriez-vous d'un remboursement reçu maintenant?</label>
+              <label for="refund_use">Que feriez-vous des liquidités reçues plus tôt?</label>
               <select id="refund_use">
-                <option value="invest">L'investir</option>
+                <option value="invest">Les investir</option>
                 <option value="debt">Rembourser une dette</option>
               </select>
             </div>
@@ -171,6 +220,110 @@
           <p id="verdict_why" class="verdict-why" hidden></p>
         </section>
 
+        <section class="compare-block" aria-labelledby="endpoint-heading">
+          <h3 id="endpoint-heading" class="block-heading">Valeur à la date de comparaison</h3>
+          <p id="endpoint_label_note" class="help-text" style="margin:0 0 10px;"></p>
+          <dl class="why-list endpoint-summary">
+            <div class="why-row">
+              <dt>Réclamer maintenant</dt>
+              <dd id="out_claim_now_at_endpoint">$–</dd>
+            </div>
+            <div class="why-row">
+              <dt>Réclamer plus tard</dt>
+              <dd id="out_claim_later_at_endpoint">$–</dd>
+            </div>
+            <div class="why-row is-total">
+              <dt id="endpoint_diff_label">Écart (plus tard − maintenant)</dt>
+              <dd id="out_endpoint_difference">$–</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="why-block" aria-labelledby="breakdown-heading">
+          <h3 id="breakdown-heading" class="block-heading">Détail par scénario</h3>
+          <div class="why-grid">
+            <dl class="why-list" aria-labelledby="breakdown_now_title">
+              <div class="why-row is-total">
+                <dt id="breakdown_now_title">Réclamer maintenant</dt>
+                <dd></dd>
+              </div>
+              <div class="why-row">
+                <dt>Économie d'impôt</dt>
+                <dd id="out_now_tax_saved">$–</dd>
+              </div>
+              <div class="why-row">
+                <dt>Prestations fédérales additionnelles</dt>
+                <dd id="out_now_additional_benefits">$–</dd>
+              </div>
+              <div class="why-row">
+                <dt>Valeur économique nominale totale</dt>
+                <dd id="out_now_nominal_economic">$–</dd>
+              </div>
+              <div class="why-row">
+                <dt id="out_now_endpoint_label">Valeur à la date de comparaison</dt>
+                <dd id="out_now_value_at_endpoint">$–</dd>
+              </div>
+            </dl>
+            <dl class="why-list" aria-labelledby="breakdown_later_title">
+              <div class="why-row is-total">
+                <dt id="breakdown_later_title">Réclamer plus tard</dt>
+                <dd></dd>
+              </div>
+              <div class="why-row">
+                <dt>Économie d'impôt</dt>
+                <dd id="out_later_tax_saved">$–</dd>
+              </div>
+              <div class="why-row">
+                <dt>Prestations fédérales additionnelles</dt>
+                <dd id="out_later_additional_benefits">$–</dd>
+              </div>
+              <div class="why-row">
+                <dt>Valeur économique nominale totale</dt>
+                <dd id="out_later_nominal_economic">$–</dd>
+              </div>
+              <div class="why-row">
+                <dt id="out_later_endpoint_label">Valeur à la date de comparaison</dt>
+                <dd id="out_later_value_at_endpoint">$–</dd>
+              </div>
+            </dl>
+          </div>
+
+          <details id="program_breakdown" class="program-breakdown" hidden>
+            <summary>Détail par programme (ACT / ACE / PCE)</summary>
+            <div class="why-grid" style="margin-top:10px;">
+              <dl class="why-list">
+                <div class="why-row is-total"><dt>Réclamer maintenant</dt><dd></dd></div>
+                <div class="why-row"><dt>Hausse ACT</dt><dd id="out_now_cwb">$–</dd></div>
+                <div class="why-row"><dt>Hausse ACE</dt><dd id="out_now_ccb">$–</dd></div>
+                <div class="why-row"><dt>Hausse PCE</dt><dd id="out_now_cgeb">$–</dd></div>
+              </dl>
+              <dl class="why-list">
+                <div class="why-row is-total"><dt>Réclamer plus tard</dt><dd></dd></div>
+                <div class="why-row"><dt>Hausse ACT</dt><dd id="out_later_cwb">$–</dd></div>
+                <div class="why-row"><dt>Hausse ACE</dt><dd id="out_later_ccb">$–</dd></div>
+                <div class="why-row"><dt>Hausse PCE</dt><dd id="out_later_cgeb">$–</dd></div>
+              </dl>
+            </div>
+          </details>
+
+          <div class="why-grid" style="margin-top:14px;">
+            <dl class="why-list">
+              <div class="why-row">
+                <dt id="rate_now_label">Taux effectif de valeur économique, maintenant</dt>
+                <dd id="out_current_blended_rate">–</dd>
+              </div>
+              <div class="why-row">
+                <dt id="rate_later_label">Taux effectif de valeur économique, plus tard</dt>
+                <dd id="out_future_blended_rate">–</dd>
+              </div>
+              <div class="why-row">
+                <dt>Rendement annuel de seuil (coin fiscal seulement)</dt>
+                <dd id="out_break_even_return">–</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
         <section class="compare-block" aria-labelledby="compare-heading">
           <h3 id="compare-heading" class="block-heading">Comparer vos options</h3>
           <div class="table-wrap">
@@ -180,7 +333,7 @@
                   <th scope="col">Stratégie</th>
                   <th scope="col">Déduction maintenant</th>
                   <th scope="col" id="compare_later_heading">Déduction plus tard</th>
-                  <th scope="col" id="compare_value_heading">Valeur plus tard</th>
+                  <th scope="col" id="compare_value_heading">Valeur à la date de comparaison</th>
                 </tr>
               </thead>
               <tbody id="compare_table_body"></tbody>
@@ -189,46 +342,10 @@
           <p id="optimal_note" class="optimal-note" hidden></p>
         </section>
 
-        <section class="why-block" aria-labelledby="why-heading">
-          <h3 id="why-heading" class="block-heading">Pourquoi ce résultat</h3>
-          <div class="why-grid">
-            <dl class="why-list">
-              <div class="why-row">
-                <dt id="why_tax_now_label">Impôt économisé si réclamé maintenant</dt>
-                <dd id="out_claim_now_tax_saved">$–</dd>
-              </div>
-              <div class="why-row">
-                <dt id="why_tax_later_label">Impôt économisé si réclamé plus tard</dt>
-                <dd id="out_defer_tax_saved">$–</dd>
-              </div>
-              <div class="why-row">
-                <dt id="why_fv_label">Valeur ultérieure de l'économie d'aujourd'hui</dt>
-                <dd id="out_claim_now_future_value">$–</dd>
-              </div>
-              <div class="why-row is-total">
-                <dt id="why_advantage_label">Avantage</dt>
-                <dd id="out_advantage">$–</dd>
-              </div>
-            </dl>
-            <dl class="why-list">
-              <div class="why-row">
-                <dt id="rate_now_label">Taux effectif de déduction, maintenant</dt>
-                <dd id="out_current_blended_rate">–</dd>
-              </div>
-              <div class="why-row">
-                <dt id="rate_later_label">Taux effectif de déduction, plus tard</dt>
-                <dd id="out_future_blended_rate">–</dd>
-              </div>
-              <div class="why-row">
-                <dt>Rendement annuel de seuil</dt>
-                <dd id="out_break_even_return">–</dd>
-              </div>
-            </dl>
-          </div>
-        </section>
-
         <div class="notice-list">
-          <p id="tax_only_notice" class="notice">Comparaison fiscale seulement. Les prestations et récupérations fondées sur le revenu ne sont pas incluses.</p>
+          <p id="benefits_included_notice" class="notice">Les prestations fédérales fondées sur le revenu sont incluses lorsqu'elles sont prises en charge (ACT, ACE, PCE). Les prestations provinciales et territoriales ne sont pas modélisées.</p>
+          <p id="benefit_projection_notice" class="notice" hidden></p>
+          <p id="household_assumption_notice" class="notice">La structure familiale future est supposée inchangée, sauf que les âges des enfants avancent selon les années avant la réclamation future.</p>
           <p id="projection_warning" class="notice" hidden></p>
           <p id="quebec_notice" class="notice qc" hidden>Limitation pour le Québec : les résultats utilisent le modèle annuel partagé, y compris l'abattement fédéral du Québec, le RRQ, l'assurance-emploi du Québec, le RQAP et la déduction pour travailleurs sur le revenu d'emploi. Ce n'est pas une déclaration TP-1 complète.</p>
         </div>
@@ -245,17 +362,20 @@
       <div class="assumptions-body">
         <ul class="detail-list">
           <li>Chemin revenu d'emploi via le moteur fiscal canadien partagé (tranches, crédits non remboursables y compris le BPA fédéral majoré, et réductions provinciales modélisées comme la réduction d'impôt de l'Ontario et la réduction d'impôt de la C.-B. le cas échéant).</li>
-          <li>Le taux effectif de déduction est l'économie d'impôt divisée par la déduction — un taux mixte sur toutes les tranches traversées.</li>
+          <li>La valeur économique pour chaque année de réclamation est l'économie d'impôt plus les hausses de prestations fédérales prises en charge (ACT, ACE et crédit TPS/TVH / PCE), chacune capitalisée depuis sa date de réception assumée jusqu'à la date de comparaison.</li>
+          <li>Le taux effectif de valeur économique est la valeur économique nominale totale divisée par la déduction — un taux mixte sur les tranches et les phases de prestations traversées.</li>
           <li>Lorsque les tables officielles de l'année future sont absentes, les seuils indexés sont projetés mécaniquement à partir de la dernière année officielle avec l'inflation saisie.</li>
-          <li>Les prestations et récupérations fondées sur le revenu (ACE, crédits de TPS/TVH, récupération de la SV, SRG, etc.) ne sont pas modélisées.</li>
+          <li>Lorsque les paramètres de l'année de prestations future ne sont pas publiés, le calculateur applique les dernières règles publiées ACT/ACE/PCE au revenu familial projeté (règles actuelles projetées) et le divulgue.</li>
+          <li>Les prestations provinciales et territoriales ne sont pas modélisées. La récupération de la SV, le SRG, les suppléments pour invalidité, la prestation pour enfants handicapés et la garde partagée sont hors portée.</li>
           <li>La cotisation REER est supposée déjà faite. Ce calculateur compare le calendrier de déduction, pas l'espace de cotisation.</li>
-          <li>Les stratégies sont comparées à la date de réclamation future, en dollars nominaux. Le RPC, l'AE, le RRQ, l'assurance-emploi du Québec et le RQAP sont exclus, parce qu'une déduction REER ne réduit pas ces cotisations.</li>
+          <li>Les stratégies sont comparées au 30 juin de (année d'imposition future + 2), en dollars nominaux. Le RPC, l'AE, le RRQ, l'assurance-emploi du Québec et le RQAP sont exclus, parce qu'une déduction REER ne réduit pas ces cotisations.</li>
+          <li>La structure familiale future est supposée inchangée, sauf l'avancement des âges des enfants.</li>
           <li>Le Québec utilise le modèle annuel partagé, y compris l'abattement fédéral du Québec et un revenu imposable québécois distinct après la déduction pour travailleurs. Ce n'est pas une TP-1 complète : la prime d'assurance médicaments, le crédit de solidarité, l'allocation famille et les montants pour conjoint ou personnes à charge ne sont pas modélisés.</li>
         </ul>
         <p class="help-text"><a href="/fr/calculators/rrsp-deduction-timing/methodology/">Page de méthodologie complète</a></p>
-        <h3 class="block-heading">Arithmétique du seuil de rentabilité</h3>
+        <h3 class="block-heading">Calendrier des flux et montrer l'arithmétique</h3>
         <p class="help-text">
-          Le <span id="formula_use_label">rendement du placement</span> s'applique au remboursement qui pourrait être reçu aujourd'hui. L'économie d'impôt future n'est pas capitalisée.
+          Le <span id="formula_use_label">rendement du placement</span> s'applique à chaque flux d'impôt et de prestations depuis sa date de réception assumée jusqu'à la date de comparaison. L'économie d'impôt et l'ACT sont datées au 1<sup>er</sup> juillet de l'année suivant la réclamation; les paiements mensuels ACE et trimestriels PCE couvrent juillet (T+1)–juin (T+2).
         </p>
         <pre id="formula_output" class="formula-box" aria-live="polite"></pre>
         <h3 class="block-heading">Détail du calcul fiscal</h3>
@@ -289,15 +409,15 @@
       <h2 id="faq-heading" class="panel-heading">FAQ</h2>
       <details>
         <summary>Devrais-je réclamer ma déduction REER maintenant ou la garder pour plus tard?</summary>
-        <p>Réclamez maintenant lorsque la valeur capitalisée du remboursement d'aujourd'hui dépasse l'économie d'impôt future. Reportez la déduction lorsque l'année à revenu plus élevé produit assez d'économie supplémentaire pour battre ce coût d'opportunité.</p>
+        <p>Dans ces hypothèses, réclamez maintenant lorsque la valeur économique actualisée des flux d'impôt et de prestations d'aujourd'hui à la date de comparaison dépasse celle de réclamer plus tard. Reportez la déduction lorsque la valeur économique actualisée de la réclamation future est plus élevée.</p>
       </details>
       <details>
         <summary>Le taux marginal suffit-il pour cette décision?</summary>
-        <p>Non. Le calculateur utilise la différence complète d'impôt avant et après la déduction — le taux effectif de déduction sur toutes les tranches traversées.</p>
+        <p>Non. Le calculateur utilise la différence complète avant/après en impôt plus prestations fédérales prises en charge — le taux effectif de valeur économique sur toutes les tranches et phases de prestations traversées.</p>
       </details>
       <details>
         <summary>Ce calculateur prédit-il mon remboursement officiel de l'ARC?</summary>
-        <p>Non. Il estime la différence d'impôt créée par la déduction REER selon des hypothèses explicites. Votre remboursement réel dépend aussi des retenues, crédits, autres déductions, prestations et détails de votre déclaration.</p>
+        <p>Non. Il estime la différence de valeur économique créée par la déduction REER selon des hypothèses explicites. Votre remboursement et vos prestations réels dépendent aussi des retenues, crédits, autres déductions, prestations provinciales, arrangements de garde et détails de votre déclaration.</p>
       </details>
     </section>
 

@@ -48,6 +48,7 @@ export function normalizeHousehold(household = {}) {
   const maritalStatusRaw = String(household.maritalStatus || 'single').toLowerCase();
   const married =
     maritalStatusRaw === 'married' ||
+    maritalStatusRaw === 'married_or_common_law' ||
     maritalStatusRaw === 'common-law' ||
     maritalStatusRaw === 'common_law' ||
     maritalStatusRaw === 'couple';

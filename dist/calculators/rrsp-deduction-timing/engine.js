@@ -7,13 +7,21 @@ import {
   resolveTaxDataForYear
 } from "../canada-income-tax/js/tax.projection.js";
 import { getTaxBreakpoints } from "../canada-income-tax/js/tax.kinks.js";
+import {
+  comparisonEndpoint,
+  evaluateClaimEconomicValue,
+  normalizeHouseholdInput,
+  householdForEngine,
+  collectBenefitKinkNetIncomes,
+  FUTURE_BENEFIT_PROJECTION_DISCLOSURE
+} from "./economic-value.js";
 
 const SUPPORTED_TAX_YEARS = OFFICIAL_TAX_YEARS.slice();
 const DEFAULT_TAX_YEAR = latestOfficialTaxYear();
 const TAX_DATA_BASE_PATH = "/calculators/canada-income-tax/data";
 const CLOSE_ENOUGH_DOLLARS = 50;
-/** Prefer a corner only when the split edge is within floating-point noise. */
-const SPLIT_ADVANTAGE_THRESHOLD = 0.01;
+/** Prefer a corner when the split edge is within money-rounding noise. */
+const SPLIT_ADVANTAGE_THRESHOLD = 2;
 const SPLIT_AMOUNT_TOLERANCE = 1;
 /** Local $1 polish around the best candidate (catches missed nearby statutory kinks). */
 const LOCAL_REFINE_RADIUS = 400;
@@ -162,12 +170,83 @@ function breakEvenAnnualRate(currentSaving, futureSaving, years) {
   return Number.isFinite(rate) ? rate : null;
 }
 
+/**
+ * Attach benefits catalog to resolved tax data. CPI-projected tax bundles omit
+ * benefits.json; the shared benefits resolver needs a per-year benefits shell
+ * (available:false + allowsCurrentRulesProjection) plus benefitsByYear for
+ * projected-current-rules fallback.
+ */
+function synthesizeProjectedBenefitsShell(targetYear, benefitsCatalog) {
+  const year = Number(targetYear);
+  const byYear = benefitsCatalog?.benefitsByYear || {};
+  if (byYear[year]) return byYear[year];
+
+  const years = Object.keys(byYear)
+    .map(Number)
+    .filter((y) => Number.isFinite(y))
+    .sort((a, b) => b - a);
+  const latest =
+    (years.length ? byYear[years[0]] : null) || benefitsCatalog?.benefits || null;
+  if (!latest) return null;
+
+  const shellProgram = (prog, label) => ({
+    ...(prog && typeof prog === "object" ? prog : {}),
+    available: false,
+    allowsCurrentRulesProjection: true,
+    unavailableReason: `Official ${label} parameters for tax year ${year} are not yet published. Using projected current-rules mode.`,
+    baseYear: year
+  });
+
+  return {
+    year,
+    meta: {
+      ...(latest.meta || {}),
+      description: `Projected-current-rules benefits shell for tax year ${year}`
+    },
+    gstHstCredit: shellProgram(latest.gstHstCredit, "CGEB"),
+    canadaWorkersBenefit: shellProgram(latest.canadaWorkersBenefit, "CWB"),
+    canadaChildBenefit: shellProgram(latest.canadaChildBenefit, "CCB"),
+    provincialPrograms: latest.provincialPrograms || {
+      available: false,
+      note: "Provincial and territorial income-tested benefits are not modeled."
+    }
+  };
+}
+
+function toTaxDataBundle(resolved, benefitsCatalog) {
+  const benefitsByYear = {
+    ...(benefitsCatalog?.benefitsByYear || {}),
+    ...(resolved.benefitsByYear || {})
+  };
+  let benefits = resolved.benefits || null;
+  if (!benefits) {
+    benefits = synthesizeProjectedBenefitsShell(resolved.year, {
+      benefits: benefitsCatalog?.benefits,
+      benefitsByYear
+    });
+  }
+  if (benefits && Number.isFinite(Number(resolved.year))) {
+    benefitsByYear[resolved.year] = benefits;
+  }
+  return {
+    year: resolved.year,
+    federal: resolved.federal,
+    provinces: resolved.provinces,
+    payroll: resolved.payroll,
+    dividends: resolved.dividends,
+    benefits,
+    benefitsByYear,
+    meta: resolved.meta
+  };
+}
+
 function runTaxScenario({
   year,
   province,
   employmentIncome,
   rrspDeduction,
   dataOverride,
+  household = null,
   roundToDollar = false
 }) {
   // Optimizer / timing comparisons use exact tax (no dollar rounding). Display layers may round.
@@ -175,12 +254,14 @@ function runTaxScenario({
     ...(dataOverride ? { dataOverride } : {}),
     ...(roundToDollar === false ? { roundToDollar: false } : {})
   };
+  const hh = household || {};
   const before = computePersonalTax(
     {
       year,
       province,
       employmentIncome,
-      rrspDeduction: 0
+      rrspDeduction: 0,
+      household: hh
     },
     opts
   );
@@ -190,7 +271,8 @@ function runTaxScenario({
       year,
       province,
       employmentIncome,
-      rrspDeduction
+      rrspDeduction,
+      household: hh
     },
     opts
   );
@@ -211,20 +293,37 @@ function taxSavingOnly(args) {
   return runTaxScenario(args).taxSaved;
 }
 
-function collectIncomeKinkPoints(taxData, province, year) {
+function economicValueOnly(args) {
+  const evaluated = evaluateClaimEconomicValue({
+    claimTaxYear: args.year,
+    province: args.province,
+    employmentIncome: args.employmentIncome,
+    rrspDeduction: args.rrspDeduction,
+    taxData: args.dataOverride,
+    household: args.household,
+    annualRate: args.annualRate,
+    comparisonDate: args.comparisonDate
+  });
+  return evaluated.valueAtComparisonDate;
+}
+
+function collectIncomeKinkPoints(taxData, province, year, household = null) {
   const code = String(province || "").toUpperCase();
+  const hh = household || {};
   const probe = (income) =>
     computePersonalTax(
       {
         year,
         province: code,
         employmentIncome: Math.max(0, income),
-        rrspDeduction: 0
+        rrspDeduction: 0,
+        household: hh
       },
       { dataOverride: taxData, roundToDollar: false }
     );
 
   // Shared breakpoints: brackets, BPA phase-outs, OHP, inverted OTR/surtax where applicable.
+  // Keep full rows so callers can apply federal vs provincial taxable-income bases.
   return getTaxBreakpoints(taxData, code, {
     computeTaxAfterCredits: (income) => probe(income).breakdown?.provincial?.taxAfterCredits ?? 0,
     // OTR applies after surtax + DTC; taxBeforeReduction ≈ taxAfterDividendCredits.
@@ -236,9 +335,15 @@ function collectIncomeKinkPoints(taxData, province, year) {
   });
 }
 
-function taxBasesBeforeDeduction(year, province, employmentIncome, taxData) {
+function taxBasesBeforeDeduction(year, province, employmentIncome, taxData, household = null) {
   const base = computePersonalTax(
-    { year, province, employmentIncome, rrspDeduction: 0 },
+    {
+      year,
+      province,
+      employmentIncome,
+      rrspDeduction: 0,
+      household: household || {}
+    },
     { dataOverride: taxData, roundToDollar: false }
   );
   const federalTaxableIncome = Number(base.totals?.taxableIncome);
@@ -252,8 +357,8 @@ function taxBasesBeforeDeduction(year, province, employmentIncome, taxData) {
   };
 }
 
-function taxableIncomeBeforeDeduction(year, province, employmentIncome, taxData) {
-  return taxBasesBeforeDeduction(year, province, employmentIncome, taxData).federalTaxableIncome;
+function taxableIncomeBeforeDeduction(year, province, employmentIncome, taxData, household = null) {
+  return taxBasesBeforeDeduction(year, province, employmentIncome, taxData, household).federalTaxableIncome;
 }
 
 function kinkTaxableBases(kink, bases) {
@@ -264,20 +369,35 @@ function kinkTaxableBases(kink, bases) {
   return [bases.federalTaxableIncome];
 }
 
-function taxRowAtNetIncome(year, province, employmentIncome, ti0, ni, taxData) {
+function taxRowAtNetIncome(year, province, employmentIncome, ti0, ni, taxData, household = null) {
   const ded = Math.max(0, ti0 - ni);
   return computePersonalTax(
-    { year, province, employmentIncome, rrspDeduction: ded },
+    {
+      year,
+      province,
+      employmentIncome,
+      rrspDeduction: ded,
+      household: household || {}
+    },
     { dataOverride: taxData, roundToDollar: false }
   );
 }
 
 /**
  * Lowest net income where predicate(ni) is true, under fixed employment income.
+ * For Quebec, provincial kinks invert against Quebec taxable income.
  */
-function invertNetIncomePredicate(year, province, employmentIncome, taxData, predicate, baseKind = "federal") {
+function invertNetIncomePredicate(
+  year,
+  province,
+  employmentIncome,
+  taxData,
+  predicate,
+  baseKind = "federal",
+  household = null
+) {
   const code = String(province || "").toUpperCase();
-  const bases = taxBasesBeforeDeduction(year, code, employmentIncome, taxData);
+  const bases = taxBasesBeforeDeduction(year, code, employmentIncome, taxData, household);
   const ti0 = baseKind === "provincial" ? bases.provincialTaxableIncome : bases.federalTaxableIncome;
   const federalTi0 = bases.federalTaxableIncome;
   if (!(ti0 > 0)) return null;
@@ -285,7 +405,7 @@ function invertNetIncomePredicate(year, province, employmentIncome, taxData, pre
   const rowAtBaseIncome = (baseNi) => {
     const deduction = Math.max(0, ti0 - baseNi);
     const federalNi = Math.max(0, federalTi0 - deduction);
-    return taxRowAtNetIncome(year, code, employmentIncome, federalTi0, federalNi, taxData);
+    return taxRowAtNetIncome(year, code, employmentIncome, federalTi0, federalNi, taxData, household);
   };
 
   if (!predicate(rowAtBaseIncome(ti0), ti0)) {
@@ -308,7 +428,7 @@ function invertNetIncomePredicate(year, province, employmentIncome, taxData, pre
  * Net-income point where an income-driven provincial reduction stops fully wiping
  * provincial tax, under a fixed employment income (CPP/EI credits held constant).
  */
-function findProvincialReductionFullWipeNetIncome(year, province, employmentIncome, taxData) {
+function findProvincialReductionFullWipeNetIncome(year, province, employmentIncome, taxData, household = null) {
   const code = String(province || "").toUpperCase();
   const tr = taxData?.provinces?.[code]?.taxReduction;
   if (!tr || typeof tr !== "object") return null;
@@ -334,17 +454,17 @@ function findProvincialReductionFullWipeNetIncome(year, province, employmentInco
     const p = row.breakdown?.provincial || {};
     const taxBefore = Number(p.taxAfterDividendCredits ?? p.taxAfterSurtax ?? p.taxAfterCredits) || 0;
     return taxBefore > rawReduction(ni);
-  }, "provincial");
+  }, "provincial", household);
 }
 
 /** Net income where federal (or provincial) net tax becomes positive under fixed employment. */
-function findJurisdictionTaxOnsetNetIncome(year, province, employmentIncome, taxData, which) {
+function findJurisdictionTaxOnsetNetIncome(year, province, employmentIncome, taxData, which, household = null) {
   const baseKind = which === "provincial" ? "provincial" : "federal";
   return invertNetIncomePredicate(year, province, employmentIncome, taxData, (row) => {
     if (which === "federal") return Number(row.totals?.federalTax) > 0;
     if (which === "provincial") return Number(row.totals?.provTax) > 0;
     return Number(row.totals?.totalIncomeTax) > 0;
-  }, baseKind);
+  }, baseKind, household);
 }
 
 /**
@@ -419,8 +539,8 @@ function claimAmountToExitCurrentBracket(taxableIncome, taxData, province, maxDe
 }
 
 /**
- * Maximize Value(x) = TaxSavingNow(x)*(1+r)^n + TaxSavingLater(D-x)
- * by evaluating breakpoints of the piecewise Canadian tax functions.
+ * Maximize Value(x) = EconValueNow(x) + EconValueLater(D-x)
+ * at the common comparison date (tax + supported federal benefits, timed cash flows).
  */
 function optimizeDeductionSplit({
   deductionAmount,
@@ -432,7 +552,10 @@ function optimizeDeductionSplit({
   currentYear,
   futureYear,
   currentData,
-  futureData
+  futureData,
+  householdNow = null,
+  householdLater = null,
+  comparisonDate = null
 }) {
   if (!isNonNegativeIntegerYears(yearsToWait)) {
     return {
@@ -455,35 +578,41 @@ function optimizeDeductionSplit({
     };
   }
 
+  const endpoint = comparisonDate || comparisonEndpoint(futureYear);
+  const hhNow = householdNow || {};
+  const hhLater = householdLater || {};
+
   const D = Math.max(0, Number(deductionAmount) || 0);
   const currentBase = runTaxScenario({
     year: currentYear,
     province,
     employmentIncome: currentIncome,
     rrspDeduction: 0,
-    dataOverride: currentData
+    dataOverride: currentData,
+    household: hhNow
   });
   const futureBase = runTaxScenario({
     year: futureYear,
     province,
     employmentIncome: futureIncome,
     rrspDeduction: 0,
-    dataOverride: futureData
+    dataOverride: futureData,
+    household: hhLater
   });
 
   const currentTI = currentBase.before.totals.taxableIncome;
   const futureTI = futureBase.before.totals.taxableIncome;
-  const currentBases = taxBasesBeforeDeduction(currentYear, province, currentIncome, currentData);
-  const futureBases = taxBasesBeforeDeduction(futureYear, province, futureIncome, futureData);
+  const currentBases = taxBasesBeforeDeduction(currentYear, province, currentIncome, currentData, hhNow);
+  const futureBases = taxBasesBeforeDeduction(futureYear, province, futureIncome, futureData, hhLater);
 
   const candidates = [];
-  for (const kink of collectIncomeKinkPoints(currentData, province, currentYear)) {
+  for (const kink of collectIncomeKinkPoints(currentData, province, currentYear, hhNow)) {
     for (const taxableBase of kinkTaxableBases(kink, currentBases)) {
       const x = deductionToReachIncome(taxableBase, kink.income, D);
       if (x != null) candidates.push(x);
     }
   }
-  for (const kink of collectIncomeKinkPoints(futureData, province, futureYear)) {
+  for (const kink of collectIncomeKinkPoints(futureData, province, futureYear, hhLater)) {
     for (const taxableBase of kinkTaxableBases(kink, futureBases)) {
       const later = deductionToReachIncome(taxableBase, kink.income, D);
       if (later != null) candidates.push(D - later);
@@ -491,12 +620,12 @@ function optimizeDeductionSplit({
   }
 
   // Employment-path credit / reduction full-wipe points (CPP/EI credits fixed with E).
-  const addEmploymentPathKinks = (year, income, bases, data, toClaimNow) => {
+  const addEmploymentPathKinks = (year, income, bases, data, household, toClaimNow) => {
     const extras = [
-      { income: findProvincialReductionFullWipeNetIncome(year, province, income, data), base: "provincial" },
-      { income: findJurisdictionTaxOnsetNetIncome(year, province, income, data, "federal"), base: "federal" },
-      { income: findJurisdictionTaxOnsetNetIncome(year, province, income, data, "provincial"), base: "provincial" },
-      { income: findJurisdictionTaxOnsetNetIncome(year, province, income, data, "total"), base: "federal" }
+      { income: findProvincialReductionFullWipeNetIncome(year, province, income, data, household), base: "provincial" },
+      { income: findJurisdictionTaxOnsetNetIncome(year, province, income, data, "federal", household), base: "federal" },
+      { income: findJurisdictionTaxOnsetNetIncome(year, province, income, data, "provincial", household), base: "provincial" },
+      { income: findJurisdictionTaxOnsetNetIncome(year, province, income, data, "total", household), base: "federal" }
     ];
     for (const kink of extras) {
       if (kink.income == null) continue;
@@ -505,8 +634,19 @@ function optimizeDeductionSplit({
       candidates.push(toClaimNow ? amount : D - amount);
     }
   };
-  addEmploymentPathKinks(currentYear, currentIncome, currentBases, currentData, true);
-  addEmploymentPathKinks(futureYear, futureIncome, futureBases, futureData, false);
+  addEmploymentPathKinks(currentYear, currentIncome, currentBases, currentData, hhNow, true);
+  addEmploymentPathKinks(futureYear, futureIncome, futureBases, futureData, hhLater, false);
+
+  // Benefit phase-out / phase-in AFNI-style kink incomes (shared params only).
+  // Benefit AFNI is a federal net-income concept, so these stay on federal taxable income.
+  for (const kink of collectBenefitKinkNetIncomes(currentData, currentYear, hhNow)) {
+    const x = deductionToReachIncome(currentTI, kink, D);
+    if (x != null) candidates.push(x);
+  }
+  for (const kink of collectBenefitKinkNetIncomes(futureData, futureYear, hhLater)) {
+    const later = deductionToReachIncome(futureTI, kink, D);
+    if (later != null) candidates.push(D - later);
+  }
 
   // Dense safety net for large deductions crossing many bands (still deterministic).
   if (D > 0) {
@@ -524,24 +664,46 @@ function optimizeDeductionSplit({
       province,
       employmentIncome: currentIncome,
       rrspDeduction: claimNow,
-      dataOverride: currentData
+      dataOverride: currentData,
+      household: hhNow
     });
     const laterSaving = taxSavingOnly({
       year: futureYear,
       province,
       employmentIncome: futureIncome,
       rrspDeduction: carryForward,
-      dataOverride: futureData
+      dataOverride: futureData,
+      household: hhLater
     });
-    const nowFv = futureValueOfRefund(nowSaving, yearsToWait, annualRate);
-    if (nowFv == null) return null;
+    const nowFv = economicValueOnly({
+      year: currentYear,
+      province,
+      employmentIncome: currentIncome,
+      rrspDeduction: claimNow,
+      dataOverride: currentData,
+      household: hhNow,
+      annualRate,
+      comparisonDate: endpoint
+    });
+    const laterFv = economicValueOnly({
+      year: futureYear,
+      province,
+      employmentIncome: futureIncome,
+      rrspDeduction: carryForward,
+      dataOverride: futureData,
+      household: hhLater,
+      annualRate,
+      comparisonDate: endpoint
+    });
+    if (nowFv == null || laterFv == null) return null;
     return {
       claimNow,
       carryForward,
       nowSaving,
       laterSaving,
       nowFutureValue: nowFv,
-      totalFutureValue: nowFv + laterSaving
+      laterFutureValue: laterFv,
+      totalFutureValue: nowFv + laterFv
     };
   };
 
@@ -569,43 +731,33 @@ function optimizeDeductionSplit({
       nowSaving: 0,
       laterSaving: 0,
       nowFutureValue: 0,
+      laterFutureValue: 0,
       totalFutureValue: 0
     };
   }
 
   // Corner scenarios (always computed exactly).
-  const cornerNowSaving = taxSavingOnly({
-    year: currentYear,
-    province,
-    employmentIncome: currentIncome,
-    rrspDeduction: D,
-    dataOverride: currentData
-  });
-  const cornerNowFv = futureValueOfRefund(cornerNowSaving, yearsToWait, annualRate) ?? 0;
-  const cornerLaterSaving = taxSavingOnly({
-    year: futureYear,
-    province,
-    employmentIncome: futureIncome,
-    rrspDeduction: D,
-    dataOverride: futureData
-  });
-
-  const allNowScenario = {
+  const allNowRow = evaluateClaimNow(D) || {
     claimNow: D,
     carryForward: 0,
-    nowSaving: cornerNowSaving,
+    nowSaving: 0,
     laterSaving: 0,
-    nowFutureValue: cornerNowFv,
-    totalFutureValue: cornerNowFv
+    nowFutureValue: 0,
+    laterFutureValue: 0,
+    totalFutureValue: 0
   };
-  const allLaterScenario = {
+  const allLaterRow = evaluateClaimNow(0) || {
     claimNow: 0,
     carryForward: D,
     nowSaving: 0,
-    laterSaving: cornerLaterSaving,
+    laterSaving: 0,
     nowFutureValue: 0,
-    totalFutureValue: cornerLaterSaving
+    laterFutureValue: 0,
+    totalFutureValue: 0
   };
+
+  const allNowScenario = allNowRow;
+  const allLaterScenario = allLaterRow;
 
   const bestCorner =
     allNowScenario.totalFutureValue >= allLaterScenario.totalFutureValue
@@ -636,24 +788,10 @@ function optimizeDeductionSplit({
       // Re-evaluate rounded split so displayed dollars match engine output.
       const roundedNow = strategy.claimNow;
       const roundedLater = Math.max(0, D - roundedNow);
-      strategy.claimNow = roundedNow;
-      strategy.carryForward = roundedLater;
-      strategy.nowSaving = taxSavingOnly({
-        year: currentYear,
-        province,
-        employmentIncome: currentIncome,
-        rrspDeduction: roundedNow,
-        dataOverride: currentData
-      });
-      strategy.laterSaving = taxSavingOnly({
-        year: futureYear,
-        province,
-        employmentIncome: futureIncome,
-        rrspDeduction: roundedLater,
-        dataOverride: futureData
-      });
-      strategy.nowFutureValue = futureValueOfRefund(strategy.nowSaving, yearsToWait, annualRate) ?? 0;
-      strategy.totalFutureValue = strategy.nowFutureValue + strategy.laterSaving;
+      const reevaluated = evaluateClaimNow(roundedNow);
+      if (reevaluated) {
+        strategy = { ...reevaluated, claimNow: roundedNow, carryForward: roundedLater };
+      }
       if (strategy.totalFutureValue - bestCorner.totalFutureValue < SPLIT_ADVANTAGE_THRESHOLD) {
         strategy = bestCorner;
         strategyKind =
@@ -709,7 +847,8 @@ function optimizeDeductionSplit({
     advantageVersusAllLater: strategy.totalFutureValue - allLaterScenario.totalFutureValue,
     candidatesEvaluated: points.length,
     labels: scenarioLabelsForYears(yearsToWait),
-    sameYearComparison: yearsToWait === 0
+    sameYearComparison: yearsToWait === 0,
+    comparisonDate: endpoint
   };
 }
 
@@ -726,7 +865,7 @@ function buildRecommendation({ deferAdvantage, refundUse, strategyKind, splitAdv
     }
     if (Math.abs(deferAdvantage) <= CLOSE_ENOUGH_DOLLARS) {
       return {
-        label: "Mathematically close",
+        label: "Approximately equivalent",
         tone: "neutral",
         sentence:
           "The modeled difference between the two same-year income profiles is small. This is not a multi-year timing decision."
@@ -734,17 +873,17 @@ function buildRecommendation({ deferAdvantage, refundUse, strategyKind, splitAdv
     }
     if (deferAdvantage > 0) {
       return {
-        label: "Second income profile yields more tax saving",
+        label: "Second income profile yields more economic value",
         tone: "defer",
         sentence:
-          "Under these inputs, the deduction produces a larger tax saving against the second income profile than the first. This is a same-year comparison, not a delay until another tax year."
+          "Under these inputs, the deduction produces larger tax-plus-benefit value against the second income profile than the first. This is a same-year comparison, not a delay until another tax year."
       };
     }
     return {
-      label: "First income profile yields more tax saving",
+      label: "First income profile yields more economic value",
       tone: "claim",
       sentence:
-        "Under these inputs, the deduction produces a larger tax saving against the first income profile. This is a same-year comparison, not a delay until another tax year.",
+        "Under these inputs, the deduction produces larger tax-plus-benefit value against the first income profile. This is a same-year comparison, not a delay until another tax year.",
       splitAdvantageVsNow
     };
   }
@@ -754,35 +893,35 @@ function buildRecommendation({ deferAdvantage, refundUse, strategyKind, splitAdv
       label: "Best deduction timing: partial claim",
       tone: "split",
       sentence:
-        "Under these inputs, claiming part of the deduction now and carrying the rest forward produces a higher future-dated value than claiming the full amount all now or all later."
+        "Under these modeled assumptions, claiming part of the deduction now and carrying the rest forward produces a higher value at the comparison date than claiming the full amount all now or all later."
     };
   }
 
   if (Math.abs(deferAdvantage) <= CLOSE_ENOUGH_DOLLARS) {
     return {
-      label: "Mathematically close",
+      label: "Approximately equivalent",
       tone: "neutral",
       sentence:
-        "The modeled difference is small. The cleaner answer may depend on certainty, cash-flow needs, and whether the refund would actually be used productively."
+        "The modeled difference is small. The cleaner answer may depend on certainty, cash-flow needs, and whether the tax and benefit cash flows would actually be used productively."
     };
   }
 
   if (deferAdvantage > 0) {
     return {
-      label: "Saving the deduction is ahead",
+      label: "Carry forward is ahead",
       tone: "defer",
       sentence:
-        "Under these inputs, the future tax saving is larger than the compounded value of using the refund now."
+        "Under these modeled assumptions, claiming later produces higher tax-plus-benefit value at the comparison date than claiming now."
     };
   }
 
   return {
-    label: "Claiming now is ahead",
+    label: "Claim now is ahead",
     tone: "claim",
     sentence:
       refundUse === "debt"
-        ? "Under these inputs, using the refund now at the debt payoff rate beats waiting for the higher-income year."
-        : "Under these inputs, investing the refund now beats waiting for the higher-income year.",
+        ? "Under these modeled assumptions, receiving the tax and benefit cash flows sooner and applying them at the debt payoff rate beats waiting."
+        : "Under these modeled assumptions, receiving the tax and benefit cash flows sooner and investing them beats waiting.",
     splitAdvantageVsNow
   };
 }
@@ -818,6 +957,9 @@ async function computeDeductionTiming(rawInputs = {}, runtime = {}) {
   const annualRate = Number.isFinite(annualRateRaw) ? annualRateRaw : 0;
   const inflationRate = clamp(parsePercent(rawInputs.inflationRate ?? DEFAULT_INFLATION * 100), -0.05, 0.2);
 
+  const householdRaw = rawInputs.household || rawInputs;
+  const householdNormalized = normalizeHouseholdInput(householdRaw, { forFutureYear: false });
+
   if (!parsedYears.ok) {
     return {
       error: {
@@ -842,7 +984,8 @@ async function computeDeductionTiming(rawInputs = {}, runtime = {}) {
         yearsToWait: parsedYears.raw,
         refundUse,
         annualRate,
-        inflationRate
+        inflationRate,
+        household: householdNormalized
       },
       warnings: [parsedYears.error],
       current: null,
@@ -854,17 +997,23 @@ async function computeDeductionTiming(rawInputs = {}, runtime = {}) {
   }
 
   const yearsToWait = parsedYears.years;
-
-  // Future tax year advances by the same integer year count used for compounding.
-  // Projection always bases on the latest official year ≤ future year (not the
-  // user's possibly older selected current year).
   const futureTaxYear = currentTaxYear + yearsToWait;
+  const endpoint = comparisonEndpoint(futureTaxYear);
+
+  const householdNow = householdForEngine(householdNormalized);
+  const householdLaterNormalized = normalizeHouseholdInput(householdRaw, {
+    forFutureYear: true,
+    yearsElapsed: yearsToWait
+  });
+  const householdLater = householdForEngine(householdLaterNormalized);
 
   const loadOfficialYearBound = (year) =>
     loadOfficialYear(year, {
       fsDataRoot: runtime.fsDataRoot,
       basePath: runtime.basePath
     });
+
+  const benefitsCatalog = await loadOfficialYearBound(latestOfficialTaxYear());
 
   const currentResolved = await resolveTaxDataForYear(currentTaxYear, {
     loadOfficialYear: loadOfficialYearBound,
@@ -880,68 +1029,118 @@ async function computeDeductionTiming(rawInputs = {}, runtime = {}) {
     provincialInflationRates: runtime.provincialInflationRates
   });
 
-  const currentDataOverride = {
-    federal: currentResolved.federal,
-    provinces: currentResolved.provinces,
-    payroll: currentResolved.payroll,
-    dividends: currentResolved.dividends
-  };
-  const futureDataOverride = {
-    federal: futureResolved.federal,
-    provinces: futureResolved.provinces,
-    payroll: futureResolved.payroll,
-    dividends: futureResolved.dividends
-  };
+  const currentDataOverride = toTaxDataBundle(currentResolved, benefitsCatalog);
+  const futureDataOverride = toTaxDataBundle(futureResolved, benefitsCatalog);
 
-  const current = runTaxScenario({
+  const currentTax = runTaxScenario({
     year: currentTaxYear,
     province,
     employmentIncome: currentIncome,
     rrspDeduction: deductionAmount,
-    dataOverride: currentDataOverride
+    dataOverride: currentDataOverride,
+    household: householdNow
   });
 
-  const future = runTaxScenario({
+  const futureTax = runTaxScenario({
     year: futureTaxYear,
     province,
     employmentIncome: futureIncome,
     rrspDeduction: deductionAmount,
-    dataOverride: futureDataOverride
+    dataOverride: futureDataOverride,
+    household: householdLater
   });
 
-  const claimNowFutureValue = futureValueOfRefund(current.taxSaved, yearsToWait, annualRate);
-  const deferValue = future.taxSaved;
-  const safeClaimNowFv = claimNowFutureValue == null ? null : claimNowFutureValue;
+  const rateForValuation = annualRate <= -1 ? 0 : annualRate;
+
+  const currentEcon = evaluateClaimEconomicValue({
+    claimTaxYear: currentTaxYear,
+    province,
+    employmentIncome: currentIncome,
+    rrspDeduction: deductionAmount,
+    taxData: currentDataOverride,
+    household: householdNow,
+    annualRate: rateForValuation,
+    comparisonDate: endpoint
+  });
+
+  const futureEcon = evaluateClaimEconomicValue({
+    claimTaxYear: futureTaxYear,
+    province,
+    employmentIncome: futureIncome,
+    rrspDeduction: deductionAmount,
+    taxData: futureDataOverride,
+    household: householdLater,
+    annualRate: rateForValuation,
+    comparisonDate: endpoint
+  });
+
+  const claimNowValueAtComparisonDate = currentEcon.valueAtComparisonDate;
+  const claimLaterValueAtComparisonDate = futureEcon.valueAtComparisonDate;
+  const safeClaimNowFv = claimNowValueAtComparisonDate;
+  const deferValue = claimLaterValueAtComparisonDate;
   const deferAdvantage =
-    safeClaimNowFv == null ? null : deferValue - safeClaimNowFv;
-  const rawTaxDifference = future.taxSaved - current.taxSaved;
+    safeClaimNowFv == null || deferValue == null ? null : deferValue - safeClaimNowFv;
+  const rawTaxDifference = futureTax.taxSaved - currentTax.taxSaved;
+  const rawEconomicDifference =
+    futureEcon.nominalEconomicValue - currentEcon.nominalEconomicValue;
   const requiredFutureTaxSaving = safeClaimNowFv;
   const requiredFutureBlendedRate =
     deductionAmount > 0 && requiredFutureTaxSaving != null
       ? requiredFutureTaxSaving / deductionAmount
       : 0;
-  const breakEven = breakEvenAnnualRate(current.taxSaved, future.taxSaved, yearsToWait);
+  const breakEven = breakEvenAnnualRate(currentTax.taxSaved, futureTax.taxSaved, yearsToWait);
 
-  // Bad rates make compounding undefined; use r=0 so FV(now) = now saving without
-  // rewriting the year count (which would mis-label a multi-year case as same-year).
-  const rateForOptimization = annualRate <= -1 ? 0 : annualRate;
+  const current = {
+    ...currentTax,
+    // Keep taxSaved as the unrounded shared-engine income-tax difference.
+    // Rounded tax+benefit figures remain on economic / nominalEconomicValue.
+    taxSaved: currentTax.taxSaved,
+    blendedRate:
+      deductionAmount > 0 ? currentEcon.effectiveEconomicValueRate : currentTax.blendedRate,
+    taxOnlyBlendedRate: currentTax.blendedRate,
+    economic: currentEcon,
+    additionalBenefits: currentEcon.additionalBenefits,
+    nominalEconomicValue: currentEcon.nominalEconomicValue,
+    valueAtComparisonDate: currentEcon.valueAtComparisonDate,
+    cwbIncrease: currentEcon.cwbIncrease,
+    ccbIncrease: currentEcon.ccbIncrease,
+    cgebIncrease: currentEcon.cgebIncrease
+  };
+
+  const future = {
+    ...futureTax,
+    taxSaved: futureTax.taxSaved,
+    blendedRate:
+      deductionAmount > 0 ? futureEcon.effectiveEconomicValueRate : futureTax.blendedRate,
+    taxOnlyBlendedRate: futureTax.blendedRate,
+    economic: futureEcon,
+    additionalBenefits: futureEcon.additionalBenefits,
+    nominalEconomicValue: futureEcon.nominalEconomicValue,
+    valueAtComparisonDate: futureEcon.valueAtComparisonDate,
+    cwbIncrease: futureEcon.cwbIncrease,
+    ccbIncrease: futureEcon.ccbIncrease,
+    cgebIncrease: futureEcon.cgebIncrease
+  };
+
   const optimization = optimizeDeductionSplit({
     deductionAmount,
     currentIncome,
     futureIncome,
     yearsToWait,
-    annualRate: rateForOptimization,
+    annualRate: rateForValuation,
     province,
     currentYear: currentTaxYear,
     futureYear: futureTaxYear,
     currentData: currentDataOverride,
-    futureData: futureDataOverride
+    futureData: futureDataOverride,
+    householdNow,
+    householdLater,
+    comparisonDate: endpoint
   });
 
-  // Pathological opportunity-cost rates make compounding undefined; fall back to tax-only corners.
   if (annualRate <= -1) {
-    const taxOnlyDefer = future.taxSaved - current.taxSaved;
-    optimization.strategyKind = taxOnlyDefer > CLOSE_ENOUGH_DOLLARS ? "all_later" : "all_now";
+    const econDefer = futureEcon.nominalEconomicValue - currentEcon.nominalEconomicValue;
+    optimization.strategyKind = econDefer > CLOSE_ENOUGH_DOLLARS ? "all_later" : "all_now";
     optimization.optimal =
       optimization.strategyKind === "all_later" ? optimization.allLater : optimization.allNow;
     optimization.advantageVersusAllNow =
@@ -958,11 +1157,17 @@ async function computeDeductionTiming(rawInputs = {}, runtime = {}) {
     yearsToWait
   });
 
+  const benefitsProjected =
+    Boolean(currentEcon.benefitProjection?.projected) ||
+    Boolean(futureEcon.benefitProjection?.projected);
+
   const warnings = [];
   if (deductionAmount <= 0) warnings.push("deduction");
   if (!province) warnings.push("province");
   if (futureIncome <= currentIncome) warnings.push("income");
-  if (current.taxSaved === 0 && deductionAmount > 0) warnings.push("noTax");
+  if (current.taxSaved === 0 && current.additionalBenefits === 0 && deductionAmount > 0) {
+    warnings.push("noTax");
+  }
   if (
     deductionAmount >
     Math.max(current.before.totals.netIncome, future.before.totals.netIncome)
@@ -970,7 +1175,9 @@ async function computeDeductionTiming(rawInputs = {}, runtime = {}) {
     warnings.push("largeDeduction");
   }
   if (annualRate <= -1) warnings.push("badRate");
-  if (claimNowFutureValue == null) warnings.push("badRate");
+  if (claimNowValueAtComparisonDate == null || claimLaterValueAtComparisonDate == null) {
+    warnings.push("badRate");
+  }
   if (yearsToWait === 0) warnings.push("sameYear");
 
   return {
@@ -986,7 +1193,26 @@ async function computeDeductionTiming(rawInputs = {}, runtime = {}) {
       refundUse,
       annualRate,
       inflationRate,
-      sameYearComparison: yearsToWait === 0
+      sameYearComparison: yearsToWait === 0,
+      household: {
+        maritalStatus: householdNormalized.maritalStatus,
+        spouseNetIncome: householdNormalized._spouseNetIncomeCurrent,
+        spouseEmploymentIncome: householdNormalized._spouseEmploymentIncomeCurrent,
+        spouseFutureNetIncome: householdNormalized._spouseFutureNetIncome,
+        spouseFutureEmploymentIncome: householdNormalized._spouseFutureEmploymentIncome,
+        useSameSpouseIncomeInFuture: householdNormalized.useSameSpouseIncomeInFuture,
+        numberOfChildren: householdNormalized.numberOfChildren,
+        childAges: householdNormalized.childAges.slice(),
+        childAgesAtFutureClaim: householdLater.childAges.slice()
+      },
+      householdAssumptions: {
+        structureUnchangedExceptChildAges: true,
+        childAgesAdvanceByYears: yearsToWait,
+        note:
+          "Future household structure is assumed unchanged except that child ages advance by the years until the future claim."
+      },
+      comparisonEndpoint: endpoint,
+      comparisonEndpointLabel: `30 June ${endpoint.year}`
     },
     taxTables: {
       current: {
@@ -1007,19 +1233,39 @@ async function computeDeductionTiming(rawInputs = {}, runtime = {}) {
     future,
     comparison: {
       claimNowFutureValue: safeClaimNowFv,
+      claimNowValueAtComparisonDate: safeClaimNowFv,
       deferValue,
+      claimLaterValueAtComparisonDate: deferValue,
       deferAdvantage,
+      differenceAtComparisonDate: deferAdvantage,
       rawTaxDifference,
+      rawEconomicDifference,
       requiredFutureTaxSaving,
       requiredFutureBlendedRate,
       breakEvenAnnualRate: breakEven,
-      recommendation
+      recommendation,
+      comparisonEndpoint: endpoint,
+      comparisonEndpointLabel: `30 June ${endpoint.year}`
+    },
+    benefits: {
+      included:
+        "Federal income-tested benefits are included where supported (CWB, CCB, CGEB).",
+      provincialNotModeled:
+        "Provincial and territorial income-tested benefits are not currently modeled.",
+      projected: benefitsProjected,
+      projectionDisclosure: benefitsProjected
+        ? FUTURE_BENEFIT_PROJECTION_DISCLOSURE ||
+          "Future benefit estimate: Current CCB, CGEB and CWB rules are applied where future program parameters have not yet been published. Actual future benefits may differ."
+        : null,
+      current: currentEcon.benefitProjection,
+      future: futureEcon.benefitProjection
     },
     optimization,
     sameYearComparison: yearsToWait === 0,
     warnings
   };
 }
+
 
 export {
   SUPPORTED_TAX_YEARS,
@@ -1036,5 +1282,8 @@ export {
   optimizeDeductionSplit,
   computeDeductionTiming,
   loadOfficialYear,
-  isOfficialTaxYear
+  isOfficialTaxYear,
+  comparisonEndpoint,
+  evaluateClaimEconomicValue,
+  normalizeHouseholdInput
 };

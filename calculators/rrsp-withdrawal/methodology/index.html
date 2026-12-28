@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inspect the Arithmetic: RRSP Withdrawal Calculator | The Long Math</title>
+  <meta name="description" content="Formulas, RRIF rules, tax-projection method, and present-value objective used by the RRSP Withdrawal Calculator." />
+  <link rel="canonical" href="https://www.thelongmath.com/calculators/rrsp-withdrawal/methodology/" />
+  <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/rrsp-withdrawal/methodology/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.thelongmath.com/calculators/rrsp-withdrawal/methodology/" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/calculators/rrsp-withdrawal/styles.css" />
+  <script defer src="/assets/js/site.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="wrap">
+    <header class="rw-hero">
+      <p class="hero-kicker">Inspect the arithmetic</p>
+      <h1>RRSP Withdrawal Calculator</h1>
+      <p class="lead">This page documents the annual simulation, RRIF minimums, incremental tax, present-value objective, and target-income optimizer. V1 is a single-person educational model, not a comprehensive retirement planner.</p>
+      <p class="lead"><strong>No opinions. No hidden assumptions. Just arithmetic.</strong></p>
+      <p><a class="inspect-arithmetic-btn" href="/calculators/rrsp-withdrawal/">Back to Calculator</a></p>
+    </header>
+
+    <article class="calc-panel methodology-content">
+      <section>
+        <h2>1. What the calculator answers</h2>
+        <p>Could deliberately withdrawing from an RRSP earlier reduce the modeled tax cost of eventually getting the money out?</p>
+        <p>Two strategies are compared:</p>
+        <ul>
+          <li><strong>Leave RRSP alone:</strong> no discretionary withdrawals before the latest RRSP maturity date; convert to a RRIF then; withdraw only the required RRIF minimum; include any remaining balance at the planning age.</li>
+          <li><strong>Tax-smoothing withdrawals:</strong> a constant target taxable-income ceiling, in starting-year dollars and indexed, with withdrawals never below a required RRIF minimum.</li>
+        </ul>
+        <p>The result is not a recommendation. Either strategy can have the lower modeled present-value tax cost.</p>
+      </section>
+
+      <section>
+        <h2>2. Annual account timing</h2>
+        <p>Each year uses an end-of-year withdrawal convention:</p>
+        <pre class="formula-box">opening
+→ investment growth = opening × r
+→ withdrawal
+→ ending = opening × (1 + r) − withdrawal</pre>
+        <p>The ending balance is never negative. If the requested withdrawal exceeds the after-growth value, the account is emptied.</p>
+        <p>RRIF minimums are an exception to that growth-then-withdraw order only in the sense that the <em>factor</em> is applied to the beginning-of-year value, which is the opening balance, not the after-growth value.</p>
+      </section>
+
+      <section>
+        <h2>3. Nominal return and discounting</h2>
+        <p>The user-entered return <code>r</code> is a constant nominal effective annual return on the registered account. The same <code>r</code> is the discount rate for tax:</p>
+        <pre class="formula-box">discount factor for year t = 1 / (1 + r)^t
+t = 0 in the first modeled year
+
+PV = Σ incrementalRegisteredTax_t × discount factor_t</pre>
+        <p>Minimizing undiscounted lifetime tax is not the objective. Paying tax earlier is not equivalent to paying the same dollar amount later, and leaving money inside the RRSP preserves tax-deferred compounding.</p>
+      </section>
+
+      <section>
+        <h2>4. Inflation and indexation</h2>
+        <p>CPP, OAS, pension, and other taxable income are entered in starting-year dollars. Each stream is indexed from the first modeled year at its own rate. The target taxable-income ceiling is indexed at the inflation assumption. Tax brackets and indexed credit/threshold amounts for unpublished years are projected with the same inflation assumption.</p>
+      </section>
+
+      <section>
+        <h2>5. Tax projection</h2>
+        <p>The calculator reuses the shared Canadian personal tax engine and projection modules:</p>
+        <pre class="formula-box">calculators/canada-income-tax/js/tax.engine.js
+calculators/canada-income-tax/js/tax.projection.js</pre>
+        <p>If an official <code>data/{year}/</code> folder exists, that folder is used. Otherwise the latest official year is projected mechanically. Future tax rules cannot be known. The calculator does not silently freeze or invent policy.</p>
+      </section>
+
+      <section>
+        <h2>6. Incremental registered-account tax</h2>
+        <pre class="formula-box">incrementalRegisteredTax
+  = tax(other income + RRSP/RRIF withdrawal [+ terminal inclusion])
+  − tax(the same year's other income, with no registered withdrawal)</pre>
+        <p>Tax includes federal and provincial or territorial income tax and OAS recovery tax. Interactions already in the engine — including the age amount, pension income amount when eligible, enhanced BPA phase-out, Ontario surtax and health premium — are included by using two full engine calls rather than a single posted marginal rate.</p>
+        <p>RRSP withholding tax is not additional income tax. It is a prepayment mechanism and is not modelled as a separate cost.</p>
+      </section>
+
+      <section>
+        <h2>7. RRSP/RRIF rules</h2>
+        <ul>
+          <li>An RRSP must be matured by 31 December of the year the annuitant turns 71. V1 converts at that latest permitted date unless the projection already starts later, in which case the account is treated as a RRIF.</li>
+          <li>There is no RRIF minimum in the year the RRIF is established.</li>
+          <li>Thereafter, minimum = beginning-of-year fair market value × prescribed factor for the annuitant's age at the beginning of the year.</li>
+          <li>Ages 70 and under: factor = 1 / (90 − age). Ages 71–94 use the CRA “all other RRIFs” column. Age 95+: 20%.</li>
+          <li>V1 uses the individual's own age. A younger-spouse age election is not modelled.</li>
+          <li>Ordinary RRSP withdrawals are not eligible pension income. RRIF payments at age 65 or older are treated as eligible pension income for the pension income amount, as is employer pension income.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>8. OAS recovery tax</h2>
+        <p>OAS is included in taxable income. Recovery tax is 15% of net income (line 23400) above the CRA repayment threshold, not exceeding OAS received. The repayment reduces net income (line 23500) and is added to tax payable. Thresholds come from the shared federal tax data, not from hardcoded UI values.</p>
+        <p>The calculator attributes recovery tax to the income year that created it. It does not model the July–June payment-period lag.</p>
+      </section>
+
+      <section>
+        <h2>9. Terminal-tax treatment</h2>
+        <p>At the end of the planning-age year the model applies that year's scheduled withdrawal, then includes any remaining registered balance in taxable income. V1 assumes no qualifying spouse or common-law-partner rollover. Estate administration, probate, beneficiaries, and charitable donations are not modelled. The terminal inclusion is not treated as eligible pension income.</p>
+      </section>
+
+      <section>
+        <h2>10. Target-income optimizer</h2>
+        <p>The search family is a taxable-income ceiling <code>T</code>, expressed in starting-year dollars and indexed at inflation.</p>
+        <pre class="formula-box">Before RRIF minimums:
+  withdrawal = max(0, min(available, T_t − other taxable income))
+
+After RRIF minimums:
+  withdrawal = max(RRIF minimum, amount needed to reach T_t)
+  subject to remaining account value.
+
+If other income already exceeds T_t, only the mandatory withdrawal is taken.</pre>
+        <p>Search method:</p>
+        <ol>
+          <li>Evaluate the baseline (RRIF minimums only).</li>
+          <li>Evaluate tax-engine kink points (federal and provincial brackets, BPA and age-amount phase-outs, OAS recovery threshold, Ontario health-premium and surtax/OTR boundaries where applicable) plus a coarse income grid.</li>
+          <li>Refine locally around the best candidate ($250, then $25, then $1 steps).</li>
+          <li>If the present-value improvement is $50 or less, report the baseline. The interface treats that same gap as effectively equivalent rather than implying false precision.</li>
+        </ol>
+        <p>The optimizer is deterministic. It does not use randomness.</p>
+      </section>
+
+      <section>
+        <h2>11. Age and pension credits</h2>
+        <p>When age is 65 or older, the federal age amount is applied from official CRA indexation amounts, with the statutory 15% phase-out. The federal pension income amount is $2,000 of eligible pension income. Provincial and territorial age and pension amounts are applied when present in the tax-data files. 2025 Form 428 amounts are from the CRA line 30100 and line 31400 pages. Where 2026 provincial T1 replacement amounts had not been transcribed, the last verified CRA-published provincial amounts are used.</p>
+      </section>
+
+      <section>
+        <h2>12. Official sources</h2>
+        <ul>
+          <li>CRA, Options for your own RRSPs (maturity at 71): <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/rrsp-options-when-you-turn-71/options-your-rrsps.html">canada.ca</a></li>
+          <li>CRA, Receiving income from a RRIF / IC78-18R7 (no minimum in the establishment year)</li>
+          <li>CRA, Chart — Prescribed factors: <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/completing-slips-summaries/t4rsp-t4rif-information-returns/payments/chart-prescribed-factors.html">canada.ca</a></li>
+          <li>CRA, Minimum amount from a RRIF (beginning-of-year FMV × factor)</li>
+          <li>CRA indexation table, OAS repayment threshold and age amount: <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html">canada.ca</a></li>
+          <li>OAS recovery tax: <a href="https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/recovery-tax.html">canada.ca</a></li>
+          <li>CRA line 30100 (age amount) and line 31400 (pension income amount)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>13. Difference from the RRSP Meltdown article example</h2>
+        <p>The article's Claire example is a structural illustration: it compounds for nine years from age 62 and then applies the age-72 RRIF factor to that age-71 balance, without a separate year of growth at 71, and without a full tax engine. This calculator grows the account every year, converts at the end of the year the annuitant turns 71, and applies the first mandatory minimum at 72 to the opening balance that includes year-71 growth. It also computes tax with credits, OAS recovery, and provincial rules rather than the article's rounded combined-rate approximations.</p>
+      </section>
+    </article>
+
+    <div class="disclaimer">
+      <p><strong>Disclaimer:</strong> All content on The Long Math is provided solely for educational and informational purposes and does not constitute financial, tax, legal, or investment advice.</p>
+    </div>
+  </main>
+
+  <div id="footerMount"></div>
+</body>
+</html>

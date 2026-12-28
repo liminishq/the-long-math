@@ -17,8 +17,8 @@
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
   <script src="/assets/js/gtag-privacy-bootstrap.e11eaf2576.js"></script>
   <script src="/assets/js/i18n.d1b7173a68.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css">
-  <script defer src="/assets/js/site.945b62d627.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.17cbe96f9e.css">
+  <script defer src="/assets/js/site.6653a7ef6f.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KPJPTHY30"></script>
   <script>
   window.dataLayer = window.dataLayer || [];
@@ -34,18 +34,6 @@
     .article-content ul, .article-content ol { margin: 1em 0; padding-left: 2em; }
     .article-content li { margin: 0.5em 0; }
     .article-content p { margin: 0.9em 0; }
-    .article-content pre {
-      margin: 1em 0;
-      padding: 16px 18px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow-x: auto;
-      background: var(--surface);
-      font-size: 1.125rem;
-      line-height: 1.6;
-      letter-spacing: 0.02em;
-    }
-    .article-content code { font-size: inherit; font-weight: 500; }
     .section-card {
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -55,13 +43,6 @@
       box-shadow: 0 10px 24px rgba(0,0,0,0.04);
     }
     .section-card.intro-card { margin-top: 14px; }
-    .related-articles h2 { font-size: 18px; margin: 0 0 10px; }
-    .related-articles ul { list-style: none; padding-left: 0; margin: 0; }
-    .related-articles li { margin: 12px 0; }
-    .related-articles a { color: var(--accent); text-decoration: none; }
-    .related-articles a:hover { text-decoration: underline; }
-    
-    /* Display formula styling (non-interactive, distinct from links) */
     .lm-formula {
       display: inline-block;
       padding: 10px 14px;
@@ -71,10 +52,40 @@
       color: var(--text, #ffffff);
       font-weight: 600;
       letter-spacing: 0.2px;
+      margin: 0.35em 0;
     }
+    .related-articles h2 { font-size: 18px; margin: 0 0 10px; }
+    .related-articles ul { list-style: none; padding-left: 0; margin: 0; }
+    .related-articles li { margin: 12px 0; }
+    .related-articles a { color: var(--accent); text-decoration: none; }
+    .related-articles a:hover { text-decoration: underline; }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 0; }
+    .faq-item:last-of-type { border-bottom: none; }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 14px 0;
+      font-size: 1em;
+      font-weight: 600;
+      color: var(--text, inherit);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      line-height: 1.4;
+    }
+    .faq-question:hover { color: var(--accent); }
+    .faq-icon { flex-shrink: 0; font-size: 1.2em; transition: transform 0.25s ease; color: var(--accent); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; padding: 0; line-height: 1.7; }
+    .faq-item.open .faq-answer { max-height: 800px; padding-bottom: 14px; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
   </style>
 
-  <meta name="article:modified" content="mars 2026" />
+
+  <meta name="article:modified" content="octobre 2026" />
 
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Qu&#39;est-ce qu&#39;une action? Définition, fonctionnement et comment elles rapportent de l&#39;argent | The Long Math" />
@@ -88,6 +99,8 @@
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Qu'est-ce qu'une action? (en termes simples)","description":"Qu'est-ce qu'une action? Comprenez le fonctionnement des actions, ce que représente une part, comment elles rapportent de l'argent et pourquoi les cours bougent — expliqué avec une arithmétique simple.","author":{"@type":"Person","name":"Phil"},"publisher":{"@type":"Organization","name":"The Long Math","logo":{"@type":"ImageObject","url":"https://www.thelongmath.com/assets/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.thelongmath.com/fr/articles/investing-and-financial-literacy/what-is-a-stock/"}}</script>
 
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quelle est la différence entre une action et une part?","acceptedAnswer":{"@type":"Answer","text":"Une action désigne la propriété dans une entreprise en général, et une part est une unité de cette propriété. Dans l'usage courant, les deux termes sont interchangeables."}},{"@type":"Question","name":"Est-ce que je détiens vraiment une partie de l'entreprise lorsque j'achète son action?","acceptedAnswer":{"@type":"Answer","text":"Oui. Vous détenez un pourcentage égal à vos actions divisées par le nombre total d'actions en circulation, et ce pourcentage change si l'entreprise émet ou rachète des actions. Pour la plupart des investisseurs, il est infime : le droit sur les bénéfices et le vote sont petits, mais ils sont proportionnels aux actions que vous détenez."}},{"@type":"Question","name":"Puis-je perdre plus que ce que j'investis dans une action?","acceptedAnswer":{"@type":"Answer","text":"Lorsque vous achetez des actions avec votre propre argent, le maximum que vous pouvez perdre est le montant payé. Emprunter pour investir (la marge) ou vendre à découvert peut produire des pertes supérieures au montant engagé."}},{"@type":"Question","name":"Toutes les actions versent-elles un dividende?","acceptedAnswer":{"@type":"Answer","text":"Non. Beaucoup d'entreprises conservent leurs bénéfices et les réinvestissent dans l'entreprise au lieu de les verser en dividendes. Une entreprise qui ne verse aucun dividende peut quand même produire un rendement par l'appréciation du cours."}},{"@type":"Question","name":"Combien faut-il pour acheter une action?","acceptedAnswer":{"@type":"Answer","text":"Pour acheter une action entière, il faut au moins son cours, plus les frais de transaction applicables. Certains courtiers permettent d'acheter une fraction d'action, ce qui peut permettre de commencer avec moins."}}]}</script>
+
 
 </head>
 <body>
@@ -98,211 +111,128 @@
 <article class="article-content">
       <header>
         <h1>Qu'est-ce qu'une action? (en termes simples)</h1>
-
-        <p class="reading-time">Lecture de 4 minutes</p>
-
-        <p class="last-updated">Dernière mise à jour : mars 2026</p>
-
-
-        
-
-        
-
+        <p class="reading-time">Lecture de 7 minutes</p>
+        <p class="last-updated">Dernière mise à jour : octobre 2026</p>
       </header>
 
       <section class="section-card intro-card">
         <p>Une action, c'est une part de propriété dans une entreprise.</p>
-        <p>Lorsque vous achetez une action, vous achetez une petite fraction d'une entreprise réelle. Cette propriété vous donne un droit proportionnel sur l'actif et les profits futurs de l'entreprise.</p>
-        <p>Si vous prévoyez investir, vous devriez comprendre exactement ce que vous détenez.</p>
-        <p>Si vous achetez 100 actions d'une entreprise qui compte 1,000,000 actions en circulation, vous possédez 0.01% de l'entreprise — que le cours monte ou baisse demain.</p>
-        <p><strong>Pas d'opinions.  Pas d'hypothèses cachées.  Seulement l'arithmétique.</strong></p>
+        <p>Lorsque vous achetez une action, vous achetez une petite partie d'une entreprise réelle. Cette part vous donne un droit sur ce qui reste après que l'entreprise a payé ses dettes et, dans la plupart des cas, un vote sur certaines décisions de l'entreprise. Si vous prévoyez investir, vous devriez comprendre ce que vous détenez.</p>
+        <p>Cet article suit un seul exemple du début à la fin. Supposons qu'une entreprise a 1,000,000 actions ordinaires identiques en circulation, et que vous en détenez 100 :</p>
+        <p><span class="lm-formula">100 / 1,000,000 = 0.01%</span></p>
+        <p>Vous détenez 0.01% de l'entreprise, que le cours monte ou baisse demain. Ce pourcentage reste le même lorsque le cours change, bien qu'il puisse augmenter ou diminuer si l'entreprise rachète ou émet des actions.</p>
       </section>
 
       <section class="section-card">
-        <h2>Que signifie détenir une action?</h2>
-        <p>Si une entreprise a 1,000,000 actions en circulation et que vous en possédez 1,000 :</p>
-        <p><div class="lm-formula">1,000 / 1,000,000 = 0.1%</div></p>
-        <p>Vous possédez 0.1% de l'entreprise.</p>
-        <p>Ce pourcentage représente une part proportionnelle de :</p>
+        <h2 id="owning-a-stock">Que signifie détenir une action?</h2>
+        <p>Détenir des actions ordinaires, c'est détenir des parts d'une entreprise. Ces actions comportent généralement trois caractéristiques principales :</p>
         <ul>
-          <li>l'actif de l'entreprise</li>
-          <li>les bénéfices de l'entreprise</li>
-          <li>la croissance future</li>
+          <li><strong>Un intérêt économique dans les bénéfices.</strong> Les actionnaires bénéficient des bénéfices d'une entreprise, mais ces bénéfices ne leur sont pas versés automatiquement. Une entreprise peut réinvestir ses bénéfices, verser des dividendes, réduire sa dette ou racheter des actions, et chacun de ces choix peut modifier la valeur du placement des actionnaires.</li>
+          <li><strong>Un droit résiduel sur l'actif.</strong> Si une entreprise est liquidée, les créanciers et les autres réclamants de rang supérieur sont payés avant les actionnaires ordinaires. Les actionnaires ordinaires reçoivent une part proportionnelle de ce qui reste, et ce reste peut être nul.</li>
+          <li><strong>Des droits de vote.</strong> La plupart des actions ordinaires donnent une voix par action sur des questions comme l'élection du conseil d'administration. Certaines entreprises émettent plusieurs catégories d'actions, avec des droits de vote différents.</li>
         </ul>
-        <p>La propriété n'est pas symbolique.<br>
-        Elle est mathématique.</p>
+        <p>Cet article décrit les actions ordinaires. Les actions privilégiées peuvent différer par leur priorité dans une liquidation et par leurs droits de vote.</p>
+        <p>Avec 0.01% de l'entreprise, votre droit et votre vote sont tous deux petits, mais tous deux sont réels et proportionnels à vos actions.</p>
+        <p><strong>Actions et obligations.</strong> Lorsque vous achetez une action, vous achetez une part de propriété dans une entreprise. Lorsque vous achetez une <a href="/fr/articles/investing-and-financial-literacy/what-is-a-bond/">obligation de société</a>, vous prêtez de l'argent à l'entreprise.</p>
       </section>
 
       <section class="section-card">
-        <h2>Qu'est-ce qu'une action (une part)?</h2>
-        <p>Une action est une unité de propriété dans une entreprise.</p>
-        <p>Les entreprises divisent la propriété en actions afin de pouvoir :</p>
+        <h2 id="share-of-stock">Qu'est-ce qu'une part d'action?</h2>
+        <p>Une action est une unité de propriété dans une entreprise. Les entreprises divisent la propriété en actions pour lever des capitaux, pour transférer la propriété efficacement et pour créer de la liquidité sur les marchés publics.</p>
+        <p><strong>Action et part.</strong> Dans l'usage courant, les deux mots décrivent presque la même chose. « Action », au sens large, désigne la propriété dans une entreprise en général, et une part est une unité de cette propriété. « Je détiens 100 actions de l'entreprise » et « je détiens des actions de l'entreprise » décrivent la même position.</p>
+        <p><strong>Cours et capitalisation boursière.</strong> Le cours d'une action est fixé par les transactions entre acheteurs et vendeurs. Multiplier ce cours par le nombre d'actions en circulation donne la capitalisation boursière de l'entreprise, soit la valeur marchande totale de ses actions en circulation.</p>
+        <p>Supposons que les actions de l'entreprise de l'exemple se négocient à $100 chacune. Sa capitalisation boursière est :</p>
+        <p><span class="lm-formula">$100 × 1,000,000 actions = $100,000,000</span></p>
+        <p>Vos 100 actions valent 100 × $100 = $10,000, soit 0.01% de $100,000,000.</p>
+        <p><strong>Où va votre argent.</strong> Lorsque vous achetez des actions en bourse, votre paiement va au vendeur. L'entreprise ne reçoit de l'argent que lorsqu'elle émet de nouvelles actions, par exemple lors d'un premier appel public à l'épargne (PAPE).</p>
+      </section>
+
+      <section class="section-card">
+        <h2 id="how-stocks-make-money">Comment les actions rapportent-elles de l'argent?</h2>
+        <p>Les actions produisent un rendement de deux façons : l'appréciation du cours et les dividendes. Le rendement total est la somme des deux.</p>
+
+        <h3 id="price-appreciation">1. Appréciation du cours</h3>
+        <p>Supposons que vous achetez 100 actions à $100 et que vous les vendez plus tard à $110 :</p>
+        <p><span class="lm-formula">$110 − $100 = $10 par action</span></p>
+        <p><span class="lm-formula">$10 × 100 = $1,000</span></p>
+        <p>Ces $1,000 sont un gain en capital. Le gain n'est réalisé que lorsque vous vendez. Jusque-là, c'est un gain non réalisé, un changement de la valeur de ce que vous détenez.</p>
+
+        <h3 id="dividends">2. Dividendes</h3>
+        <p>Certaines entreprises versent une partie de leurs bénéfices aux actionnaires sous forme de dividendes. Si une entreprise verse $2 par action par année et que vous détenez 100 actions :</p>
+        <p><span class="lm-formula">100 × $2 = $200</span></p>
+        <p>Vous recevez $200 en espèces et vous détenez toujours les actions. Beaucoup d'entreprises ne versent aucun dividende et réinvestissent plutôt leurs bénéfices dans l'entreprise.</p>
+        <p><strong>Rendement total.</strong> Supposons que votre action de $100 monte à $110 et verse un dividende de $2 pendant l'année :</p>
+        <p><span class="lm-formula">($110 − $100 + $2) / $100 = 12%</span></p>
+        <p>Votre rendement total est de $12 par action, soit 12%, avant impôts et frais. Pour vos 100 actions, cela représente $1,000 de gain en capital plus $200 de dividendes, soit $1,200 sur $10,000.</p>
+      </section>
+
+      <section class="section-card">
+        <h2 id="dividends-and-price">Comment les dividendes influencent le cours</h2>
+        <p>Les dividendes ne créent pas de nouvelle valeur. Ils redistribuent une valeur qui existe déjà.</p>
+        <p>En revenant au cours initial de $100, supposez qu'aucun autre facteur n'influence le cours, et ignorez les impôts et les frais de transaction. Avant le dividende :</p>
         <ul>
-          <li>lever des capitaux</li>
-          <li>transférer la propriété efficacement</li>
-          <li>créer de la liquidité par les marchés publics</li>
+          <li>Capitalisation boursière : $100,000,000</li>
+          <li>Actions en circulation : 1,000,000</li>
+          <li>Cours : $100</li>
         </ul>
-        <p>Le nombre d'actions en circulation détermine comment la propriété est répartie.</p>
-        <p>Si la valeur totale de l'entreprise est : $100,000,000</p>
-        <p>Et qu'il y a : 1,000,000 actions</p>
-        <p><div class="lm-formula">$100,000,000 / 1,000,000 = $100 par action</div></p>
-        <p>Le cours de l'action reflète la valeur totale de l'entreprise divisée par le nombre total d'actions en circulation.</p>
-        <p>C'est ainsi que fonctionnent les actions au niveau le plus élémentaire.</p>
-      </section>
-
-      <section class="section-card">
-        <h2>Comment les actions rapportent-elles de l'argent?</h2>
-        <p>Les actions génèrent un rendement de deux façons :</p>
+        <p>L'entreprise déclare un dividende de $2 par action :</p>
+        <p><span class="lm-formula">$2 × 1,000,000 = $2,000,000</span></p>
+        <p>À la date ex-dividende, lorsque les nouveaux acheteurs n'ont plus droit au dividende annoncé, la capitalisation boursière théorique devient :</p>
+        <p><span class="lm-formula">$100,000,000 − $2,000,000 = $98,000,000</span></p>
+        <p>Cours théorique une fois que les actions se négocient ex-dividende :</p>
+        <p><span class="lm-formula">$98,000,000 / 1,000,000 = $98</span></p>
+        <p>Votre position une fois le dividende payé, en supposant que rien d'autre ne change :</p>
         <ul>
-          <li>la plus-value (hausse du cours)</li>
-          <li>les dividendes</li>
+          <li>Actions : 100 × $98 = $9,800</li>
+          <li>Espèces reçues : 100 × $2 = $200</li>
+          <li>Total : $9,800 + $200 = $10,000</li>
         </ul>
-        <p>Tous les rendements d'actions se ramènent en fin de compte à ces deux sources.</p>
-        <h3>1. Plus-value</h3>
-        <p>Si vous achetez à $50 et vendez à $70 :</p>
-        <p><div class="lm-formula">$70 - $50 = $20</div></p>
-        <p>Cette différence de $20 est un gain en capital.</p>
-        <p>Les cours montent lorsque les investisseurs estiment que les bénéfices futurs de l'entreprise augmenteront.</p>
-        <p>Les cours bougent parce que les attentes changent.</p>
-        <p>Le mécanisme, c'est l'offre et la demande.<br>
-        Le moteur, ce sont les flux de trésorerie futurs attendus.</p>
-        <p>Les marchés ne valorisent pas le passé.<br>
-        Ils valorisent l'avenir.</p>
-        <h3>2. Dividendes</h3>
-        <p>Certaines entreprises versent une partie de leurs bénéfices directement aux actionnaires ; on appelle cela des dividendes.</p>
-        <p>Si une entreprise paie $2 par action par an et que vous détenez 100 actions :</p>
-        <p><div class="lm-formula">100 × 2 = $200</div></p>
-        <p>Vous recevez $200 en liquidités.<br>
-        Vous détenez toujours les actions.</p>
-        <p>Les dividendes sont des rendements directs en espèces tirés des bénéfices de l'entreprise.</p>
+        <p>Sous ces hypothèses, votre total est le même qu'avant. Un dividende est une partie de la valeur de votre propriété qui vous est rendue en espèces, ce qui explique la baisse de $2 du cours.</p>
+        <p>Il s'agit de l'ajustement théorique, pas d'une promesse sur les cours réels. D'autres forces du marché peuvent influencer le cours à la date ex-dividende, de sorte que la variation observée correspond rarement au dividende exactement. Les impôts comptent aussi, parce que l'imposition d'un dividende dépend du type de compte qui détient les actions.</p>
       </section>
 
       <section class="section-card">
-        <h2>Comment les dividendes influencent le cours de l'action</h2>
-        <p>Les dividendes ne créent pas de nouvelle valeur.<br>
-        Ils redistribuent une valeur déjà existante.</p>
-        <p>En reprenant l'exemple précédent :</p>
-        <p>Valeur de l'entreprise : $100,000,000<br>
-        Actions en circulation : 1,000,000<br>
-        Cours par action : $100</p>
-        <p>Si l'entreprise verse $2 par action :</p>
-        <p><div class="lm-formula">2 × 1,000,000 = $2,000,000</div></p>
-        <p>L'entreprise distribue $2,000,000 en liquidités.</p>
-        <p>Nouvelle valeur de l'entreprise :</p>
-        <p><div class="lm-formula">$100,000,000 - $2,000,000 = $98,000,000</div></p>
-        <p>Nouveau cours par action :</p>
-        <p><div class="lm-formula">$98,000,000 / 1,000,000 = $98</div></p>
-        <p>Après le dividende :</p>
+        <h2 id="why-prices-move">Pourquoi les cours montent et descendent?</h2>
+        <p>Le cours d'une action reflète ce que les investisseurs sont prêts à payer pour la performance financière future attendue d'une entreprise, à la lumière de ce que l'on sait de l'entreprise aujourd'hui. Les attentes concernant les bénéfices, la croissance, le risque et les taux d'intérêt l'influencent toutes.</p>
+        <p>Les taux d'intérêt comptent parce que les bénéfices futurs valent moins en dollars d'aujourd'hui lorsque les taux sont plus élevés, et davantage lorsqu'ils sont plus bas. Convertir l'argent futur en dollars d'aujourd'hui s'appelle l'actualisation.</p>
+        <p>À mesure que de nouvelles informations arrivent, les investisseurs mettent leurs attentes à jour et le cours bouge. Les facteurs courants comprennent :</p>
         <ul>
-          <li>vous détenez des actions valant environ $98 chacune</li>
-          <li>vous avez reçu $2 par action en liquidités</li>
-        </ul>
-        <p>La valeur économique totale reste inchangée.</p>
-        <p>Les dividendes ne sont pas de l'argent en plus.<br>
-        C'est une partie de votre propriété qui vous est restituée.</p>
-      </section>
-
-      <section class="section-card">
-        <h2>La différence entre une entreprise et le cours de son action</h2>
-        <p>Une entreprise produit des biens ou des services.</p>
-        <p>Le cours d'une action reflète ce que les investisseurs estiment que l'entreprise vaut aujourd'hui, compte tenu de l'actif et des dettes actuels et des bénéfices futurs attendus.</p>
-        <p>Les cours reflètent :</p>
-        <ul>
-          <li>les bénéfices futurs attendus</li>
-          <li>un facteur d'actualisation pour ce que ces bénéfices futurs valent aujourd'hui</li>
-          <li>une mise à jour continue à mesure que de nouvelles informations arrivent</li>
-        </ul>
-        <p>L'activité peut être stable.<br>
-        Le cours ne l'est pas nécessairement.</p>
-        <p>La performance de l'entreprise et la valorisation boursière sont liées — mais pas identiques.</p>
-      </section>
-
-      <section class="section-card">
-        <h2>Pourquoi les cours montent et descendent?</h2>
-        <p>Les cours changent lorsque les attentes changent.</p>
-        <p>Parmi les facteurs courants :</p>
-        <ul>
-          <li>les résultats trimestriels</li>
+          <li>les résultats</li>
           <li>les variations des taux d'intérêt</li>
           <li>la conjoncture économique</li>
           <li>l'évolution du secteur</li>
           <li>le sentiment des investisseurs</li>
         </ul>
-        <p>Les cours reflètent ce que les investisseurs pensent que l'entreprise gagnera à l'avenir, exprimé en dollars d'aujourd'hui.</p>
-        <p>Les marchés mettent continuellement ces attentes à jour.</p>
+        <p>Les cours réagissent aux changements d'attentes. Une entreprise peut annoncer des bénéfices plus faibles et voir son cours monter si les résultats dépassent ce que les investisseurs craignaient, ou annoncer de solides bénéfices et voir son cours baisser si les investisseurs en attendaient davantage. Une bonne entreprise n'est pas automatiquement un bon placement à n'importe quel prix.</p>
       </section>
 
       <section class="section-card">
-        <h2>Les actions sont-elles risquées?</h2>
-        <p>Les actions ne sont pas garanties.<br>
-        Les cours fluctuent chaque jour.<br>
-        La volatilité à court terme peut être importante.</p>
-        <p>Une action peut baisser de 30 à 50 % en une seule année tout en représentant toujours une part dans une entreprise viable.</p>
-        <p>Les rendements à long terme dépendent de :</p>
-        <ul>
-          <li>la croissance des bénéfices</li>
-          <li>le réinvestissement des profits</li>
-          <li>l'avantage concurrentiel</li>
-          <li>le temps</li>
-        </ul>
-        <p>Sur de longues périodes, la capitalisation devient la force dominante.</p>
-        <p>Le temps atténue l'impact du bruit à court terme.</p>
+        <h2 id="are-stocks-risky">Les actions sont-elles risquées?</h2>
+        <p>Oui. Les rendements des actions ne sont pas garantis, et les cours fluctuent chaque jour. Une action peut baisser de 30% à 50% en une seule année alors que l'entreprise demeure viable.</p>
+        <p>L'action d'une entreprise peut perdre la majeure partie ou la totalité de sa valeur, y compris lorsque l'entreprise fait faillite. Les investisseurs peuvent réduire le risque propre à une entreprise en répartissant leur argent entre de nombreuses entreprises. Les fonds négociés en bourse (FNB) largement diversifiés sont une façon de le faire, bien qu'ils montent et baissent encore avec l'ensemble du marché boursier.</p>
+        <p>Pour un exemple du fonctionnement d'un FNB d'actions diversifié, voir <a href="/fr/articles/investing-and-financial-literacy/xeqt-and-chill-low-cost-etf-investing/">Ce que signifie vraiment « XEQT and chill »</a>.</p>
+        <p>Les pertes et les reprises ne sont pas symétriques. Une baisse de $100 à $50 est une perte de 50%, et la reprise exige un gain de 100% :</p>
+        <p><span class="lm-formula">$50 × 2 = $100</span></p>
       </section>
 
       <section class="section-card">
-        <h2>Les actions comme classe d'actifs</h2>
-        <p>Les actions sont l'une des principales classes d'actifs.</p>
-        <p>D'autres classes d'actifs comprennent :</p>
-        <ul>
-          <li>les obligations</li>
-          <li>l'immobilier</li>
-          <li>les liquidités</li>
-          <li>les matières premières</li>
-        </ul>
-        <p>Chaque classe d'actifs se comporte différemment en matière de risque et de rendement.</p>
-        <p>Historiquement, les actions ont produit des rendements à long terme plus élevés que les liquidités ou les obligations — avec une volatilité plus grande.</p>
-        <p>Un rendement attendu plus élevé compense le risque assumé.</p>
+        <h2 id="asset-class">Les actions comme classe d'actifs</h2>
+        <p>Les actions sont l'une de plusieurs grandes classes d'actifs, aux côtés des obligations, de l'immobilier, des liquidités et des matières premières. Chacune se comporte différemment en matière de risque et de rendement.</p>
+        <p>Historiquement, les marchés boursiers dans leur ensemble ont généralement récompensé les investisseurs à long terme. L'<a href="https://www.ubs.com/global/en/media/display-page-ndp/en-20260303-global-investment-returns-yearbook-2026.html">UBS Global Investment Returns Yearbook 2026</a> a constaté que les actions ont surpassé les obligations et les bons du Trésor dans tous les pays qui disposent d'un historique continu depuis 1900. Ces données concernent les marchés d'actions dans leur ensemble plutôt que des actions individuelles, et même de longues périodes de détention ne garantissent pas des rendements positifs. Les investisseurs exigent généralement un rendement attendu plus élevé en compensation du risque supplémentaire qu'ils assument, une relation appelée prime de risque, bien que les rendements réalisés au cours d'une période donnée puissent différer des attentes.</p>
       </section>
 
       <section class="section-card">
-        <h2>Qu'est-ce que la bourse?</h2>
-        <p>Les actions s'achètent et se vendent sur des bourses.<br>
-        Ces bourses forment le marché boursier.<br>
-        Le marché boursier ne crée pas de valeur.</p>
-        <p>C'est la place de marché où acheteurs et vendeurs transfèrent la propriété à des prix convenus.</p>
-        <p>L'entreprise crée la valeur.<br>
-        Le marché fixe un prix.</p>
+        <h2 id="stock-market">Qu'est-ce que la bourse?</h2>
+        <p>Les actions s'achètent et se vendent en bourse, et l'ensemble de ces bourses forme le marché boursier. C'est la place où acheteurs et vendeurs transfèrent la propriété à des prix convenus. L'entreprise crée la valeur, et le marché attribue un prix.</p>
+        <p>Au Canada, beaucoup de grandes entreprises se négocient à la Bourse de Toronto (TSX), avec des cours en dollars canadiens. Les actions d'entreprises américaines se négocient sur des bourses américaines comme le NYSE et le Nasdaq, avec des cours en dollars américains. Vous pouvez détenir des actions dans un <a href="/fr/articles/investing-and-financial-literacy/what-is-a-tfsa/">CELI</a>, un <a href="/fr/articles/investing-and-financial-literacy/what-is-an-rrsp/">REER</a>, un <a href="/fr/articles/investing-and-financial-literacy/what-is-an-fhsa/">CELIAPP</a> ou un compte non enregistré. Le type de compte influe sur l'imposition des gains et des dividendes, et les placements étrangers peuvent aussi être assujettis à des <a href="https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-5-international-residency/folio-2-foreign-tax-credits-deductions/income-tax-folio-s5-f2-c1-foreign-tax-credit.html">retenues à la source</a>.</p>
       </section>
 
       <section class="section-card">
-        <h2>Résumé : qu'est-ce qu'une action?</h2>
-        <p>Une action, c'est une part de propriété dans une entreprise.</p>
-        <p>Elle vous donne :</p>
-        <ul>
-          <li>un droit proportionnel sur l'actif</li>
-          <li>un droit proportionnel sur les profits</li>
-          <li>une exposition à la croissance future</li>
-        </ul>
-        <p>Les actions génèrent un rendement par :</p>
-        <ul>
-          <li>la plus-value</li>
-          <li>les dividendes</li>
-        </ul>
-        <p>L'arithmétique est simple.<br>
-        Les résultats découlent de l'arithmétique.</p>
+        <h2 id="summary">Résumé : qu'est-ce qu'une action?</h2>
+        <p>Une action est une part de propriété dans une entreprise. Elle vous donne un droit résiduel sur l'actif, un intérêt économique dans les bénéfices et, dans la plupart des cas, un vote sur certaines décisions de l'entreprise. Les rendements viennent de l'appréciation du cours et des dividendes, et les cours bougent avec les attentes concernant l'avenir. Le cours d'une action individuelle peut augmenter fortement, ou l'action peut perdre la majeure partie ou la totalité de sa valeur, de sorte que répartir les placements entre de nombreuses entreprises réduit le risque propre à chaque entreprise.</p>
       </section>
 
-      <section class="section-card related-articles">
-        <h2>Articles connexes à lire ensuite :</h2>
-        <ul>
-          <li><a href="/fr/articles/investing-and-financial-literacy/what-is-investing/">Qu'est-ce que l'investissement?</a></li>
-          <li><a href="/fr/articles/investing-and-financial-literacy/what-is-the-stock-market/">Qu'est-ce que la bourse?</a></li>
-          <li><a href="/fr/articles/investing-and-financial-literacy/asset-classes-for-investing/">Les classes d'actifs pour investir</a></li>
-          <li><a href="/fr/articles/investing-and-financial-literacy/compound-interest/">Intérêts composés</a></li>
-          <li><a href="/fr/articles/investing-and-financial-literacy/inflation/">Inflation : les maths qui rétrécissent l'argent de demain</a></li>
-        </ul>
-      </section>
-    <section class="newsletter-signup card" aria-labelledby="newsletter-article-heading">
+      <section class="newsletter-signup card" aria-labelledby="newsletter-article-heading">
 <h2 id="newsletter-article-heading" class="newsletter-signup-heading">Get the new work without checking back</h2>
 <p class="newsletter-signup-copy">One concise monthly email with new calculators, articles, and essays from The Long Math, plus a short note on why each one matters.</p>
 <p class="newsletter-signup-meta">Free. Unsubscribe anytime.</p>
@@ -321,7 +251,72 @@
 
 </section>
 
-</article>
+
+      <section class="section-card">
+        <h2 id="faq">Questions fréquentes</h2>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Quelle est la différence entre une action et une part?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Une action désigne la propriété dans une entreprise en général, et une part est une unité de cette propriété. Dans l'usage courant, les deux termes sont interchangeables.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Est-ce que je détiens vraiment une partie de l'entreprise lorsque j'achète son action?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Oui. Vous détenez un pourcentage égal à vos actions divisées par le nombre total d'actions en circulation, et ce pourcentage change si l'entreprise émet ou rachète des actions. Pour la plupart des investisseurs, il est infime : le droit sur les bénéfices et le vote sont petits, mais ils sont proportionnels aux actions que vous détenez.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Puis-je perdre plus que ce que j'investis dans une action?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Lorsque vous achetez des actions avec votre propre argent, le maximum que vous pouvez perdre est le montant payé. Emprunter pour investir (la marge) ou vendre à découvert peut produire des pertes supérieures au montant engagé.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Toutes les actions versent-elles un dividende?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Non. Beaucoup d'entreprises conservent leurs bénéfices et les réinvestissent dans l'entreprise au lieu de les verser en dividendes. Une entreprise qui ne verse aucun dividende peut quand même produire un rendement par l'appréciation du cours.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Combien faut-il pour acheter une action?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Pour acheter une action entière, il faut au moins son cours, plus les frais de transaction applicables. Certains courtiers permettent d'acheter une fraction d'action, ce qui peut permettre de commencer avec moins.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card related-articles">
+        <h2>Articles connexes à lire ensuite</h2>
+        <ul>
+          <li><a href="/fr/articles/investing-and-financial-literacy/what-is-investing/">Qu'est-ce que l'investissement?</a></li>
+          <li><a href="/fr/articles/investing-and-financial-literacy/what-is-the-stock-market/">Qu'est-ce que la bourse?</a></li>
+          <li><a href="/fr/articles/investing-and-financial-literacy/asset-classes-for-investing/">Les classes d'actifs pour investir</a></li>
+          <li><a href="/fr/articles/investing-and-financial-literacy/compound-interest/">Intérêts composés</a></li>
+          <li><a href="/fr/articles/investing-and-financial-literacy/inflation/">Inflation : les maths qui rétrécissent l'argent de demain</a></li>
+        </ul>
+      </section>
+    </article>
 <div class="disclaimer"><p>
         <strong>Avertissement :</strong> Tout le contenu de The Long Math — articles, essais, calculateurs, outils ou tout autre matériel — est fourni à des fins éducatives et informatives uniquement et ne constitue pas un conseil financier, fiscal, juridique ou en placement. Les résultats ou projections reposent sur des modèles simplifiés, des hypothèses et des données fournies par l'utilisateur et peuvent ne pas refléter la réalité. Vous êtes responsable d'évaluer l'exactitude et la pertinence des renseignements et de faire votre propre diligence raisonnable. Avant toute décision financière, consultez un professionnel qualifié.
       </p></div>

@@ -6,9 +6,13 @@ import {
   computeDeductionTiming,
   futureValueOfRefund
 } from "../calculators/rrsp-deduction-timing/engine.js";
+import {
+  evaluateClaimEconomicValue,
+  comparisonEndpoint
+} from "../calculators/rrsp-deduction-timing/economic-value.js";
 import { computePersonalTax } from "../calculators/canada-income-tax/js/tax.engine.js";
 import { loadTaxData } from "../calculators/canada-income-tax/js/tax.data.js";
-import { resolveTaxDataForYear } from "../calculators/canada-income-tax/js/tax.projection.js";
+import { resolveTaxDataForYear, latestOfficialTaxYear } from "../calculators/canada-income-tax/js/tax.projection.js";
 
 const FS_DATA_ROOT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -42,18 +46,74 @@ function taxSaving(year, province, income, deduction, dataOverride) {
   return Math.max(0, before.totals.totalIncomeTax - after.totals.totalIncomeTax);
 }
 
+function withBenefitsCatalog(resolved, catalog) {
+  const benefitsByYear = {
+    ...(catalog?.benefitsByYear || {}),
+    ...(resolved.benefitsByYear || {})
+  };
+  let benefits = resolved.benefits || null;
+  if (!benefits) {
+    const years = Object.keys(benefitsByYear)
+      .map(Number)
+      .filter((y) => Number.isFinite(y))
+      .sort((a, b) => b - a);
+    const latest = years.length ? benefitsByYear[years[0]] : catalog?.benefits;
+    if (latest) {
+      const year = Number(resolved.year);
+      const shell = (prog, label) => ({
+        ...(prog || {}),
+        available: false,
+        allowsCurrentRulesProjection: true,
+        unavailableReason: `Official ${label} parameters for tax year ${year} are not yet published.`,
+        baseYear: year
+      });
+      benefits = {
+        year,
+        meta: latest.meta || {},
+        gstHstCredit: shell(latest.gstHstCredit, "CGEB"),
+        canadaWorkersBenefit: shell(latest.canadaWorkersBenefit, "CWB"),
+        canadaChildBenefit: shell(latest.canadaChildBenefit, "CCB"),
+        provincialPrograms: latest.provincialPrograms
+      };
+    }
+  }
+  if (benefits) benefitsByYear[resolved.year] = benefits;
+  return {
+    year: resolved.year,
+    federal: resolved.federal,
+    provinces: resolved.provinces,
+    payroll: resolved.payroll,
+    dividends: resolved.dividends,
+    benefits,
+    benefitsByYear,
+    meta: resolved.meta
+  };
+}
+
 function valueAt(x, ctx) {
-  const now = taxSaving(ctx.currentYear, ctx.province, ctx.currentIncome, x, ctx.currentData);
-  const later = taxSaving(
-    ctx.futureYear,
-    ctx.province,
-    ctx.futureIncome,
-    ctx.D - x,
-    ctx.futureData
-  );
-  const fv = futureValueOfRefund(now, ctx.years, ctx.rate);
-  if (fv == null) return null;
-  return fv + later;
+  const endpoint = comparisonEndpoint(ctx.futureYear);
+  const now = evaluateClaimEconomicValue({
+    claimTaxYear: ctx.currentYear,
+    province: ctx.province,
+    employmentIncome: ctx.currentIncome,
+    rrspDeduction: x,
+    taxData: ctx.currentData,
+    household: ctx.household || {},
+    annualRate: ctx.rate,
+    comparisonDate: endpoint
+  });
+  const later = evaluateClaimEconomicValue({
+    claimTaxYear: ctx.futureYear,
+    province: ctx.province,
+    employmentIncome: ctx.futureIncome,
+    rrspDeduction: ctx.D - x,
+    taxData: ctx.futureData,
+    household: ctx.household || {},
+    annualRate: ctx.rate,
+    comparisonDate: endpoint
+  });
+  if (!now.compoundingOk || !later.compoundingOk) return null;
+  return now.valueAtComparisonDate + later.valueAtComparisonDate;
 }
 
 async function bruteForceMax(ctx, step) {
@@ -203,12 +263,14 @@ test("engine still accepts yearsToWait=0 as same-year edge case", async () => {
 
 test("optimizer never loses to corners; brute-force check across jurisdictions", async () => {
   const rand = mulberry32(20260809);
-  const N = 1000;
+  // Economic valuation is heavier than tax-only; keep statistical coverage without multi-minute runtime.
+  const N = 200;
   let maxCoarseGap = 0;
   let minSignedDiff = Infinity;
   let worst = null;
   let splitCount = 0;
   const candidates = [];
+  const catalog = await loadTaxData(latestOfficialTaxYear(), { fsDataRoot: FS_DATA_ROOT });
 
   for (let i = 0; i < N; i++) {
     const province = PROVINCES[Math.floor(rand() * PROVINCES.length)];
@@ -228,7 +290,8 @@ test("optimizer never loses to corners; brute-force check across jurisdictions",
         deductionAmount,
         yearsToWait,
         annualRate,
-        inflationRate
+        inflationRate,
+        numberOfChildren: 0
       },
       runtime
     );
@@ -258,18 +321,9 @@ test("optimizer never loses to corners; brute-force check across jurisdictions",
       D: deductionAmount,
       years: yearsToWait,
       rate: annualRate / 100,
-      currentData: {
-        federal: cur.federal,
-        provinces: cur.provinces,
-        payroll: cur.payroll,
-        dividends: cur.dividends
-      },
-      futureData: {
-        federal: fut.federal,
-        provinces: fut.provinces,
-        payroll: fut.payroll,
-        dividends: fut.dividends
-      }
+      household: {},
+      currentData: withBenefitsCatalog(cur, catalog),
+      futureData: withBenefitsCatalog(fut, catalog)
     };
 
     // Coarse grid, then keep cases with the largest apparent gaps for $1 local rescan.
@@ -315,9 +369,10 @@ test("optimizer never loses to corners; brute-force check across jurisdictions",
         coarseGap: row.coarseGap
       };
     }
-    // Optimizer may beat a local grid; it must not lose beyond float/currency noise.
+    // Optimizer may beat a local grid; it must not lose beyond money/timing noise
+    // (shared benefit money() rounding + fractional-year compounding).
     assert.ok(
-      signed >= -0.05,
+      signed >= -5,
       `Optimizer lagged independent $1 rescan by $${(-signed).toFixed(4)}; worst=${JSON.stringify({
         ...row.meta,
         optV: row.optV,

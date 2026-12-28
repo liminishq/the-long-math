@@ -4,16 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Inspecter l'arithmétique : Calculateur de calendrier de déduction REER | The Long Math</title>
-  <meta name="description" content="Inspectez les formules, hypothèses et moteurs partagés d'impôt et de placement derrière le calculateur de calendrier de déduction REER." />
+  <meta name="description" content="Inspectez les formules, hypothèses et moteurs partagés d'impôt, de prestations et de placement derrière le calculateur de calendrier de déduction REER." />
   <link rel="canonical" href="https://www.thelongmath.com/fr/calculators/rrsp-deduction-timing/methodology/" />
   <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/rrsp-deduction-timing/methodology/" />
   <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/calculators/rrsp-deduction-timing/methodology/" />
   <link rel="alternate" hreflang="x-default" href="https://www.thelongmath.com/calculators/rrsp-deduction-timing/methodology/" />
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css" />
+  <link rel="stylesheet" href="/assets/css/styles.17cbe96f9e.css" />
   <link rel="stylesheet" href="/calculators/rrsp-deduction-timing/styles.css" />
   <script src="/assets/js/i18n.d1b7173a68.js"></script>
-  <script defer src="/assets/js/site.945b62d627.js"></script>
+  <script defer src="/assets/js/site.6653a7ef6f.js"></script>
 </head>
 <body>
   <div id="site-header"></div>
@@ -22,7 +22,7 @@
     <header class="deduction-hero">
       <p class="hero-kicker">Inspecter l'arithmétique</p>
       <h1>Calculateur de calendrier de déduction REER</h1>
-      <p class="lead">Cette page documente les formules, hypothèses et moteurs partagés utilisés pour comparer une déduction REER réclamée maintenant, plus tard, ou en répartition partielle, y compris les tables fiscales projetées.</p>
+      <p class="lead">Cette page documente les formules, hypothèses et moteurs partagés utilisés pour comparer une déduction REER réclamée maintenant, plus tard, ou en répartition partielle — y compris l'économie d'impôt, les prestations fédérales prises en charge, le calendrier des flux et les tables fiscales et de prestations projetées.</p>
       <p class="lead"><strong>Pas d'opinions. Pas d'hypothèses cachées. Juste de l'arithmétique.</strong></p>
       <p><a class="inspect-arithmetic-btn" href="/fr/calculators/rrsp-deduction-timing/">Retour au calculateur</a></p>
     </header>
@@ -30,75 +30,114 @@
     <article class="calc-panel methodology-content">
       <section>
         <h2>1. Ce que le calculateur répond</h2>
-        <p>Le calculateur compare les utilisations du même montant de déduction REER D :</p>
+        <p>La cotisation est déjà disponible. La question porte seulement sur le moment de réclamer la déduction :</p>
         <ul>
-          <li><strong>Tout maintenant :</strong> réclamer D contre le revenu actuel, puis capitaliser l'économie d'impôt.</li>
-          <li><strong>Tout plus tard :</strong> réclamer D contre le revenu futur prévu.</li>
-          <li><strong>Répartition optimisée :</strong> réclamer x maintenant et reporter D − x, en choisissant x pour maximiser la valeur à la date future.</li>
+          <li><strong>Tout maintenant :</strong> réclamer D contre le revenu actuel, puis capitaliser chaque flux d'impôt et de prestations depuis sa date de réception assumée jusqu'à la date de comparaison.</li>
+          <li><strong>Tout plus tard :</strong> réclamer D contre le revenu futur prévu, avec les mêmes règles de calendrier pour cette année de réclamation.</li>
+          <li><strong>Répartition optimisée :</strong> réclamer x maintenant et reporter D − x, en choisissant x pour maximiser la valeur à la date de comparaison.</li>
         </ul>
-        <pre><code>Valeur(x) = ÉconomieMaintenant(x) × (1 + r)^n + ÉconomiePlusTard(D − x)
+        <p>Pour chaque année de réclamation, la valeur économique est une comparaison complète avant/après :</p>
+        <pre><code>ÉconomieImpôt = impôt(avant) − impôt(après)
+PrestationsAdditionnelles = prestations(après) − prestations(avant)
+ValeurÉconomiqueNominale = ÉconomieImpôt + PrestationsAdditionnelles</code></pre>
+        <p>Ces montants ne sont pas comparés comme des sommes forfaitaires le jour de la production. Chaque flux est daté, puis capitalisé jusqu'à une date commune :</p>
+        <pre><code>Valeur à la date de comparaison =
+  Σ  flux_i × (1 + r)^annéesEntre(réception_i, dateComparaison)
 
-Avantage du report (coins) = ÉconomiePlusTard(D) − ÉconomieMaintenant(D) × (1 + r)^n</code></pre>
-        <p>Toutes les stratégies sont exprimées à la date future, en dollars nominaux.</p>
+dateComparaison = 30 juin de (annéeImpôtFuture + 2)
+
+Avantage du report (coins) =
+  Valeur_plusTard(D) − Valeur_maintenant(D)</code></pre>
       </section>
 
       <section>
         <h2>2. Entrées</h2>
         <ul>
-          <li><strong>Année d'imposition actuelle :</strong> tables fiscales officielles pour la réclamation maintenant.</li>
+          <li><strong>Année d'imposition actuelle</strong></li>
           <li><strong>Province ou territoire</strong></li>
           <li><strong>Montant de déduction REER</strong></li>
           <li><strong>Revenu d'emploi actuel</strong></li>
           <li><strong>Revenu d'emploi futur :</strong> en dollars de l'année future.</li>
-          <li><strong>Années d'attente :</strong> années d'imposition entières seulement (entier 1–40 dans l'interface). Les valeurs fractionnaires sont refusées, sans arrondi ni troncature. L'année fiscale future = année actuelle + années (même entier pour la capitalisation). Un délai de zéro an n'est pas proposé comme entrée normale, car les deux réclamations appartiendraient à la même année d'imposition.</li>
-          <li><strong>Inflation prévue :</strong> sert seulement à projeter les paramètres indexés si la table officielle future est absente.</li>
-          <li><strong>Rendement annuel ou intérêts de dette évités :</strong> taux effectivement retenu sur le remboursement.</li>
+          <li><strong>Années d'attente :</strong> années d'imposition entières seulement (entier 1–40). Les valeurs fractionnaires sont refusées.</li>
+          <li><strong>Ménage (facultatif) :</strong> état matrimonial, revenus du conjoint, nombre d'enfants et âges — pour les prestations fédérales.</li>
+          <li><strong>Inflation prévue :</strong> sert seulement à projeter les paramètres fiscaux indexés si la table officielle future est absente.</li>
+          <li><strong>Rendement annuel ou intérêts de dette évités</strong></li>
         </ul>
       </section>
 
       <section>
-        <h2>3. Moteur fiscal et projection</h2>
+        <h2>3. Moteurs fiscaux et de prestations partagés</h2>
         <pre><code>calculators/canada-income-tax/js/tax.engine.js
-calculators/canada-income-tax/js/tax.projection.js
-calculators/canada-income-tax/js/tax.indexation.js</code></pre>
-        <p>Si un dossier officiel <code>data/{année}/</code> existe, il est utilisé. Sinon, la dernière année officielle est projetée mécaniquement : montants indexés composés, taux et paramètres non indexés inchangés. Ce n'est pas une prédiction de politique fiscale.</p>
-      </section>
-
-      <section>
-        <h2>4. Économie d'impôt</h2>
-        <pre><code>Économie(revenu, déduction) =
-  impôt(revenu, REER = 0) − impôt(revenu, REER = déduction)</code></pre>
+calculators/canada-income-tax/js/tax.benefits.js
+compareIncomeReduction(...)</code></pre>
+        <p>Programmes inclus lorsqu'ils sont pris en charge : allocation canadienne pour les travailleurs (ACT), Allocation canadienne pour enfants (ACE), et crédit TPS/TVH / Prestation canadienne pour l'épicerie et les essentiels (PCE). Aucune formule de prestation n'est recréée dans ce calculateur.</p>
         <p>La comparaison utilise l'impôt fédéral plus l'impôt provincial ou territorial. Le RPC, l'AE, le RRQ, l'assurance-emploi du Québec et le RQAP sont exclus, parce qu'une déduction REER ne réduit pas ces cotisations. Pour le Québec, le moteur partagé applique l'abattement fédéral du Québec et calcule l'impôt québécois à partir du revenu imposable québécois après la déduction pour travailleurs.</p>
       </section>
 
       <section>
-        <h2>5. Optimiseur de répartition</h2>
-        <p>La fonction fiscale canadienne est par morceaux. L'optimiseur évalue des points de rupture économiques (tranches, primes, coins x = 0 et x = D) avec le moteur fiscal partagé, puis ignore les micro-répartitions sans avantage significatif.</p>
+        <h2>4. Prestations : mode publié vs règles actuelles projetées</h2>
+        <ol>
+          <li><strong>Mode publié :</strong> utiliser les paramètres officiellement publiés pour l'année fiscale/de prestations applicable lorsqu'ils existent.</li>
+          <li><strong>Règles actuelles projetées :</strong> lorsque les paramètres de l'année de prestations future ne sont pas encore publiés, appliquer les dernières règles ACT/ACE/PCE publiées au revenu familial futur projeté. Les seuils ne sont pas inventés ni indexés au-delà de la table publiée.</li>
+        </ol>
+        <p>Lorsque le mode projeté est utilisé, l'interface le divulgue. Les prestations futures réelles peuvent différer.</p>
       </section>
 
       <section>
-        <h2>6. Seuil de rentabilité</h2>
-        <pre><code>Rendement de seuil =
-  (Économie future ÷ Économie actuelle)^(1 ÷ n) − 1</code></pre>
-        <p>Défini seulement si n &gt; 0 et économie actuelle &gt; 0. À ce taux : VF(économie actuelle) ≈ économie future.</p>
-      </section>
-
-      <section>
-        <h2>7. Limites</h2>
+        <h2>5. Calendrier des flux</h2>
         <ul>
-          <li>Revenu d'emploi seulement.</li>
-          <li>Pas d'ACE, crédits TPS/TVH, récupération de la SV, SRG, ni interactions de prestations.</li>
-          <li>Pas d'allocation multi-années dans cette version.</li>
-          <li>Comparer seulement des montants à la même date et dans les mêmes unités.</li>
+          <li><strong>Économie d'impôt et ACT :</strong> reçus le 1<sup>er</sup> juillet de T+1.</li>
+          <li><strong>ACE :</strong> 12 paiements mensuels égaux du 1<sup>er</sup> de chaque mois, juillet (T+1) à juin (T+2).</li>
+          <li><strong>PCE :</strong> 4 paiements trimestriels égaux le 1<sup>er</sup> juillet, 1<sup>er</sup> octobre, 1<sup>er</sup> janvier et 1<sup>er</sup> avril sur la période juillet (T+1)–juin (T+2).</li>
+        </ul>
+        <p>Chaque flux est capitalisé jusqu'au 30 juin de (année d'imposition future + 2) au taux saisi.</p>
+      </section>
+
+      <section>
+        <h2>6. Âges des enfants et hypothèses familiales</h2>
+        <p>La structure familiale future est supposée inchangée, sauf que les âges des enfants avancent selon les années avant la réclamation future. L'état matrimonial et le nombre d'enfants ne changent pas en cours de scénario.</p>
+      </section>
+
+      <section>
+        <h2>7. Tables fiscales futures</h2>
+        <p>Si un dossier officiel <code>data/{année}/</code> existe, il est utilisé. Sinon, la dernière année officielle est projetée mécaniquement. Ce n'est pas une prédiction de politique fiscale.</p>
+        <ul>
+          <li>Le crédit d'impôt fédéral complémentaire demeure disponible seulement pour les années projetées 2027 à 2030, et son seuil est aligné sur le seuil projeté de la première tranche fédérale.</li>
+          <li>Le crédit complémentaire est désactivé après 2030, sauf si une loi ultérieure le prolonge.</li>
+          <li>Le montant supplémentaire pour aînés de la Saskatchewan est indexé avec les autres montants de crédit de la Saskatchewan; les hausses restantes de 500 $ de l'Affordability Act pour 2027–2028 ne sont pas inventées par projection mécanique.</li>
         </ul>
       </section>
 
       <section>
-        <h2>8. Sources</h2>
+        <h2>8. Optimiseur de répartition</h2>
+        <p>Les barèmes fiscaux et de prestations sont par morceaux. L'optimiseur évalue des points de rupture économiques (coins, seuils fiscaux et revenus de phase des prestations), puis ignore les micro-répartitions sans avantage significatif.</p>
+      </section>
+
+      <section>
+        <h2>9. Seuil de rentabilité</h2>
+        <pre><code>Rendement de seuil (coin fiscal seulement) =
+  (Économie future ÷ Économie actuelle)^(1 ÷ n) − 1</code></pre>
+        <p>La recommandation principale utilise les valeurs économiques actualisées à la date de comparaison, pas seulement ce coin fiscal.</p>
+      </section>
+
+      <section>
+        <h2>10. Limites</h2>
+        <ul>
+          <li>Revenu d'emploi seulement pour le chemin fiscal.</li>
+          <li>Prestations fédérales prises en charge seulement; pas de prestations provinciales ou territoriales.</li>
+          <li>Pas de récupération de la SV, SRG, suppléments pour invalidité, prestation pour enfants handicapés, ni garde partagée.</li>
+          <li>Pas d'allocation multi-années dans cette version.</li>
+          <li>Comparer seulement des montants à la même date et dans les mêmes unités.</li>
+          <li>Prime d'assurance médicaments du Québec, crédit de solidarité, allocation famille et montants pour conjoint ou personnes à charge. Le moteur partagé applique tout de même l'abattement fédéral du Québec et le revenu imposable québécois après la déduction pour travailleurs; ce n'est pas une TP-1 complète.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>11. Sources</h2>
         <ul>
           <li><a href="/calculators/canada-income-tax/">Calculateur d'impôt sur le revenu des particuliers au Canada</a></li>
+          <li><a href="/calculators/canada-income-tax/methodology/">Méthodologie de l'impôt sur le revenu</a></li>
           <li><a href="/fr/articles/investing-and-financial-literacy/rrsp-deduction-timing/">Calendrier de la déduction REER</a></li>
-          <li><a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032on-jan/t4032on-january-general-information.html" target="_blank" rel="noopener noreferrer">ARC T4032-ON 2026</a></li>
         </ul>
       </section>
     </article>

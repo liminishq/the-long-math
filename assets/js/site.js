@@ -1,11 +1,13 @@
 // assets/js/site.js
 (function () {
   "use strict";
+  var localOnlyCalculator = document.documentElement.hasAttribute("data-tlm-local-calculator");
 
   // -------------------------
   // Google Analytics (site-wide; skip if already in page)
   // -------------------------
   (function injectGA() {
+    if (localOnlyCalculator) return;
     if (document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) return;
     var id = "G-4KPJPTHY30";
     var s1 = document.createElement("script");
@@ -579,6 +581,7 @@
   }
 
   function loadCalculatorExportScript() {
+    if (localOnlyCalculator) return;
     var path = (window.location && window.location.pathname) || "";
     if (path.indexOf("/calculators/") === -1) return;
     if (/^(\/fr)?\/calculators\/?$/.test(path)) return;
@@ -758,6 +761,7 @@
   }
 
   function loadCalculatorShareScriptAndWireFallback() {
+    if (localOnlyCalculator) return;
     var path = (window.location && window.location.pathname) || "";
     if (!isCalculatorDetailPage(path)) return;
     if (document.getElementById("share_result_btn")) return;

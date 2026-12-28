@@ -83,6 +83,7 @@ const CALCULATOR_PRIMARY_ARTICLE = {
   "retirement-withdrawal-calculator": "safe-withdrawal-rate",
   "rrsp-contribution-room-tax-refund": "what-is-an-rrsp",
   "rrsp-deduction-timing": "rrsp-deduction-timing",
+  "rrsp-withdrawal": "rrsp-meltdown",
   "tfsa-over-contribution-penalty-calculator": "tfsa-withdrawal-rules-over-contribution-penalties",
   "tfsa-room": "what-is-a-tfsa",
   "tfsa-rrsp-fhsa": "rrsp-vs-tfsa-vs-fhsa",

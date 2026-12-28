@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RRSP Withdrawal Calculator: Test an RRSP Meltdown Strategy | The Long Math</title>
+  <meta name="description" content="Compare leaving an RRSP until RRIF minimums with a tax-smoothing withdrawal path. The calculator discounts the incremental tax cost of extracting registered savings over a modeled lifetime." />
+  <link rel="canonical" href="https://www.thelongmath.com/calculators/rrsp-withdrawal/" />
+  <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/rrsp-withdrawal/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.thelongmath.com/calculators/rrsp-withdrawal/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="RRSP Withdrawal Calculator: Test an RRSP Meltdown Strategy | The Long Math" />
+  <meta property="og:description" content="See whether spreading RRSP withdrawals across lower-income years could reduce the modeled tax cost of waiting for mandatory RRIF withdrawals." />
+  <meta property="og:url" content="https://www.thelongmath.com/calculators/rrsp-withdrawal/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="RRSP Withdrawal Calculator: Test an RRSP Meltdown Strategy" />
+  <meta name="twitter:description" content="Compare leaving an RRSP until RRIF minimums with a tax-smoothing withdrawal path." />
+
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/calc-mobile.css" />
+  <link rel="stylesheet" href="/calculators/rrsp-withdrawal/styles.css" />
+  <script defer src="/assets/js/site.js"></script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KPJPTHY30"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "RRSP Withdrawal Calculator",
+    "url": "https://www.thelongmath.com/calculators/rrsp-withdrawal/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "Compare leaving an RRSP until required RRIF withdrawals with a tax-smoothing withdrawal path, using Canadian personal income tax and OAS recovery tax."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thelongmath.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://www.thelongmath.com/calculators/" },
+      { "@type": "ListItem", "position": 3, "name": "RRSP Withdrawal Calculator", "item": "https://www.thelongmath.com/calculators/rrsp-withdrawal/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does this calculator recommend an RRSP meltdown?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It compares two modeled strategies and reports which has the lower present-value tax cost under the assumptions entered. Leaving the RRSP until RRIF minimums can be the better modeled result."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How are RRIF minimums calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The minimum is the beginning-of-year RRIF value multiplied by the CRA prescribed factor for the annuitant's age at the start of the year. There is no minimum in the year the RRIF is established. V1 uses the individual's own age."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does the calculator discount tax instead of adding up lifetime tax bills?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Paying tax today is not equivalent to paying the same dollar amount many years from now, and leaving money inside the RRSP preserves tax-deferred compounding. The optimizer therefore minimizes the present value of incremental registered-account tax, discounted at the assumed investment return."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is RRSP withholding tax extra tax?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Withholding is a prepayment toward the eventual income-tax liability. This calculator models the tax on the return, not withholding."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <div id="site-header"></div>
+
+  <main class="wrap" data-tlm-decimal-inputs>
+    <header class="rw-hero">
+      <nav aria-label="Breadcrumb">
+        <ol class="rw-breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li><a href="/calculators/">Calculators</a></li>
+          <li aria-current="page">RRSP Withdrawal Calculator</li>
+        </ol>
+      </nav>
+      <p class="hero-kicker">Retirement tax-smoothing calculator</p>
+      <h1>RRSP Withdrawal Calculator</h1>
+      <p class="lead">Test an RRSP Meltdown Strategy</p>
+      <p class="lead">See whether spreading RRSP withdrawals across lower-income retirement years could reduce the tax cost of waiting for mandatory RRIF withdrawals.</p>
+      <p class="lead">This is a single-person educational model. It compares two strategies. It does not find a universally best withdrawal plan, and it is not tax or financial advice.</p>
+      <p class="lead"><strong>No opinions. No hidden assumptions. Just arithmetic.</strong></p>
+      <div class="hero-actions">
+        <a class="inspect-arithmetic-btn" href="/calculators/rrsp-withdrawal/methodology/">Inspect the Arithmetic</a>
+        <a class="ghost-btn" href="/articles/investing-and-financial-literacy/rrsp-meltdown/">Read the RRSP Meltdown article</a>
+      </div>
+    </header>
+
+    <section class="calc-panel" aria-labelledby="inputs-heading">
+      <h2 id="inputs-heading" class="panel-heading">Your scenario</h2>
+      <div class="input-groups">
+        <div class="input-group">
+          <h3 class="input-group-title">Your RRSP</h3>
+          <div class="field">
+            <label for="rrspBalance">RRSP balance</label>
+            <input id="rrspBalance" type="text" inputmode="decimal" value="500000" />
+            <p class="help-text">Opening registered balance at the beginning of the first modeled year. No future contributions are added.</p>
+          </div>
+          <div class="field">
+            <label for="startAge">Age when withdrawals begin</label>
+            <input id="startAge" type="number" inputmode="numeric" step="1" data-integer="true" value="62" />
+          </div>
+          <div class="field">
+            <label for="planningAge">Planning age</label>
+            <input id="planningAge" type="number" inputmode="numeric" step="1" data-integer="true" value="95" />
+            <p class="help-text">Any remaining registered balance at the end of this year is included in taxable income. V1 assumes no spousal rollover.</p>
+          </div>
+          <div class="field">
+            <label for="annualReturn">Expected annual return</label>
+            <div class="inline">
+              <input id="annualReturn" type="text" inputmode="decimal" value="5" />
+              <span class="unit">%</span>
+            </div>
+            <p class="help-text">Nominal return on the RRSP/RRIF. The same rate is used to discount future tax.</p>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <h3 class="input-group-title">Other retirement income</h3>
+          <p class="help-text group-note">Amounts are in starting-year dollars and then indexed from the first modeled year.</p>
+          <div class="field">
+            <label for="cppAmount">Annual CPP income</label>
+            <input id="cppAmount" type="text" inputmode="decimal" value="0" />
+          </div>
+          <div class="field">
+            <label for="cppStartAge">CPP starting age</label>
+            <input id="cppStartAge" type="number" inputmode="numeric" step="1" data-integer="true" value="65" />
+          </div>
+          <div class="field">
+            <label for="oasAmount">Annual OAS income</label>
+            <input id="oasAmount" type="text" inputmode="decimal" value="0" />
+            <p class="help-text">Entered separately because OAS recovery tax depends on net income.</p>
+          </div>
+          <div class="field">
+            <label for="oasStartAge">OAS starting age</label>
+            <input id="oasStartAge" type="number" inputmode="numeric" step="1" data-integer="true" value="65" />
+          </div>
+          <details class="advanced-block">
+            <summary>Pension, other income, and indexation</summary>
+            <div class="field">
+              <label for="pensionAmount">Employer pension / eligible pension income</label>
+              <input id="pensionAmount" type="text" inputmode="decimal" value="0" />
+            </div>
+            <div class="field">
+              <label for="pensionStartAge">Pension starting age</label>
+              <input id="pensionStartAge" type="number" inputmode="numeric" step="1" data-integer="true" value="65" />
+            </div>
+            <div class="field">
+              <label for="pensionEndAge">Pension ending age (optional)</label>
+              <input id="pensionEndAge" type="number" inputmode="numeric" step="1" data-integer="true" />
+            </div>
+            <div class="field">
+              <label for="otherAmount">Other taxable income</label>
+              <input id="otherAmount" type="text" inputmode="decimal" value="0" />
+            </div>
+            <div class="field">
+              <label for="otherStartAge">Other income starting age</label>
+              <input id="otherStartAge" type="number" inputmode="numeric" step="1" data-integer="true" />
+              <p class="help-text">Leave blank to start in the first modeled year.</p>
+            </div>
+            <div class="field">
+              <label for="otherEndAge">Other income ending age (optional)</label>
+              <input id="otherEndAge" type="number" inputmode="numeric" step="1" data-integer="true" />
+            </div>
+            <div class="field">
+              <label for="cppIndexation">CPP indexation</label>
+              <div class="inline">
+                <input id="cppIndexation" type="text" inputmode="decimal" value="2" />
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="oasIndexation">OAS indexation</label>
+              <div class="inline">
+                <input id="oasIndexation" type="text" inputmode="decimal" value="2" />
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="pensionIndexation">Pension indexation</label>
+              <div class="inline">
+                <input id="pensionIndexation" type="text" inputmode="decimal" value="2" />
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="otherIndexation">Other income indexation</label>
+              <div class="inline">
+                <input id="otherIndexation" type="text" inputmode="decimal" value="2" />
+                <span class="unit">%</span>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="input-group">
+          <h3 class="input-group-title">Tax assumptions</h3>
+          <div class="field">
+            <label for="province">Province or territory</label>
+            <select id="province"></select>
+          </div>
+          <div class="field">
+            <label for="taxYear">Starting tax year</label>
+            <select id="taxYear"></select>
+          </div>
+          <div class="field">
+            <label for="inflation">Inflation</label>
+            <div class="inline">
+              <input id="inflation" type="text" inputmode="decimal" value="2" />
+              <span class="unit">%</span>
+            </div>
+            <p class="help-text">Used to project indexed tax parameters and the target taxable-income ceiling.</p>
+          </div>
+          <p class="help-text">Future tax rules cannot be known. The calculator projects current tax rules forward using the assumptions shown.</p>
+        </div>
+      </div>
+      <div id="validationBox" class="validation-box" hidden></div>
+      <p id="statusLine" class="status-line" aria-live="polite"></p>
+    </section>
+
+    <div id="resultsStack" class="results-stack" hidden>
+      <section class="calc-panel result-panel" aria-labelledby="result-heading">
+        <h2 id="result-heading" class="panel-heading">Result</h2>
+        <p class="result-kicker" id="resultKicker">Tax-efficient starting RRSP withdrawal</p>
+        <p class="hero-metric" id="resultWithdrawal">$–</p>
+        <p class="hero-label" id="resultWithdrawalLabel">in the first year</p>
+        <p class="result-kicker">Target taxable income</p>
+        <p class="hero-metric secondary-metric" id="resultTarget">$–</p>
+        <p class="hero-label">per year, in starting-year dollars, then indexed</p>
+        <p class="comparison-statement" id="resultStatement"></p>
+      </section>
+
+      <section class="calc-panel" aria-labelledby="compare-heading">
+        <h2 id="compare-heading" class="panel-heading">Strategy comparison</h2>
+        <div class="compare-grid">
+          <article class="investor-card" aria-labelledby="baseline-card-heading">
+            <h3 id="baseline-card-heading">Leave RRSP alone</h3>
+            <dl>
+              <div class="metric-row"><dt>PV of registered-account tax</dt><dd id="basePv">$–</dd></div>
+              <div class="metric-row"><dt>Undiscounted registered-account tax</dt><dd id="baseUndiscounted">$–</dd></div>
+              <div class="metric-row"><dt>Registered balance when RRIF withdrawals begin</dt><dd id="baseRrifOpen">$–</dd></div>
+              <div class="metric-row"><dt>Terminal inclusion (pre-tax registered remainder)</dt><dd id="baseTerminal">$–</dd></div>
+              <div class="metric-row"><dt>OAS recovery tax</dt><dd id="baseOas">$–</dd></div>
+            </dl>
+          </article>
+          <article class="investor-card" aria-labelledby="smooth-card-heading">
+            <h3 id="smooth-card-heading">Tax-smoothing withdrawals</h3>
+            <dl>
+              <div class="metric-row"><dt>PV of registered-account tax</dt><dd id="optPv">$–</dd></div>
+              <div class="metric-row"><dt>Undiscounted registered-account tax</dt><dd id="optUndiscounted">$–</dd></div>
+              <div class="metric-row"><dt>Registered balance when RRIF withdrawals begin</dt><dd id="optRrifOpen">$–</dd></div>
+              <div class="metric-row"><dt>Terminal inclusion (pre-tax registered remainder)</dt><dd id="optTerminal">$–</dd></div>
+              <div class="metric-row"><dt>OAS recovery tax</dt><dd id="optOas">$–</dd></div>
+            </dl>
+          </article>
+        </div>
+        <p class="difference-line" id="differenceLine"></p>
+      </section>
+
+      <section class="calc-panel" aria-labelledby="chart-heading">
+        <h2 id="chart-heading" class="panel-heading">RRSP/RRIF balance by age</h2>
+        <div class="chart-legend">
+          <span><i class="swatch swatch-base" aria-hidden="true"></i> Leave RRSP alone</span>
+          <span><i class="swatch swatch-opt" aria-hidden="true"></i> Tax-smoothing withdrawals</span>
+        </div>
+        <p id="chartFallback" class="sr-only" aria-live="polite"></p>
+        <div class="chart-wrap">
+          <canvas id="rwChart" role="img" aria-labelledby="chart-heading chartFallback"></canvas>
+        </div>
+      </section>
+
+      <section class="calc-panel" aria-labelledby="schedule-heading">
+        <h2 id="schedule-heading" class="panel-heading">Withdrawal schedule</h2>
+        <div class="tab-row" role="tablist" aria-label="Withdrawal schedule strategy">
+          <button type="button" class="tab-btn is-active" id="tabOpt" role="tab" aria-selected="true">Tax-smoothing strategy</button>
+          <button type="button" class="tab-btn" id="tabBase" role="tab" aria-selected="false">Leave RRSP alone</button>
+        </div>
+        <div class="table-wrap">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Age</th>
+                <th>Year</th>
+                <th>Other taxable income</th>
+                <th>RRSP/RRIF withdrawal</th>
+                <th>RRIF minimum</th>
+                <th>Total taxable income</th>
+                <th>Estimated tax</th>
+                <th>OAS recovery tax</th>
+                <th>Ending registered balance</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="calc-panel detail-section" aria-labelledby="how-heading">
+      <h2 id="how-heading" class="panel-heading">How the calculation works</h2>
+      <p>The calculator is testing whether some RRSP income can be moved from future higher-tax years into earlier lower-income years. It accounts for the tax paid earlier, the tax deferral lost by withdrawing sooner, required RRIF withdrawals, and the modeled tax on any registered balance remaining at the planning age.</p>
+      <p>A lower lifetime tax total does not automatically mean that withdrawing earlier is better. This calculator therefore compares the present value of the modeled tax costs rather than optimizing only the undiscounted sum of future tax bills.</p>
+      <p>It identifies the withdrawal pattern with the lower modeled present-value tax cost under the calculator's assumptions. Because V1 does not model what happens to after-tax withdrawal proceeds, it does not claim to maximize final wealth.</p>
+      <p class="help-text"><a href="/calculators/rrsp-withdrawal/methodology/">Full methodology page</a></p>
+    </section>
+
+    <section class="calc-panel detail-section" aria-labelledby="assumptions-heading">
+      <h2 id="assumptions-heading" class="panel-heading">Assumptions</h2>
+      <details>
+        <summary>V1 scope and limitations</summary>
+        <ul class="assumptions-list">
+          <li>Models one person only.</li>
+          <li>Does not model pension-income splitting.</li>
+          <li>Does not model a spouse or common-law partner.</li>
+          <li>Does not model a spousal RRSP.</li>
+          <li>Does not use a spouse's age for RRIF minimums.</li>
+          <li>Assumes no spousal rollover at the planning age. Remaining registered value is included in that year's taxable income.</li>
+          <li>Does not model GIS.</li>
+          <li>Does not optimize CPP or OAS start dates.</li>
+          <li>Does not model TFSA withdrawals or contributions.</li>
+          <li>Does not model non-registered investment taxation.</li>
+          <li>Does not model what the user does with the after-tax proceeds of an early RRSP withdrawal.</li>
+          <li>Does not model future RRSP contributions.</li>
+          <li>Does not predict future tax-law changes. Current rules are projected using the displayed inflation assumption.</li>
+          <li>Assumes a constant user-selected investment return.</li>
+          <li>Uses the displayed inflation and indexation assumptions.</li>
+          <li>Does not treat RRSP withholding tax as additional income tax.</li>
+          <li>This is an educational model, not financial or tax advice.</li>
+        </ul>
+      </details>
+    </section>
+
+    <aside class="article-calc-callout calc-article-callout" aria-labelledby="calc-article-callout-heading">
+  <h2 id="calc-article-callout-heading" class="article-calc-callout__heading">Want the walkthrough?</h2>
+  <p class="article-calc-callout__action">Read <a href="/articles/investing-and-financial-literacy/rrsp-meltdown/">RRSP Meltdown: The Tax Problem Inside a Successful Retirement Plan</a>.</p>
+</aside>
+
+      <section class="calc-panel detail-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="panel-heading">FAQ</h2>
+      <details>
+        <summary>Does this calculator recommend an RRSP meltdown?</summary>
+        <p>No. It compares two modeled strategies and reports which has the lower present-value tax cost under the assumptions entered. Leaving the RRSP until RRIF minimums can be the better modeled result.</p>
+      </details>
+      <details>
+        <summary>How are RRIF minimums calculated?</summary>
+        <p>The minimum is the beginning-of-year RRIF value multiplied by the CRA prescribed factor for the annuitant's age at the start of the year. There is no minimum in the year the RRIF is established. V1 uses the individual's own age.</p>
+      </details>
+      <details>
+        <summary>Why does the calculator discount tax instead of adding up lifetime tax bills?</summary>
+        <p>Paying tax today is not equivalent to paying the same dollar amount many years from now, and leaving money inside the RRSP preserves tax-deferred compounding. The optimizer therefore minimizes the present value of incremental registered-account tax, discounted at the assumed investment return.</p>
+      </details>
+      <details>
+        <summary>Is RRSP withholding tax extra tax?</summary>
+        <p>No. Withholding is a prepayment toward the eventual income-tax liability. This calculator models the tax on the return, not withholding.</p>
+      </details>
+    </section>
+
+    <section class="card calc-related-bottom" aria-labelledby="related-heading">
+      <h2 id="related-heading" class="section-title">Related calculators and articles</h2>
+      <ul>
+        <li><a href="/articles/investing-and-financial-literacy/rrsp-meltdown/">RRSP Meltdown: The Tax Problem Inside a Successful Retirement Plan</a></li>
+        <li><a href="/articles/investing-and-financial-literacy/what-is-a-rrif/">What Is a RRIF?</a></li>
+        <li><a href="/calculators/canada-income-tax/">Canada Income Tax Calculator</a></li>
+        <li><a href="/calculators/rrsp-deduction-timing/">RRSP Deduction Timing Calculator</a></li>
+        <li><a href="/calculators/retirement-withdrawal-calculator/">Retirement Withdrawal Calculator</a></li>
+      </ul>
+    </section>
+
+    <div class="disclaimer">
+      <p><strong>Disclaimer:</strong> All content on The Long Math — including articles, essays, calculators, tools, or any other material — is provided solely for educational and informational purposes and does not constitute financial, tax, legal, or investment advice. Any results or projections are based on simplified models, assumptions, and user-supplied inputs and may not reflect real-world outcomes. You are responsible for evaluating the accuracy and applicability of the information provided and for conducting your own due diligence. Before making financial decisions, consult a qualified professional.</p>
+    </div>
+  </main>
+
+  <div id="footerMount"></div>
+  <script type="module" src="/calculators/rrsp-withdrawal/ui.js"></script>
+</body>
+</html>
