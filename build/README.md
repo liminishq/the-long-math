@@ -11,7 +11,9 @@ npm install
 npm run build
 ```
 
-Deploy the **`dist/`** directory (e.g. Cloudflare Pages: set build output to `dist`).
+Deploy the **`dist/`** directory (e.g. Cloudflare Pages: set build output to `dist`, or use the repo-root `wrangler.toml` `pages_build_output_dir`).
+
+**Cloudflare / root-publish hosts:** `npm run build` also mirrors built calculator HTML from `dist/calculators/` and `dist/fr/calculators/` into `calculators/` and `fr/calculators/` at the repo root (same pattern as homepage and articles). If your Pages project publishes the **repository root** instead of `dist/`, commit those mirrors after build so calculator pages include the privacy bootstrap and fingerprinted assets.
 
 **Fingerprinted bundles in `dist`:** HTML under `dist/` references hashed names such as `/assets/css/styles.<hash>.css`. If Pages (or any host) publishes a **prebuilt** `dist/` from git without running `npm run build` on deploy, those hashed files must exist in the repo under `dist/assets/css/` and `dist/assets/js/` (use `git add -f` because `dist/` is mostly gitignored). Otherwise `/assets/css/...` can 404 or fall back to HTML, and pages load with no styling. After `npm run build`, add any **new** hashed pairs that `dist/**/*.html` references.
 

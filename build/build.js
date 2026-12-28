@@ -815,6 +815,7 @@ function build() {
   syncEnglishCalculatorsHubToSource();
   syncEnglishEssaysHubToSource();
   syncEnglishAboutPageToSource();
+  syncCalculatorHtmlMirrorsToSource();
 
   console.log("Build complete. Output: " + DIST);
 }
@@ -1019,6 +1020,37 @@ function syncEnglishAboutPageToSource() {
   ensureDir(path.dirname(dest));
   fs.copyFileSync(src, dest);
   console.log("Mirrored English About page to about/index.html (for local static server from repo root).");
+}
+
+/**
+ * Mirror final calculator HTML from dist/ into calculators/ and fr/calculators/ at repo root.
+ * Hosts that publish the repository root (not dist/) must serve the same built HTML as dist/,
+ * including gtag privacy bootstrap and fingerprinted asset references.
+ */
+function syncCalculatorHtmlMirrorsToSource() {
+  const pairs = [
+    [path.join(DIST, "calculators"), path.join(ROOT, "calculators")],
+    [path.join(DIST, "fr", "calculators"), path.join(ROOT, "fr", "calculators")],
+  ];
+  let count = 0;
+  for (const [srcRoot, destRoot] of pairs) {
+    if (!fs.existsSync(srcRoot)) continue;
+    for (const file of walkFiles(srcRoot)) {
+      if (!file.endsWith(".html")) continue;
+      const rel = path.relative(srcRoot, file);
+      const dest = path.join(destRoot, rel);
+      ensureDir(path.dirname(dest));
+      fs.copyFileSync(file, dest);
+      count++;
+    }
+  }
+  if (count > 0) {
+    console.log(
+      "Mirrored " +
+        count +
+        " calculator HTML file(s) from dist/ to repo root (for hosts that publish the repository root)."
+    );
+  }
 }
 
 /**
