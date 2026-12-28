@@ -167,6 +167,35 @@
    * Expects elements with id="lang-link-en" and id="lang-link-fr".
    * Also updates any [data-locale-path] hrefs with the current locale prefix.
    */
+  const FRENCH_CALCULATOR_SLUGS = new Set([
+    "advisor-fee",
+    "cost-of-waiting-to-invest",
+    "rrsp-deduction-timing",
+    "investment-return-to-reach-goal",
+  ]);
+
+  /** Subpaths that exist under /fr/calculators/{slug}/ for translated calculators. */
+  const FRENCH_CALCULATOR_SUBPATHS = new Set(["", "methodology"]);
+
+  function pathIsCalculatorRoute(path) {
+    return path === "/calculators" || path === "/calculators/" || path.startsWith("/calculators/");
+  }
+
+  function defaultFrenchHrefForPath(path) {
+    if (path === "/" || path === "") return "/fr/";
+    return "/fr" + path;
+  }
+
+  function frenchCalculatorHrefFromEnglishPath(path) {
+    if (path === "/calculators" || path === "/calculators/") return "/fr/calculators/";
+    const m = path.match(/^\/calculators\/([^/]+)(\/(.*))?$/);
+    if (!m || !FRENCH_CALCULATOR_SLUGS.has(m[1])) return null;
+    const rest = (m[3] || "").replace(/\/$/, "");
+    if (rest && !FRENCH_CALCULATOR_SUBPATHS.has(rest)) return null;
+    const tail = m[2] || "/";
+    return "/fr/calculators/" + m[1] + (tail.endsWith("/") ? tail : tail + "/");
+  }
+
   function setLanguageSwitcherLinks() {
     const path = normalizedPathname();
     const onFr = pathIsFrenchLocale(path);
@@ -179,7 +208,19 @@
       enLink.href = onFr ? stripFrenchLocalePrefix(path) : path;
     }
     if (frLink) {
-      frLink.href = onFr ? path : "/fr" + (path === "/" ? "" : path);
+      if (onFr) {
+        frLink.href = path;
+      } else if (pathIsCalculatorRoute(path)) {
+        const frCalc = frenchCalculatorHrefFromEnglishPath(path);
+        frLink.href = frCalc || "/fr/calculators/";
+        frLink.setAttribute(
+          "aria-label",
+          frCalc ? "Version française" : "Hub des calculateurs en français"
+        );
+      } else {
+        frLink.href = defaultFrenchHrefForPath(path);
+        frLink.setAttribute("aria-label", "Version française");
+      }
     }
 
     document.querySelectorAll("[data-locale-path]").forEach(function (node) {
@@ -207,6 +248,9 @@
     t: t,
     applyToDocument: applyToDocument,
     setLanguageSwitcherLinks: setLanguageSwitcherLinks,
+    frenchCalculatorHrefFromEnglishPath: frenchCalculatorHrefFromEnglishPath,
+    defaultFrenchHrefForPath: defaultFrenchHrefForPath,
+    pathIsCalculatorRoute: pathIsCalculatorRoute,
     ready: ready
   };
   window.TLM.format = {

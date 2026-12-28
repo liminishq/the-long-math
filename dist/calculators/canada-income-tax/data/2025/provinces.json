@@ -36,6 +36,17 @@
       "cppEiCredit": {
         "rate": 0.08,
         "_note": "Provincial credit on base CPP and EI (lowest rate 8.0000% for 2025)."
+      },
+      "ageAmount": {
+        "amount": 6221,
+        "phaseOutStart": 46308,
+        "phaseOutRate": 0.15,
+        "minimumAge": 65,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
+      },
+      "pensionIncomeAmount": {
+        "amount": 1719,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
       }
     },
     "surtaxes": [],
@@ -81,7 +92,26 @@
       "cppEiCredit": {
         "rate": 0.0506,
         "_note": "Provincial credit on base CPP and EI (lowest rate 5.0600% for 2025)."
+      },
+      "ageAmount": {
+        "amount": 5799,
+        "phaseOutStart": 43169,
+        "phaseOutRate": 0.15,
+        "minimumAge": 65,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
+      },
+      "pensionIncomeAmount": {
+        "amount": 1000,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
       }
+    },
+    "taxReduction": {
+      "type": "bc",
+      "baseAmount": 562,
+      "netIncomeThreshold": 25020,
+      "reductionFactor": 0.0356,
+      "maximumNetIncome": 40807,
+      "_note": "gov.bc.ca B.C. tax reduction credit 2025 (annual return)."
     },
     "surtaxes": [],
     "premiums": []
@@ -110,6 +140,17 @@
       "cppEiCredit": {
         "rate": 0.108,
         "_note": "Provincial credit on base CPP and EI (lowest rate 10.8000% for 2025)."
+      },
+      "ageAmount": {
+        "amount": 3728,
+        "phaseOutStart": 27749,
+        "phaseOutRate": 0.15,
+        "minimumAge": 65,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
+      },
+      "pensionIncomeAmount": {
+        "amount": 1000,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
       }
     },
     "surtaxes": [],
@@ -143,10 +184,28 @@
       "cppEiCredit": {
         "rate": 0.094,
         "_note": "Provincial credit on base CPP and EI (lowest rate 9.4000% for 2025)."
+      },
+      "ageAmount": {
+        "amount": 6037,
+        "phaseOutStart": 44945,
+        "phaseOutRate": 0.15,
+        "minimumAge": 65,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
+      },
+      "pensionIncomeAmount": {
+        "amount": 1000,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
       }
     },
     "surtaxes": [],
-    "premiums": []
+    "premiums": [],
+    "taxReduction": {
+      "type": "lowIncome",
+      "basicReduction": 802,
+      "phaseOutBase": 21920,
+      "phaseOutRate": 0.03,
+      "_note": "Form NB428 2025 low-income tax reduction. Single-filer path only (AFI = own net income). Spouse/dependant add-ons not modeled."
+    }
   },
   "NL": {
     "name": "Newfoundland and Labrador",
@@ -192,10 +251,28 @@
       "cppEiCredit": {
         "rate": 0.087,
         "_note": "Provincial credit on base CPP and EI (lowest rate 8.7000% for 2025)."
+      },
+      "ageAmount": {
+        "amount": 7064,
+        "phaseOutStart": 38712,
+        "phaseOutRate": 0.15,
+        "minimumAge": 65,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
+      },
+      "pensionIncomeAmount": {
+        "amount": 1000,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
       }
     },
     "surtaxes": [],
-    "premiums": []
+    "premiums": [],
+    "taxReduction": {
+      "type": "lowIncome",
+      "basicReduction": 997,
+      "phaseOutBase": 23928,
+      "phaseOutRate": 0.16,
+      "_note": "Form NL428 2025 / gov.nl.ca Low Income Tax Reduction. Single-filer path only (AFI = own net income). Spouse/dependant add-ons not modeled."
+    }
   },
   "NS": {
     "name": "Nova Scotia",
@@ -229,10 +306,28 @@
       "cppEiCredit": {
         "rate": 0.0879,
         "_note": "Provincial credit on base CPP and EI (lowest rate 8.7900% for 2025)."
+      },
+      "ageAmount": {
+        "amount": 5734,
+        "phaseOutStart": 30828,
+        "phaseOutRate": 0.15,
+        "minimumAge": 65,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
+      },
+      "pensionIncomeAmount": {
+        "amount": 1173,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
       }
     },
     "surtaxes": [],
-    "premiums": []
+    "premiums": [],
+    "taxReduction": {
+      "type": "lowIncome",
+      "basicReduction": 300,
+      "phaseOutBase": 15000,
+      "phaseOutRate": 0.05,
+      "_note": "Form NS428 2025 low-income tax reduction. Single-filer path only (AFI = own net income). Spouse/dependant/child add-ons not modeled."
+    }
   },
   "NT": {
     "name": "Northwest Territories",
@@ -262,6 +357,17 @@
       "cppEiCredit": {
         "rate": 0.059,
         "_note": "Provincial credit on base CPP and EI (lowest rate 5.9000% for 2025)."
+      },
+      "ageAmount": {
+        "amount": 8727,
+        "phaseOutStart": 45522,
+        "phaseOutRate": 0.15,
+        "minimumAge": 65,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
+      },
+      "pensionIncomeAmount": {
+        "amount": 1000,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
       }
     },
     "surtaxes": [],
@@ -295,6 +401,17 @@
       "cppEiCredit": {
         "rate": 0.04,
         "_note": "Provincial credit on base CPP and EI (lowest rate 4.0000% for 2025)."
+      },
+      "ageAmount": {
+        "amount": 12303,
+        "phaseOutStart": 45522,
+        "phaseOutRate": 0.15,
+        "minimumAge": 65,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
+      },
+      "pensionIncomeAmount": {
+        "amount": 2000,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
       }
     },
     "surtaxes": [],
@@ -341,6 +458,17 @@
       "cppEiCredit": {
         "rate": 0.0505,
         "_note": "Provincial credit on base CPP and EI (lowest rate 5.0500% for 2025)."
+      },
+      "ageAmount": {
+        "amount": 6223,
+        "phaseOutStart": 46330,
+        "phaseOutRate": 0.15,
+        "minimumAge": 65,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
+      },
+      "pensionIncomeAmount": {
+        "amount": 1762,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
       }
     },
     "surtaxes": [
@@ -352,6 +480,13 @@
         "rate2": 0.36
       }
     ],
+    "taxReduction": {
+      "basicPersonalAmount": 294,
+      "dependantUnder18": 544,
+      "dependantDisability": 544,
+      "_note": "CRA T4032-ON 2025 Ontario tax reduction personal amounts. Engine models basic amount only.",
+      "type": "ontario"
+    },
     "premiums": [
       {
         "name": "Ontario Health Premium",
@@ -391,6 +526,17 @@
       "cppEiCredit": {
         "rate": 0.095,
         "_note": "Provincial credit on base CPP and EI (lowest rate 9.5000% for 2025)."
+      },
+      "ageAmount": {
+        "amount": 6510,
+        "phaseOutStart": 36600,
+        "phaseOutRate": 0.15,
+        "minimumAge": 65,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
+      },
+      "pensionIncomeAmount": {
+        "amount": 1000,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
       }
     },
     "surtaxes": [],
@@ -398,30 +544,43 @@
   },
   "QC": {
     "name": "Quebec",
-    "_note": "Quebec tax calculated by Revenu Québec rules; amounts may differ from other provinces. Source: Revenu Québec.",
+    "_note": "2025 Quebec brackets and BPA from Revenu Québec income-tax rates and line 350, matching Finances Québec Parameters of the Personal Income Tax System for 2025. BPA takes into account QPP, HSF, QPIP, and EI; those amounts are not credited separately on the TP-1.",
     "brackets": [
       {
         "threshold": 0,
         "rate": 0.14
       },
       {
-        "threshold": 51480,
+        "threshold": 53255,
         "rate": 0.19
       },
       {
-        "threshold": 102970,
+        "threshold": 106495,
         "rate": 0.24
       },
       {
-        "threshold": 119910,
+        "threshold": 129590,
         "rate": 0.2575
       }
     ],
     "credits": {
       "basicPersonalAmount": {
-        "amount": 18056,
+        "amount": 18571,
         "rate": 0.14
       }
+    },
+    "workerDeduction": {
+      "rate": 0.06,
+      "maximum": 1420,
+      "_source": "Revenu Québec line 201 / Work Chart 201; Finances Québec 2025 maximum $1,420."
+    },
+    "healthServicesFund": {
+      "firstThreshold": 18130,
+      "secondThreshold": 63060,
+      "rate": 0.01,
+      "firstBandMax": 150,
+      "maximum": 1000,
+      "_source": "TP-1 Schedule F 2025; Finances Québec 2025 HSF thresholds."
     },
     "surtaxes": [],
     "premiums": []
@@ -450,6 +609,23 @@
       "cppEiCredit": {
         "rate": 0.105,
         "_note": "Provincial credit on base CPP and EI (lowest rate 10.5000% for 2025)."
+      },
+      "ageAmount": {
+        "amount": 5785,
+        "phaseOutStart": 43066,
+        "phaseOutRate": 0.15,
+        "minimumAge": 65,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
+      },
+      "pensionIncomeAmount": {
+        "amount": 1000,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
+      },
+      "seniorSupplementaryAmount": {
+        "amount": 2028,
+        "minimumAge": 65,
+        "phaseOut": false,
+        "_note": "CRA 2025 Form SK428 line 58220 senior supplementary amount $2,028. Claimable at age 65 or older regardless of net income. TD1SK 2025 line 3 matches. Saskatchewan indexes this credit; The Saskatchewan Affordability Act also adds $500 in each of 2025 through 2028, in addition to indexation. Mechanical projection indexes the stored amount and does not invent remaining $500 increments."
       }
     },
     "surtaxes": [],
@@ -491,6 +667,17 @@
       "cppEiCredit": {
         "rate": 0.064,
         "_note": "Provincial credit on base CPP and EI (lowest rate 6.4000% for 2025)."
+      },
+      "ageAmount": {
+        "amount": 9028,
+        "phaseOutStart": 45522,
+        "phaseOutRate": 0.15,
+        "minimumAge": 65,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
+      },
+      "pensionIncomeAmount": {
+        "amount": 2000,
+        "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
       }
     },
     "surtaxes": [],

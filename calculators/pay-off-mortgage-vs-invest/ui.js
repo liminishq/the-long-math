@@ -773,7 +773,11 @@
       } else if (id === "extra_cash") {
         syncMonthlyBudgetAndExtraCash("extra_cash");
       } else if (id === "mortgage_payment") {
+        $("mortgage_payment").dataset.userEdited = "1";
         syncMonthlyBudgetAndExtraCash("mortgage_payment");
+      } else if (id === "current_balance" || id === "current_rate" || id === "calc_amortization") {
+        applyDefaultCanadianMortgagePayment();
+        syncMonthlyBudgetAndExtraCash("calculator");
       } else if (id.startsWith("calc_")) {
         updateCalculatedPayment();
         syncMonthlyBudgetAndExtraCash("calculator");
@@ -833,12 +837,30 @@
     });
   });
 
+  function applyDefaultCanadianMortgagePayment() {
+    const paymentEl = $("mortgage_payment");
+    if (!paymentEl || paymentEl.dataset.userEdited) return;
+    const principal = clamp(num($("current_balance").value), 0, 10000000);
+    const rate = clamp(num($("current_rate").value), 0, 20);
+    const years = clamp(num($("calc_amortization").value), 1, 40);
+    let payment = 0;
+    if (typeof window.calculateCanadianMortgagePayment === "function") {
+      payment = window.calculateCanadianMortgagePayment(principal, rate, years, 12);
+    } else {
+      payment = calculateMortgagePaymentFromInputs();
+    }
+    if (Number.isFinite(payment) && payment > 0) {
+      paymentEl.value = String(Math.round(payment * 100) / 100);
+    }
+  }
+
   // Initial sync
   syncCalculatorToggle();
   syncDownModeToggle();
   syncDisplayMode();
   syncExtraCashMode();
   syncSlider();
+  applyDefaultCanadianMortgagePayment();
   updateCalculatedPayment();
   syncMonthlyBudgetAndExtraCash("calculator");
   applyDefaultInflationToUi();

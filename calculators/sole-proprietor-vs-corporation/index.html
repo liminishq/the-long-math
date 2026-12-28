@@ -68,7 +68,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 <body>
@@ -181,7 +181,7 @@
 
           <article class="panel">
             <h3>Corporation path</h3>
-            <p class="help muted">Corporate tax defaults to federal + provincial small-business rates from the site’s CCPC tables; income above the small-business limit blends toward general corporate rates automatically.</p>
+            <p class="help muted">Corporate tax uses the shared CCPC engine for a calendar taxation year. Income above the small-business limit blends toward general corporate rates automatically. Ontario 2026 calendar years are day-count prorated; Quebec 2026 uses the 1 January start-date rate.</p>
             <div class="field">
               <label for="corpRateOverride">Corporate effective tax rate override (%)</label>
               <input id="corpRateOverride" type="text" inputmode="decimal" placeholder="" value="" aria-describedby="corpRateHint" />

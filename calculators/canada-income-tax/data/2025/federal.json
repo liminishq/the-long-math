@@ -1,29 +1,46 @@
 {
   "year": 2025,
   "brackets": [
-    { "threshold": 0, "rate": 0.145, "_note": "2025 effective rate (14% from July 1 = 14.5% full-year)" },
-    { "threshold": 57375, "rate": 0.205 },
-    { "threshold": 114750, "rate": 0.26 },
-    { "threshold": 177882, "rate": 0.29 },
-    { "threshold": 253414, "rate": 0.33 }
+    {
+      "threshold": 0,
+      "rate": 0.145,
+      "_note": "2025 effective rate (14% from July 1 = 14.5% full-year)"
+    },
+    {
+      "threshold": 57375,
+      "rate": 0.205
+    },
+    {
+      "threshold": 114750,
+      "rate": 0.26
+    },
+    {
+      "threshold": 177882,
+      "rate": 0.29
+    },
+    {
+      "threshold": 253414,
+      "rate": 0.33
+    }
   ],
   "credits": {
-    "lowestRateForCredits": 0.15,
-    "_noteLowestRate": "Schedule 1: BPA and Canada employment credit use 15% (statutory), not the effective first-bracket rate.",
+    "lowestRateForCredits": 0.145,
+    "_noteLowestRate": "2025 T1 line 33800: ordinary federal non-refundable credits use 14.5%, the 2025 lowest federal rate. The 15% figure is not the ordinary 2025 credit rate.",
     "basicPersonalAmount": {
       "amount": 16129,
       "maximum": 16129,
       "minimum": 14538,
       "phaseOutStart": 177882,
       "phaseOutEnd": 253414,
-      "_note": "2025 CRA indexation table. Maximum BPA when net income ≤ start of 29% bracket; minimum when net income ≥ start of 33% bracket; linear phase-out between. Credit = amount × lowestRateForCredits (15%)."
+      "_note": "2025 CRA indexation table. Maximum BPA when net income ≤ start of 29% bracket; minimum when net income ≥ start of 33% bracket; linear phase-out between. Credit = amount × lowestRateForCredits (14.5%)."
     },
     "canadaEmploymentAmount": {
       "amount": 1471,
       "_note": "2025 CRA indexation: Canada employment amount (maximum). Credit = amount × lowestRateForCredits."
     },
     "cppEiCredit": {
-      "rate": 0.15
+      "rate": 0.145,
+      "_note": "Base CPP and EI credits use the 2025 ordinary federal credit rate of 14.5%."
     },
     "ageAmount": {
       "amount": 9028,
@@ -35,6 +52,16 @@
     "pensionIncomeAmount": {
       "amount": 2000,
       "_note": "Federal pension income amount (line 31400) is $2,000. Not CPI-indexed. Eligibility of the income is determined by the caller."
+    },
+    "topUpTaxCredit": {
+      "enabled": true,
+      "firstBracketThreshold": 57375,
+      "line33800Threshold": 8319.38,
+      "worksheetRate": 0.0345,
+      "maintainedRate": 0.15,
+      "applicableFromYear": 2025,
+      "applicableThroughYear": 2030,
+      "_note": "CRA 2025 Federal Worksheet line 34990: (line 33800 + Schedule 9 line 22 − $8,319.38) × 3.45%. Schedule 9 donations are not a supported input; line 22 is treated as 0. Current supported credit bases cannot exceed $57,375, so the top-up is $0 for supported scenarios."
     }
   },
   "oasRecovery": {

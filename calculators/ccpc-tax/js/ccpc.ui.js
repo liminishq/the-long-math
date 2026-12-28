@@ -4,9 +4,16 @@
  */
 
 import { computeCCPCTax } from './ccpc.bridge.js';
-import { loadCorporateTaxData } from './corporate.data.js';
+import {
+  fetchCorporateTaxData,
+  applyCorporateTaxDataSnapshot,
+  getLoadedCorporateYear
+} from './corporate.data.js';
+
+import { resolveCorporateDataYearFromStartDate } from './corporate.rates.js';
 import { getTaxDataBundle } from '../../canada-income-tax/js/tax.data.js';
 import { formatCurrency, formatPercent, parseInput } from './format.js';
+import { buildCcpcShareScenario, parseCcpcShareQuery } from './ccpc.share.js';
 
 let corporateDataLoaded = false;
 let personalDataLoaded = false;
@@ -29,6 +36,66 @@ function setDefaultCorporateTaxYearStart(year) {
 
 function loadPersonalTaxData(year) {
   return getTaxDataBundle(year, { basePath: PERSONAL_TAX_DATA_BASE });
+}
+
+function currentPersonalYear() {
+  return parseInt(document.getElementById('year')?.value, 10) || 2026;
+}
+
+function currentCorporateStartDate() {
+  return document.getElementById('corporateTaxYearStart')?.value || '';
+}
+
+async function reloadTaxData() {
+  const requestSeq = ++taxDataRequestSeq;
+  const personalYear = currentPersonalYear();
+  const startDate = currentCorporateStartDate();
+  clearResults();
+  corporateDataLoaded = false;
+  personalDataLoaded = false;
+
+  let corporateYear;
+  try {
+    corporateYear = resolveCorporateDataYearFromStartDate(startDate).dataYear;
+  } catch (error) {
+    corporateDataLoaded = false;
+    clearResults();
+    showError(error.message);
+    try {
+      const personalBundle = await loadPersonalTaxData(personalYear);
+      if (requestSeq !== taxDataRequestSeq) return;
+      personalTaxData = personalBundle;
+      personalDataLoaded = true;
+    } catch (personalError) {
+      if (requestSeq !== taxDataRequestSeq) return;
+      personalDataLoaded = false;
+      showError('Failed to load personal tax data for the selected year. Please try again.');
+      console.error(personalError);
+    }
+    return;
+  }
+
+  try {
+    const [corporateSnapshot, personalBundle] = await Promise.all([
+      fetchCorporateTaxData(corporateYear),
+      loadPersonalTaxData(personalYear)
+    ]);
+    if (requestSeq !== taxDataRequestSeq) return;
+    applyCorporateTaxDataSnapshot(corporateSnapshot);
+    personalTaxData = personalBundle;
+    corporateDataLoaded = true;
+    personalDataLoaded = true;
+    hideError();
+    updateProvinceNote();
+    calculate();
+  } catch (error) {
+    if (requestSeq !== taxDataRequestSeq) return;
+    corporateDataLoaded = false;
+    personalDataLoaded = false;
+    clearResults();
+    console.error('Failed to load tax data', error);
+    showError('Failed to load tax data for the selected year or corporate taxation period. Please try again.');
+  }
 }
 
 // Province codes in alphabetical order
@@ -64,16 +131,11 @@ export async function initUI() {
   // Set default year
   document.getElementById('year').value = '2026';
   setDefaultCorporateTaxYearStart(2026);
+  applyScenarioFromUrl();
 
-  // Load tax data
+  // Load tax data. Corporate tables follow the fiscal start date, not the personal year.
   try {
-    const [, personalBundle] = await Promise.all([
-      loadCorporateTaxData(2026),
-      loadPersonalTaxData(2026)
-    ]);
-    personalTaxData = personalBundle;
-    corporateDataLoaded = true;
-    personalDataLoaded = true;
+    await reloadTaxData();
   } catch (error) {
     console.error('Failed to load tax data:', error);
     showError('Failed to load tax data. Please refresh the page.');
@@ -97,31 +159,20 @@ function attachEventListeners() {
   const yearSelect = document.getElementById('year');
   if (yearSelect) {
     yearSelect.addEventListener('change', async () => {
-      const y = parseInt(yearSelect.value, 10) || 2026;
-      const requestSeq = ++taxDataRequestSeq;
-      setDefaultCorporateTaxYearStart(y);
-      try {
-        corporateDataLoaded = false;
-        personalDataLoaded = false;
-        const [, personalBundle] = await Promise.all([
-          loadCorporateTaxData(y),
-          loadPersonalTaxData(y)
-        ]);
-        if (requestSeq !== taxDataRequestSeq) return;
-        personalTaxData = personalBundle;
-        corporateDataLoaded = true;
-        personalDataLoaded = true;
-        updateProvinceNote();
-        calculate();
-      } catch (error) {
-        if (requestSeq !== taxDataRequestSeq) return;
-        console.error('Failed to load tax data for year', y, error);
-        showError('Failed to load tax data for the selected year. Please try again.');
-      }
+      await reloadTaxData();
     });
   }
 
-  const inputs = document.querySelectorAll('input[type="text"], input[type="date"], select:not(#year)');
+  const corporateStart = document.getElementById('corporateTaxYearStart');
+  if (corporateStart) {
+    const onCorporateStartChange = async () => {
+      await reloadTaxData();
+    };
+    corporateStart.addEventListener('input', onCorporateStartChange);
+    corporateStart.addEventListener('change', onCorporateStartChange);
+  }
+
+  const inputs = document.querySelectorAll('input[type="text"], select:not(#year)');
   inputs.forEach(input => {
     input.addEventListener('input', () => {
       updateProvinceNote();
@@ -223,6 +274,49 @@ function toggleIncomeSplitting(enabled) {
 /**
  * Update province notes for AB/QC administration and 2025 NS/PEI mid-year rates.
  */
+function isQuebecProvince() {
+  return document.getElementById('province')?.value === 'QC';
+}
+
+function payrollCopy() {
+  if (isQuebecProvince()) {
+    return {
+      employer: 'Employer QPP',
+      employee: 'Employee QPP, Quebec EI, QPIP, and HSF',
+      employeeShort: 'employee QPP, Quebec EI, QPIP, and HSF',
+      employerShort: 'employer QPP'
+    };
+  }
+  return {
+    employer: 'Employer CPP',
+    employee: 'Employee CPP and EI',
+    employeeShort: 'employee CPP/EI',
+    employerShort: 'employer CPP'
+  };
+}
+
+function applyPayrollLabels() {
+  const copy = payrollCopy();
+  const setText = (id, text) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  };
+  setText('employerCppLabel', copy.employer);
+  setText('splitEmployerCppLabel', copy.employer);
+  setText('employeeCppEiLabel', copy.employee);
+  const helpers = document.querySelectorAll('[data-payroll-helper]');
+  helpers.forEach((el) => {
+    const kind = el.getAttribute('data-payroll-helper');
+    if (kind === 'income-tax-only') {
+      el.textContent = `Income tax only. Does not include ${copy.employeeShort} or ${copy.employerShort}.`;
+    } else if (kind === 'take-home') {
+      el.textContent = `Net personal take-home after income tax and ${copy.employeeShort}.`;
+    } else if (kind === 'split-take-home') {
+      el.textContent = `Combined net personal take-home after income tax and ${copy.employeeShort}.`;
+    }
+  });
+}
+
 function updateProvinceNote() {
   const province = document.getElementById('province').value;
   const year = parseInt(document.getElementById('year')?.value, 10);
@@ -232,9 +326,12 @@ function updateProvinceNote() {
     noteEl.style.display = (province === 'AB' || province === 'QC') ? 'block' : 'none';
   }
   if (midYearEl) {
-    const showMidYear = year === 2025 && (province === 'NS' || province === 'PE');
+    const corpStart = document.getElementById('corporateTaxYearStart')?.value || '';
+    const corpYear = corpStart ? Number.parseInt(String(corpStart).slice(0, 4), 10) : year;
+    const showMidYear = corpYear === 2025 && (province === 'NS' || province === 'PE');
     midYearEl.style.display = showMidYear ? 'block' : 'none';
   }
+  applyPayrollLabels();
 }
 
 /**
@@ -300,9 +397,7 @@ function resetAllInputs() {
   if (extraBreakdowns) extraBreakdowns.innerHTML = '';
 
   updateProvinceNote();
-  if (yearChanged && yearSelect) {
-    yearSelect.dispatchEvent(new Event('change', { bubbles: true }));
-  }
+  reloadTaxData();
 }
 
 /**
@@ -352,9 +447,25 @@ function calculate() {
 
     const inputs = getInputs();
 
+    try {
+      const requiredCorporateYear = resolveCorporateDataYearFromStartDate(inputs.corporateTaxYearStart).dataYear;
+      if (getLoadedCorporateYear() !== requiredCorporateYear) {
+        clearResults();
+        showError(
+          `Corporate tax tables for ${requiredCorporateYear} are required for taxation-year start ${inputs.corporateTaxYearStart}.`
+        );
+        return;
+      }
+    } catch (error) {
+      clearResults();
+      showError(error.message);
+      return;
+    }
+
     // Validate required fields
     if (!inputs.province) {
       clearResults();
+      hideError();
       return;
     }
 
@@ -362,10 +473,12 @@ function calculate() {
     latestInputs = inputs;
     latestResult = result;
 
+    hideError();
     renderResults(result);
     renderBreakdown(result);
   } catch (error) {
     console.error('Calculation error:', error);
+    clearResults();
     showError('Calculation error: ' + error.message);
   }
 }
@@ -380,7 +493,7 @@ function renderFundingNotes(notes) {
   }
   const paragraphs = notes.map((n) => {
     if (n.code === 'salary_exceeds_current_year_income') {
-      return `Salary plus employer CPP (${formatCurrency(n.compensationCost)}) exceeds this year’s modeled corporate income before compensation (${formatCurrency(n.corporateIncomeBeforeCompensation)}). Corporate taxable income is floored at $0, but the salary is still taxed as paid. The illustration assumes other corporate resources (for example prior cash) fund the difference. Opening cash is not modeled.`;
+      return `Salary plus ${payrollCopy().employerShort} (${formatCurrency(n.compensationCost)}) exceeds this year’s modeled corporate income before compensation (${formatCurrency(n.corporateIncomeBeforeCompensation)}). Corporate taxable income is floored at $0, but the salary is still taxed as paid. The illustration assumes other corporate resources (for example prior cash) fund the difference. Opening cash is not modeled.`;
     }
     if (n.code === 'dividends_exceed_current_year_cash') {
       return `Dividends (${formatCurrency(n.dividendDistributions)}) exceed this year’s after-tax corporate cash (${formatCurrency(n.afterTaxCorporateCash)}). Retained earnings are shown as $0. The extra amount is an implicit prior-cash assumption. GRIP and RDTOH are not tracked.`;
@@ -405,7 +518,7 @@ function setNonZeroResultRow(valueEl, rowEl, amount) {
 }
 
 function shareholderCppEi(totals) {
-  return (totals?.cpp || 0) + (totals?.ei || 0);
+  return (totals?.cpp || 0) + (totals?.ei || 0) + (totals?.qpip || 0) + (totals?.hsf || 0);
 }
 
 function shareholderResultMetric(label, value) {
@@ -433,7 +546,7 @@ function renderSplitShareholderResults(shareholders) {
     const cppFooter = payrollAmountIsNonZero(cppEi)
       ? `
         <div class="panel-inline-subcard">
-          <span class="k">Employee CPP and EI</span>
+          <span class="k">${payrollCopy().employee}</span>
           <span class="v">${formatCurrency(cppEi)}</span>
         </div>
       `
@@ -455,6 +568,7 @@ function renderSplitShareholderResults(shareholders) {
  */
 function renderResults(result) {
   const { corporate, personal, combined, incomeSplitting, shareholders } = result;
+  applyPayrollLabels();
   renderFundingNotes(combined.fundingNotes);
 
   if (incomeSplitting) {
@@ -608,6 +722,9 @@ function renderCorporateBreakdown(corporate) {
     <p><strong>Total Corporate Tax:</strong> ${formatCurrency(corporate.totalCorporateTax)}</p>
     <p><strong>Federal SBD Limit:</strong> ${formatCurrency(corporate.breakdown.federal.sbdLimit)}</p>
     <p><strong>Provincial SBD Limit:</strong> ${formatCurrency(corporate.breakdown.provincial.sbdLimit)}</p>
+    <p><strong>Taxation year:</strong> ${corporate.taxationYear?.startDate || 'n/a'} to ${corporate.taxationYear?.endDate || 'n/a'} (${corporate.taxationYear?.days || 'n/a'} days)</p>
+    <p><strong>Resolved provincial small-business rate:</strong> ${formatPercent(corporate.resolvedRates?.provincialSbdRate || 0, 6)}</p>
+    <p><strong>Resolved combined small-business rate:</strong> ${formatPercent((corporate.resolvedRates?.federalSbdRate || 0) + (corporate.resolvedRates?.provincialSbdRate || 0), 6)}</p>
   `;
 
   container.appendChild(div);
@@ -626,14 +743,18 @@ function renderPersonalBreakdown(personal, container) {
   const div = document.createElement('div');
   div.className = 'breakdown-section';
 
+  const quebec = isQuebecProvince();
   div.innerHTML += `
     <h4>Personal Tax Summary</h4>
     <p>Federal Tax: ${formatCurrency(personal.federalTax)}</p>
-    <p>Provincial Tax: ${formatCurrency(personal.provTax)}</p>
+    ${quebec ? `<p>Federal Quebec abatement: ${formatCurrency(personal.quebecAbatement || 0)}</p>` : ''}
+    <p>${quebec ? 'Quebec Tax' : 'Provincial Tax'}: ${formatCurrency(personal.provTax)}</p>
     <p>Total Personal Income Tax: ${formatCurrency(personal.totalIncomeTax)}</p>
-    <p>CPP: ${formatCurrency(personal.cpp)}</p>
-    <p>EI: ${formatCurrency(personal.ei)}</p>
-    <p>Income tax + employee CPP/EI: ${formatCurrency(personal.totalBurden)}</p>
+    <p>${quebec ? 'QPP' : 'CPP'}: ${formatCurrency(personal.cpp)}</p>
+    <p>${quebec ? 'Quebec EI' : 'EI'}: ${formatCurrency(personal.ei)}</p>
+    ${quebec ? `<p>QPIP: ${formatCurrency(personal.qpip || 0)}</p>` : ''}
+    ${quebec ? `<p>Health services fund: ${formatCurrency(personal.hsf || 0)}</p>` : ''}
+    <p>Income tax + ${payrollCopy().employeeShort}: ${formatCurrency(personal.totalBurden)}</p>
   `;
 
   el.appendChild(div);
@@ -666,6 +787,16 @@ function clearResults() {
   setNonZeroResultRow(document.getElementById('splitEmployerCpp'), document.getElementById('splitEmployerCppRow'), 0);
   const splitShareholders = document.getElementById('splitShareholderResults');
   if (splitShareholders) splitShareholders.innerHTML = '';
+  const corporateBreakdown = document.getElementById('corporateBreakdown');
+  if (corporateBreakdown) corporateBreakdown.innerHTML = '';
+  const personalBreakdown = document.getElementById('personalBreakdown');
+  if (personalBreakdown) personalBreakdown.innerHTML = '';
+  const pb1 = document.getElementById('personal1Breakdown');
+  const pb2 = document.getElementById('personal2Breakdown');
+  const extraBreakdowns = document.getElementById('splitPersonalBreakdowns');
+  if (pb1) pb1.innerHTML = '';
+  if (pb2) pb2.innerHTML = '';
+  if (extraBreakdowns) extraBreakdowns.innerHTML = '';
   latestInputs = null;
   latestResult = null;
 }
@@ -675,7 +806,17 @@ function clearResults() {
  */
 function showError(message) {
   console.error(message);
-  // Could add an error display element if needed
+  const el = document.getElementById('ccpc_error');
+  if (!el) return;
+  el.hidden = false;
+  el.textContent = message || '';
+}
+
+function hideError() {
+  const el = document.getElementById('ccpc_error');
+  if (!el) return;
+  el.hidden = true;
+  el.textContent = '';
 }
 
 function setShareStatus(msg, isError = false) {
@@ -685,13 +826,81 @@ function setShareStatus(msg, isError = false) {
   el.style.color = isError ? 'var(--error)' : '';
 }
 
+function applyScenarioFromUrl() {
+  try {
+    const parsed = parseCcpcShareQuery(
+      window.TLM?.shareCard?.scenarioParamsFromLocation?.() ||
+      new URLSearchParams(window.location.search)
+    );
+    if (!parsed) return;
+
+    if (parsed.year != null) {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.value = String(parsed.year);
+    }
+    if (parsed.province) {
+      const provEl = document.getElementById('province');
+      if (provEl) provEl.value = parsed.province;
+    }
+    if (parsed.corporateTaxYearStart) {
+      const startEl = document.getElementById('corporateTaxYearStart');
+      if (startEl) startEl.value = parsed.corporateTaxYearStart;
+    }
+    const setVal = (id, n) => {
+      const el = document.getElementById(id);
+      if (el && n != null && Number.isFinite(n)) el.value = String(n);
+    };
+    setVal('grossRevenue', parsed.grossRevenue);
+    setVal('expenses', parsed.expenses);
+
+    const splitEl = document.getElementById('incomeSplitting');
+    if (splitEl) {
+      splitEl.checked = !!parsed.incomeSplitting;
+      toggleIncomeSplitting(splitEl.checked);
+    }
+    if (parsed.incomeSplitting) {
+      if (parsed.shareholderCount) setVisibleShareholderCount(parsed.shareholderCount);
+      (parsed.shareholders || []).forEach((sh, idx) => {
+        const p = idx + 1;
+        setVal(`sh${p}Salary`, sh.salary);
+        setVal(`sh${p}EligibleDividends`, sh.eligibleDividends);
+        setVal(`sh${p}NonEligibleDividends`, sh.nonEligibleDividends);
+        setVal(`sh${p}OtherIncome`, sh.otherIncome);
+        setVal(`sh${p}CapitalGains`, sh.capitalGains);
+        setVal(`sh${p}RrspContribution`, sh.rrspContribution);
+        setVal(`sh${p}FhsaDeduction`, sh.fhsaDeduction);
+        setVal(`sh${p}Deductions`, sh.deductions);
+      });
+    } else {
+      setVal('salary', parsed.salary);
+      setVal('eligibleDividends', parsed.eligibleDividends);
+      setVal('nonEligibleDividends', parsed.nonEligibleDividends);
+      setVal('personalOtherIncome', parsed.personalOtherIncome);
+      setVal('capitalGains', parsed.capitalGains);
+      setVal('rrspContribution', parsed.rrspContribution);
+      setVal('fhsaDeduction', parsed.fhsaDeduction);
+      setVal('personalDeductions', parsed.personalDeductions);
+    }
+
+    if (window.TLM?.shareCard?.track) {
+      window.TLM.shareCard.track('calculator_shared_scenario_loaded', { calculator_name: 'ccpc-tax' });
+    }
+  } catch (_err) {
+    /* ignore malformed query */
+  }
+}
+
 function buildSharePayload() {
-  if (!latestResult || !window.TLM || !window.TLM.shareCard) return null;
+  if (!latestResult || !corporateDataLoaded || !personalDataLoaded || !window.TLM?.shareCard) return null;
   const { combined, incomeSplitting } = latestResult;
   const provinceEl = document.getElementById('province');
   const provinceLabel = (provinceEl && provinceEl.selectedOptions && provinceEl.selectedOptions[0])
     ? provinceEl.selectedOptions[0].textContent
     : 'Selected province';
+  const scenario = buildCcpcShareScenario(latestInputs || getInputs());
+  const shareUrl = window.TLM.shareCard.buildResultUrl(window.location.pathname, scenario, undefined, {
+    useFragment: true,
+  });
   return {
     calculatorName: 'ccpc-tax',
     title: 'CCPC Income Tax Calculator | The Long Math',
@@ -701,8 +910,8 @@ function buildSharePayload() {
     subline: 'Corporate + personal income tax',
     contextLines: [
       'Effective overall income-tax rate (% of gross revenue): ' + formatPercent(combined.effectiveTaxRate || 0),
-      'Employee CPP and EI: ' + formatCurrency(combined.employeeCppEi || 0),
-      'Employer CPP: ' + formatCurrency(combined.employerCppExpense || 0),
+      payrollCopy().employee + ': ' + formatCurrency(combined.employeeCppEi || 0),
+      payrollCopy().employer + ': ' + formatCurrency(combined.employerCppExpense || 0),
       'Net personal take-home: ' + formatCurrency(combined.netPersonalTakeHome || 0),
       'Retained earnings: ' + formatCurrency(combined.retainedEarnings || 0),
       'Mode: ' + (incomeSplitting
@@ -713,29 +922,31 @@ function buildSharePayload() {
     ],
     footer: 'Run your own numbers at TheLongMath.com',
     shareText: 'CCPC estimate: total income tax ' + formatCurrency(combined.totalTaxBurden || 0),
-    url: window.location.href
+    url: shareUrl
   };
 }
 
 function exportCsv() {
-  if (!latestResult || !latestInputs) return;
+  if (!latestResult || !latestInputs || !corporateDataLoaded || !personalDataLoaded) return;
   const { corporate, combined, personal, shareholders, incomeSplitting } = latestResult;
   const rows = [
     'CCPC Income Tax Calculator (export)',
     'Generated,' + new Date().toISOString(),
     'Income splitting mode,' + (incomeSplitting ? 'Yes' : 'No'),
     'Corporate tax year start,' + (latestInputs.corporateTaxYearStart || ''),
+    'Corporate tax year end,' + (latestResult.corporate?.taxationYear?.endDate || ''),
+    'Resolved provincial small-business rate,' + (((latestResult.corporate?.resolvedRates?.provincialSbdRate || 0) * 100).toFixed(6) + '%'),
     'Gross corporate revenue,' + (latestInputs.grossRevenue || 0),
     'Business expenses,' + (latestInputs.expenses || 0),
     '',
     'Metric,Value',
     'Corporate taxable income,' + (corporate.taxableIncome || 0),
     'Corporate tax,' + (corporate.totalCorporateTax || 0),
-    'Employer CPP,' + (combined.employerCppExpense || 0),
+    payrollCopy().employer + ',' + (combined.employerCppExpense || 0),
     'After-tax corporate cash,' + (corporate.afterTaxCash || 0),
     'Retained earnings,' + (combined.retainedEarnings || 0),
     'Total income tax (corporate + personal),' + (combined.totalTaxBurden || 0),
-    'Employee CPP and EI,' + (combined.employeeCppEi || 0),
+    payrollCopy().employee + ',' + (combined.employeeCppEi || 0),
     'Effective overall income-tax rate (% of gross revenue),' + ((combined.effectiveTaxRate || 0) * 100).toFixed(3) + '%'
   ];
   if (incomeSplitting && shareholders) {
@@ -804,8 +1015,13 @@ function wireShareButtons() {
   }
   if (copyBtn) {
     copyBtn.addEventListener('click', async () => {
+      const payload = buildSharePayload();
+      if (!payload) {
+        setShareStatus('Calculate a valid scenario before copying a link.', true);
+        return;
+      }
       try {
-        await window.TLM.shareCard.copyResultLink({ url: window.location.href, calculatorName: 'ccpc-tax' });
+        await window.TLM.shareCard.copyResultLink(payload);
         setShareStatus('Shareable link copied.');
       } catch (_e) {
         setShareStatus('Could not copy link.', true);

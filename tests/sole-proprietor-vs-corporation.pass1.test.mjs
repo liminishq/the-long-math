@@ -189,15 +189,29 @@ test("self-employed CPP follows Schedule 8 treatment at YMPE and YAMPE", async (
   approx(aboveYampe.totals.cpp, atYampe.totals.cpp);
 });
 
-test("Quebec aliases do not approximate QPP with doubled federal CPP", async () => {
+test("Quebec aliases apply self-employed QPP rather than doubled federal CPP", async () => {
   await loadTaxData(2025, { fsDataRoot: TAX_DATA_ROOT });
+  // Independent 2025 self-employed QPP on $100,000:
+  // pensionable QPP1 earnings = min(100000, 71300) - 3500 = 67800
+  // employee-equivalent QPP1 = 67800 * 0.064 = 4339.20; self-employed cash QPP1 = 8678.40
+  // QPP2 employee-equivalent = (min(100000, 81200) - 71300) * 0.04 = 396; self-employed cash QPP2 = 792
+  // cash QPP = 9470.40
+  // federal deductible = both first-additional halves 1356 + both QPP2 halves 792 + employer-equivalent base 3661.20 = 5809.20
+  const independentSelfEmployedQpp = 9470.4;
+  const independentFederalDeductible = 5809.2;
+  const restOfCanada = computePersonalTax(
+    { year: 2025, province: "ON", selfEmploymentIncome: 100000 },
+    { roundToDollar: false }
+  );
   for (const province of ["QC", "QC ", "Quebec", "Québec"]) {
     const result = computePersonalTax(
       { year: 2025, province, selfEmploymentIncome: 100000 },
       { roundToDollar: false }
     );
-    approx(result.totals.cpp, 0);
-    approx(result.totals.cppDeductible, 0);
+    approx(result.totals.cpp, independentSelfEmployedQpp);
+    approx(result.totals.cppDeductible, independentFederalDeductible);
+    assert.notEqual(result.totals.cpp, restOfCanada.totals.cpp);
+    assert.notEqual(result.totals.cpp, 0);
   }
 });
 
@@ -239,8 +253,12 @@ test("RRSP tax saving is allocated once in the personal cash ledger", async () =
     withRefund.personal.rrspRefund
   );
 
-  approx(withRefund.comparison.personalInvested, 94292.8);
-  approx(withRefund.comparison.corpInvested, 123010);
+  // Independently reconstructed after the 2025 federal credit-rate correction
+  // from 15% to 14.5%. The previous 94292.8 figure used the incorrect 15% rate.
+  approx(withRefund.comparison.personalInvested, 94194.8);
+  // Corporate cash retained after the dividend needed to meet spending.
+  // The previous 123010 figure used the incorrect 2025 15% federal credit rate.
+  approx(withRefund.comparison.corpInvested, 122908.63878920884);
   assert.equal(withRefund.comparison.winner, "corporation");
 });
 
@@ -357,8 +375,10 @@ test("blend solver searches through the exact affordable endpoint near maximum s
 
   assert.equal(result.corporate.feasible, true);
   assert.equal(result.corporate.lifestyleShortfall, 0);
-  approx(blendWithdrawal(result), 932009.08, 1e-7);
-  approx(result.corporate.retainedForInvestment, 1760.7872, 1e-6);
+  // Independently reconstructed after the 2025 federal credit-rate correction.
+  // Previous expectations 932009.08 / 1760.7872 used the incorrect 15% rate.
+  approx(blendWithdrawal(result), 932193.08, 1e-7);
+  approx(result.corporate.retainedForInvestment, 1597.9472, 1e-6);
   assertCorporateCashConservation(result);
   await assertBlendMinimalToPriorCent(input, result);
 });
@@ -417,7 +437,7 @@ test("independent cent searches agree with representative blend results", async 
         salaryBlendFraction: 0.5,
         spendingNeed: 548700,
       }),
-      range: [932000, 932100],
+      range: [932100, 932300],
     },
     {
       input: blendInput({
@@ -437,7 +457,7 @@ test("independent cent searches agree with representative blend results", async 
         salaryBlendFraction: 0.1,
         spendingNeed: 118700,
       }),
-      range: [152700, 152900],
+      range: [152900, 153000],
     },
   ];
 

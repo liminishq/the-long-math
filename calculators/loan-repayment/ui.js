@@ -513,15 +513,50 @@
   // -----------------------------
   // Wire events
   // -----------------------------
-  function applyPrincipalQueryParam() {
+  function setNumField(id, raw) {
+    if (raw == null || String(raw).trim() === "") return;
+    var n = num(raw);
+    if (!Number.isFinite(n) || n < 0) return;
+    var el = document.getElementById(id);
+    if (el) el.value = String(Math.round(n * 100) / 100);
+  }
+
+  function getScenarioParams() {
+    if (window.TLM && window.TLM.shareCard && window.TLM.shareCard.scenarioParamsFromLocation) {
+      return window.TLM.shareCard.scenarioParamsFromLocation();
+    }
+    var hash = String(window.location.hash || "").replace(/^#/, "");
+    if (hash.indexOf("s=") === 0) {
+      return new URLSearchParams(hash.slice(2));
+    }
+    return new URLSearchParams(window.location.search || "");
+  }
+
+  function applyQueryParams() {
     try {
-      var params = new URLSearchParams(window.location.search);
-      var p = params.get("principal");
-      if (p == null || String(p).trim() === "") return;
-      var n = num(p);
-      if (Number.isFinite(n) && n > 0) {
-        var el = document.getElementById("loanPrincipal");
-        if (el) el.value = String(Math.round(n * 100) / 100);
+      var params = getScenarioParams();
+      if (!params.toString()) return;
+      setNumField(
+        "loanPrincipal",
+        params.get("principal") || params.get("loanPrincipal") || params.get("loan_principal")
+      );
+      setNumField("annualRate", params.get("annualRate") || params.get("annual_rate") || params.get("interest_rate") || params.get("rate"));
+      setNumField("loanYears", params.get("loanYears") || params.get("loan_years") || params.get("years") || params.get("termYears"));
+      var freq = params.get("paymentFrequency") || params.get("payment_frequency") || params.get("frequency");
+      if (freq) {
+        var freqEl = document.getElementById("paymentFrequency");
+        if (freqEl) {
+          var normalized = String(freq).toLowerCase().replace(/_/g, "-");
+          if (freqEl.querySelector('option[value="' + freq + '"]')) freqEl.value = freq;
+          else if (freqEl.querySelector('option[value="' + normalized + '"]')) freqEl.value = normalized;
+        }
+      }
+      ["loanPrincipal", "annualRate", "loanYears", "paymentFrequency"].forEach(function (fid) {
+        var fel = document.getElementById(fid);
+        if (fel) fel.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      if (window.TLM && window.TLM.shareCard && window.TLM.shareCard.track) {
+        window.TLM.shareCard.track("calculator_shared_scenario_loaded", { calculator_name: "loan-repayment" });
       }
     } catch (e) {
       /* ignore malformed query strings */
@@ -529,7 +564,7 @@
   }
 
   function wire() {
-    applyPrincipalQueryParam();
+    applyQueryParams();
 
     ["loanPrincipal", "annualRate", "loanYears", "paymentFrequency"].forEach(function (id) {
       $(id).addEventListener("input", render);
@@ -538,6 +573,11 @@
 
     ensureCharts();
     render();
+
+    window.addEventListener("load", function () {
+      applyQueryParams();
+      render();
+    });
   }
 
   if (document.readyState === "loading") {

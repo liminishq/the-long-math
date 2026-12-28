@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tax-Loss Harvesting in Canada: Rules and Worked Examples | The Long Math</title>
+  <meta name="description" content="How tax-loss harvesting works in Canada: worked examples, the 3-year carryback, the 30-day superficial loss rule, and why deferral is not always savings." />
+  <link rel="canonical" href="https://www.thelongmath.com/articles/investing-and-financial-literacy/tax-loss-harvesting-canada/" />
+  
+  <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/articles/investing-and-financial-literacy/tax-loss-harvesting-canada/" />
+  
+  <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/articles/investing-and-financial-literacy/tax-loss-harvesting-canada/" />
+  
+  <link rel="alternate" hreflang="x-default" href="https://www.thelongmath.com/articles/investing-and-financial-literacy/tax-loss-harvesting-canada/" />
+  
+
+  <script src="/assets/js/theme-init.40fc21015f.js"></script>
+  <script src="/assets/js/gtag-privacy-bootstrap.e11eaf2576.js"></script>
+  <script src="/assets/js/i18n.d1b7173a68.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css">
+  <script defer src="/assets/js/site.945b62d627.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KPJPTHY30"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
+  </script>
+  
+<style>
+  .article-content { max-width: 980px; margin: 0 auto; line-height: 1.7; font-size: 1.04rem; }
+  .article-content h2 { margin: 0 0 0.75em; }
+  .article-content h3 { margin: 1.25em 0 0.5em; }
+  .article-content ul, .article-content ol { margin: 1em 0; padding-left: 2em; }
+  .article-content li { margin: 0.5em 0; }
+  .article-content p { margin: 0.9em 0; }
+  .article-content table { width: 100%; border-collapse: collapse; margin: 0; font-size: 0.95em; min-width: 520px; }
+  .article-content th, .article-content td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+  .article-content th { background: var(--card-bg, rgba(0,0,0,0.03)); font-weight: 600; }
+  .article-content td.num, .article-content th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1em 0; }
+  .section-card { border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin: 18px 0; background: var(--card-bg, var(--surface, #fff)); box-shadow: 0 10px 24px rgba(0,0,0,0.04); }
+  .section-card.intro-card { margin-top: 14px; }
+  .lm-formula { display: inline-block; padding: 10px 14px; border: 1px solid var(--accent, #d6b36a); border-radius: 12px; background: rgba(0,0,0,0.12); color: var(--text, #fff); font-weight: 600; margin: 0.35em 0; }
+  .math-block { background: var(--card-bg, rgba(0,0,0,0.03)); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin: 1em 0; line-height: 1.9; overflow-x: auto; }
+  .math-block p { margin: 0; white-space: nowrap; }
+  .source-note { font-size: 0.95em; color: var(--muted); }
+  .source-note a, .related-articles a { color: var(--accent); text-decoration: none; }
+  .source-note a:hover, .related-articles a:hover { text-decoration: underline; }
+  .related-articles h2 { font-size: 18px; margin: 0 0 10px; }
+  .related-articles h3 { font-size: 16px; margin: 1.25em 0 0.5em; }
+  .related-articles ul { list-style: none; padding-left: 0; margin: 0; }
+  .related-articles li { margin: 12px 0; }
+  .faq-accordion details { border: 1px solid var(--border); border-radius: 10px; margin: 10px 0; overflow: hidden; }
+  .faq-accordion details[open] { border-color: var(--accent, #d6b36a); }
+  .faq-accordion summary { padding: 14px 18px; font-weight: 700; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .faq-accordion summary::-webkit-details-marker { display: none; }
+  .faq-accordion summary::after { content: '+'; font-size: 1.2em; color: var(--accent); flex-shrink: 0; }
+  .faq-accordion details[open] summary::after { content: '\2212'; }
+  .faq-accordion .faq-answer { padding: 0 18px 16px; }
+  .faq-accordion .faq-answer p { margin: 0 0 0.9em 0; }
+  .reviewed-note { font-size: 0.95em; color: var(--muted); }
+  .article-content thead th.num { white-space: normal; }
+</style>
+
+  <meta name="article:modified" content="November 2026" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Tax-Loss Harvesting in Canada: Rules and Worked Examples | The Long Math" />
+  <meta property="og:description" content="How tax-loss harvesting works in Canada: worked examples, the 3-year carryback, the 30-day superficial loss rule, and why deferral is not always savings." />
+  <meta property="og:url" content="https://www.thelongmath.com/articles/investing-and-financial-literacy/tax-loss-harvesting-canada/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tax-Loss Harvesting in Canada: Rules and Worked Examples | The Long Math" />
+  <meta name="twitter:description" content="How tax-loss harvesting works in Canada: worked examples, the 3-year carryback, the 30-day superficial loss rule, and why deferral is not always savings." />
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.thelongmath.com/"},{"@type":"ListItem","position":2,"name":"Investment and Financial Literacy","item":"https://www.thelongmath.com/articles/investing-and-financial-literacy/"},{"@type":"ListItem","position":3,"name":"What Is Tax-Loss Harvesting? A Canadian Guide with Worked Examples","item":"https://www.thelongmath.com/articles/investing-and-financial-literacy/tax-loss-harvesting-canada/"}]}</script>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What Is Tax-Loss Harvesting? A Canadian Guide with Worked Examples","description":"How tax-loss harvesting works in Canada: worked examples, the 3-year carryback, the 30-day superficial loss rule, and why deferral is not always savings.","author":{"@type":"Person","name":"Phil"},"publisher":{"@type":"Organization","name":"The Long Math","logo":{"@type":"ImageObject","url":"https://www.thelongmath.com/assets/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.thelongmath.com/articles/investing-and-financial-literacy/tax-loss-harvesting-canada/"},"datePublished":"2026-11-30","dateModified":"2026-11-30"}</script>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long do I have to wait before buying back an investment I sold at a loss?","acceptedAnswer":{"@type":"Answer","text":"Wait until at least the 31st day after the sale settles. The loss is denied if you or an affiliated person, such as a spouse, a controlled corporation, or your RRSP, RRIF, TFSA, or FHSA, acquired the same or an identical investment in the 30 days before or after the sale and still owns it, or has the right to acquire it, 30 days after settlement."}},{"@type":"Question","name":"Can I harvest tax losses in a TFSA, RRSP, or FHSA?","acceptedAnswer":{"@type":"Answer","text":"No. Losses inside registered accounts can't be claimed against capital gains. Buying back, inside a registered account, an investment sold at a loss in a non-registered account triggers the superficial loss rule, and the loss never reduces tax. Transferring a losing investment in kind into one of these accounts also denies the loss, under a separate rule."}},{"@type":"Question","name":"What is the tax-loss selling deadline for 2026?","acceptedAnswer":{"@type":"Answer","text":"Wednesday, December 30, 2026, for most Canadian-listed and US-listed stocks and ETFs. The sale must settle by December 31, and settlement takes one business day. A repurchase in January 2027 can still trigger the superficial loss rule on a December sale. Settlement conventions for mutual funds and other products can differ, so confirm timing with the dealer."}},{"@type":"Question","name":"Can capital losses reduce employment income or dividends?","acceptedAnswer":{"@type":"Answer","text":"No. Net capital losses can only be applied against taxable capital gains, with narrow exceptions such as the year of death and the year before."}},{"@type":"Question","name":"Do I need to file a form to carry a capital loss back?","acceptedAnswer":{"@type":"Answer","text":"Yes. Form T1A, Request for Loss Carryback, is filed with the return for the loss year, and CRA reassesses the earlier year without an amended return. Report the loss on Schedule 3 even if it isn't used right away. Carrying a loss forward doesn't require a separate form, because the unused balance appears on the Notice of Assessment and is claimed on the later return."}},{"@type":"Question","name":"Is a similar ETF from another provider a safe replacement?","acceptedAnswer":{"@type":"Answer","text":"Not always. CRA has indicated that index funds tracking the same index are generally treated as identical, subject to their particular characteristics, and a different index is not an automatic guarantee of non-identical property. The question is one of fact, so confirm with a tax professional before relying on it."}}]}</script>
+
+
+</head>
+<body>
+  
+  <div id="site-header"></div>
+  <div class="wrap">
+    
+<article class='article-content'>
+  <header>
+    <h1>What Is Tax-Loss Harvesting? A Canadian Guide with Worked Examples</h1>
+    <p class='reading-time'>17-minute read</p>
+    <p class='last-updated'>Last updated November 2026</p>
+  </header>
+
+  <section class='section-card intro-card'>
+    <p>A losing investment carries a potential tax benefit. But only if you sell it. Selling converts the paper loss into a realized capital loss, and a realized capital loss can offset capital gains through a mechanism known as tax-loss harvesting.</p>
+    <p>Like most tax-related strategies, there are rules and limitations. Selling (or otherwise disposing of the asset) is only the first of four conditions. A $5,000 decline can be worth $1,000 in tax savings only if the loss is realized through a disposition, is not denied by the superficial loss rule, meets taxable capital gains to offset, and those gains are taxed at a 40% marginal rate. Even then, a lower tax bill today does not necessarily mean less tax over a lifetime, which is examined in the final section.</p>
+    <p>This article works through the nuances and arithmetic: how gains and losses net against each other, what a harvested loss is worth in dollars, how the three-year carryback and the indefinite carryforward work, how the superficial loss rule denies losses, and why a tax saving today is often a deferral rather than a permanent reduction. The final section separates three measures of value that can differ in size and even in sign: the immediate tax reduction, the lifetime change in nominal tax, and the long-term economic benefit.</p>
+    <p>The article is written for individual investors holding stocks, ETFs, and mutual funds in <a href='/articles/investing-and-financial-literacy/what-is-a-non-registered-account/'>non-registered investment accounts</a>. Gains and losses inside an <a href='/articles/investing-and-financial-literacy/what-is-an-rrsp/'>RRSP</a>, <a href='/articles/investing-and-financial-literacy/what-is-a-tfsa/'>TFSA</a>, <a href='/articles/investing-and-financial-literacy/what-is-an-fhsa/'>FHSA</a>, or other registered account never enter the calculation, because those accounts are not subject to capital gains tax. Holding companies and securities held as business inventory follow additional rules that are outside the scope of this article.</p>
+  </section>
+
+  <section class='section-card'>
+    <h2>In This Article</h2>
+    <ul>
+      <li><a href='#what-is-tax-loss-harvesting'>What is tax-loss harvesting?</a></li>
+      <li><a href='#netting'>How do capital gains and capital losses net against each other?</a></li>
+      <li><a href='#how-much'>How much tax can tax-loss harvesting save?</a></li>
+      <li><a href='#carryback'>How do the three-year carryback and indefinite carryforward work?</a></li>
+      <li><a href='#superficial-loss'>What is the superficial loss rule?</a></li>
+      <li><a href='#worthwhile'>When is tax-loss harvesting worthwhile?</a></li>
+      <li><a href='#permanent'>Is tax-loss harvesting a permanent tax saving?</a></li>
+    </ul>
+  </section>
+
+  <section class='section-card' id='what-is-tax-loss-harvesting'>
+    <h2>What Is Tax-Loss Harvesting?</h2>
+    <p><strong>Short answer:</strong> Tax-loss harvesting means selling an investment at a loss in a non-registered account so the capital loss offsets capital gains and reduces tax. Unused net capital losses can be carried back three years or carried forward indefinitely. The superficial loss rule denies the loss if you or an affiliated person acquire the same or an identical investment within 30 days before or after the sale and still own it, or have a right to acquire it, 30 days after the sale.</p>
+    <p>The strategy has four steps.</p>
+    <ol>
+      <li><strong>Find a position with an unrealized loss.</strong> In a non-registered account, look for an investment whose market value is below its adjusted cost base (ACB). The ACB of a holding is the total cost of all identical units held, including commissions. A return of capital reduces that total, and a reinvested distribution adds to it. The ACB per unit is the ACB divided by the number of units held, and the ACB of the units sold is the per-unit figure multiplied by the number of units sold. Identical units held in several non-registered accounts are pooled into a single ACB.</li>
+      <li><strong>Sell the position.</strong> The capital loss equals the sale proceeds, less selling costs, less the ACB of the units sold.</li>
+      <li><strong>Avoid triggering the superficial loss rule.</strong> If you wish to maintain market exposure, you may reinvest the proceeds from the sale of your investment. However, repurchasing an identical investment within the prescribed period can trigger the superficial loss rule, resulting in the denial of the capital loss you intended to claim.</li>
+      <li><strong>Report the sale and apply the loss.</strong> The sale is reported on Schedule 3 of the T1 return, where the loss is netted against realized capital gains from the same tax year. Any remaining net capital loss may be carried backwards three years or forwards indefinitely.</li>
+    </ol>
+    <p><strong>Year-end deadline for 2026.</strong> For ordinary exchange-traded securities, the settlement date generally determines the tax year of the sale. Most listed Canadian and US stocks and ETFs settle one business day after the trade (T+1), so the last trade date for a sale to count in 2026 is Wednesday, December 30, 2026. A trade placed on December 31 settles in the new year and belongs to 2027. Settlement conventions for other investments, including some mutual funds, can differ, so confirm timing with your dealer. Also note: the superficial loss window runs forward from the settlement date. It can run into January of the following year for investments settled in December.</p>
+  </section>
+
+  <section class='section-card' id='netting'>
+    <h2>How Do Capital Gains and Capital Losses Net Against Each Other?</h2>
+    <p>When you sell an investment, you take the sale proceeds, subtract selling costs, and subtract the ACB. If the resultant number is positive (a profit!) you have a capital gain. A capital loss is the same calculation with a negative result. Only one-half of each amount enters the tax calculation. The taxable portion of a gain is called a taxable capital gain, and the deductible portion of a loss is called an allowable capital loss. This one-half fraction is the capital gains inclusion rate set by section 38 of the Income Tax Act. A federal proposal to raise it from 50% to two-thirds on gains above $250,000 was cancelled on March 21, 2025, so the rate remains at 50%. How capital gains are taxed more broadly is covered in <a href='/articles/investing-and-financial-literacy/capital-gains-tax-in-canada/'>Capital Gains Tax in Canada: How It Works and How to Calculate It</a>.</p>
+    <p>Within a single tax year, allowable capital losses are subtracted from taxable capital gains. If the taxable capital gains are larger, the difference is added to income and taxed at the investor’s marginal rate. If the allowable capital losses are larger, the difference is a net capital loss. A net capital loss cannot reduce employment, interest, or dividend income, with narrow exceptions such as the year of death, but it can be applied to taxable capital gains in other years, as described below.</p>
+    <p>For securities bought in US dollars, the gain or loss is calculated in Canadian dollars using the exchange rate on the purchase date and on the sale date. A position can therefore show a loss in Canadian dollars while showing a gain in US dollars, or the reverse.</p>
+  </section>
+
+  <section class='section-card' id='how-much'>
+    <h2>How Much Tax Can Tax-Loss Harvesting Save?</h2>
+    <p>The examples in this article use the current 50% inclusion rate, and an assumed combined federal and provincial marginal tax rate of 40%, which makes the effective tax rate on a capital gain 20% (50% × 40% = 20%). Actual marginal rates vary by province and income level. The examples ignore commissions, the alternative minimum tax, and income-tested benefits.</p>
+    <p><strong>Example 1: Offsetting a gain in the same year.</strong> An investor sells Stock A in 2026 for a gain of $12,000. Fund B, held in the same non-registered account, was bought for $15,000 and is now worth $10,000.</p>
+    <div class='table-wrap' role='region' aria-label='Example 1: net capital gain with and without harvesting a 5000 dollar loss'><table><thead><tr><th></th><th class='num'>Without harvesting</th><th class='num'>With harvesting</th></tr></thead><tbody><tr><th scope='row'>Capital gain on Stock A</th><td class='num'>$12,000</td><td class='num'>$12,000</td></tr><tr><th scope='row'>Capital loss on Fund B</th><td class='num'>$0</td><td class='num'>($5,000)</td></tr><tr><th scope='row'>Net capital gain</th><td class='num'>$12,000</td><td class='num'>$7,000</td></tr><tr><th scope='row'>Taxable capital gain (50%)</th><td class='num'>$6,000</td><td class='num'>$3,500</td></tr><tr><th scope='row'>Tax at 40%</th><td class='num'>$2,400</td><td class='num'>$1,400</td></tr><tr><th scope='row'>Immediate tax reduction</th><td class='num'>—</td><td class='num'>$1,000</td></tr></tbody></table></div>
+    <p>The potential tax saving equals the loss multiplied by the inclusion rate and the marginal rate: $5,000 × 50% × 40% = $1,000. This formula gives the potential value of a harvested loss. It assumes that enough taxable capital gains are available to absorb the loss and that one marginal rate applies to all of them. Where the loss offsets gains that span several tax brackets, the actual benefit is the difference between total income tax calculated with the loss and without it. The <a href='/tools/income-tax-brackets-canada/'>Canada Income Tax Brackets</a> tool shows how marginal rates change with income. The <a href='/calculators/capital-gains-tax-canada/'>Canada Capital Gains Tax Calculator</a> shows how your tax bill can change by adding capital gains to your income.</p>
+    <div class='table-wrap' role='region' aria-label='Potential tax value of a harvested capital loss at three marginal rates'><table><thead><tr><th>Capital loss harvested</th><th class='num'>Potential tax value at 30% marginal rate</th><th class='num'>Potential tax value at 40% marginal rate</th><th class='num'>Potential tax value at 50% marginal rate</th></tr></thead><tbody><tr><th scope='row'>$1,000</th><td class='num'>$150</td><td class='num'>$200</td><td class='num'>$250</td></tr><tr><th scope='row'>$5,000</th><td class='num'>$750</td><td class='num'>$1,000</td><td class='num'>$1,250</td></tr><tr><th scope='row'>$10,000</th><td class='num'>$1,500</td><td class='num'>$2,000</td><td class='num'>$2,500</td></tr></tbody></table></div>
+  </section>
+
+  <section class='section-card' id='carryback'>
+    <h2>How Do the Three-Year Carryback and Indefinite Carryforward Work?</h2>
+    <p>A net capital loss does not expire. It can be carried back to any of the three preceding tax years and applied against taxable capital gains reported in those years, or carried forward indefinitely and applied against taxable capital gains in any future year. A carryback is requested on Form T1A, Request for Loss Carryback, filed with the return for the year of the loss. CRA reassesses the earlier year, so no amended return is needed, and refunds the tax paid on the gains the loss absorbed. The loss should be reported on Schedule 3 for the year it arose even if it is not used right away. A carryforward needs no separate request: the loss is claimed on a later return, and the unused balance appears on the Notice of Assessment and in CRA My Account.</p>
+    <p>The amount applied to any earlier year cannot exceed the taxable capital gains reported in that year. The investor chooses which years receive the loss and how much each receives, and the refund is calculated at the rates that applied in the earlier year. A common approach is to use the earliest eligible year first, because it is the first to fall out of reach as the window rolls forward, although a year with a noticeably higher marginal rate may justify a different order.</p>
+    <p>A net capital loss from another year is deducted in computing taxable income, after net income has been calculated. A carryback or a carryforward therefore does not reduce the net income that CRA uses for income-tested credits and benefits, such as the Old Age Security recovery tax or the Canada Child Benefit. Offsetting gains with losses realized in the same year does reduce net income, because that netting happens when net income is calculated.</p>
+    <p><strong>Example 2: Carrying a loss back.</strong> An investor realizes $20,000 of capital losses in 2026 and has no capital gains in 2026. In 2024, the investor reported net capital gains of $15,000 (a taxable capital gain of $7,500) and paid tax at a 40% marginal rate.</p>
+    <div class='table-wrap' role='region' aria-label='Example 2: carrying a 2026 net capital loss back to 2024'><table><thead><tr><th>Step</th><th class='num'>Amount</th></tr></thead><tbody><tr><th scope='row'>Capital losses realized in 2026</th><td class='num'>$20,000</td></tr><tr><th scope='row'>Net capital loss (50% inclusion)</th><td class='num'>$10,000</td></tr><tr><th scope='row'>Taxable capital gain reported in 2024</th><td class='num'>$7,500</td></tr><tr><th scope='row'>Net capital loss applied to 2024 using Form T1A</th><td class='num'>$7,500</td></tr><tr><th scope='row'>2024 tax refund at 40%</th><td class='num'>$3,000</td></tr><tr><th scope='row'>Net capital loss remaining</th><td class='num'>$2,500</td></tr></tbody></table></div>
+    <p>The total potential value matches the formula above: $20,000 × 50% × 40% = $4,000, of which $3,000 is recovered through the carryback. The remaining $2,500 is already adjusted for the 50% inclusion rate, so it can offset $2,500 of taxable capital gains in 2023, in 2025, or in a later year, which is worth $1,000 at a 40% marginal rate. A carried-forward loss has value only on the day a taxable capital gain arrives to absorb it, at the marginal rate that applies to that gain, so an investor with no foreseeable gains may hold the loss unused for many years.</p>
+  </section>
+
+  <section class='section-card' id='superficial-loss'>
+    <h2>What Is the Superficial Loss Rule?</h2>
+    <p>Selling at a loss and immediately buying the same investment back would lock in a tax loss while leaving the portfolio unchanged. The superficial loss rule in the Income Tax Act exists to prevent this. A capital loss is denied when both of the following conditions are met:</p>
+    <ol>
+      <li>During the period beginning 30 days before and ending 30 days after the sale (measured from the settlement date), the investor or an affiliated person acquires the same or an identical property, called the substituted property.</li>
+      <li>On the 30th day after the settlement date, the investor or an affiliated person still owns, or has the right to acquire, the substituted property.</li>
+    </ol>
+    <p>Affiliated persons include the investor’s spouse or common-law partner, a corporation controlled by the investor or the spouse, and trusts in which the investor holds a majority interest as a beneficiary. The trusts that govern the investor’s own RRSP, RRIF, TFSA, and FHSA fall in that last category. Moving the purchase to another broker or account does not avoid the rule.</p>
+    <p>When the rule applies, the loss cannot be claimed in the year. It is added to the ACB of the substituted property in the hands of whoever acquired it, so it is deferred rather than erased. If a spouse holds the replacement, the addition belongs to the spouse’s ACB and not to the investor’s.</p>
+    <p><strong>Example 3: A superficial loss.</strong> An investor sells an ETF for $8,000 that cost $10,000, a $2,000 loss. Ten days later the investor buys the same ETF for $8,100 and still holds it 30 days after the sale. The $2,000 loss is denied, and the ACB of the new position becomes $8,100 + $2,000 = $10,100. If the position is later sold for $11,000, the gain is $900 rather than $2,900.</p>
+    <p><strong>The permanent version of the trap.</strong> Two different rules can eliminate a loss for good when a registered account is involved. First, if the investor sells at a loss and the RRSP, RRIF, TFSA, or FHSA of the investor or the investor’s spouse acquires the identical investment inside the window, the loss is a superficial loss, but the ACB addition lands inside a registered account where it has no tax value. Second, if the investor transfers a losing investment directly into one of those accounts, subparagraph 40(2)(g)(iv) of the Income Tax Act denies the loss under a separate provision. The legal mechanisms differ, but the result is the same: the loss never reduces tax. Which account holds which investment is a separate decision, covered in <a href='/articles/investing-and-financial-literacy/asset-location-canada/'>asset location in Canada</a>.</p>
+    <p><strong>What counts as identical.</strong> CRA describes identical properties as properties that are the same in all material respects, so that a prospective buyer would not have a preference for one over the other. Shares of the same class of the same company are identical. In a 2001 technical interpretation, CRA indicated that index-based mutual funds tracking the same index would generally be considered identical even when issued by different providers, subject to their particular characteristics. A different index is not an automatic guarantee that two investments are non-identical, because the analysis turns on the characteristics of each investment and the question is one of fact.</p>
+    <p><strong>Common accidental triggers.</strong> Dividend reinvestment plans, pre-authorized contributions, and a spouse’s account buying the same ETF all count as acquisitions inside the 61-day window. Partial sales and partial repurchases are prorated. CRA’s administratively accepted calculation denies the proportion of the loss equal to the smallest of three numbers divided by the number of units sold: the units sold, the identical units acquired during the 61-day window, and the identical units still owned at the end of that window, including units held from earlier purchases. An investor who sells 100 units at a $1,000 loss, buys 100 identical units inside the window, and sells 75 of them before the window ends has 25 units left. The smallest of 100, 100, and 25 is 25, so 25 ÷ 100, or one-quarter, of the loss is denied: $250.</p>
+  </section>
+
+  <section class='section-card' id='worthwhile'>
+    <h2>When Is Tax-Loss Harvesting Worthwhile?</h2>
+    <p>The potential tax value of a harvested loss is the loss multiplied by the inclusion rate and by the marginal rate on the gains it offsets. Whether that value is worth capturing depends on five variables:</p>
+    <ul>
+      <li><strong>Gains to offset.</strong> A loss has value when it meets a taxable capital gain, whether in the current year, in one of the three prior years, or in the future. Without a gain to offset in any of those periods, the loss sits unused and waiting.</li>
+      <li><strong>Size of the potential tax value.</strong> The table above shows the scale. A $1,000 loss that offsets gains taxed at a 40% marginal rate is worth $200.</li>
+      <li><strong>Cost of the exit and replacement.</strong> Transaction costs, including commissions and bid-ask spreads, reduce the benefit. The performance of the replacement investment relative to the original during the 30-day period can also raise or lower it. A 2% difference on a $10,000 position is $200 in either direction, which exceeds the $160 potential tax value of an $800 loss that offsets gains taxed at 40%.</li>
+      <li><strong>Marginal rate on the gains offset, and on later gains.</strong> The tax value of a capital loss depends on the marginal rate applicable to the gains it offsets. A $10,000 capital loss applied against gains taxed at a 30% marginal rate saves $1,500, compared with $2,500 at a 50% marginal rate (both cases assume a 50% inclusion rate). Although capital losses must first offset gains realized in the same year, unused net capital losses can be accumulated and deliberately retained for use in higher-income years. Waiting may increase their tax value, although it also delays receipt of the tax savings. The marginal rate on any subsequent gain arising from the replacement investment’s lower ACB also matters, as discussed in the next section.</li>
+      <li><strong>Changes to the portfolio.</strong> The replacement may carry different fees, holdings, or risk, and those differences continue after the 30 days have passed.</li>
+    </ul>
+  </section>
+
+  <section class='section-card' id='permanent'>
+    <h2>Is Tax-Loss Harvesting a Permanent Tax Saving?</h2>
+    <p>Harvesting a loss lowers the ACB of the replacement investment, so a later recovery produces a larger taxable gain than it would have without the sale. When that gain is taxed at the same marginal rate as the gain the loss offset, the tax saved today is repaid later and the saving is a deferral.</p>
+    <p><strong>Example 4: Tax deferral through tax-loss harvesting.</strong> Recall the investor from Example 1 who realized a $12,000 capital gain on Stock A in 2026 and holds Fund B, originally purchased for $15,000, which is now worth $10,000.</p>
+    <p>Consider two scenarios:</p>
+    <ul>
+      <li><strong>No harvesting:</strong> The investor continues to hold Fund B, retaining its original ACB of $15,000.</li>
+      <li><strong>Harvest and replace:</strong> The investor sells Fund B for $10,000, realizes a $5,000 capital loss and immediately invests the proceeds in a similar, non-identical fund. The replacement investment has an ACB of $10,000.</li>
+    </ul>
+    <p>Assume that both investments recover to $15,000 ten years later, at which point the investor sells. The marginal tax rate remains 40%, and the capital gains inclusion rate remains 50% throughout.</p>
+    <p>How much tax does the investor pay under each scenario?</p>
+    <div class='table-wrap' role='region' aria-label='Example 4: tax paid with and without harvesting when both investments recover to 15000 dollars'><table><thead><tr><th></th><th class='num'>No harvesting</th><th class='num'>Harvest and replace</th></tr></thead><tbody><tr><th scope='row'>2026 net capital gain</th><td class='num'>$12,000</td><td class='num'>$7,000</td></tr><tr><th scope='row'>2026 tax payable on gains</th><td class='num'>$2,400</td><td class='num'>$1,400</td></tr><tr><th scope='row'>ACB of investment held</th><td class='num'>$15,000</td><td class='num'>$10,000</td></tr><tr><th scope='row'>Investment value at sale 10 years later</th><td class='num'>$15,000</td><td class='num'>$15,000</td></tr><tr><th scope='row'>Capital gain at later sale</th><td class='num'>$0</td><td class='num'>$5,000</td></tr><tr><th scope='row'>Taxable capital gain (50%)</th><td class='num'>$0</td><td class='num'>$2,500</td></tr><tr><th scope='row'>Tax payable at later sale</th><td class='num'>$0</td><td class='num'>$1,000</td></tr><tr><th scope='row'>Total tax on capital gains</th><td class='num'>$2,400</td><td class='num'>$2,400</td></tr></tbody></table></div>
+    <p>Although the total tax paid on capital gains is identical, the investor who harvested the loss had an additional $1,000 available to invest for ten years. At an assumed annual return of 5%, that $1,000 grows to $1,628.89. After paying the additional $1,000 in capital gains tax at the end of the ten years, the investor is $628.89 ahead, before accounting for taxes on the investment growth and transaction costs.</p>
+    <p>This is the economic value of tax deferral. Even when harvesting produces no permanent reduction in nominal tax, retaining and investing money that would otherwise have been paid in tax can increase the investor’s wealth.</p>
+    <h3>What if marginal tax rates change?</h3>
+    <p>The preceding example assumes that the investor’s marginal tax rate remains unchanged. In practice, the rate applicable to the capital gain realized ten years later could be higher or lower.</p>
+    <p>To understand the effect of changing tax rates, it helps to distinguish three measures of value:</p>
+    <ol>
+      <li><strong>Immediate tax reduction:</strong> The reduction in income tax when the capital loss is applied.</li>
+      <li><strong>Lifetime nominal tax reduction:</strong> The initial tax reduction minus the additional tax paid at the later sale, without accounting for the time value of money or taxes on the invested savings.</li>
+      <li><strong>Long-term economic benefit:</strong> The future value of the invested tax savings minus the additional tax paid at the later sale, before taxes on investment growth and transaction costs.</li>
+    </ol>
+    <p>The following table uses the same assumptions as Example 4, including the initial $1,000 tax reduction, a ten-year deferral period and a 5% annual investment return. Only the marginal tax rate applicable to the later capital gain changes.</p>
+    <div class='table-wrap' role='region' aria-label='Three measures of value by marginal rate on the later gain'><table><thead><tr><th>Marginal rate on the later gain</th><th class='num'>30%</th><th class='num'>40%</th><th class='num'>50%</th></tr></thead><tbody><tr><th scope='row'>Immediate tax reduction</th><td class='num'>$1,000</td><td class='num'>$1,000</td><td class='num'>$1,000</td></tr><tr><th scope='row'>Future value of invested tax savings</th><td class='num'>$1,628.89</td><td class='num'>$1,628.89</td><td class='num'>$1,628.89</td></tr><tr><th scope='row'>Additional tax paid at the later sale</th><td class='num'>$750</td><td class='num'>$1,000</td><td class='num'>$1,250</td></tr><tr><th scope='row'>Lifetime nominal tax reduction</th><td class='num'>$250</td><td class='num'>$0</td><td class='num'>−$250</td></tr><tr><th scope='row'>Long-term economic benefit</th><td class='num'>$878.89</td><td class='num'>$628.89</td><td class='num'>$378.89</td></tr></tbody></table></div>
+    <p>At a 30% marginal rate on the later gain, the investor benefits from both investment growth on the deferred tax and a permanent reduction in nominal tax.</p>
+    <p>At a 50% marginal rate, the investor pays $250 more in nominal tax over the ten-year period yet still accumulates $378.89 more wealth under these assumptions. The growth earned on the initial tax savings exceeds the additional tax paid later.</p>
+    <p>A higher future marginal tax rate therefore does not necessarily make tax-loss harvesting financially disadvantageous. A shorter deferral period, lower investment returns, taxes on the invested savings and transaction costs can reduce or eliminate the economic benefit.</p>
+    <h3>Other factors affecting deferred capital gains</h3>
+    <p>Two other circumstances are worth considering:</p>
+    <ul>
+      <li><strong>A donation in kind.</strong> Capital gains on qualifying publicly listed securities donated directly in kind to a qualified donee are generally exempt from capital gains tax under ordinary income tax rules. If the replacement investment is eventually donated in this manner, its lower ACB may never result in additional tax. Alternative minimum tax effects are outside the scope of this article.</li>
+      <li><strong>Death.</strong> Death does not automatically eliminate deferred capital gains. Capital property is generally deemed to be disposed of at fair market value immediately before death, potentially triggering tax on the final return. An eligible rollover to a surviving spouse or common-law partner may defer recognition of the gain further.</li>
+    </ul>
+    <p>The financial benefit of tax-loss harvesting ultimately depends on the tax rates applicable when the loss is used and when subsequent gains are realized, the duration of the deferral, the investment returns earned on the tax savings, and the costs associated with harvesting.</p>
+    <p><strong>No opinions. No hidden assumptions. Just arithmetic.</strong></p>
+  </section>
+
+  <section class='section-card'>
+    <h2>Sources</h2>
+    <p class='reviewed-note'>Tax rules reviewed November 30, 2026. The examples apply the general rules for ordinary securities held as capital property by Canadian-resident individuals.</p>
+    <ul class='source-note'>
+      <li><a href='https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-38.html'>Income Tax Act, section 38</a>: taxable capital gains and allowable capital losses (inclusion rate).</li>
+      <li><a href='https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-40.html'>Income Tax Act, section 40</a>: paragraph 40(2)(g), denial of superficial losses and of losses on dispositions to registered plans.</li>
+      <li><a href='https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-47.html'>Income Tax Act, section 47</a>: identical properties and the weighted-average adjusted cost base.</li>
+      <li><a href='https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-53.html'>Income Tax Act, section 53</a>: paragraph 53(1)(f), adjustment to the adjusted cost base of substituted property.</li>
+      <li><a href='https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-54.html'>Income Tax Act, section 54</a>: definitions, including superficial loss.</li>
+      <li><a href='https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-111.html'>Income Tax Act, section 111</a>: paragraph 111(1)(b), net capital losses of other years.</li>
+      <li><a href='https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-146.6.html'>Income Tax Act, section 146.6</a>: first home savings account (FHSA).</li>
+      <li><a href='https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-251.1.html'>Income Tax Act, section 251.1</a>: affiliated persons.</li>
+      <li><a href='https://budget.canada.ca/update-miseajour/2026/report-rapport/anx1-en.html'>Department of Finance Canada: Spring Economic Update 2026, Annex 1</a>: refers to the cancellation of the proposed capital gains inclusion rate increase.</li>
+      <li><a href='https://www.pm.gc.ca/en/news/news-releases/2025/03/21/prime-minister-mark-carney-cancels-proposed-capital-gains-tax-increase'>Prime Minister of Canada: cancellation of the proposed capital gains inclusion rate increase, March 21, 2025</a>.</li>
+      <li><a href='https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4037/capital-gains.html'>Canada Revenue Agency: Capital Gains guide (T4037)</a> and related guidance.</li>
+      <li><a href='https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12700-capital-gains/capital-losses-deductions.html'>Canada Revenue Agency: Capital losses</a>: the superficial loss conditions, affiliated persons, and carrying a net capital loss back or forward.</li>
+      <li><a href='https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s3.html'>Canada Revenue Agency: Schedule 3, Capital Gains (or Losses)</a>, and <a href='https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1a.html'>Form T1A, Request for Loss Carryback</a>.</li>
+      <li><a href='https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-25300-net-capital-losses-other-years.html'>Canada Revenue Agency: Line 25300, Net capital losses of other years</a>.</li>
+      <li><a href='https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/it387r2-consolid/archived-meaning-identical-properties.html'>Canada Revenue Agency: Interpretation Bulletin IT-387R2 (archived), Meaning of “Identical Properties”</a>.</li>
+      <li>Canada Revenue Agency technical interpretations, which the CRA distributes through commercial tax publishers rather than on its own website (see <a href='https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/ic70-6/ic70-6-advance-income-tax-rulings-and-technical-interpretations.html'>Information Circular IC70-6R12, Advance Income Tax Rulings and Technical Interpretations</a>): 2001-0080385 (November 22, 2001, same-index funds), 2004-0073011E5 (September 22, 2004, superficial loss), and 2005-0150811E5 (November 30, 2005, administrative proration formula).</li>
+    </ul>
+  </section>
+
+  <section class='section-card' id='faq'>
+    <h2>Frequently Asked Questions</h2>
+    <div class='faq-accordion'>
+      <details><summary>How long do I have to wait before buying back an investment I sold at a loss?</summary><div class='faq-answer'><p>Wait until at least the 31st day after the sale settles. The loss is denied if you or an affiliated person, such as a spouse, a controlled corporation, or your RRSP, RRIF, TFSA, or FHSA, acquired the same or an identical investment in the 30 days before or after the sale and still owns it, or has the right to acquire it, 30 days after settlement.</p></div></details>
+      <details><summary>Can I harvest tax losses in a TFSA, RRSP, or FHSA?</summary><div class='faq-answer'><p>No. Losses inside registered accounts can't be claimed against capital gains. Buying back, inside a registered account, an investment sold at a loss in a non-registered account triggers the superficial loss rule, and the loss never reduces tax. Transferring a losing investment in kind into one of these accounts also denies the loss, under a separate rule.</p></div></details>
+      <details><summary>What is the tax-loss selling deadline for 2026?</summary><div class='faq-answer'><p>Wednesday, December 30, 2026, for most Canadian-listed and US-listed stocks and ETFs. The sale must settle by December 31, and settlement takes one business day. A repurchase in January 2027 can still trigger the superficial loss rule on a December sale. Settlement conventions for mutual funds and other products can differ, so confirm timing with the dealer.</p></div></details>
+      <details><summary>Can capital losses reduce employment income or dividends?</summary><div class='faq-answer'><p>No. Net capital losses can only be applied against taxable capital gains, with narrow exceptions such as the year of death and the year before.</p></div></details>
+      <details><summary>Do I need to file a form to carry a capital loss back?</summary><div class='faq-answer'><p>Yes. Form T1A, Request for Loss Carryback, is filed with the return for the loss year, and CRA reassesses the earlier year without an amended return. Report the loss on Schedule 3 even if it isn't used right away. Carrying a loss forward doesn't require a separate form, because the unused balance appears on the Notice of Assessment and is claimed on the later return.</p></div></details>
+      <details><summary>Is a similar ETF from another provider a safe replacement?</summary><div class='faq-answer'><p>Not always. CRA has indicated that index funds tracking the same index are generally treated as identical, subject to their particular characteristics, and a different index is not an automatic guarantee of non-identical property. The question is one of fact, so confirm with a tax professional before relying on it.</p></div></details>
+    </div>
+  </section>
+
+  <section class='section-card related-articles'>
+    <h2>Related Articles</h2>
+    <ul>
+      <li><a href='/articles/investing-and-financial-literacy/capital-gains-tax-in-canada/'>Capital Gains Tax in Canada: How It Works and How to Calculate It</a></li>
+      <li><a href='/articles/investing-and-financial-literacy/what-is-a-non-registered-account/'>What Is a Non-Registered Account?</a></li>
+      <li><a href='/articles/investing-and-financial-literacy/asset-location-canada/'>Asset Location in Canada</a></li>
+      <li><a href='/articles/investing-and-financial-literacy/capital-gains-vs-dividends-vs-interest-tax-canada/'>Capital Gains vs Dividends vs Interest: Which Is Taxed Best in Canada?</a></li>
+      <li><a href='/articles/investing-and-financial-literacy/rrsp-vs-tfsa-vs-fhsa/'>RRSP vs TFSA vs FHSA in Canada</a></li>
+      <li><a href='/articles/investing-and-financial-literacy/compound-interest/'>Compound Interest Explained</a></li>
+      <li><a href='/articles/investing-and-financial-literacy/what-is-a-rrif/'>What Is a RRIF?</a></li>
+      <li><a href='/articles/investing-and-financial-literacy/investing-vs-trading/'>Investing vs Trading: What’s Actually Different</a></li>
+    </ul>
+    <h3>Related Calculators and Tools</h3>
+    <ul>
+      <li><a href='/calculators/capital-gains-tax-canada/'>Canada Capital Gains Tax Calculator</a></li>
+      <li><a href='/tools/income-tax-brackets-canada/'>Canada Income Tax Brackets</a></li>
+      <li><a href='/calculators/canada-income-tax/'>Canada Personal Income Tax Calculator</a></li>
+    </ul>
+  </section>
+<section class="newsletter-signup card" aria-labelledby="newsletter-article-heading">
+<h2 id="newsletter-article-heading" class="newsletter-signup-heading">Get the new work without checking back</h2>
+<p class="newsletter-signup-copy">One concise monthly email with new calculators, articles, and essays from The Long Math, plus a short note on why each one matters.</p>
+<p class="newsletter-signup-meta">Free. Unsubscribe anytime.</p>
+<div class="newsletter-embed-wrap">
+<iframe
+  src="https://subscribe-forms.beehiiv.com/bfdc64a5-2697-4bb0-bec5-5a557c9f274b"
+  class="beehiiv-embed"
+  data-test-id="beehiiv-embed"
+  frameborder="0"
+  scrolling="no"
+  style="width: 330px; height: 53px; margin: 0; border-radius: 0; background-color: transparent; box-shadow: 0 0 #0000; max-width: 100%;"
+  title="Newsletter signup"
+></iframe>
+
+</div>
+
+</section>
+
+</article>
+<div class="disclaimer"><p><strong>Disclaimer:</strong> All content on The Long Math — including articles, essays, calculators, tools, or any other material — is provided solely for educational and informational purposes and does not constitute financial, tax, legal, or investment advice. Any results or projections are based on simplified models, assumptions, and user-supplied inputs and may not reflect real-world outcomes. You are responsible for evaluating the accuracy and applicability of the information provided and for conducting your own due diligence. Before making financial decisions, consult a qualified professional.</p></div>
+
+  </div>
+  
+  <div id="footerMount"></div>
+</body>
+</html>

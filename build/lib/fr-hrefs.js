@@ -53,7 +53,21 @@ function localizeRootHref(code, pathPrefix, rel) {
     return `/fr/calculators/advisor-fee${suffix}`;
   }
   if (path.startsWith("/calculators/advisor-fee/")) {
-    return path + suffix;
+    return "/fr" + path + suffix;
+  }
+  if (path === "/calculators/rrsp-deduction-timing" || path === "/calculators/rrsp-deduction-timing/") {
+    if (!suffix) return "/fr/calculators/rrsp-deduction-timing/";
+    return `/fr/calculators/rrsp-deduction-timing${suffix}`;
+  }
+  if (path.startsWith("/calculators/rrsp-deduction-timing/")) {
+    return "/fr" + path + suffix;
+  }
+  if (path === "/calculators/investment-return-to-reach-goal" || path === "/calculators/investment-return-to-reach-goal/") {
+    if (!suffix) return "/fr/calculators/investment-return-to-reach-goal/";
+    return `/fr/calculators/investment-return-to-reach-goal${suffix}`;
+  }
+  if (path.startsWith("/calculators/investment-return-to-reach-goal/")) {
+    return "/fr" + path + suffix;
   }
   if (path === "/calculators/cost-of-waiting-to-invest" || path === "/calculators/cost-of-waiting-to-invest/") {
     if (!suffix) return "/fr/calculators/cost-of-waiting-to-invest/";
@@ -116,11 +130,15 @@ function fixPrefixedFrenchInternalLinks(html) {
     const segments = slugPath.split("/").filter(Boolean);
     const first = segments[0] || "";
 
-    if (first === "advisor-fee" && segments.length === 1) {
-      if (!suf) return 'href="/fr/calculators/advisor-fee/"';
-      return `href="/fr/calculators/advisor-fee${suf}"`;
+    if (first === "advisor-fee") {
+      const normalized = slugPath.endsWith("/") ? slugPath : `${slugPath}/`;
+      return `href="/fr/calculators/${normalized}${suf}"`;
     }
-    if (first === "cost-of-waiting-to-invest") {
+    if (
+      first === "rrsp-deduction-timing" ||
+      first === "investment-return-to-reach-goal" ||
+      first === "cost-of-waiting-to-invest"
+    ) {
       const normalized = slugPath.endsWith("/") ? slugPath : `${slugPath}/`;
       return `href="/fr/calculators/${normalized}${suf}"`;
     }

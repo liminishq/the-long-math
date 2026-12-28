@@ -1086,6 +1086,55 @@ function setupEventListeners() {
 // Initialization
 // ============================================================
 
+function getScenarioParams() {
+  if (window.TLM?.shareCard?.scenarioParamsFromLocation) {
+    return window.TLM.shareCard.scenarioParamsFromLocation();
+  }
+  const hash = String(window.location.hash || '').replace(/^#/, '');
+  if (hash.indexOf('s=') === 0) {
+    return new URLSearchParams(hash.slice(2));
+  }
+  return new URLSearchParams(window.location.search || '');
+}
+
+function applyQueryParams() {
+  try {
+    const params = getScenarioParams();
+    if (!params.toString()) return;
+    const setNum = (id, keys) => {
+      for (const key of keys) {
+        const raw = params.get(key);
+        if (raw == null || String(raw).trim() === '') continue;
+        const n = Number(String(raw).replace(/,/g, ''));
+        if (!Number.isFinite(n)) continue;
+        const el = document.getElementById(id);
+        if (el) {
+          el.value = String(n);
+          return true;
+        }
+      }
+      return false;
+    };
+    setNum('home_price', ['home_price', 'homePrice', 'price', 'home']);
+    setNum('down_payment_amount', ['down_payment', 'downPayment', 'down_payment_amount', 'down']);
+    setNum('down_payment_percent', ['down_payment_percent', 'downPercent', 'down_pct']);
+    setNum('interest_rate', ['interest_rate', 'annualRate', 'annual_rate', 'rate']);
+    setNum('amortization_years', ['amortization_years', 'amortization', 'amortizationYears', 'years', 'loanYears', 'amort']);
+    const freq = params.get('payment_frequency') || params.get('paymentFrequency') || params.get('frequency');
+    if (freq) {
+      const freqEl = document.getElementById('payment_frequency');
+      if (freqEl && freqEl.querySelector(`option[value="${freq}"]`)) {
+        freqEl.value = freq;
+      }
+    }
+    if (window.TLM && window.TLM.shareCard && window.TLM.shareCard.track) {
+      window.TLM.shareCard.track('calculator_shared_scenario_loaded', { calculator_name: 'mortgage-calculator' });
+    }
+  } catch (_err) {
+    /* ignore malformed query */
+  }
+}
+
 function init() {
   // Initialize chart
   const canvas = document.getElementById('chartCanvas');
@@ -1095,10 +1144,18 @@ function init() {
   
   // Setup event listeners
   setupEventListeners();
-  
+  applyQueryParams();
+
   // Initial calculation
   updateSlider();
   recalculate();
+
+  // calculator-share.js may load after this script; re-apply fragment scenarios once share is ready.
+  window.addEventListener('load', () => {
+    applyQueryParams();
+    updateSlider();
+    recalculate();
+  });
 }
 
 // Run when DOM is ready

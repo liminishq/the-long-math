@@ -43,10 +43,10 @@ export const ONTARIO_HEALTH_PREMIUM_KINK_POINTS = ONTARIO_HEALTH_PREMIUM_KINKS.m
 export function collectTaxIncomeKinks(taxData, provinceCode, incomeContext = {}) {
   const code = String(provinceCode || "").toUpperCase();
   const out = [];
-  const add = (income, reason) => {
+  const add = (income, reason, base = "federal") => {
     const n = Number(income);
     if (!Number.isFinite(n) || n <= 0) return;
-    out.push({ income: n, reason: reason || "Tax kink" });
+    out.push({ income: n, reason: reason || "Tax kink", base });
   };
 
   const federal = taxData?.federal;
@@ -56,7 +56,7 @@ export function collectTaxIncomeKinks(taxData, provinceCode, incomeContext = {})
     if (b.threshold > 0) add(b.threshold, "Federal tax bracket");
   }
   for (const b of prov?.brackets || []) {
-    if (b.threshold > 0) add(b.threshold, `${prov.name || code} tax bracket`);
+    if (b.threshold > 0) add(b.threshold, `${prov.name || code} tax bracket`, "provincial");
   }
 
   const fedBpa = federal?.credits?.basicPersonalAmount;
@@ -83,22 +83,22 @@ export function collectTaxIncomeKinks(taxData, provinceCode, incomeContext = {})
   if (provAge?.amount > 0) {
     const start = Number(provAge.phaseOutStart) || 0;
     const rate = Number(provAge.phaseOutRate) || 0.15;
-    if (start > 0) add(start, `${code} age amount phase-out start`);
+    if (start > 0) add(start, `${code} age amount phase-out start`, "provincial");
     if (start > 0 && rate > 0) {
-      add(start + Number(provAge.amount) / rate, `${code} age amount extinguishment`);
+      add(start + Number(provAge.amount) / rate, `${code} age amount extinguishment`, "provincial");
     }
   }
 
   const provBpa = prov?.credits?.basicPersonalAmount;
   if (provBpa && (provBpa.minimum != null || provBpa.phaseOutStart != null)) {
     const resolved = resolveEnhancedBasicPersonalAmount(provBpa, 0, null);
-    if (resolved.phaseOutStart > 0) add(resolved.phaseOutStart, `${code} BPA phase-out start`);
-    if (resolved.phaseOutEnd > 0) add(resolved.phaseOutEnd, `${code} BPA phase-out end`);
+    if (resolved.phaseOutStart > 0) add(resolved.phaseOutStart, `${code} BPA phase-out start`, "provincial");
+    if (resolved.phaseOutEnd > 0) add(resolved.phaseOutEnd, `${code} BPA phase-out end`, "provincial");
   }
 
   if (code === "ON") {
     for (const kink of ONTARIO_HEALTH_PREMIUM_KINKS) {
-      add(kink.income, kink.reason);
+      add(kink.income, kink.reason, "provincial");
     }
 
     // Ontario Tax Reduction becomes nil when tax before reduction ≥ 2 × basic amount.
@@ -111,18 +111,18 @@ export function collectTaxIncomeKinks(taxData, provinceCode, incomeContext = {})
           extinguishTax,
           incomeContext.searchUpTo || 120000
         );
-        if (hit != null) add(hit, "Ontario Tax Reduction extinguishment");
+        if (hit != null) add(hit, "Ontario Tax Reduction extinguishment", "provincial");
         const onset = invertTaxLevelToIncome(
           incomeContext.computeTaxBeforeReduction,
           otrBasic,
           incomeContext.searchUpTo || 120000
         );
-        if (onset != null) add(onset, "Ontario Tax Reduction onset");
+        if (onset != null) add(onset, "Ontario Tax Reduction onset", "provincial");
       } else {
         // Soft candidates when no tax probe is supplied (optimizer also grids).
-        add(25000, "Ontario Tax Reduction region");
-        add(35000, "Ontario Tax Reduction region");
-        add(45000, "Ontario Tax Reduction region");
+        add(25000, "Ontario Tax Reduction region", "provincial");
+        add(35000, "Ontario Tax Reduction region", "provincial");
+        add(45000, "Ontario Tax Reduction region", "provincial");
       }
     }
 
@@ -133,7 +133,7 @@ export function collectTaxIncomeKinks(taxData, provinceCode, incomeContext = {})
         incomeContext.computeTaxAfterCredits,
         incomeContext.searchUpTo || 400000
       )) {
-        add(row.income, row.reason);
+        add(row.income, row.reason, "provincial");
       }
     }
   }
@@ -145,8 +145,8 @@ export function collectTaxIncomeKinks(taxData, provinceCode, incomeContext = {})
     const maxNi = Number(tr.maximumNetIncome) || 0;
     const baseAmount = Number(tr.baseAmount) || 0;
     const factor = Number(tr.reductionFactor) || 0;
-    if (thr > 0) add(thr, "B.C. tax reduction phase-out start");
-    if (maxNi > 0) add(maxNi, "B.C. tax reduction extinguishment");
+    if (thr > 0) add(thr, "B.C. tax reduction phase-out start", "provincial");
+    if (maxNi > 0) add(maxNi, "B.C. tax reduction extinguishment", "provincial");
     // Where tax-before-reduction crosses the income-dependent raw credit (full-wipe ends).
     if (
       baseAmount > 0 &&
@@ -162,18 +162,18 @@ export function collectTaxIncomeKinks(taxData, provinceCode, incomeContext = {})
         },
         incomeContext.searchUpTo || 120000
       );
-      if (hit != null) add(hit, "B.C. tax reduction full-wipe end");
+      if (hit != null) add(hit, "B.C. tax reduction full-wipe end", "provincial");
     } else if (thr > 0) {
-      add(thr + 5000, "B.C. tax reduction region");
-      add(thr + 15000, "B.C. tax reduction region");
+      add(thr + 5000, "B.C. tax reduction region", "provincial");
+      add(thr + 15000, "B.C. tax reduction region", "provincial");
     }
   } else if (trType === "lowincome" || trType === "low_income") {
     const base = Number(tr.phaseOutBase) || 0;
     const basic = Number(tr.basicReduction) || 0;
     const rate = Number(tr.phaseOutRate) || 0;
-    if (base > 0) add(base, `${code} low-income tax reduction phase-out start`);
+    if (base > 0) add(base, `${code} low-income tax reduction phase-out start`, "provincial");
     if (base > 0 && basic > 0 && rate > 0) {
-      add(base + basic / rate, `${code} low-income tax reduction extinguishment`);
+      add(base + basic / rate, `${code} low-income tax reduction extinguishment`, "provincial");
     }
     // Where tax-before-reduction crosses the raw LITR (provincial tax becomes positive).
     if (
@@ -189,10 +189,10 @@ export function collectTaxIncomeKinks(taxData, provinceCode, incomeContext = {})
         },
         incomeContext.searchUpTo || 120000
       );
-      if (hit != null) add(hit, `${code} low-income tax reduction full-wipe end`);
+      if (hit != null) add(hit, `${code} low-income tax reduction full-wipe end`, "provincial");
     } else if (base > 0) {
-      add(base - 2000, `${code} low-income tax reduction region`);
-      add(base + 2000, `${code} low-income tax reduction region`);
+      add(base - 2000, `${code} low-income tax reduction region`, "provincial");
+      add(base + 2000, `${code} low-income tax reduction region`, "provincial");
     }
   }
 
@@ -202,9 +202,16 @@ export function collectTaxIncomeKinks(taxData, provinceCode, incomeContext = {})
     const key = Math.round(row.income * 100) / 100;
     const prev = map.get(key);
     if (!prev) {
-      map.set(key, { income: key, reason: row.reason });
-    } else if (!prev.reason.includes(row.reason)) {
-      prev.reason = `${prev.reason}; ${row.reason}`;
+      map.set(key, { income: key, reason: row.reason, base: row.base || "federal" });
+    } else {
+      if (!prev.reason.includes(row.reason)) {
+        prev.reason = `${prev.reason}; ${row.reason}`;
+      }
+      if (row.base === "provincial" && prev.base !== "provincial") {
+        prev.base = "both";
+      } else if (row.base === "federal" && prev.base === "provincial") {
+        prev.base = "both";
+      }
     }
   }
   return [...map.values()].sort((a, b) => a.income - b.income);

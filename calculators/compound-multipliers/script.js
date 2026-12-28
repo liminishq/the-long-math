@@ -130,7 +130,10 @@
   }
 
   function applyCompoundScenarioFromQuery() {
-    const ps = new URLSearchParams(window.location.search || "");
+    const ps =
+      (window.TLM && window.TLM.shareCard && window.TLM.shareCard.scenarioParamsFromLocation
+        ? window.TLM.shareCard.scenarioParamsFromLocation()
+        : null) || new URLSearchParams(window.location.search || "");
     if (!ps.toString()) return false;
     if (!ps.has("rate") || !ps.has("years")) return false;
     const rateRaw = Number(ps.get("rate"));

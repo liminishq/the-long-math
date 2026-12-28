@@ -17,7 +17,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 
@@ -119,6 +119,11 @@
         <li>
           All calculations use JavaScript’s standard floating-point arithmetic. Display formatting (rounding to whole dollars and formatted
           percentages) occurs only in the UI layer.
+        </li>
+        <li>
+          <strong>Displayed dollar difference:</strong> Ending values are rounded to whole dollars for display. The reported fee drag in dollars
+          is the difference of those <em>displayed</em> rounded endings (not the rounded difference of unrounded endings), so it can differ by up
+          to $1 from subtracting the two rounded headline figures you read left to right. Internal FV math retains full precision.
         </li>
       </ul>
 

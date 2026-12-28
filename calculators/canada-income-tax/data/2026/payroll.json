@@ -21,6 +21,49 @@
     "rate": 0.0163,
     "maxInsurableEarnings": 68900,
     "maxPremium": 1123.07,
-    "_note": "EI employee rate and max premium for workers outside Quebec (2026). Quebec uses QPP/QPIP; this calculator does not split QC EI."
+    "lowIncomeInsurableRefundThreshold": 2000,
+    "_note": "EI employee rate and max premium for workers outside Quebec (2026). CRA line 31200 refunds premiums when total insurable earnings are $2,000 or less."
+  },
+  "qpp": {
+    "rate": 0.063,
+    "baseRate": 0.053,
+    "firstAdditionalRate": 0.01,
+    "basicExemption": 3500,
+    "maxPensionableEarnings": 74600,
+    "maxBaseContribution": 3768.30,
+    "maxFirstAdditionalContribution": 711.00,
+    "maxContribution": 4479.30,
+    "_source": "Retraite Québec 2026 key data; Revenu Québec principal changes 2026; CRA T4127 January 2026 Tables 8.3/8.4/8.5."
+  },
+  "qpp2": {
+    "rate": 0.04,
+    "maxAdditionalEarnings": 10400,
+    "maxAdditionalContribution": 416.00,
+    "_source": "Retraite Québec 2026 YAMPE $85,000; Revenu Québec 2026 QPP table."
+  },
+  "eiQuebec": {
+    "rate": 0.0130,
+    "maxInsurableEarnings": 68900,
+    "maxPremium": 895.70,
+    "employerRate": 0.01820,
+    "maxEmployerPremium": 1253.98,
+    "_source": "CRA EI premium rates and maximums, Quebec table, 2026; T4127 January 2026 Table 8.7."
+  },
+  "qpip": {
+    "employeeRate": 0.00430,
+    "employerRate": 0.00602,
+    "selfEmployedRate": 0.00764,
+    "maxInsurableEarnings": 103000,
+    "maxEmployeePremium": 442.90,
+    "maxEmployerPremium": 620.06,
+    "maxSelfEmployedPremium": 786.92,
+    "selfEmployedDeductibleShare": 0.43717277486910995,
+    "earningsFloor": 2000,
+    "_source": "Revenu Québec QPIP 2026 rates; RQAP 2026 rates. Self-employed deductible share = (self-employed rate − employee rate) / self-employed rate, matching the 2025 Schedule R / Schedule 10 construction. 2026 TP-1 Schedule R was not published as of 22 December 2026.",
+    "_status": "rates enacted/published; 2026 annual-return deductible share derived from published rates"
+  },
+  "quebecAbatement": {
+    "rate": 0.165,
+    "_source": "CRA T4032-QC January 2026: Quebec tax abatement remains 16.5%. Annual-return application remains 16.5% of basic federal tax."
   }
 }

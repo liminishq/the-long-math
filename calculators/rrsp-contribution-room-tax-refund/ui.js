@@ -1,6 +1,7 @@
 // UI controller for RRSP Contribution Room & Tax Refund Calculator
 
 import { computeScenario, parseNumber } from "./engine.js";
+import { parseRrspRefundShareQuery, defaultRrspRefundTaxYear, buildRrspRefundShareScenario } from "./share.js";
 
 (function () {
 
@@ -20,6 +21,14 @@ import { computeScenario, parseNumber } from "./engine.js";
     { code: "YT", name: "Yukon" }
   ];
 
+  const CALC_SLUG = "rrsp-contribution-room-tax-refund";
+
+  let debounceTimer = null;
+  let calculationGeneration = 0;
+  let latestInputs = null;
+  let latestScenario = null;
+  let shareWired = false;
+
   function formatCurrency(value) {
     const n = Number(value);
     if (!Number.isFinite(n)) return "$–";
@@ -36,8 +45,13 @@ import { computeScenario, parseNumber } from "./engine.js";
     return (n * 100).toFixed(1).replace(/\.0$/, "") + "%";
   }
 
+  function setText(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+
   function readInputs() {
-    const taxYear = document.getElementById("tax_year").value || "2025";
+    const taxYear = document.getElementById("tax_year").value || String(defaultRrspRefundTaxYear());
     const province = document.getElementById("province").value || "";
 
     const priorEarnedIncome = document.getElementById("prior_earned_income").value;
@@ -50,14 +64,6 @@ import { computeScenario, parseNumber } from "./engine.js";
     const craOverrideToggle = document.getElementById("cra_override_toggle").checked;
     const craLimit = document.getElementById("cra_limit").value;
 
-    const refundButtons = document.querySelectorAll(".refund-btn");
-    let refundMethod = "progressive";
-    refundButtons.forEach(btn => {
-      if (btn.classList.contains("active")) {
-        refundMethod = btn.getAttribute("data-method") || "progressive";
-      }
-    });
-
     return {
       taxYear,
       province,
@@ -69,12 +75,9 @@ import { computeScenario, parseNumber } from "./engine.js";
       par,
       pspa,
       craOverrideEnabled: craOverrideToggle,
-      craLimit,
-      refundMethod
+      craLimit
     };
   }
-
-  let debounceTimer = null;
 
   function scheduleRecalculate() {
     if (debounceTimer) {
@@ -87,57 +90,22 @@ import { computeScenario, parseNumber } from "./engine.js";
     }, 200);
   }
 
-  async function recalculate() {
-    const provinceError = document.getElementById("province_error");
-    const provinceSelect = document.getElementById("province");
-
-    const inputs = readInputs();
-
-    if (!inputs.province) {
-      if (provinceError) {
-        provinceError.textContent = "Select a province/territory to estimate tax.";
-      }
-      provinceSelect.classList.add("is-invalid");
-      renderEmptyResults();
-      return;
-    } else {
-      if (provinceError) {
-        provinceError.textContent = "";
-      }
-      provinceSelect.classList.remove("is-invalid");
-    }
-
-    const scenario = await computeScenario(inputs);
-
+  function renderRoomResults(inputs, scenario) {
     const estimatedRoomDisplay = inputs.craOverrideEnabled
       ? scenario.room.estimatedAvailableRoom
       : scenario.room.availableRoomForDeduction;
 
-    document.getElementById("out_estimated_room").textContent =
-      formatCurrency(estimatedRoomDisplay);
-
-    document.getElementById("out_planned_contribution").textContent =
-      formatCurrency(scenario.inputs.plannedContribution);
-
-    document.getElementById("out_deductible").textContent =
-      formatCurrency(scenario.deduction.deductibleContribution);
-
-    document.getElementById("out_refund").textContent =
-      formatCurrency(scenario.outputs.chosenRefund);
-
-    document.getElementById("out_after_tax_cost").textContent =
-      formatCurrency(scenario.outputs.afterTaxCost);
-
-    document.getElementById("out_remaining_room").textContent =
-      formatCurrency(scenario.outputs.remainingRoom);
+    setText("out_estimated_room", formatCurrency(estimatedRoomDisplay));
+    setText("out_planned_contribution", formatCurrency(scenario.inputs.plannedContribution));
+    setText("out_deductible", formatCurrency(scenario.deduction.deductibleContribution));
+    setText("out_remaining_room", formatCurrency(scenario.outputs.remainingRoom));
+    setText("out_excess_contribution", formatCurrency(scenario.outputs.excessContribution));
 
     const overrideNote = document.getElementById("out_cra_override_note");
-    if (inputs.craOverrideEnabled) {
-      overrideNote.textContent =
-        "CRA deduction limit override is applied. The internal estimate is still calculated for comparison.";
-    } else {
-      overrideNote.textContent =
-        "Based on 18% of prior-year earned income (capped) plus carryforward and pension adjustments.";
+    if (overrideNote) {
+      overrideNote.textContent = inputs.craOverrideEnabled
+        ? "CRA RRSP deduction limit override is applied for the deductible cap. The internal room estimate is still shown for comparison. The deduction limit is not always the same as contribution room when prior contributions remain undeducted."
+        : "Based on 18% of prior-year earned income (capped) plus carryforward and pension adjustments. This model assumes you have no previously made undeducted RRSP contributions.";
     }
 
     const overRow = document.getElementById("over_contribution_row");
@@ -150,37 +118,97 @@ import { computeScenario, parseNumber } from "./engine.js";
       overRow.classList.remove("warning");
       overText.textContent = "None based on this estimate.";
     }
+  }
 
-    document.getElementById("out_excess_contribution").textContent =
-      formatCurrency(scenario.outputs.excessContribution);
+  function renderTaxUnavailable(message) {
+    setText("out_refund", "$–");
+    setText("out_after_tax_cost", "$–");
+    setText("out_marginal_rate", "–%");
+    setText("out_effective_refund", "–%");
+    setText("out_tax_before", "$–");
+    setText("out_tax_after", "$–");
+    setText("out_federal_reduction", "$–");
+    setText("out_provincial_reduction", "$–");
+    setText("out_refund_method_note", message);
+  }
 
-    document.getElementById("out_marginal_rate").textContent =
-      formatPercent(scenario.tax.marginalRate);
+  async function recalculate() {
+    const generation = ++calculationGeneration;
+    const provinceError = document.getElementById("province_error");
+    const provinceSelect = document.getElementById("province");
+    const calcError = document.getElementById("calc_error");
 
-    document.getElementById("out_effective_refund").textContent =
-      formatPercent(scenario.outputs.effectiveRefundRate);
+    const inputs = readInputs();
+
+    if (!inputs.province) {
+      if (provinceError) {
+        provinceError.textContent = "Select a province/territory to estimate tax.";
+      }
+      provinceSelect.classList.add("is-invalid");
+      renderEmptyResults();
+      return;
+    }
+
+    if (provinceError) provinceError.textContent = "";
+    provinceSelect.classList.remove("is-invalid");
+    if (calcError) calcError.textContent = "";
+
+    let scenario;
+    try {
+      scenario = await computeScenario(inputs);
+    } catch (err) {
+      if (generation !== calculationGeneration) return;
+      if (calcError) {
+        calcError.textContent = "Tax tables could not be loaded. Results were cleared.";
+      }
+      renderEmptyResults();
+      console.error("RRSP calculator error:", err);
+      return;
+    }
+
+    if (generation !== calculationGeneration) return;
+
+    latestInputs = inputs;
+    latestScenario = scenario;
+    renderRoomResults(inputs, scenario);
+
+    if (!scenario.tax.available) {
+      const message = "Estimated income-tax reduction is unavailable for the current inputs.";
+      renderTaxUnavailable(message);
+      return;
+    }
+
+    setText("out_refund", formatCurrency(scenario.outputs.incomeTaxReduction));
+    setText("out_after_tax_cost", formatCurrency(scenario.outputs.afterTaxCost));
+    setText("out_marginal_rate", formatPercent(scenario.tax.marginalRate));
+    setText("out_effective_refund", formatPercent(scenario.outputs.effectiveRefundRate));
+    setText("out_tax_before", formatCurrency(scenario.tax.taxBefore));
+    setText("out_tax_after", formatCurrency(scenario.tax.taxAfter));
+    setText("out_federal_reduction", formatCurrency(scenario.tax.federalReduction));
+    setText("out_provincial_reduction", formatCurrency(scenario.tax.provincialReduction));
 
     const refundNote = document.getElementById("out_refund_method_note");
-    if (inputs.refundMethod === "marginal") {
+    if (refundNote) {
       refundNote.textContent =
-        "Income-tax saving estimated as deductible contribution × combined marginal tax rate at your starting taxable income — not a CRA refund cheque.";
-    } else {
-      refundNote.textContent =
-        "Income-tax saving estimated by recalculating tax before and after the RRSP deduction using federal and provincial brackets — not a CRA refund cheque.";
+        "Estimated income-tax reduction = income tax without this RRSP deduction minus income tax with this RRSP deduction, using the shared personal tax engine. This is not a CRA refund cheque.";
     }
   }
 
   function renderEmptyResults() {
-    document.getElementById("out_estimated_room").textContent = "$–";
-    document.getElementById("out_planned_contribution").textContent = "$–";
-    document.getElementById("out_deductible").textContent = "$–";
-    document.getElementById("out_refund").textContent = "$–";
-    document.getElementById("out_after_tax_cost").textContent = "$–";
-    document.getElementById("out_remaining_room").textContent = "$–";
-    document.getElementById("out_over_contribution").textContent = "–";
-    document.getElementById("out_excess_contribution").textContent = "$–";
-    document.getElementById("out_marginal_rate").textContent = "–%";
-    document.getElementById("out_effective_refund").textContent = "–%";
+    setText("out_estimated_room", "$–");
+    setText("out_planned_contribution", "$–");
+    setText("out_deductible", "$–");
+    setText("out_refund", "$–");
+    setText("out_after_tax_cost", "$–");
+    setText("out_remaining_room", "$–");
+    setText("out_over_contribution", "–");
+    setText("out_excess_contribution", "$–");
+    setText("out_marginal_rate", "–%");
+    setText("out_effective_refund", "–%");
+    setText("out_tax_before", "$–");
+    setText("out_tax_after", "$–");
+    setText("out_federal_reduction", "$–");
+    setText("out_provincial_reduction", "$–");
   }
 
   function initProvinceSelect() {
@@ -204,6 +232,15 @@ import { computeScenario, parseNumber } from "./engine.js";
     });
 
     select.value = "ON";
+  }
+
+  let setContributionUIMode = null;
+
+  function scenarioNeedsAdvancedMode(parsed) {
+    if (!parsed) return false;
+    if (parsed.craOverrideEnabled) return true;
+    const advancedNums = [parsed.pa, parsed.par, parsed.pspa, parsed.taxableBefore, parsed.unusedRoom];
+    return advancedNums.some(v => v != null && v !== 0);
   }
 
   function initModeToggle() {
@@ -236,17 +273,7 @@ import { computeScenario, parseNumber } from "./engine.js";
 
     simpleBtn.addEventListener("click", () => setMode("simple"));
     advancedBtn.addEventListener("click", () => setMode("advanced"));
-  }
-
-  function initRefundToggle() {
-    const buttons = document.querySelectorAll(".refund-btn");
-    buttons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        buttons.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        scheduleRecalculate();
-      });
-    });
+    setContributionUIMode = setMode;
   }
 
   function initCRAOverride() {
@@ -285,13 +312,114 @@ import { computeScenario, parseNumber } from "./engine.js";
     selects.forEach(sel => sel.addEventListener("change", scheduleRecalculate));
   }
 
+  function setShareStatus(msg, isError) {
+    const el = document.getElementById("rrsp_result_share_status");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.style.color = isError ? "var(--error)" : "";
+  }
+
+  function buildShareBundle() {
+    if (!latestInputs || !latestScenario) return null;
+    const scenario = buildRrspRefundShareScenario(latestInputs);
+    const mainValue = latestScenario.tax.available
+      ? formatCurrency(latestScenario.outputs.incomeTaxReduction)
+      : "Unavailable";
+    return {
+      scenario,
+      card: {
+        title: "RRSP Contribution Room & Tax Refund Calculator | The Long Math",
+        brand: "The Long Math",
+        headline: "Estimated income-tax reduction from RRSP deduction",
+        mainValue,
+        subline:
+          (latestInputs.taxYear || "") +
+          (latestInputs.province ? ", " + latestInputs.province : ""),
+        contextLines: [
+          "Deductible contribution: " + formatCurrency(latestScenario.deduction.deductibleContribution),
+          "Taxable income before deduction: " + formatCurrency(latestScenario.inputs.taxableBefore),
+          "Income tax after deduction: " +
+            (latestScenario.tax.available ? formatCurrency(latestScenario.tax.taxAfter) : "$–")
+        ],
+        shareText: "RRSP deduction tax reduction estimate: " + mainValue
+      }
+    };
+  }
+
+  function wireShareActions() {
+    if (shareWired) return;
+    shareWired = true;
+    if (
+      window.TLM &&
+      window.TLM.shareCard &&
+      typeof window.TLM.shareCard.wireCalculatorShare === "function"
+    ) {
+      window.TLM.shareCard.wireCalculatorShare(CALC_SLUG, buildShareBundle, {
+        statusElementId: "rrsp_result_share_status",
+        shareBtnId: "rrsp_share_result_btn",
+        downloadBtnId: "rrsp_download_result_btn",
+        copyBtnId: "rrsp_copy_result_link_btn",
+        useFragmentScenario: true,
+      });
+    }
+  }
+
+  function scenarioParamsFromLocation() {
+    if (window.TLM && window.TLM.shareCard && window.TLM.shareCard.scenarioParamsFromLocation) {
+      return window.TLM.shareCard.scenarioParamsFromLocation();
+    }
+    const hash = String(window.location.hash || "").replace(/^#/, "");
+    if (hash.indexOf("s=") === 0) {
+      return new URLSearchParams(hash.slice(2));
+    }
+    return new URLSearchParams(window.location.search || "");
+  }
+
+  function applyScenarioFromUrl() {
+    try {
+      const parsed = parseRrspRefundShareQuery(scenarioParamsFromLocation());
+      if (!parsed) return null;
+      const taxYearEl = document.getElementById("tax_year");
+      if (parsed.taxYear && taxYearEl) taxYearEl.value = parsed.taxYear;
+      if (parsed.province) {
+        const provEl = document.getElementById("province");
+        if (provEl) provEl.value = parsed.province;
+      }
+      const setField = (id, val) => {
+        if (val == null || !Number.isFinite(val)) return;
+        const el = document.getElementById(id);
+        if (el) el.value = String(val);
+      };
+      setField("prior_earned_income", parsed.priorEarnedIncome);
+      setField("unused_room", parsed.unusedRoom);
+      setField("planned_contribution", parsed.plannedContribution);
+      setField("taxable_before", parsed.taxableBefore);
+      setField("pa", parsed.pa);
+      setField("par", parsed.par);
+      setField("pspa", parsed.pspa);
+      setField("cra_limit", parsed.craLimit);
+      const craToggle = document.getElementById("cra_override_toggle");
+      if (craToggle) craToggle.checked = !!parsed.craOverrideEnabled;
+      return parsed;
+    } catch (_err) {
+      /* ignore malformed query */
+    }
+    return null;
+  }
+
   function init() {
+    const taxYearEl = document.getElementById("tax_year");
+    if (taxYearEl) taxYearEl.value = String(defaultRrspRefundTaxYear());
     initProvinceSelect();
+    const sharedScenario = applyScenarioFromUrl();
     initModeToggle();
-    initRefundToggle();
+    if (scenarioNeedsAdvancedMode(sharedScenario) && setContributionUIMode) {
+      setContributionUIMode("advanced");
+    }
     initCRAOverride();
     attachInputHandlers();
     renderEmptyResults();
+    wireShareActions();
     scheduleRecalculate();
   }
 
@@ -301,4 +429,3 @@ import { computeScenario, parseNumber } from "./engine.js";
     init();
   }
 })();
-

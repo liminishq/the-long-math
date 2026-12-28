@@ -9,8 +9,9 @@
 
   <!-- Site-wide theme + styles -->
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.a9bfe05385.css" />
-  <script defer src="/assets/js/site.4fbf708cdd.js"></script>
+  <script src="/assets/js/gtag-privacy-bootstrap.e11eaf2576.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css" />
+  <script defer src="/assets/js/site.945b62d627.js"></script>
 
   <!-- Calculator-specific styles -->
   <link rel="stylesheet" href="/calculators/loan-repayment/styles.css" />
@@ -23,7 +24,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 
@@ -68,14 +69,14 @@
 
           <div class="loan-field" id="field-principal">
             <label for="loanPrincipal">Loan amount (principal)</label>
-            <input id="loanPrincipal" type="number" inputmode="decimal" min="0" step="1000" value="300000" />
+            <input id="loanPrincipal" type="number" inputmode="decimal" min="0" step="any" value="300000" />
             <p class="loan-field-error-message" id="error-principal" style="display:none;">Principal must be greater than zero.</p>
           </div>
 
           <div class="loan-field" id="field-rate">
             <label for="annualRate">Annual interest rate</label>
             <div style="display:flex; align-items:center; gap:6px;">
-              <input id="annualRate" type="number" inputmode="decimal" step="0.1" value="6" />
+              <input id="annualRate" type="number" inputmode="decimal" step="any" value="6" />
               <span style="font-size:13px;">%</span>
             </div>
             <p class="loan-field-error-message" id="error-rate" style="display:none;">Rate cannot be negative.</p>
@@ -83,7 +84,7 @@
 
           <div class="loan-field" id="field-years">
             <label for="loanYears">Amortization term (years)</label>
-            <input id="loanYears" type="number" inputmode="numeric" min="1" step="1" value="25" />
+            <input id="loanYears" type="number" inputmode="decimal" min="1" step="any" value="25" />
             <p class="loan-field-error-message" id="error-years" style="display:none;">Term must be greater than zero.</p>
           </div>
 
@@ -132,7 +133,7 @@
         <!-- Card 3: Graphical Results -->
         <article class="loan-panel loan-panel-graphs">
           <h2 class="loan-section-title">Balance and principal over time</h2>
-          <p class="loan-chart-subtitle">Shows the remaining principal curve over time, with the area below split into interest and principal portions of each payment.</p>
+          <p class="loan-chart-subtitle">The line follows remaining principal. Shaded areas are an illustrative split of each payment into interest and principal shares — not a decomposition of the remaining balance into those components.</p>
 
           <div class="loan-charts">
             <div class="loan-chart-container">
@@ -254,6 +255,8 @@
       </ul>
     </section>
 
+    <div data-calculator-share-mount></div>
+
     <!-- Disclaimer -->
 
 <div class="disclaimer">
@@ -265,6 +268,7 @@
 
   <div id="footerMount"></div>
 
+  <script defer src="/assets/js/calculator-share.25a6d0c237.js"></script>
   <script defer src="/calculators/loan-repayment/engine.js"></script>
   <script defer src="/calculators/loan-repayment/ui.js"></script>
 </body>

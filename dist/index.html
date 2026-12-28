@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Long Math</title>
+  <meta name="description" content="The Long Math is a collection of calculators, articles, and models that make long-term financial arithmetic visible — fees, taxes, compounding, incentives, and time." />
+  <link rel="canonical" href="https://www.thelongmath.com/" />
+  
+  <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/" />
+  
+  <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/" />
+  
+  <link rel="alternate" hreflang="x-default" href="https://www.thelongmath.com/" />
+  
+
+  <script src="/assets/js/theme-init.40fc21015f.js"></script>
+  <script src="/assets/js/gtag-privacy-bootstrap.e11eaf2576.js"></script>
+  <script src="/assets/js/i18n.d1b7173a68.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css">
+  <script defer src="/assets/js/site.945b62d627.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KPJPTHY30"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
+  </script>
+  
+  <link rel="stylesheet" href="/assets/css/home.8a85d01a90.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "The Long Math",
+  "url": "https://www.thelongmath.com/",
+  "logo": "https://www.thelongmath.com/assets/logo.png"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.thelongmath.com/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does a 1% advisory fee cost over 30 years?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The arithmetic shows that even a 1% annual fee can compound into a large dollar amount over long horizons. For example, on a $500,000 portfolio growing at 7% for 30 years, a 1% advisory fee reduces the ending value from about $3.8 million to roughly $2.9 million, a difference of approximately $939,000. The Cost of a Financial Advisor calculator on The Long Math lets you model this under your own assumptions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should extra money go toward paying down a mortgage or investing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This site models the trade-off as a cash-flow-neutral comparison: the same monthly amount is either directed toward faster mortgage payoff or invested. The Pay Off Mortgage vs Invest calculator shows how interest rates, expected returns, and time horizon interact so you can see the arithmetic behind each scenario."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does inflation change the long-term value of money?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Inflation compounds over time and changes the real buying power of nominal dollar amounts. The Inflation Time Machine tool converts amounts between years using historical CPI data, while the Inflation article explains how nominal and real values diverge over long horizons."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When do different Canadian accounts (TFSA, RRSP, FHSA) produce different outcomes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Different registered accounts apply tax rules at different stages: contribution, growth, and withdrawal. The TFSA vs RRSP vs FHSA calculator models these rules explicitly so you can see how tax rates, eligibility, and time horizon change the arithmetic of each account under specific scenarios."
+      }
+    }
+  ]
+}
+  </script>
+
+</head>
+<body class="home">
+  
+  <div id="site-header"></div>
+  <div class="wrap">
+    
+
+    <section class="home-section home-hero" aria-labelledby="hero-heading">
+      <div class="home-hero-inner">
+        <h1 id="hero-heading">Many financial decisions look small.<br />The long term effects are not.</h1>
+        <div class="hero-lede">
+          <p><strong>The Long Math</strong> is an independent website providing tools and explanations that make the long-term arithmetic of personal financial decisions visible.</p>
+        </div>
+        <p class="hero-tagline">No opinions. No hidden assumptions. Just arithmetic.</p>
+        <div class="hero-ctas">
+          <a href="/calculators/" class="home-cta home-cta-primary">Explore Calculators</a>
+          <a href="/articles/investing-and-financial-literacy/" class="home-cta">Start with Understanding</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section card home-proof" aria-labelledby="proof-heading">
+      <h2 id="proof-heading" class="home-section-heading">One small percentage. One very large difference.</h2>
+      <p class="home-proof-subtitle">See how fees affect $500,000 invested for 30 years at 7%</p>
+
+      <div class="home-proof-grid">
+        <div class="home-proof-left">
+          <div class="home-proof-demo" aria-label="Worked example comparing outcomes with and without annual advisory fee">
+            <div class="home-proof-row">
+              <span class="home-proof-label">No advisory fee</span>
+              <span class="home-proof-value" id="feeLeftBaseValue">$3,806,128</span>
+            </div>
+            <div class="home-proof-row">
+              <span class="home-proof-label" id="feeLeftWithLabel">1% advisory fee</span>
+              <span class="home-proof-value" id="feeLeftWithValue">$2,871,746</span>
+            </div>
+            <div class="home-proof-row highlight">
+              <span class="home-proof-label">Difference</span>
+              <span class="home-proof-value" id="feeLeftCostValue">$934,382</span>
+            </div>
+          </div>
+          <p class="home-proof-caption">A small annual percentage becomes a very large number when compounded over decades.</p>
+          <p class="home-proof-cta">
+            <a href="/calculators/advisor-fee/" class="home-cta">See the full calculation →</a>
+          </p>
+        </div>
+
+        <div class="home-proof-right">
+          <h3 class="home-proof-widget-title">Adjust the fee</h3>
+          <div class="home-proof-widget-label">
+            <span>Management fee</span>
+            <span id="feeSelectedLabel"></span>
+          </div>
+          <input
+            id="feeSlider"
+            class="home-proof-widget-slider"
+            type="range"
+            min="0"
+            max="5.0"
+            step="0.05"
+            value="1.0"
+            aria-label="Management fee">
+
+          <div class="home-proof-summary" aria-describedby="feeSummaryLive">
+            <div class="home-proof-summary-row">
+              <span class="home-proof-summary-label">No fee (7% annual return)</span>
+              <span class="home-proof-summary-value" id="feeBaseValue">$3,806,128</span>
+            </div>
+            <div class="home-proof-summary-row">
+              <span class="home-proof-summary-label">With selected fee</span>
+              <span class="home-proof-summary-value" id="feeWithValue">$2,871,746</span>
+            </div>
+            <div class="home-proof-summary-row cost">
+              <span class="home-proof-summary-label">Cost of fee</span>
+              <span class="home-proof-summary-value" id="feeCostValue">$934,382</span>
+            </div>
+          </div>
+          <p id="feeSummaryLive" class="visually-hidden" aria-live="polite"></p>
+
+          <div class="home-proof-chart" aria-hidden="true">
+            <svg id="feeChart" viewBox="0 0 320 180" role="img">
+              <defs>
+                <clipPath id="feeChartClip">
+                  <rect x="32" y="10" width="268" height="150"></rect>
+                </clipPath>
+              </defs>
+              <rect x="0" y="0" width="320" height="180" fill="none"></rect>
+              <line x1="32" y1="160" x2="300" y2="160" stroke="var(--border)" stroke-width="1" />
+              <line x1="32" y1="20" x2="32" y2="160" stroke="var(--border)" stroke-width="1" />
+              <g clip-path="url(#feeChartClip)">
+                <path id="feeChartBaseLine" fill="none" stroke="var(--accent)" stroke-width="2" />
+                <path id="feeChartFeeLine" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 3" />
+              </g>
+            </svg>
+          </div>
+          <p class="home-proof-chart-note">Illustrative annual compounding over 30 years. Slider adjusts the fee in the model only.</p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="home-section newsletter-signup card" aria-labelledby="newsletter-home-heading">
+<h2 id="newsletter-home-heading" class="newsletter-signup-heading">Get the new work without checking back</h2>
+<p class="newsletter-signup-copy">One concise monthly email with new calculators, articles, and essays from The Long Math, plus a short note on why each one matters.</p>
+<p class="newsletter-signup-meta">Free. Unsubscribe anytime.</p>
+<div class="newsletter-embed-wrap">
+<iframe
+  src="https://subscribe-forms.beehiiv.com/bfdc64a5-2697-4bb0-bec5-5a557c9f274b"
+  class="beehiiv-embed"
+  data-test-id="beehiiv-embed"
+  frameborder="0"
+  scrolling="no"
+  style="width: 330px; height: 53px; margin: 0; border-radius: 0; background-color: transparent; box-shadow: 0 0 #0000; max-width: 100%;"
+  title="Newsletter signup"
+></iframe>
+
+</div>
+
+</section>
+
+
+    <section class="home-section" aria-labelledby="pillars-heading">
+      <h2 id="pillars-heading" class="home-section-heading">Explore the Long Math</h2>
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <h3>Calculators</h3>
+          <p>Interactive models that show how fees, taxes, inflation, and time interact over decades.</p>
+          <ul>
+            <li>Cost of a Financial Advisor</li>
+            <li>Pay Off Mortgage vs Invest</li>
+            <li>Inflation Time Machine</li>
+            <li>TFSA Contribution Room</li>
+            <li>Lots more calculators covering Canadian taxes and payroll, amortization with semi-annual mortgage rate conversion, registered-account combos, withdrawals, incorporation, capital gains, student debt, inflation-adjusted growth, behavioural fee scenarios...</li>
+          </ul>
+          <a href="/calculators/" class="home-cta">Explore Calculators →</a>
+        </article>
+
+        <article class="pillar-card">
+          <h3>Understanding</h3>
+          <p>Clear explanations of the concepts behind investing and long-term financial arithmetic.</p>
+          <ul>
+            <li>Compound Interest</li>
+            <li>Inflation</li>
+            <li>What Is Investing</li>
+            <li>What Is a Stock</li>
+            <li>What Is the Stock Market</li>
+            <li>Asset Classes</li>
+            <li>Lots more explanatory articles covering registered-account rules, ETFs, diversification, behavioural biases, sequencing risk near retirement, mortgage mechanics, leveraged strategies, and RESP basics among other topics.</li>
+          </ul>
+          <a href="/articles/investing-and-financial-literacy/" class="home-cta">meta.home.pillars.underCta</a>
+        </article>
+
+        <article class="pillar-card">
+          <h3>Beyond the Numbers</h3>
+          <p>Essays on careers, training pipelines, long-horizon trade-offs, and the financial arithmetic behind building a professional life.</p>
+          <p>The early essays focus on medicine — the author&#39;s professional world — but the section will expand into other career structures, training pipelines, and major life decisions where long-horizon arithmetic shapes the outcome.</p>
+          <a href="/essays/" class="home-cta">Read Essays →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="home-section card" aria-labelledby="questions-heading">
+      <h2 id="questions-heading" class="home-section-heading">Questions the Long Math Can Answer</h2>
+      <p class="questions-intro">Examples of questions this site addresses using explicit assumptions and inspectable arithmetic:</p>
+      <ul class="questions-list">
+        <li><a href="/calculators/advisor-fee/">Estimate multi-decade cost of ongoing advisory fees on an investment portfolio</a></li>
+        <li><a href="/calculators/pay-off-mortgage-vs-invest/">Compare accelerated mortgage payoff versus investing identical extra monthly cash flows</a></li>
+        <li><a href="/calculators/inflation-time-machine/">Translate dollar amounts across years using historical CPI and purchasing-power arithmetic</a></li>
+        <li><a href="/calculators/tfsa-rrsp-fhsa/">Contrast projected TFSA RRSP and FHSA balances under mirrored contribution assumptions</a></li>
+        <li><a href="/articles/investing-and-financial-literacy/">Investing mortgages inflation taxes calculators explanatory articles arithmetic walkthroughs and so much more</a></li>
+      </ul>
+    </section>
+
+    <section class="home-section card" aria-labelledby="inspectable-heading">
+      <div class="home-text-narrow">
+        <h2 id="inspectable-heading" class="home-section-heading">Inspectable Arithmetic</h2>
+        <div class="inspectable-text">
+          <p>Financial conclusions are often presented without the math behind them. The Long Math focuses on the arithmetic itself.</p>
+          <p>Every model on this site shows:</p>
+          <ul>
+            <li>the formulas used</li>
+            <li>the assumptions used</li>
+            <li>the inputs used</li>
+          </ul>
+          <p>Nothing is hidden.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="featured-heading">
+      <h2 id="featured-heading" class="home-section-heading">Featured Tools</h2>
+      <p class="featured-tools-intro">Models that make long-term financial trade-offs visible.</p>
+      <div class="featured-tools-grid">
+        <article class="card featured-tool-card">
+          <h3>Cost of a Financial Advisor</h3>
+          <p class="featured-tool-desc">See how advisory fees compound into large long-term costs over time.</p>
+          <div class="featured-tool-buttons">
+            <a href="/calculators/advisor-fee/" class="home-cta home-cta-primary">Open Calculator →</a>
+            <a href="/articles/investing-and-financial-literacy/the-true-cost-of-financial-advisor-fees/" class="home-cta">See the Explanation →</a>
+          </div>
+        </article>
+        <article class="card featured-tool-card">
+          <h3>Inflation Time Machine</h3>
+          <p class="featured-tool-desc">See how inflation changes the purchasing power of money across time.</p>
+          <div class="featured-tool-buttons">
+            <a href="/calculators/inflation-time-machine/" class="home-cta home-cta-primary">Open Calculator →</a>
+            <a href="/articles/investing-and-financial-literacy/inflation/" class="home-cta">See the Explanation →</a>
+          </div>
+        </article>
+        <article class="card featured-tool-card">
+          <h3>Mortgage vs Invest</h3>
+          <p class="featured-tool-desc">Compare the long-term arithmetic of accelerated mortgage repayment versus investing.</p>
+          <div class="featured-tool-buttons">
+            <a href="/calculators/pay-off-mortgage-vs-invest/" class="home-cta home-cta-primary">Open Calculator →</a>
+            <a href="/articles/investing-and-financial-literacy/pay-off-your-mortgage-faster-or-invest/" class="home-cta">See the Explanation →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="home-section card" aria-labelledby="start-here-heading">
+      <h2 id="start-here-heading" class="home-section-heading">Start Here</h2>
+      <p class="questions-intro">If you are new to investing, begin with these ideas:</p>
+      <ul class="start-here-list">
+        <li><a href="/articles/investing-and-financial-literacy/what-is-investing/">What Is Investing</a></li>
+        <li><a href="/articles/investing-and-financial-literacy/what-is-the-stock-market/">What Is the Stock Market</a></li>
+        <li><a href="/articles/investing-and-financial-literacy/asset-classes-for-investing/">Asset Classes</a></li>
+        <li><a href="/articles/investing-and-financial-literacy/compound-interest/">Compound Interest</a></li>
+        <li><a href="/articles/investing-and-financial-literacy/inflation/">Inflation</a></li>
+      </ul>
+      <p style="margin:1.25rem 0 0;">
+        <a href="/articles/investing-and-financial-literacy/" class="home-cta">Browse Understanding →</a>
+      </p>
+    </section>
+
+    <section class="home-section card" aria-labelledby="future-heading">
+      <div class="home-text-narrow">
+        <h2 id="future-heading" class="home-section-heading">More Models Over Time</h2>
+        <p class="future-text">Future tools will explore long-term financial arithmetic in areas such as:</p>
+        <ul class="future-list">
+          <li>taxes</li>
+          <li>corporate vs personal investing</li>
+          <li>investment fee structures</li>
+          <li>long-term financial scenarios</li>
+        </ul>
+        <p class="future-text">The goal remains the same: make the arithmetic visible.</p>
+      </div>
+    </section>
+
+    <section class="home-section card final-cta" aria-labelledby="final-heading">
+      <h2 id="final-heading" class="home-section-heading">Start with the math.</h2>
+      <p>Explore the arithmetic behind financial decisions.</p>
+      <div class="final-cta-buttons">
+        <a href="/calculators/advisor-fee/" class="home-cta home-cta-primary">Open the Advisor Fee Calculator</a>
+        <a href="/articles/investing-and-financial-literacy/" class="home-cta">Browse Understanding</a>
+      </div>
+    </section>
+
+
+  </div>
+  
+<script>
+window.__HOME_FEE_I18N__ = {
+  locale: "en-CA",
+  selectedFeeLabel: "Selected fee: {pct}",
+  leftWithFeeLabel: "Advisory fee: {pct}",
+  summaryLive: "With a {pct} annual fee, the ending value is {fv}, a difference of {cost} compared with the no-fee case."
+};
+</script>
+<script src="/assets/js/home-fee-demo.78f1257361.js"></script>
+
+  <div id="footerMount"></div>
+</body>
+</html>

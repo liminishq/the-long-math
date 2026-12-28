@@ -9,12 +9,10 @@
  * - Deep-freeze loaded data to prevent mutation bugs.
  */
 
-let federalData = null;
-let provincesData = null;     // canonical: keyed by 2-letter codes (ON, BC, ...)
-let payrollData = null;
-let dividendsData = null;
+let activeTaxData = null;
 
 const DEFAULT_BASE_PATH = "data";
+const TAX_DATA_BUNDLE_LOADS = new Map();
 
 // ---------- Province normalization ----------
 
@@ -66,6 +64,10 @@ function deepFreeze(obj) {
     if (val && typeof val === "object" && !Object.isFrozen(val)) deepFreeze(val);
   }
   return obj;
+}
+
+export function deepFreezeTaxData(value) {
+  return deepFreeze(value);
 }
 
 // ---------- Validation helpers ----------
@@ -180,6 +182,51 @@ function normalizeAndValidateProvinces(raw) {
   return out;
 }
 
+function validateBenefits(data, taxYear) {
+  assert(data && typeof data === "object", "benefits.json: must be an object");
+  assert(Number(data.year) === Number(taxYear), `benefits.json: year ${data.year} does not match tax year ${taxYear}`);
+  assert(data.gstHstCredit && typeof data.gstHstCredit === "object", "benefits.json: missing gstHstCredit");
+  assert(data.canadaWorkersBenefit && typeof data.canadaWorkersBenefit === "object", "benefits.json: missing canadaWorkersBenefit");
+  assert(data.canadaChildBenefit && typeof data.canadaChildBenefit === "object", "benefits.json: missing canadaChildBenefit");
+
+  const checkAvailableProgram = (prog, label, requiredKeys) => {
+    if (prog.available === false) return;
+    for (const key of requiredKeys) {
+      assert(isFiniteNumber(prog[key]) && prog[key] >= 0, `benefits.json: ${label}.${key} must be a non-negative number`);
+    }
+  };
+
+  checkAvailableProgram(data.gstHstCredit, "gstHstCredit", [
+    "adultAmount",
+    "childAmount",
+    "singleSupplementMax",
+    "singleSupplementPhaseInThreshold",
+    "singleSupplementPhaseInRate",
+    "phaseOutThreshold",
+    "phaseOutRate",
+  ]);
+  checkAvailableProgram(data.canadaWorkersBenefit, "canadaWorkersBenefit", [
+    "phaseInBase",
+    "phaseInRate",
+    "maxBasicSingle",
+    "maxBasicFamily",
+    "phaseOutStartSingle",
+    "phaseOutStartFamily",
+    "phaseOutRate",
+    "secondaryEarnerExemptionMax",
+  ]);
+  if (data.canadaChildBenefit.available !== false) {
+    assert(isFiniteNumber(data.canadaChildBenefit.maxUnder6) && data.canadaChildBenefit.maxUnder6 >= 0,
+      "benefits.json: canadaChildBenefit.maxUnder6 must be >= 0");
+    assert(isFiniteNumber(data.canadaChildBenefit.maxAge6to17) && data.canadaChildBenefit.maxAge6to17 >= 0,
+      "benefits.json: canadaChildBenefit.maxAge6to17 must be >= 0");
+    assert(isFiniteNumber(data.canadaChildBenefit.phaseOutStart) && data.canadaChildBenefit.phaseOutStart >= 0,
+      "benefits.json: canadaChildBenefit.phaseOutStart must be >= 0");
+    assert(data.canadaChildBenefit.phase1RatesByChildren && typeof data.canadaChildBenefit.phase1RatesByChildren === "object",
+      "benefits.json: canadaChildBenefit.phase1RatesByChildren required");
+  }
+}
+
 function validatePayroll(data) {
   assert(data && typeof data === "object", "payroll.json: must be an object");
   assert(data.cpp && typeof data.cpp === "object", "payroll.json: missing cpp");
@@ -205,6 +252,28 @@ function validatePayroll(data) {
     assert(isFiniteNumber(data.cpp2.rate) && data.cpp2.rate >= 0 && data.cpp2.rate <= 1, "payroll.json: cpp2.rate must be 0..1");
     assert(isFiniteNumber(data.cpp2.maxAdditionalEarnings) && data.cpp2.maxAdditionalEarnings >= 0, "payroll.json: cpp2.maxAdditionalEarnings must be >= 0");
     assert(isFiniteNumber(data.cpp2.maxAdditionalContribution) && data.cpp2.maxAdditionalContribution >= 0, "payroll.json: cpp2.maxAdditionalContribution must be >= 0");
+  }
+
+  // Quebec payroll blocks are optional so historical CPP/EI files still load.
+  // The Quebec calculation path throws if a selected Quebec year is missing them.
+  if (data.qpp) {
+    assert(isFiniteNumber(data.qpp.rate) && data.qpp.rate >= 0 && data.qpp.rate <= 1, "payroll.json: qpp.rate must be 0..1");
+    assert(isFiniteNumber(data.qpp.baseRate) && data.qpp.baseRate >= 0 && data.qpp.baseRate <= 1, "payroll.json: qpp.baseRate must be 0..1");
+    assert(isFiniteNumber(data.qpp.firstAdditionalRate) && data.qpp.firstAdditionalRate >= 0 && data.qpp.firstAdditionalRate <= 1, "payroll.json: qpp.firstAdditionalRate must be 0..1");
+    assert(isFiniteNumber(data.qpp.basicExemption) && data.qpp.basicExemption >= 0, "payroll.json: qpp.basicExemption must be >= 0");
+    assert(isFiniteNumber(data.qpp.maxPensionableEarnings) && data.qpp.maxPensionableEarnings >= 0, "payroll.json: qpp.maxPensionableEarnings must be >= 0");
+    assert(isFiniteNumber(data.qpp.maxContribution) && data.qpp.maxContribution >= 0, "payroll.json: qpp.maxContribution must be >= 0");
+  }
+  if (data.eiQuebec) {
+    assert(isFiniteNumber(data.eiQuebec.rate) && data.eiQuebec.rate >= 0 && data.eiQuebec.rate <= 1, "payroll.json: eiQuebec.rate must be 0..1");
+    assert(isFiniteNumber(data.eiQuebec.maxInsurableEarnings) && data.eiQuebec.maxInsurableEarnings >= 0, "payroll.json: eiQuebec.maxInsurableEarnings must be >= 0");
+    assert(isFiniteNumber(data.eiQuebec.maxPremium) && data.eiQuebec.maxPremium >= 0, "payroll.json: eiQuebec.maxPremium must be >= 0");
+  }
+  if (data.qpip) {
+    assert(isFiniteNumber(data.qpip.employeeRate) && data.qpip.employeeRate >= 0 && data.qpip.employeeRate <= 1, "payroll.json: qpip.employeeRate must be 0..1");
+    assert(isFiniteNumber(data.qpip.selfEmployedRate) && data.qpip.selfEmployedRate >= 0 && data.qpip.selfEmployedRate <= 1, "payroll.json: qpip.selfEmployedRate must be 0..1");
+    assert(isFiniteNumber(data.qpip.maxInsurableEarnings) && data.qpip.maxInsurableEarnings >= 0, "payroll.json: qpip.maxInsurableEarnings must be >= 0");
+    assert(isFiniteNumber(data.qpip.maxEmployeePremium) && data.qpip.maxEmployeePremium >= 0, "payroll.json: qpip.maxEmployeePremium must be >= 0");
   }
 }
 
@@ -268,15 +337,12 @@ function normalizeAndValidateDividends(data) {
 
 // ---------- Public API ----------
 
-/**
- * Load all tax data files for a given year, with validation and normalization.
- * @param {number} year
- * @param {Object} [opts]
- * @param {string} [opts.basePath] - path prefix, default "data" (browser fetch)
- * @param {string} [opts.fsDataRoot] - absolute directory containing `{year}/` JSON files (Node tests; uses fs reads)
- * @returns {Promise<Object>}
- */
-export async function loadTaxData(year, opts = {}) {
+function taxDataSourceIdentity(opts = {}) {
+  if (opts.fsDataRoot) return `fs:${String(opts.fsDataRoot)}`;
+  return `url:${String(opts.basePath || DEFAULT_BASE_PATH)}`;
+}
+
+async function loadTaxDataBundleUncached(taxYear, opts = {}) {
   const basePath = opts.basePath || DEFAULT_BASE_PATH;
 
   try {
@@ -284,23 +350,42 @@ export async function loadTaxData(year, opts = {}) {
     let provincesRaw;
     let payroll;
     let dividendsRaw;
+    let benefitsRaw = null;
+
+    const readOptionalBenefits = async (readFn) => {
+      try {
+        return await readFn();
+      } catch (error) {
+        // Projection / incomplete year folders may omit benefits.json.
+        if (opts.requireBenefits) throw error;
+        return null;
+      }
+    };
 
     if (opts.fsDataRoot) {
       const fs = await import("node:fs/promises");
       const path = await import("node:path");
-      const dir = path.join(opts.fsDataRoot, String(year));
-      [federal, provincesRaw, payroll, dividendsRaw] = await Promise.all([
+      const dir = path.join(opts.fsDataRoot, String(taxYear));
+      [federal, provincesRaw, payroll, dividendsRaw, benefitsRaw] = await Promise.all([
         fs.readFile(path.join(dir, "federal.json"), "utf8").then(JSON.parse),
         fs.readFile(path.join(dir, "provinces.json"), "utf8").then(JSON.parse),
         fs.readFile(path.join(dir, "payroll.json"), "utf8").then(JSON.parse),
         fs.readFile(path.join(dir, "dividends.json"), "utf8").then(JSON.parse),
+        readOptionalBenefits(() =>
+          fs.readFile(path.join(dir, "benefits.json"), "utf8").then(JSON.parse)
+        ),
       ]);
     } else {
-      [federal, provincesRaw, payroll, dividendsRaw] = await Promise.all([
-        fetch(`${basePath}/${year}/federal.json`).then((r) => r.json()),
-        fetch(`${basePath}/${year}/provinces.json`).then((r) => r.json()),
-        fetch(`${basePath}/${year}/payroll.json`).then((r) => r.json()),
-        fetch(`${basePath}/${year}/dividends.json`).then((r) => r.json()),
+      [federal, provincesRaw, payroll, dividendsRaw, benefitsRaw] = await Promise.all([
+        fetch(`${basePath}/${taxYear}/federal.json`).then((r) => r.json()),
+        fetch(`${basePath}/${taxYear}/provinces.json`).then((r) => r.json()),
+        fetch(`${basePath}/${taxYear}/payroll.json`).then((r) => r.json()),
+        fetch(`${basePath}/${taxYear}/dividends.json`).then((r) => r.json()),
+        readOptionalBenefits(async () => {
+          const r = await fetch(`${basePath}/${taxYear}/benefits.json`);
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json();
+        }),
       ]);
     }
 
@@ -308,50 +393,126 @@ export async function loadTaxData(year, opts = {}) {
     const provincesNormalized = normalizeAndValidateProvinces(provincesRaw);
     validatePayroll(payroll);
     const dividendsNormalized = normalizeAndValidateDividends(dividendsRaw);
+    if (benefitsRaw) validateBenefits(benefitsRaw, taxYear);
 
-    federalData = deepFreeze(federal);
-    provincesData = deepFreeze(provincesNormalized);
-    payrollData = deepFreeze(payroll);
-    dividendsData = deepFreeze(dividendsNormalized);
+    // Catalog of benefits.json by tax year (for projected current-rules fallback).
+    const benefitsByYear = {};
+    if (benefitsRaw) benefitsByYear[taxYear] = benefitsRaw;
 
-    return {
-      federal: federalData,
-      provinces: provincesData,
-      payroll: payrollData,
-      dividends: dividendsData,
-    };
+    const { OFFICIAL_TAX_YEARS } = await import('./tax.indexation.js');
+    const siblingYears = (OFFICIAL_TAX_YEARS || []).filter((y) => y !== taxYear);
+    await Promise.all(
+      siblingYears.map(async (y) => {
+        const sibling = await readOptionalBenefits(async () => {
+          if (opts.fsDataRoot) {
+            const fs = await import('node:fs/promises');
+            const path = await import('node:path');
+            return JSON.parse(
+              await fs.readFile(path.join(opts.fsDataRoot, String(y), 'benefits.json'), 'utf8')
+            );
+          }
+          const r = await fetch(`${basePath}/${y}/benefits.json`);
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json();
+        });
+        if (sibling) {
+          validateBenefits(sibling, y);
+          benefitsByYear[y] = sibling;
+        }
+      })
+    );
+
+    return deepFreeze({
+      year: taxYear,
+      federal,
+      provinces: provincesNormalized,
+      payroll,
+      dividends: dividendsNormalized,
+      benefits: benefitsRaw || null,
+      benefitsByYear,
+    });
   } catch (error) {
     console.error("Error loading tax data:", error);
-    throw new Error(`Failed to load+validate tax data for year ${year}: ${error.message}`);
+    throw new Error(`Failed to load+validate tax data for year ${taxYear}: ${error.message}`);
   }
 }
 
+/**
+ * Load and cache one immutable tax-data bundle without changing legacy active data.
+ * Cache identity includes the numeric year and the selected browser/fs data source.
+ * @param {number} year
+ * @param {Object} [opts]
+ * @param {string} [opts.basePath] - path prefix, default "data" (browser fetch)
+ * @param {string} [opts.fsDataRoot] - absolute directory containing `{year}/` JSON files (Node tests; uses fs reads)
+ * @returns {Promise<Object>}
+ */
+export function getTaxDataBundle(year, opts = {}) {
+  const taxYear = Number(year);
+  if (!Number.isInteger(taxYear)) {
+    return Promise.reject(new Error(`Tax data year must be an integer. Received "${year}".`));
+  }
+
+  const cacheKey = `${taxYear}|${taxDataSourceIdentity(opts)}`;
+  const cached = TAX_DATA_BUNDLE_LOADS.get(cacheKey);
+  if (cached) return cached;
+
+  let pending;
+  pending = loadTaxDataBundleUncached(taxYear, opts).catch((error) => {
+    if (TAX_DATA_BUNDLE_LOADS.get(cacheKey) === pending) {
+      TAX_DATA_BUNDLE_LOADS.delete(cacheKey);
+    }
+    throw error;
+  });
+  TAX_DATA_BUNDLE_LOADS.set(cacheKey, pending);
+  return pending;
+}
+
+/**
+ * Backward-compatible loader: activates the requested immutable bundle for getters.
+ * Concurrent calls retain legacy "last completed load wins" semantics.
+ */
+export async function loadTaxData(year, opts = {}) {
+  const bundle = await getTaxDataBundle(year, opts);
+  activeTaxData = bundle;
+  return bundle;
+}
+
 export function getFederalData() {
-  if (!federalData) throw new Error("Tax data not loaded. Call loadTaxData() first.");
-  return federalData;
+  if (!activeTaxData) throw new Error("Tax data not loaded. Call loadTaxData() first.");
+  return activeTaxData.federal;
 }
 
 export function getProvincesData() {
-  if (!provincesData) throw new Error("Tax data not loaded. Call loadTaxData() first.");
-  return provincesData;
+  if (!activeTaxData) throw new Error("Tax data not loaded. Call loadTaxData() first.");
+  return activeTaxData.provinces;
 }
 
 export function getProvincialData(province) {
-  if (!provincesData) throw new Error("Tax data not loaded. Call loadTaxData() first.");
+  if (!activeTaxData) throw new Error("Tax data not loaded. Call loadTaxData() first.");
   const code = normalizeProvinceKey(province);
   if (!code) throw new Error(`Unrecognized province "${province}"`);
-  if (!provincesData[code]) throw new Error(`Province ${code} not found in tax data`);
-  return provincesData[code];
+  if (!activeTaxData.provinces[code]) throw new Error(`Province ${code} not found in tax data`);
+  return activeTaxData.provinces[code];
 }
 
 export function getPayrollData() {
-  if (!payrollData) throw new Error("Tax data not loaded. Call loadTaxData() first.");
-  return payrollData;
+  if (!activeTaxData) throw new Error("Tax data not loaded. Call loadTaxData() first.");
+  return activeTaxData.payroll;
 }
 
 export function getDividendsData() {
-  if (!dividendsData) throw new Error("Tax data not loaded. Call loadTaxData() first.");
-  return dividendsData;
+  if (!activeTaxData) throw new Error("Tax data not loaded. Call loadTaxData() first.");
+  return activeTaxData.dividends;
+}
+
+export function getBenefitsData() {
+  if (!activeTaxData) throw new Error("Tax data not loaded. Call loadTaxData() first.");
+  return activeTaxData.benefits || null;
+}
+
+export function getBenefitsByYear() {
+  if (!activeTaxData) throw new Error("Tax data not loaded. Call loadTaxData() first.");
+  return activeTaxData.benefitsByYear || null;
 }
 
 // Optional export if you want to normalize in UI code too

@@ -17,7 +17,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 
@@ -42,7 +42,7 @@
       <h2>Purpose</h2>
       <p>
         This calculator estimates combined federal and provincial/territorial personal income tax for the selected tax year (2025 or 2026) in Canada. It models regular income,
-        common investment income types, registered-account deductions, and payroll contributions, then reports total income tax, CPP/EI, average and marginal
+        common investment income types, registered-account deductions, and payroll contributions, then reports total income tax, CPP/EI or the Quebec QPP/EI/QPIP pathway, average and marginal
         tax rates, and take-home pay by province or territory. Optional household inputs estimate selected federal income-tested benefits so that the economic
         value of a deduction (tax saved plus benefits gained) can be inspected separately from income tax payable.
       </p>
@@ -120,9 +120,11 @@
         <li>R<sub>RRSP</sub> = RRSP deduction claimed this year</li>
         <li>R<sub>FHSA</sub> = FHSA contribution deduction claimed this year</li>
         <li>D<sub>est</sub> = other estimated deductions (user-entered)</li>
-        <li>T<sub>paid</sub> = federal + provincial/territorial <strong>income tax</strong> already paid for the year (from slips such as a T4 or RL-1 or from instalments); excludes CPP and EI</li>
-        <li>CPP = Canada Pension Plan contributions (employee)</li>
-        <li>EI = Employment Insurance premiums (employee)</li>
+        <li>T<sub>paid</sub> = federal + provincial/territorial <strong>income tax</strong> already paid for the year (from slips such as a T4 or RL-1 or from instalments); excludes CPP/EI outside Quebec and QPP, Quebec EI, QPIP, and HSF in Quebec</li>
+        <li>CPP = Canada Pension Plan contributions (employee), used outside Quebec</li>
+        <li>QPP = Quebec Pension Plan contributions, used in Quebec</li>
+        <li>EI = Employment Insurance premiums (employee); Quebec uses the reduced Quebec EI rate</li>
+        <li>QPIP = Quebec Parental Insurance Plan premiums</li>
         <li>YMPE = Year’s Maximum Pensionable Earnings (base CPP)</li>
         <li>YAMPE = Year’s Additional Maximum Pensionable Earnings (upper bound for CPP2)</li>
         <li>BasicExemption = CPP basic exemption amount</li>
@@ -140,7 +142,7 @@
         <li>CPP<sub>enh</sub> = first additional CPP + CPP2 (line 22215 deduction from income)</li>
         <li>BPA<sub>fed</sub> = federal Basic Personal Amount</li>
         <li>CEA = federal Canada Employment Amount</li>
-        <li>c<sub>fed</sub> = federal non-refundable credit rate (lowest federal bracket rate)</li>
+        <li>c<sub>fed</sub> = federal non-refundable credit rate (14.5% for 2025; 14% for 2026)</li>
         <li>r<sub>CPP/EI,cred</sub> = CPP/EI credit rate (lowest federal tax bracket rate for the selected year)</li>
         <li>DTC<sub>elig,fed</sub>, DTC<sub>ne,fed</sub> = federal dividend tax credits for eligible and non-eligible dividends</li>
         <li>DTC<sub>fed</sub> = total federal dividend tax credit</li>
@@ -188,7 +190,7 @@
       <p>Step 1 — bracket tax on TI:</p>
       <div class="formula-block">
         BaseTax<sub>fed</sub> = Σ<sub>brackets</sub> (income in bracket × rate)<br>
-        (rounded to the nearest dollar per bracket)
+        (the calculator rounds each bracket tax to the nearest dollar before summing; this is the existing display convention, not a separately verified statutory CRA requirement)
       </div>
       <p>Step 2 — non-refundable credits (Schedule 1 style):</p>
       <ul>
@@ -196,9 +198,10 @@
         <li>Canada Employment Amount (if E &gt; 0): min(E, CEA) × c<sub>fed</sub></li>
         <li>Base CPP credit (line 30800): CPP<sub>base</sub> × r<sub>CPP/EI,cred</sub></li>
         <li>EI credit: EI × r<sub>CPP/EI,cred</sub></li>
+        <li>Top-up tax credit (line 34990), where the supported credit bases exceed the first-bracket threshold. The credit applies only to taxation years 2025 through 2030. Charitable donations are not a supported input, so Schedule 9 line 22 is treated as zero. With the currently supported credits, the top-up is zero. This calculator page uses official 2025 and 2026 tables. Shared projection consumers index the first-bracket threshold for eligible projected years and disable the credit after 2030.</li>
       </ul>
       <div class="formula-block">
-        Credits<sub>fed</sub> = BPA<sub>fed</sub> × c<sub>fed</sub> + [CEA × c<sub>fed</sub> if E &gt; 0] + CPP<sub>base</sub> × r<sub>CPP/EI,cred</sub> + EI × r<sub>CPP/EI,cred</sub><br>
+        Credits<sub>fed</sub> = BPA<sub>fed</sub> × c<sub>fed</sub> + [CEA × c<sub>fed</sub> if E &gt; 0] + CPP<sub>base</sub> × r<sub>CPP/EI,cred</sub> + EI × r<sub>CPP/EI,cred</sub> + top-up<br>
         TaxAfterCredits<sub>fed</sub> = max(0, BaseTax<sub>fed</sub> − Credits<sub>fed</sub>)
       </div>
       <p>Step 3 — federal dividend tax credit (DTC):</p>
@@ -257,7 +260,9 @@
       </div>
       <p>Federal Basic Personal Amount uses the enhanced amount with linear phase-out between the starts of the 29% and 33% federal brackets (CRA indexation table), credited at the statutory lowest federal rate.</p>
 
-      <h3 id="payroll">4. CPP and EI (annual return, not payroll withholding)</h3>
+      <h3 id="payroll">4. CPP/QPP, EI, and Quebec statutory contributions (annual return, not payroll withholding)</h3>
+      <p>Outside Quebec, employee CPP and EI use the rest-of-Canada annual parameters below. In Quebec, the same annual-return structure uses QPP rates, the reduced Quebec EI rate, QPIP, and, where Schedule F can be computed, the individual health services fund contribution.</p>
+      <p>Federal Quebec abatement: after non-refundable credits and the dividend tax credit, basic federal tax is reduced by 16.5%. The abatement is shown separately and is not applied to gross bracket tax.</p>
       <p>Employee CPP uses CRA YMPE/YAMPE and rates in <code>payroll.json</code> (Schedule 8 / T4), not per-paycheque withholding tables.</p>
       <p>CPP1 on earnings up to YMPE:</p>
       <div class="formula-block">
@@ -279,7 +284,9 @@
       <p>EI:</p>
       <div class="formula-block">
         Insurable = min(E, MaxInsurableEarnings)<br>
-        EI = min(Insurable × r<sub>EI</sub>, MaxEI)
+        EI<sub>gross</sub> = min(Insurable × r<sub>EI</sub>, MaxEI)<br>
+        Quebec annual return: if Insurable ≤ $2,000, the full premium is treated as an overpayment refund (CRA line 31200 / line 45000). Burden and the federal EI credit use the net premium after that refund.<br>
+        EI = EI<sub>gross</sub> − refund
       </div>
 
       <h3 id="total-tax">5. Total Tax, Burden, and Take-Home Pay</h3>
@@ -287,9 +294,10 @@
       <div class="formula-block">
         Tax<sub>total</sub> = Tax<sub>fed</sub> + Tax<sub>prov</sub>
       </div>
-      <p>Total tax burden including payroll contributions:</p>
+      <p>Total tax burden including statutory contributions:</p>
       <div class="formula-block">
-        Burden<sub>total</sub> = Tax<sub>total</sub> + CPP + EI
+        Outside Quebec: Burden<sub>total</sub> = Tax<sub>total</sub> + CPP + EI<br>
+        Quebec: Burden<sub>total</sub> = Tax<sub>total</sub> + QPP + Quebec EI + QPIP + HSF
       </div>
       <p>Total income before tax (cash income, including full capital gains amounts before inclusion):</p>
       <div class="formula-block">
@@ -297,14 +305,15 @@
       </div>
       <p>Take-home pay after income tax and payroll:</p>
       <div class="formula-block">
-        ATI = Income<sub>gross</sub> − Tax<sub>total</sub> − CPP − EI
+        Outside Quebec: ATI = Income<sub>gross</sub> − Tax<sub>total</sub> − CPP − EI<br>
+        Quebec: ATI = Income<sub>gross</sub> − Tax<sub>total</sub> − QPP − Quebec EI − QPIP − HSF
       </div>
-      <p>Tax balance for <strong>income tax only</strong> (matches the result card; signed value; CPP and EI are not part of this line):</p>
+      <p>Tax balance for <strong>income tax only</strong> (matches the result card; signed value; CPP/EI outside Quebec, and QPP, Quebec EI, QPIP, and HSF in Quebec, are not part of this line):</p>
       <div class="formula-block">
         R<sub>IT</sub> = T<sub>paid</sub> − Tax<sub>total</sub>
       </div>
       <p class="formula-meta">
-        R<sub>IT</sub> &gt; 0 is shown as <strong>Income tax refund</strong>; R<sub>IT</sub> &lt; 0 is shown as <strong>Income tax owing</strong> (absolute value in the UI). T<sub>paid</sub> is the “Income tax already paid (federal + provincial or territorial only)” input. CPP and EI appear only in Burden<sub>total</sub> and take-home pay, not in R<sub>IT</sub>.
+        R<sub>IT</sub> &gt; 0 is shown as <strong>Income tax refund</strong>; R<sub>IT</sub> &lt; 0 is shown as <strong>Income tax owing</strong> (absolute value in the UI). T<sub>paid</sub> is the “Income tax already paid (federal + provincial or territorial only)” input. CPP, EI, QPP, QPIP, and HSF appear only in Burden<sub>total</sub> and take-home pay, not in R<sub>IT</sub>.
       </p>
 
       <h3 id="rates">6. Average and Marginal Tax Rates</h3>
@@ -333,16 +342,17 @@
       <ol>
         <li>Tax year can be 2025 or 2026; only provinces and territories supported by the underlying data files are available.</li>
         <li>RRSP and FHSA inputs are treated strictly as deductions; contribution room, over-contribution penalties, and carry-forward rules are out of scope.</li>
-        <li>Only common non-refundable credits are modeled (federal BPA, Canada Employment Amount, base CPP and EI credits, provincial BPAs and provincial base CPP/EI where configured, selected credits in data files).</li>
+        <li>Only common non-refundable credits are modeled (federal BPA, Canada Employment Amount, base CPP and EI credits, optional <strong>federal</strong> age and pension amounts when those inputs are supplied, the Saskatchewan senior supplementary amount, provincial BPAs and provincial base CPP/EI where configured, and selected credits in data files). Ordinary 2025 federal credits use 14.5%. The federal top-up tax credit is implemented, but currently supported credit inputs cannot exceed the first-bracket threshold, so the top-up is $0. Donations, tuition, medical expenses, and other unsupported credits are not modeled. Quebec provincial age and retirement income amounts (Revenu Québec line 361, reduced on Schedule B by net family income) are <strong>not</strong> modelled even when optional age or pension inputs are present in the shared engine.</li>
+        <li>Quebec uses a separate annual-return pathway. Federal tax applies the 16.5% refundable Quebec abatement to basic federal tax after credits and the dividend tax credit. Quebec uses QPP/QPP2, the reduced Quebec EI rate (including the $2,000-or-less insurable-earnings premium overpayment refund on the annual return), QPIP, the deduction for workers, distinct Quebec net/taxable income (including line 250 point 3 social-benefits repayments when a caller supplies OAS benefits for recovery), and the individual health services fund contribution where Schedule F can be computed from the collected inputs. Quebec does not grant separate QPP, EI, or QPIP credits; the basic personal amount takes those contributions into account.</li>
         <li>Enhanced CPP (first additional + CPP2) is deducted from net income (line 22215); payroll withholding calculators that do not model the return split may disagree with this calculator.</li>
         <li>Additional tax credits (medical expenses, tuition, donations) and some deductions (prior-year loss carryforwards, etc.) are not modeled individually. The “Estimated Additional Deductions” field reduces taxable income; it is not a credit calculator.</li>
         <li>Dividend gross-up and tax credit rates come from federal and provincial data tables for the selected year; province-specific nuances beyond the encoded schema are not modeled.</li>
         <li>Capital gains use a fixed 50% inclusion rate across all provinces in the current engine.</li>
         <li>CPP on employment income uses the employee contribution. Outside Quebec, CPP on self-employment income uses a Schedule 8-style cash contribution: both halves are paid, one half of base CPP is creditable, and the other half of base CPP plus both halves of enhanced CPP are deductible. EI is modeled on employment income only. Employer contributions are not included in this standalone personal result.</li>
-        <li>Quebec QPP/QPIP, multiple employers, Schedule 8 overpayment, working-beneficiary elections, and partial-year proration are out of scope for v1; see <code>docs/SCOPE-v1.md</code>.</li>
+        <li>If age is omitted, QPP is computed as a full-year contribution for a person aged 18 to 72. Ages under 18 or 73 and over produce no QPP. The 65–72 election to stop contributing is not collected. Multiple employers, Schedule 8 overpayment, and partial-year proration remain out of scope.</li>
         <li><strong>Display rounding:</strong> Federal and provincial net income tax are each rounded to the nearest dollar for display; total income tax shown is the sum of those two rounded amounts. Internal tests compare unrounded form-trace values.</li>
         <li>All amounts are in Canadian dollars; inflation, indexation beyond the configured year, and time value of money are not modeled in this calculator.</li>
-        <li>All calculations use full floating-point precision internally; rounding occurs only where required to mirror CRA per-bracket rounding and at the display layer.</li>
+        <li>Default display calculations round each federal and provincial bracket tax to the nearest dollar, then round net federal and provincial tax to the nearest dollar. This per-bracket whole-dollar step is the calculator’s existing numerical convention. It is documented here for review and is not presented as a statutory CRA requirement. Tests that inspect form-trace arithmetic can request unrounded values. Example: 2025 Ontario other income of $100,000 produces unrounded federal tax $14,718.795 and displayed federal tax $14,718.</li>
         <li>Income-tested benefit estimates use official CRA parameters for the configured tax/benefit years; they do not change <code>totalIncomeTax</code>. See the “Income-tested benefits” section above for included/excluded programs and payment-year timing.</li>
       </ol>
 
@@ -351,7 +361,7 @@
         <li>Federal, provincial, payroll, and dividend parameters are loaded from JSON data files and can be overridden for testing.</li>
         <li>Federal and provincial calculations follow the ordering and arithmetic of CRA Schedule 1 and provincial tax forms (e.g., ON428).</li>
         <li>Known-answer tests validate outputs against hand-computed or AI-assisted form calculations for representative scenarios.</li>
-        <li>The “Show the Math” section on the calculator page surfaces bracket breakdowns, dividend gross-up details, and CPP/EI inputs using the same engine outputs described here.</li>
+        <li>The “Show the Math” section on the calculator page surfaces bracket breakdowns, dividend gross-up details, and CPP/EI or Quebec QPP/EI/QPIP/HSF inputs using the same engine outputs described here.</li>
       </ul>
 
       <p style="margin-top: 2em; font-weight: 600;">
@@ -360,9 +370,10 @@
 
       <h2>What This Calculator Does Not Include</h2>
       <ul>
-        <li>The personal-tax UI on this page does not collect OAS benefits, so OAS recovery tax is $0 here. The shared engine can compute OAS clawback (recovery tax) when a caller supplies <code>oasBenefits</code> — that optional path is used by the RRSP Withdrawal Calculator. GIS and most other benefit interactions remain out of scope except the federal income-tested programs listed in the benefits section.</li>
+        <li>The personal-tax UI on this page does not collect OAS benefits, so OAS recovery tax is $0 here. The shared engine can compute federal OAS recovery and the matching Quebec line 250 point 3 deduction when a caller supplies <code>oasBenefits</code> (without double-counting OAS in gross income). That optional path is used by the unpublished RRSP withdrawal / meltdown calculator. GIS and most other benefit interactions remain out of scope except the federal income-tested programs listed in the benefits section.</li>
+        <li>Outside Quebec, the engine still charges full annual EI when insurable earnings are $2,000 or less; the CRA overpayment refund on line 31200 / line 45000 is not yet modelled there.</li>
         <li>Alternative minimum tax (AMT) and detailed trust or partnership rules.</li>
-        <li>Quebec-specific return mechanics beyond what the selected provincial file encodes.</li>
+        <li>Quebec prescription-drug insurance premiums, solidarity tax credit, family allowance, work premium, spouse and dependant amounts, and the family-income reduction of the age and retirement amounts. Those items need household or coverage inputs this calculator does not collect.</li>
         <li>Full RRSP/FHSA room history, carryforwards, and over-contribution penalties — covered by the <a href="/calculators/rrsp-contribution-room-tax-refund/" target="_blank" rel="noopener">RRSP Contribution Room &amp; Tax Refund Calculator</a>, <a href="/calculators/tfsa-room/" target="_blank" rel="noopener">TFSA Contribution Room Calculator</a>, <a href="/calculators/tfsa-over-contribution-penalty-calculator/" target="_blank" rel="noopener">TFSA Over-Contribution Penalty Calculator</a>, and (for FHSA alongside TFSA and RRSP) the <a href="/calculators/tfsa-rrsp-fhsa/" target="_blank" rel="noopener">TFSA vs RRSP vs FHSA Calculator</a>.</li>
         <li>Corporate integration beyond personal dividend taxation; see the <a href="/calculators/ccpc-tax/" target="_blank" rel="noopener">CCPC Income Tax Calculator</a> for corporate layers.</li>
         <li>Most provincial/territorial income-tested benefits and refundable credits.</li>
@@ -371,6 +382,9 @@
       <h2>Sources and References</h2>
       <ul class="methodology-sources">
         <li><a href="https://www.canada.ca/en/revenue-agency.html" target="_blank" rel="noopener noreferrer">Canada Revenue Agency (CRA)</a></li>
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-44000-refundable-quebec-abatement.html" target="_blank" rel="noopener noreferrer">CRA — line 44000 refundable Quebec abatement</a></li>
+        <li><a href="https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/" target="_blank" rel="noopener noreferrer">Revenu Québec — income tax rates</a></li>
+        <li><a href="https://www.retraitequebec.gouv.qc.ca/" target="_blank" rel="noopener noreferrer">Retraite Québec</a></li>
         <li><a href="https://www.canada.ca/en/revenue-agency/services/child-family-benefits/goods-services-tax-harmonized-sales-tax-gst-hst-credit/goods-services-tax-harmonized-sales-tax-gst-hst-credit-payment-amounts-tax-year-2016.html" target="_blank" rel="noopener noreferrer">CRA — CGEB / GST/HST credit payment amounts</a></li>
         <li><a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210/gst-hst-credit.html" target="_blank" rel="noopener noreferrer">CRA — RC4210 Canada Groceries and Essentials Benefit</a></li>
         <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45300-canada-workers-benefit-cwb/how-much-you-can-get.html" target="_blank" rel="noopener noreferrer">CRA — Canada workers benefit amounts</a></li>

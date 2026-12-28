@@ -19,11 +19,11 @@
   <meta name="twitter:description" content="Comparez l'économie d'impôt actuelle, l'économie future et le coût d'opportunité de l'attente." />
 
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.4bb62c4d1c.css" />
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css" />
   <link rel="stylesheet" href="/assets/css/calc-mobile.b65b13bb36.css" />
   <link rel="stylesheet" href="/calculators/rrsp-deduction-timing/styles.css" />
-  <script src="/assets/js/i18n.e9994b5f88.js"></script>
-  <script defer src="/assets/js/site.4fbf708cdd.js"></script>
+  <script src="/assets/js/i18n.d1b7173a68.js"></script>
+  <script defer src="/assets/js/site.945b62d627.js"></script>
 
   <script type="application/ld+json">
   {
@@ -230,7 +230,7 @@
         <div class="notice-list">
           <p id="tax_only_notice" class="notice">Comparaison fiscale seulement. Les prestations et récupérations fondées sur le revenu ne sont pas incluses.</p>
           <p id="projection_warning" class="notice" hidden></p>
-          <p id="quebec_notice" class="notice qc" hidden>Limitation pour le Québec : ce calculateur utilise un modèle d'impôt québécois simplifié et ne reproduit pas la déclaration complète. Traitez les résultats comme des estimations.</p>
+          <p id="quebec_notice" class="notice qc" hidden>Limitation pour le Québec : les résultats utilisent le modèle annuel partagé, y compris l'abattement fédéral du Québec, le RRQ, l'assurance-emploi du Québec, le RQAP et la déduction pour travailleurs sur le revenu d'emploi. Ce n'est pas une déclaration TP-1 complète.</p>
         </div>
 
         <section id="warning_box" class="warning-box" hidden>
@@ -249,8 +249,8 @@
           <li>Lorsque les tables officielles de l'année future sont absentes, les seuils indexés sont projetés mécaniquement à partir de la dernière année officielle avec l'inflation saisie.</li>
           <li>Les prestations et récupérations fondées sur le revenu (ACE, crédits de TPS/TVH, récupération de la SV, SRG, etc.) ne sont pas modélisées.</li>
           <li>La cotisation REER est supposée déjà faite. Ce calculateur compare le calendrier de déduction, pas l'espace de cotisation.</li>
-          <li>Les stratégies sont comparées à la date de réclamation future, en dollars nominaux. Le RPC et l'AE sont exclus.</li>
-          <li>Le Québec utilise un modèle provincial simplifié et n'est pas un suivi complet du formulaire TP-1.</li>
+          <li>Les stratégies sont comparées à la date de réclamation future, en dollars nominaux. Le RPC, l'AE, le RRQ, l'assurance-emploi du Québec et le RQAP sont exclus, parce qu'une déduction REER ne réduit pas ces cotisations.</li>
+          <li>Le Québec utilise le modèle annuel partagé, y compris l'abattement fédéral du Québec et un revenu imposable québécois distinct après la déduction pour travailleurs. Ce n'est pas une TP-1 complète : la prime d'assurance médicaments, le crédit de solidarité, l'allocation famille et les montants pour conjoint ou personnes à charge ne sont pas modélisés.</li>
         </ul>
         <p class="help-text"><a href="/fr/calculators/rrsp-deduction-timing/methodology/">Page de méthodologie complète</a></p>
         <h3 class="block-heading">Arithmétique du seuil de rentabilité</h3>
@@ -319,7 +319,7 @@
   </main>
 
   <div id="footerMount"></div>
-  <script src="/assets/js/investment-growth.engine.6d6bab9370.js"></script>
+  <script src="/assets/js/investment-growth.engine.345a5ff3c3.js"></script>
   <script type="module" src="/calculators/rrsp-deduction-timing/ui.js"></script>
 </body>
 </html>

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RRSP Contribution Room &amp; Tax Refund Calculator – The Long Math</title>
+  <meta name="description" content="Estimate available RRSP contribution room, the deductible contribution, and the estimated income-tax reduction from that deduction. The tax figure is not a CRA refund cheque." />
+  <link rel="canonical" href="https://www.thelongmath.com/calculators/rrsp-contribution-room-tax-refund/" />
+
+  <!-- Site-wide theme + styles -->
+  <script src="/assets/js/theme-init.40fc21015f.js"></script>
+  <script src="/assets/js/gtag-privacy-bootstrap.e11eaf2576.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css" />
+  <script defer src="/assets/js/site.945b62d627.js"></script>
+
+  <!-- Calculator-specific styles -->
+  <link rel="stylesheet" href="/calculators/rrsp-contribution-room-tax-refund/styles.css" />
+  <link rel="stylesheet" href="/assets/css/calc-mobile.b65b13bb36.css" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KPJPTHY30"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
+  </script>
+</head>
+
+<body>
+  <div id="site-header"></div>
+
+  <div class="wrap">
+    <header>
+      <h1>RRSP Contribution Room &amp; Tax Refund Calculator</h1>
+      <p class="lead">
+        Estimate available RRSP room, the deductible contribution, the estimated income-tax reduction from that deduction, and the after-tax contribution cost using explicit assumptions.
+      </p>
+      <p class="lead">
+        The page title keeps the familiar RRSP refund calculator name. The headline tax result is an estimated reduction in personal income tax, not the refund cheque CRA may issue after withholding, instalments, and other return items.
+      </p>
+      <p class="lead" style="margin-top: 12px; font-weight: 600;">
+        <strong>No opinions. No hidden assumptions. Just arithmetic.</strong>
+      </p>
+    </header>
+
+    <div class="card">
+      <div class="inspect-bar">
+        <a href="/calculators/rrsp-contribution-room-tax-refund/methodology/" class="inspect-arithmetic-btn" target="_blank" rel="noopener noreferrer">
+          Inspect the Arithmetic
+        </a>
+      </div>
+
+      <div class="mode-selector-wrap">
+        <div class="mode-selector" role="tablist" aria-label="Input mode">
+          <button type="button" class="mode-btn active" id="mode_btn_simple" role="tab" aria-selected="true" data-mode="simple">Simple</button>
+          <button type="button" class="mode-btn" id="mode_btn_advanced" role="tab" aria-selected="false" data-mode="advanced">Advanced</button>
+        </div>
+        <p class="mode-helper" id="mode_helper_simple">
+          Simple mode shows the core inputs only. Advanced mode adds pension adjustments and CRA deduction-limit override.
+        </p>
+        <p class="mode-helper hidden" id="mode_helper_advanced">
+          Advanced mode exposes pension adjustments and CRA RRSP deduction limit override. Simple mode keeps those at defaults.
+        </p>
+      </div>
+
+      <div class="calc-grid">
+        <!-- Inputs -->
+        <article class="panel">
+          <h2 class="section-title">Inputs</h2>
+
+          <section class="input-section">
+            <h3 class="section-label">1. Contribution Room Inputs</h3>
+
+            <div class="field">
+              <label for="tax_year">Tax year being evaluated</label>
+              <select id="tax_year">
+                <option value="2026" selected>2026</option>
+                <option value="2025">2025</option>
+              </select>
+              <div class="help-text">Year for which you want to estimate RRSP room and the income-tax reduction from the deduction.</div>
+            </div>
+
+            <div class="field">
+              <label for="unused_room">Unused RRSP room carried forward (CAD)</label>
+              <input id="unused_room" type="text" inputmode="decimal" placeholder="0" />
+              <div class="help-text">
+                Total RRSP room carried forward into this year from past contribution room. This model assumes you have no previously made RRSP contributions that remain undeducted. If you contributed in an earlier year without claiming the deduction, reduce the room you use here or consult your
+                <a href="https://www.canada.ca/en/revenue-agency/services/e-services/e-services-individuals/account-individuals.html" target="_blank" rel="noopener noreferrer">CRA My Account</a>
+                available contribution room.
+              </div>
+            </div>
+          </section>
+
+          <section class="input-section">
+            <h3 class="section-label">2. Income &amp; Contribution Scenario Inputs</h3>
+
+            <div class="field">
+              <label for="taxable_before">This year’s taxable income before this RRSP deduction (CAD)</label>
+              <input id="taxable_before" type="text" inputmode="decimal" placeholder="0" />
+              <div class="help-text">Best estimate of taxable income for this tax year before claiming this RRSP deduction. This is not treated as employment income. The tax estimate also assumes net income equals taxable income before this deduction. Required for the income-tax reduction estimate.</div>
+            </div>
+
+            <div class="field">
+              <label for="prior_earned_income">Prior-year RRSP-eligible earned income (CAD)</label>
+              <input id="prior_earned_income" type="text" inputmode="decimal" placeholder="0" />
+              <div class="help-text">Employment and other RRSP-eligible earned income from the prior tax year. Used only to estimate new RRSP room for this year.</div>
+            </div>
+
+            <div class="field">
+              <label for="province">Province / Territory</label>
+              <select id="province">
+                <option value="">Select...</option>
+              </select>
+              <div id="province_error" class="error-text" aria-live="polite"></div>
+              <div class="help-text">Province or territory of residence for tax purposes. The entered amount is treated as other income, so Quebec QPP, EI, QPIP, and the deduction for workers are not applied. The federal Quebec abatement and, where Schedule F applies, the health services fund can still affect the result.</div>
+              <div id="calc_error" class="error-text" aria-live="polite"></div>
+            </div>
+
+            <div class="field">
+              <label for="planned_contribution">Planned RRSP contribution for this tax year (CAD)</label>
+              <input id="planned_contribution" type="text" inputmode="decimal" placeholder="0" />
+              <div class="help-text">Amount you plan to contribute for the selected tax year. The deductible amount is the contribution capped by available room. Tax is reduced by the deduction, not by the contribution itself.</div>
+            </div>
+          </section>
+
+          <section class="input-section advanced-only hidden">
+            <h3 class="section-label">3. Advanced Adjustments</h3>
+
+            <div class="field">
+              <label for="pa">Pension adjustment (PA)</label>
+              <input id="pa" type="text" inputmode="decimal" placeholder="0" />
+            </div>
+
+            <div class="field">
+              <label for="par">Pension adjustment reversal (PAR)</label>
+              <input id="par" type="text" inputmode="decimal" placeholder="0" />
+            </div>
+
+            <div class="field">
+              <label for="pspa">Past service pension adjustment (PSPA)</label>
+              <input id="pspa" type="text" inputmode="decimal" placeholder="0" />
+            </div>
+
+            <div class="field toggle-field">
+              <div class="toggle-row">
+                <input id="cra_override_toggle" type="checkbox" />
+                <label for="cra_override_toggle">Use CRA deduction limit override</label>
+              </div>
+              <div class="help-text">
+                Enter the RRSP deduction limit shown on your Notice of Assessment if you want that figure to cap the deductible amount. The deduction limit is not always the same as your available contribution room when prior contributions remain undeducted. Always confirm how much new contribution room you have before contributing.
+              </div>
+            </div>
+
+            <div class="field advanced-only hidden" id="cra_override_field">
+              <label for="cra_limit">Official CRA RRSP deduction limit (CAD)</label>
+              <input id="cra_limit" type="text" inputmode="decimal" placeholder="0" />
+            </div>
+
+          </section>
+        </article>
+
+        <!-- Results -->
+        <article class="panel">
+          <h2 class="section-title">Results</h2>
+
+          <div class="results-grid">
+            <div class="result-card">
+              <h3 class="result-title">Estimated RRSP contribution room</h3>
+              <p class="result-value" id="out_estimated_room">$–</p>
+              <p class="result-note" id="out_cra_override_note">
+                Based on 18% of prior-year earned income (capped) plus carryforward and pension adjustments.
+              </p>
+            </div>
+
+            <div class="result-card">
+              <h3 class="result-title">Planned contribution</h3>
+              <p class="result-value" id="out_planned_contribution">$–</p>
+            </div>
+
+            <div class="result-card">
+              <h3 class="result-title">Amount deductible</h3>
+              <p class="result-value" id="out_deductible">$–</p>
+              <p class="result-note">
+                Capped at the smaller of available RRSP room and your planned contribution.
+              </p>
+            </div>
+
+            <div class="result-card">
+              <h3 class="result-title">Estimated income-tax reduction</h3>
+              <p class="result-value" id="out_refund">$–</p>
+              <p class="result-note" id="out_refund_method_note">
+                Estimated income-tax reduction = income tax without this RRSP deduction minus income tax with this RRSP deduction, using the shared personal tax engine. This is not a CRA refund cheque.
+              </p>
+            </div>
+
+            <div class="result-card">
+              <h3 class="result-title">After-tax cost of contribution</h3>
+              <p class="result-value" id="out_after_tax_cost">$–</p>
+            </div>
+
+            <div class="result-card">
+              <h3 class="result-title">Remaining RRSP room</h3>
+              <p class="result-value" id="out_remaining_room">$–</p>
+            </div>
+          </div>
+
+          <div class="secondary-results">
+            <div class="secondary-row" id="over_contribution_row" aria-live="polite">
+              <div class="label">Over-contribution warning</div>
+              <div class="value" id="out_over_contribution">–</div>
+            </div>
+            <div class="secondary-row">
+              <div class="label">Excess contribution amount</div>
+              <div class="value" id="out_excess_contribution">$–</div>
+            </div>
+            <div class="secondary-row">
+              <div class="label">Income tax before this RRSP deduction</div>
+              <div class="value" id="out_tax_before">$–</div>
+            </div>
+            <div class="secondary-row">
+              <div class="label">Income tax after this RRSP deduction</div>
+              <div class="value" id="out_tax_after">$–</div>
+            </div>
+            <div class="secondary-row">
+              <div class="label">Federal income-tax reduction</div>
+              <div class="value" id="out_federal_reduction">$–</div>
+            </div>
+            <div class="secondary-row">
+              <div class="label">Provincial or territorial income-tax reduction</div>
+              <div class="value" id="out_provincial_reduction">$–</div>
+            </div>
+            <div class="secondary-row">
+              <div class="label">Marginal tax rate at starting taxable income</div>
+              <div class="value" id="out_marginal_rate">–%</div>
+            </div>
+            <div class="secondary-row">
+              <div class="label">Effective tax reduction as % of planned contribution</div>
+              <div class="value" id="out_effective_refund">–%</div>
+            </div>
+          </div>
+
+          <div class="explainer-box">
+            <p><strong>About this estimate:</strong></p>
+            <p>
+              This tool estimates RRSP contribution room and the income-tax reduction from an RRSP deduction. Your official CRA RRSP deduction limit and available contribution room may differ from this estimate and always control what you can contribute and deduct.
+            </p>
+            <p>
+              This model assumes no previously made undeducted RRSP contributions. If you contributed in a prior year without deducting the amount, available contribution room is lower than the RRSP deduction limit alone would suggest.
+            </p>
+            <p>
+              The headline tax figure is income tax without the deduction minus income tax with the deduction. It uses the shared personal tax engine for the selected year and province, treating the entered taxable income as other income and assuming net income equals taxable income before this deduction. CPP and EI are not reduced by an RRSP deduction and are not inferred from taxable income. Canada Employment Amount, age, pension, spouse, dependant, donation, withholding, and income-tested benefit amounts are not collected and are not modelled.
+            </p>
+            <p>
+              The marginal tax rate shown is informational only. It is not multiplied by the deduction to produce the headline result.
+            </p>
+            <p>
+              An actual CRA refund depends on tax already withheld, instalments, and other return items that this calculator does not collect.
+            </p>
+          </div>
+
+          <section class="result-share-block" id="rrsp_refund_share_block" aria-labelledby="rrsp-refund-share-heading">
+            <h3 id="rrsp-refund-share-heading" class="result-share-title">Save &amp; share scenario</h3>
+            <p class="result-share-copy">Copy a link that restores your inputs on this page, or save a snapshot image of the current estimate.</p>
+            <p class="result-share-helper">Sharing a link voluntarily sends encoded financial inputs to the recipient. New links use an address fragment (<code>#s=…</code>).</p>
+            <div class="result-share-actions">
+              <button type="button" id="rrsp_share_result_btn">Share scenario</button>
+              <button type="button" id="rrsp_download_result_btn">Save this calculation</button>
+              <button type="button" id="rrsp_copy_result_link_btn">Copy shareable link</button>
+            </div>
+            <p class="result-share-status" id="rrsp_result_share_status" aria-live="polite"></p>
+          </section>
+        </article>
+      </div>
+    </div>
+
+        <section class="newsletter-signup card" aria-labelledby="newsletter-calc-heading">
+      <h2 id="newsletter-calc-heading" class="newsletter-signup-heading">Want new calculators like this when they go live?</h2>
+      <p class="newsletter-signup-copy">Get one concise monthly email when The Long Math publishes new calculators, articles, and essays.</p>
+      <div class="newsletter-embed-wrap">
+        <iframe
+          src="https://subscribe-forms.beehiiv.com/bfdc64a5-2697-4bb0-bec5-5a557c9f274b"
+          class="beehiiv-embed"
+          data-test-id="beehiiv-embed"
+          frameborder="0"
+          scrolling="no"
+          style="width: 330px; height: 53px; margin: 0; border-radius: 0; background-color: transparent; box-shadow: 0 0 #0000; max-width: 100%;"
+          title="Newsletter signup"
+        ></iframe>
+      </div>
+    </section>
+
+<div class="report-issue-wrap">
+      <a href="/contact/" class="report-issue-link">Report an Issue</a>
+    </div>
+
+
+    
+      <aside class="article-calc-callout calc-article-callout" aria-labelledby="calc-article-callout-heading">
+  <h2 id="calc-article-callout-heading" class="article-calc-callout__heading">Want the walkthrough?</h2>
+  <p class="article-calc-callout__action">Read <a href="/articles/investing-and-financial-literacy/what-is-an-rrsp/">What Is an RRSP? Registered Retirement Savings Plan Explained (Canada)</a>.</p>
+</aside>
+
+      <section class="card calc-related-bottom" aria-labelledby="calc-related-heading">
+      <h2 id="calc-related-heading" class="section-title">Related calculators and articles</h2>
+      <ul>
+        <li><a href="/calculators/canada-income-tax/">Canada personal income tax calculator</a></li>
+        <li><a href="/calculators/rrsp-deduction-timing/">RRSP deduction timing calculator</a></li>
+        <li><a href="/calculators/tfsa-room/">TFSA contribution room calculator</a></li>
+        <li><a href="/calculators/tfsa-rrsp-fhsa/">TFSA vs RRSP vs FHSA calculator</a></li>
+        <li><a href="/articles/investing-and-financial-literacy/what-is-an-rrsp/">What is an RRSP?</a></li>
+        <li><a href="/articles/investing-and-financial-literacy/rrsp-deduction-timing/">RRSP deduction timing: claim now or save it for later?</a></li>
+        <li><a href="/articles/investing-and-financial-literacy/what-is-a-tfsa/">What is a TFSA?</a></li>
+        <li><a href="/calculators/capital-gains-tax-canada/">Capital gains tax (Canada)</a></li>
+        <li><a href="/tools/income-tax-brackets-canada/">Canada income tax brackets (reference)</a></li>
+      </ul>
+    </section>
+
+    <!-- Disclaimer -->
+
+<div class="disclaimer">
+      <p>
+        <strong>Disclaimer:</strong> All content on The Long Math — including articles, essays, calculators, tools, or any other material — is provided solely for educational and informational purposes and does not constitute financial, tax, legal, or investment advice. Any results or projections are based on simplified models, assumptions, and user-supplied inputs and may not reflect real-world outcomes. You are responsible for evaluating the accuracy and applicability of the information provided and for conducting your own due diligence. Before making financial decisions, consult a qualified professional.
+      </p>
+    </div>
+  </div>
+
+  <div id="footerMount"></div>
+
+  <!-- Scripts -->
+  <script defer src="/assets/js/calculator-share.25a6d0c237.js"></script>
+  <script type="module" src="/calculators/rrsp-contribution-room-tax-refund/ui.js"></script>
+</body>
+</html>
+

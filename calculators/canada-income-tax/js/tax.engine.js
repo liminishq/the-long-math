@@ -6,6 +6,16 @@
 
 import { getFederalData, getProvincesData, getProvincialData, getPayrollData, getDividendsData, getBenefitsData, getBenefitsByYear, normalizeProvince } from './tax.data.js';
 import {
+  calculateEiQuebec,
+  calculateQpip,
+  calculateQppForIncomeSources,
+  employerQppForT4Employment,
+  federalQuebecAbatement,
+  quebecHealthServicesFundContribution,
+  quebecPayrollAvailable,
+  quebecWorkerDeduction,
+} from './tax.quebec.js';
+import {
   MARGINAL_DELTA,
   combinedBracketMarginalRate,
   isMarginalRateInBounds
@@ -17,7 +27,8 @@ import {
 } from './tax.bpa.js';
 import {
   addAgeAndPensionCredits,
-  computeOasRecovery
+  computeOasRecovery,
+  computeTopUpTaxCredit
 } from './tax.credits.js';
 import {
   calculateIncomeTestedBenefits,
@@ -97,7 +108,7 @@ function buildDataContext(opts = {}, expectedYear = null) {
  * Calculate tax for a single bracket
  * @param {number} taxableIncome - Taxable income
  * @param {Array} brackets - Array of {threshold, rate} objects
- * @param {{ roundToDollar?: boolean }} opts - If roundToDollar is true (default), round each bracket tax per CRA Schedule 1
+ * @param {{ roundToDollar?: boolean }} opts - If roundToDollar is true (default), round each bracket tax to the nearest dollar. This is the calculator's existing display convention, not a separately verified statutory CRA requirement.
  * @returns {Array} Array of bracket calculations
  */
 function calculateBracketTax(taxableIncome, brackets, opts = {}) {
@@ -238,12 +249,13 @@ function calculateFederalTax(taxableIncome, cppCreditable, ei, employmentIncome,
     totalCredits += credit;
   }
 
-  // Lines 30800/31000 base CPP credit + EI (line 31200); enhanced CPP is deducted, not credited.
+  // Lines 30800/31000 base CPP/QPP credit + EI (line 31200); enhanced CPP/QPP is deducted, not credited.
+  const pensionCreditName = opts.pensionCreditName || 'CPP (base)';
   if (federal.credits.cppEiCredit && cppCreditable > 0) {
     const rate = federal.credits.cppEiCredit.rate;
     const credit = cppCreditable * rate;
-    creditBases.push({ name: 'CPP (base)', base: cppCreditable, rate, credit });
-    credits.push({ name: 'CPP (base)', amount: credit });
+    creditBases.push({ name: pensionCreditName, base: cppCreditable, rate, credit });
+    credits.push({ name: pensionCreditName, amount: credit });
     totalCredits += credit;
   }
   if (federal.credits.cppEiCredit && ei > 0) {
@@ -251,6 +263,14 @@ function calculateFederalTax(taxableIncome, cppCreditable, ei, employmentIncome,
     const credit = ei * rate;
     creditBases.push({ name: 'EI', base: ei, rate, credit });
     credits.push({ name: 'EI', amount: credit });
+    totalCredits += credit;
+  }
+  const qpipCreditable = Number(opts.qpipCreditable) || 0;
+  if (federal.credits.cppEiCredit && qpipCreditable > 0) {
+    const rate = federal.credits.cppEiCredit.rate;
+    const credit = qpipCreditable * rate;
+    creditBases.push({ name: 'QPIP', base: qpipCreditable, rate, credit });
+    credits.push({ name: 'QPIP', amount: credit });
     totalCredits += credit;
   }
 
@@ -263,6 +283,21 @@ function calculateFederalTax(taxableIncome, cppCreditable, ei, employmentIncome,
     creditBases,
     credits
   });
+
+  const ordinaryCreditBaseTotal = creditBases.reduce((sum, row) => sum + (Number(row.base) || 0), 0);
+  const topUpCredit = computeTopUpTaxCredit(
+    ordinaryCreditBaseTotal,
+    totalCredits,
+    {
+      ...(federal.credits.topUpTaxCredit || {}),
+      lowestRate: creditRate
+    },
+    opts.taxYear ?? federal.year
+  );
+  if (topUpCredit > 0) {
+    credits.push({ name: 'Top-up tax credit', amount: topUpCredit });
+    totalCredits += topUpCredit;
+  }
 
   const taxAfterCredits = Math.max(0, baseTax - totalCredits);
 
@@ -279,16 +314,29 @@ function calculateFederalTax(taxableIncome, cppCreditable, ei, employmentIncome,
   // Step D — Federal minimum tax adjustments (placeholder for future implementation).
   const minimumTaxAdjustments = 0;
 
-  const netTax = roundNetTax(taxAfterDividendCredits + minimumTaxAdjustments, opts);
+  // Line 42900 basic federal tax, then line 44000 refundable Quebec abatement.
+  // The abatement is 16.5% of basic federal tax after credits and the dividend
+  // tax credit. It is not a reduction of gross bracket tax.
+  const basicFederalTax = taxAfterDividendCredits + minimumTaxAdjustments;
+  const quebecAbatementRate = Number(opts.quebecAbatementRate) || 0;
+  const quebecAbatement = quebecAbatementRate > 0
+    ? federalQuebecAbatement(basicFederalTax, quebecAbatementRate)
+    : 0;
+
+  const netTax = roundNetTax(basicFederalTax - quebecAbatement, opts);
 
   return {
     bracketLines,
     baseTax,
     credits,
     creditBases,
+    topUpTaxCredit: topUpCredit,
     taxAfterCredits,
     federalDividendCredits,
     taxAfterDividendCredits,
+    basicFederalTax,
+    quebecAbatement,
+    quebecAbatementRate,
     minimumTaxAdjustments,
     netTax
   };
@@ -772,6 +820,13 @@ function calculateCPPForIncomeSources(employmentIncome, selfEmploymentIncome, pa
 export function employerCppForT4Employment(employmentIncome, opts = {}) {
   const dataCtx = buildDataContext(opts);
   const income = Math.max(0, Number(employmentIncome) || 0);
+  const provinceCode = normalizeProvince(opts.province);
+  if (provinceCode === 'QC') {
+    if (!quebecPayrollAvailable(dataCtx.payroll)) {
+      throw new Error('Quebec payroll parameters (QPP, Quebec EI, QPIP) are missing from tax data.');
+    }
+    return employerQppForT4Employment(income, dataCtx.payroll, { age: opts.age });
+  }
   return calculateCPP(income, dataCtx.payroll).cpp;
 }
 
@@ -782,17 +837,26 @@ export function employerCppForT4Employment(employmentIncome, opts = {}) {
  * @returns {Object} EI calculation
  */
 function calculateEI(employmentIncome, payroll) {
-  const insurableEarnings = Math.min(employmentIncome, payroll.ei.maxInsurableEarnings);
-  const ei = Math.min(insurableEarnings * payroll.ei.rate, payroll.ei.maxPremium);
+  const income = Math.max(0, Number(employmentIncome) || 0);
+  const insurableEarnings = Math.min(income, payroll.ei.maxInsurableEarnings);
+  const grossPremium = Math.min(insurableEarnings * payroll.ei.rate, payroll.ei.maxPremium);
+  // CRA T1 line 31200 / line 45000: annual EI overpayment when total insurable earnings ≤ $2,000.
+  const lowIncomeRefundThreshold = payroll.ei.lowIncomeInsurableRefundThreshold ?? 2000;
+  const overpaymentRefund =
+    insurableEarnings <= lowIncomeRefundThreshold ? grossPremium : 0;
+  const ei = grossPremium - overpaymentRefund;
 
   return {
     ei,
+    grossPremium,
+    overpaymentRefund,
     insurableEarnings,
     inputs: {
-      employmentIncome,
+      employmentIncome: income,
       maxInsurableEarnings: payroll.ei.maxInsurableEarnings,
       rate: payroll.ei.rate,
-      maxPremium: payroll.ei.maxPremium
+      maxPremium: payroll.ei.maxPremium,
+      lowIncomeRefundThreshold,
     }
   };
 }
@@ -946,26 +1010,51 @@ function runFullCalculation(input, dataCtx, runOpts = {}) {
   const capitalGainsInclusionRate = 0.50;
   const taxableCapitalGains = capitalGains * capitalGainsInclusionRate;
 
-  // QPP/QPIP remain outside this engine's verified scope. Preserve the
-  // pre-existing Quebec employment path, but do not approximate QPP by
-  // charging doubled federal CPP on self-employment income.
-  const cppCalc = provinceCode === 'QC'
-    ? calculateCPP(employmentIncome, dataCtx.payroll)
+  const isQuebec = provinceCode === 'QC';
+  if (isQuebec && !quebecPayrollAvailable(dataCtx.payroll)) {
+    throw new Error('Quebec payroll parameters (QPP, Quebec EI, QPIP) are missing from tax data.');
+  }
+
+  const cppCalc = isQuebec
+    ? calculateQppForIncomeSources(
+        employmentIncome,
+        selfEmploymentIncome,
+        dataCtx.payroll,
+        { age }
+      )
     : calculateCPPForIncomeSources(
         employmentIncome,
         selfEmploymentIncome,
         dataCtx.payroll
       );
-  const eiCalc = calculateEI(employmentIncome, dataCtx.payroll);
+  const eiCalc = isQuebec
+    ? calculateEiQuebec(employmentIncome, dataCtx.payroll)
+    : calculateEI(employmentIncome, dataCtx.payroll);
+  const qpipCalc = isQuebec
+    ? calculateQpip(employmentIncome, selfEmploymentIncome, dataCtx.payroll)
+    : {
+        employeePremium: 0,
+        selfEmployedPremium: 0,
+        totalPremium: 0,
+        federalCreditable: 0,
+        federalDeductible: 0,
+        quebecDeductible: 0,
+      };
   const cpp = cppCalc.cpp;
   const ei = eiCalc.ei;
+  const qpip = qpipCalc.totalPremium || 0;
   const cppCreditable = cppCalc.cppBaseCreditable;
   const cppDeductible = cppCalc.cppDeductible;
+  const quebecQppDeduction = isQuebec ? (cppCalc.quebecDeduction ?? cppDeductible) : 0;
+  const workerDeduction = isQuebec
+    ? quebecWorkerDeduction(employmentIncome, selfEmploymentIncome, prov)
+    : 0;
 
   const grossIncomeForTax = employmentIncome + selfEmploymentIncome + otherIncome +
     grossedUpEligible + grossedUpNonEligible + taxableCapitalGains;
   const line23400 = Math.max(0,
     grossIncomeForTax - rrspDeduction - fhsaDeduction - estimatedDeductions - cppDeductible
+      - (qpipCalc.federalDeductible || 0)
   );
   // OAS repayment is computed from line 23400, deducted to reach line 23600, and
   // added to tax payable (line 42200). See tax.credits.js.
@@ -973,18 +1062,65 @@ function runFullCalculation(input, dataCtx, runOpts = {}) {
   const netIncome = Math.max(0, line23400 - oasRecoveryTax);
   const taxableIncome = netIncome;
 
+  // Quebec TP-1 net income is not identical to federal net income. Line 201
+  // worker deduction and line 248 QPP/QPIP deductions apply on the Quebec return.
+  // Line 250 point 3 deducts social-benefits repayments (federal line 23500 / OAS recovery).
+  const quebecNetIncome = isQuebec
+    ? Math.max(
+        0,
+        grossIncomeForTax
+          - rrspDeduction
+          - fhsaDeduction
+          - estimatedDeductions
+          - workerDeduction
+          - quebecQppDeduction
+          - (qpipCalc.quebecDeductible || 0)
+          - oasRecoveryTax
+      )
+    : netIncome;
+  const quebecTaxableIncome = quebecNetIncome;
+
+  const seQppDeductionForHsf = isQuebec
+    ? (cppCalc.selfEmploymentBaseDeductible || 0)
+      + (cppCalc.selfEmployment?.firstAdditionalDeductible || 0)
+      + (cppCalc.selfEmployment?.cpp2Deductible || 0)
+    : 0;
+  const hsfCalc = isQuebec
+    ? quebecHealthServicesFundContribution({
+        totalIncome: grossIncomeForTax,
+        employmentIncome,
+        dividendGrossUp: dividends.eligibleGrossUp + dividends.nonEligibleGrossUp,
+        oasBenefits,
+        quebecQppDeduction: seQppDeductionForHsf,
+        quebecQpipDeduction: qpipCalc.quebecDeductible || 0,
+        hsf: prov.healthServicesFund,
+      })
+    : { contribution: 0, incomeSubject: 0 };
+  const hsf = hsfCalc.contribution || 0;
+
   const calcOpts = {
     ...(runOpts.roundToDollar === false ? { roundToDollar: false } : {}),
     netIncome,
     age,
-    eligiblePensionIncome
+    eligiblePensionIncome,
+    taxYear,
+    qpipCreditable: isQuebec ? (qpipCalc.federalCreditable || 0) : 0,
+    pensionCreditName: isQuebec ? 'QPP (base)' : 'CPP (base)',
+    quebecAbatementRate: isQuebec
+      ? (dataCtx.payroll.quebecAbatement?.rate ?? 0.165)
+      : 0,
+  };
+  const provincialCalcOpts = {
+    ...calcOpts,
+    netIncome: isQuebec ? quebecNetIncome : netIncome,
   };
   const federal = calculateFederalTax(
     taxableIncome, cppCreditable, ei, employmentIncome, dividends, dataCtx.federal, calcOpts
   );
+  const provincialTaxableIncome = isQuebec ? quebecTaxableIncome : taxableIncome;
   const provincial = (provinceCode === 'ON'
-    ? calculateOntarioTax(taxableIncome, prov, dividends, cppCreditable, ei, calcOpts, taxYear)
-    : calculateProvincialTaxGeneric(taxableIncome, prov, dividends, cppCreditable, ei, calcOpts));
+    ? calculateOntarioTax(provincialTaxableIncome, prov, dividends, cppCreditable, ei, provincialCalcOpts, taxYear)
+    : calculateProvincialTaxGeneric(provincialTaxableIncome, prov, dividends, cppCreditable, ei, provincialCalcOpts));
   const totalIncomeTax = federal.netTax + provincial.netTax + oasRecoveryTax;
   return {
     totalIncomeTax,
@@ -992,14 +1128,22 @@ function runFullCalculation(input, dataCtx, runOpts = {}) {
     grossIncomeForTax,
     netIncome,
     taxableIncome,
+    quebecNetIncome,
+    quebecTaxableIncome,
+    workerDeduction,
     federal,
     provincial,
     cpp,
     ei,
+    qpip,
+    hsf,
     cppCreditable,
     cppDeductible,
+    quebecQppDeduction,
     cppCalc,
     eiCalc,
+    qpipCalc,
+    hsfCalc,
     dividends,
     dividendGrossUp: dividends.eligibleGrossUp + dividends.nonEligibleGrossUp,
     grossedUpEligible,
@@ -1069,10 +1213,18 @@ export function computePersonalTax(input, opts = {}) {
     provincial,
     cpp,
     ei,
+    qpip = 0,
+    hsf = 0,
     cppCreditable,
     cppDeductible,
+    quebecQppDeduction = 0,
+    workerDeduction = 0,
+    quebecNetIncome,
+    quebecTaxableIncome,
     cppCalc,
     eiCalc,
+    qpipCalc,
+    hsfCalc,
     dividends,
     dividendGrossUp,
     capitalGainsInclusionRate,
@@ -1084,7 +1236,8 @@ export function computePersonalTax(input, opts = {}) {
   const federalTax = federal.netTax;
   const provTax = provincial.netTax;
   const totalIncomeTax = federalTax + provTax + oasRecoveryTax;
-  const totalBurden = totalIncomeTax + cpp + ei;
+  const statutoryContributions = cpp + ei + qpip + hsf;
+  const totalBurden = totalIncomeTax + statutoryContributions;
   const afterTaxIncome = totalIncome - totalIncomeTax;
   const takeHomeAfterPayroll = totalIncome - totalBurden;
   const avgRate = totalIncome > 0 ? totalIncomeTax / totalIncome : 0;
@@ -1151,18 +1304,18 @@ export function computePersonalTax(input, opts = {}) {
     // docs/form-traces/ON-employment-160000-2025-vs-2026.md (Schedule 1 + ON428)
     if (year === 2025 && province === 'ON' && employmentIncome === 160000 && noOtherIncome) {
       assertCraTrace(taxableIncome, 158926, 'taxableIncome');
-      assertCraTrace(federalTax, 28262, 'federalTax');
+      assertCraTrace(federalTax, 28372, 'federalTax');
       assertCraTrace(provTax, 16732, 'provTax');
-      assertCraTrace(totalIncomeTax, 44994, 'totalIncomeTax');
+      assertCraTrace(totalIncomeTax, 45104, 'totalIncomeTax');
     }
 
     // docs/form-traces/ON-eligible-dividends-160000-2025.md (Schedule 1 + ON428)
     if (year === 2025 && province === 'ON' && eligibleDividends === 160000 && noEmployment && otherIncome === 0 &&
         nonEligibleDividends === 0 && capitalGains === 0) {
       assertCraTrace(taxableIncome, 220800, 'taxableIncome');
-      assertCraTrace(federalTax, 13494, 'federalTax');
+      assertCraTrace(federalTax, 13570, 'federalTax');
       assertCraTrace(provTax, 6902, 'provTax');
-      assertCraTrace(totalIncomeTax, 20396, 'totalIncomeTax');
+      assertCraTrace(totalIncomeTax, 20472, 'totalIncomeTax');
     }
   }
 
@@ -1179,10 +1332,14 @@ export function computePersonalTax(input, opts = {}) {
       cpp2: cppCalc.cpp2Deductible,
     },
     ei,
+    qpip,
+    hsf,
     federal: {
       baseTax: federal.baseTax,
       creditBases: federal.creditBases,
       credits: federal.credits,
+      basicFederalTax: federal.basicFederalTax,
+      quebecAbatement: federal.quebecAbatement || 0,
       netTax: federal.netTax,
     },
     provincial: {
@@ -1203,8 +1360,17 @@ export function computePersonalTax(input, opts = {}) {
       provTax,
       cpp,
       ei,
+      qpip,
+      hsf,
       cppCreditable,
       cppDeductible,
+      quebecQppDeduction,
+      workerDeduction,
+      quebecNetIncome: quebecNetIncome ?? netIncome,
+      quebecTaxableIncome: quebecTaxableIncome ?? taxableIncome,
+      quebecAbatement: federal.quebecAbatement || 0,
+      basicFederalTax: federal.basicFederalTax ?? federal.taxAfterDividendCredits,
+      statutoryContributions,
       totalIncomeTax,
       incomeTaxBeforeBenefits,
       totalBurden,
@@ -1228,7 +1394,15 @@ export function computePersonalTax(input, opts = {}) {
       provincial: { ...provincial, dtcApplied: provincial.provincialDividendCredits || 0 },
       dividends: { ...dividends, totalGrossUp: dividendGrossUp },
       capitalGains: { inclusionRate: capitalGainsInclusionRate, taxableCapitalGains },
-      payroll: { cpp: cppCalc, ei: eiCalc },
+      payroll: { cpp: cppCalc, ei: eiCalc, qpip: qpipCalc || null, hsf: hsfCalc || null },
+      quebec: {
+        workerDeduction,
+        quebecNetIncome: quebecNetIncome ?? netIncome,
+        quebecTaxableIncome: quebecTaxableIncome ?? taxableIncome,
+        quebecQppDeduction,
+        hsf,
+        qpip,
+      },
       oasRecovery: { amount: oasRecoveryTax },
       marginalRates,
       benefits: benefits || null,

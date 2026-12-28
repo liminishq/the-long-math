@@ -9,8 +9,9 @@
 
   <!-- Site-wide theme + styles -->
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.4bb62c4d1c.css" />
-  <script defer src="/assets/js/site.4fbf708cdd.js"></script>
+  <script src="/assets/js/gtag-privacy-bootstrap.e11eaf2576.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css" />
+  <script defer src="/assets/js/site.945b62d627.js"></script>
   
   <!-- Calculator-specific styles -->
   <link rel="stylesheet" href="/calculators/investment-calculator-inflation-adjusted/styles.css" />
@@ -20,14 +21,14 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 
 <body>
   <div id="site-header"></div>
   
-  <div class="wrap">
+  <div class="wrap" data-tlm-decimal-inputs>
     <!-- Full-width intro section -->
     <header class="intro-section">
       <h1>Inflation-Adjusted Investment Calculator</h1>
@@ -44,12 +45,12 @@
 
         <div class="field">
           <label for="startingAmount">Starting amount</label>
-          <input id="startingAmount" type="number" inputmode="decimal" min="0" step="100" value="20000" />
+          <input id="startingAmount" type="number" inputmode="decimal" min="0" step="any" value="20000" />
         </div>
 
         <div class="field">
           <label for="monthlyContribution" id="contributionLabel">Monthly contribution</label>
-          <input id="monthlyContribution" type="number" inputmode="decimal" step="10" value="500" />
+          <input id="monthlyContribution" type="number" inputmode="decimal" step="any" value="500" />
           <p class="help muted">Use a negative amount to model recurring withdrawals.</p>
           <details class="contribution-disclosure">
             <summary style="cursor: pointer; margin-top: 8px; font-size: 12px; color: var(--muted);">How contributions are treated</summary>
@@ -61,13 +62,13 @@
 
         <div class="field">
           <label for="timeHorizon">Time horizon (years)</label>
-          <input id="timeHorizon" type="number" inputmode="numeric" min="1" max="60" step="1" value="25" />
+          <input id="timeHorizon" type="number" inputmode="decimal" min="0.01" max="60" step="any" value="25" />
         </div>
 
         <div class="field">
           <label for="expectedReturn">Expected annual return (%)</label>
           <div class="inline">
-            <input id="expectedReturn" type="number" inputmode="decimal" step="0.1" value="7" />
+            <input id="expectedReturn" type="number" inputmode="decimal" step="any" value="7" />
             <span class="unit">%</span>
           </div>
           <p class="help muted">Enter the nominal (pre-inflation) rate.</p>
@@ -76,7 +77,7 @@
         <div class="field">
           <label for="inflationRate">Assumed long-term inflation rate (%)</label>
           <div class="inline">
-            <input id="inflationRate" type="number" inputmode="decimal" step="0.1" value="2.5" />
+            <input id="inflationRate" type="number" inputmode="decimal" step="any" value="2.5" />
             <span class="unit">%</span>
           </div>
         </div>
@@ -237,7 +238,14 @@
     </details>
 
     <!-- FAQ Section (full-width) -->
-    <section class="faq-section">
+
+    
+      <aside class="article-calc-callout calc-article-callout" aria-labelledby="calc-article-callout-heading">
+  <h2 id="calc-article-callout-heading" class="article-calc-callout__heading">Want the walkthrough?</h2>
+  <p class="article-calc-callout__action">Read <a href="/articles/investing-and-financial-literacy/real-returns-vs-nominal-returns/">Real Returns vs. Nominal Returns</a>.</p>
+</aside>
+
+      <section class="faq-section">
       <h2>Frequently Asked Questions</h2>
 
       <div class="faq-item">
@@ -286,7 +294,8 @@
 
   <div id="footerMount"></div>
 
-  <script src="/assets/js/investment-growth.engine.f25f4a865b.js"></script>
+  <script src="/assets/js/calc-inputs.e0f2242def.js"></script>
+  <script src="/assets/js/investment-growth.engine.345a5ff3c3.js"></script>
   <script src="/calculators/investment-calculator-inflation-adjusted/script.js"></script>
 </body>
 </html>

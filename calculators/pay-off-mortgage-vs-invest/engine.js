@@ -682,3 +682,4 @@ window.PayOffMortgageVsInvestEngine = {
   calculateMortgageVsInvest,
 };
 window.calculateMortgageVsInvest = calculateMortgageVsInvest;
+window.calculateCanadianMortgagePayment = calculateMortgagePayment;

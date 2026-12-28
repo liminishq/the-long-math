@@ -19,12 +19,12 @@
         "taxPaid": 0
       },
       "expected": {
-        "federalTax": 28262,
-        "federalTax_note": "Schedule 1 on TI 158926: bracket tax minus BPA/CEA/base-CPP/EI credits (line 22215 enhanced CPP deducted from income)",
+        "federalTax": 28372,
+        "federalTax_note": "Schedule 1 on TI 158926: bracket tax minus BPA/CEA/base-CPP/EI credits at the 2025 ordinary credit rate of 14.5% (line 22215 enhanced CPP deducted from income). The previous 28262 figure used an incorrect 15% credit rate.",
         "provTax": 16732,
         "provTax_note": "ON428: brackets, BPA + 58240 CPP/EI @ 5.05%, surtax, OHP $750",
-        "totalIncomeTax": 44994,
-        "totalIncomeTax_note": "Federal 28262 + Ontario 16732 (form trace ON-employment-160000-2025)"
+        "totalIncomeTax": 45104,
+        "totalIncomeTax_note": "Federal 28372 + Ontario 16732 (independent 2025 reconstruction at 14.5%)"
       },
       "toleranceFederal": 2,
       "toleranceProvincial": 2,

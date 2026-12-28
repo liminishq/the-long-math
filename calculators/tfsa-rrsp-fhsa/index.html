@@ -514,7 +514,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 
@@ -980,7 +980,7 @@
           <li><span class="muted">Refund default:</span> RRSP/FHSA refund is modeled as spent unless you toggle reinvestment.</li>
           <li><span class="muted">Room constraints:</span> Opening TFSA room is user-entered. Opening RRSP room defaults to 18% of current taxable income (prior-year earned-income proxy) plus optional carry-forward, using the same formula as the RRSP Contribution Room calculator; edit the total to override. From simulation year 2, each January adds your specified new TFSA amount and RRSP room equal to min(18% of current taxable income, indexed dollar cap from tax data). Unused room carries forward until used; overflow goes to non-registered.</li>
           <li><span class="muted">Returns:</span> same net return and fee structure for all accounts; no asset-location modeling.</li>
-          <li><span class="muted">Tax rates:</span> Contribution-year RRSP/FHSA refunds equal the progressive tax delta tax(income, deductions=0) − tax(income, deductions=RRSP+FHSA) from the shared personal-tax engine (cumulative within each tax year). Contribution-year income is modelled as employment income (CPP, EI, and Canada Employment Amount apply where the engine does). Displayed t_now is the starting next-dollar rate for information; it does not set the refund. Withdrawals still use a constant t_ret. Select the tax year above to load the matching official tables.</li>
+          <li><span class="muted">Tax rates:</span> Contribution-year RRSP/FHSA refunds equal the progressive tax delta tax(income, deductions=0) − tax(income, deductions=RRSP+FHSA) from the shared personal-tax engine (cumulative within each tax year). Contribution-year income is modelled as employment income (CPP/EI, or QPP/Quebec EI/QPIP in Quebec, and Canada Employment Amount apply where the engine does). Displayed t_now is the starting next-dollar rate for information; it does not set the refund. Withdrawals still use a constant t_ret. Select the tax year above to load the matching official tables.</li>
           <li><span class="muted">Real dollars:</span> when enabled, growth uses a real return while contribution and room amounts stay at the figures you entered (constant in today's dollars).</li>
           <li><span class="muted">FHSA:</span> annual room (user input; default $8,000) and a $40,000 lifetime contribution cap are enforced; growth does not count toward the lifetime cap. Contribution carry-forward is not modeled. Qualifying first-home withdrawal is a separate toggle from FHSA eligibility.</li>
           <li><span class="muted">Non-registered:</span> only refund overflow can be routed to a non-registered bucket; non-registered tax drag is not modeled in this version.</li>

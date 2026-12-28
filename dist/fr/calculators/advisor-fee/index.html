@@ -15,15 +15,16 @@
   
 
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <script src="/assets/js/i18n.e9994b5f88.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.a9bfe05385.css">
-  <script defer src="/assets/js/site.4fbf708cdd.js"></script>
+  <script src="/assets/js/gtag-privacy-bootstrap.e11eaf2576.js"></script>
+  <script src="/assets/js/i18n.d1b7173a68.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css">
+  <script defer src="/assets/js/site.945b62d627.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KPJPTHY30"></script>
   <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
   
   <link rel="stylesheet" href="/assets/css/calc-mobile.b65b13bb36.css">
@@ -58,19 +59,19 @@
     <div class="fee-cost-input-fields">
       <div class="fee-cost-field">
         <label for="starting_balance">Solde initial ($)</label>
-        <input id="starting_balance" type="number" value="1000000" />
+        <input id="starting_balance" type="number" inputmode="decimal" step="any" value="1000000" />
       </div>
       <div class="fee-cost-field">
         <label for="monthly_contribution">Cotisation mensuelle ($/mois)</label>
-        <input id="monthly_contribution" type="number" value="5000" />
+        <input id="monthly_contribution" type="number" inputmode="decimal" step="any" value="5000" />
       </div>
       <div class="fee-cost-field">
         <label for="horizon_years">Horizon (années)</label>
-        <input id="horizon_years" type="number" value="15" />
+        <input id="horizon_years" type="number" inputmode="decimal" step="any" value="15" />
       </div>
       <div class="fee-cost-field">
         <label for="annual_return">Rendement annuel attendu (%)</label>
-        <input id="annual_return" type="text" value="7" placeholder="p. ex. 7 ou 4,5" />
+        <input id="annual_return" type="text" inputmode="decimal" value="7" placeholder="p. ex. 7 ou 4,5" />
       </div>
       <div class="slider-block">
         <div class="slider-top">
@@ -86,7 +87,7 @@
       <p class="helper">Si décoché, un pourcentage annuel forfaitaire saisi ci-dessous est appliqué.</p>
       <div class="fee-cost-field">
         <label for="custom_advisor_fee">Frais conseiller (%/an)</label>
-        <input id="custom_advisor_fee" type="text" placeholder="p. ex. 1,0" />
+        <input id="custom_advisor_fee" type="text" inputmode="decimal" placeholder="p. ex. 1,0" />
       </div>
       <div class="toggle">
         <input id="include_mer" type="checkbox" checked />
@@ -95,14 +96,14 @@
       <p class="helper">Fonds communs typiques ~2 % et plus. FNB indiciels souvent ≤ 0,30 %.</p>
       <div class="fee-cost-field">
         <label for="mer_pct">FGR (%/an)</label>
-        <input id="mer_pct" type="text" placeholder="p. ex. 2,0" />
+        <input id="mer_pct" type="text" inputmode="decimal" placeholder="p. ex. 2,0" />
       </div>
     </div>
   </section>
   <section class="card panel panel--results">
     <div class="results-panel-header">
       <h2 class="section-title">Résultats calculés</h2>
-      <a href="/calculators/advisor-fee/methodology/" class="inspect-arithmetic-btn" target="_blank" rel="noopener noreferrer">Voir le détail des calculs</a>
+      <a href="/fr/calculators/advisor-fee/methodology/" class="inspect-arithmetic-btn" target="_blank" rel="noopener noreferrer">Voir le détail des calculs</a>
     </div>
     <p id="advisor_calc_engine_error" class="shared-scenario-banner" hidden role="alert" style="border-color:rgba(220,90,90,.45);background:rgba(220,90,90,.1);color:var(--text);"></p>
     <p id="shared_scenario_banner" class="shared-scenario-banner" hidden>Scénario de calculateur partagé chargé. Vérifiez les hypothèses ci-dessous et lancez vos propres simulations.</p>
@@ -217,14 +218,20 @@
     </div>
   </div>
 </section>
-<div class="disclaimer">
+<aside class="article-calc-callout calc-article-callout" aria-labelledby="calc-article-callout-heading">
+  <h2 id="calc-article-callout-heading" class="article-calc-callout__heading">Vous voulez l'explication?</h2>
+  <p class="article-calc-callout__action">Lisez <a href="/fr/articles/investing-and-financial-literacy/the-true-cost-of-financial-advisor-fees/">Le véritable coût des honoraires du conseiller financier</a>.</p>
+</aside>
+
+      <div class="disclaimer">
   <p>Avertissement : tout le contenu de The Long Math — articles, essais, calculateurs, outils ou tout autre matériel — est fourni uniquement à des fins éducatives et informatives et ne constitue pas un conseil financier, fiscal, juridique ou en investissement. Les résultats ou projections reposent sur des modèles simplifiés, des hypothèses et des données fournies par l&#39;utilisateur et peuvent ne pas refléter les résultats réels. Vous êtes responsable d&#39;évaluer l&#39;exactitude et l&#39;applicabilité des informations fournies et d&#39;effectuer votre propre diligence raisonnable. Consultez un professionnel qualifié avant de prendre des décisions financières.</p>
 </div>
 
   </div>
   
 <script defer src="/assets/js/calculator.engine.a07301bca3.js"></script>
-<script defer src="/assets/js/calculator.ui.21608883f0.js"></script>
+<script defer src="/assets/js/calculator-share.25a6d0c237.js"></script>
+<script defer src="/assets/js/calculator.ui.4a90d68e31.js"></script>
 <script src="/assets/js/theme.1fe3de3841.js"></script>
 
   <div id="footerMount"></div>

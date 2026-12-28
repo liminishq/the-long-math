@@ -4,7 +4,8 @@
     "sbd": {
       "rate": 0.02,
       "limit": 500000,
-      "_note": "Alberta small business rate: 2% on first $500,000 (effective July 1, 2020). The small business deduction is 6%, resulting in a net small business rate of 2%."
+      "_note": "Alberta small business rate: 2% on first $500,000 (effective July 1, 2020). The small business deduction is 6%, resulting in a net small business rate of 2%.",
+      "convention": "fixed"
     },
     "general": {
       "rate": 0.08,
@@ -19,7 +20,8 @@
     "sbd": {
       "rate": 0.02,
       "limit": 500000,
-      "_note": "BC SBD: 2% on first $500,000 (uses federal limit)"
+      "_note": "BC SBD: 2% on first $500,000 (uses federal limit)",
+      "convention": "fixed"
     },
     "general": {
       "rate": 0.12,
@@ -30,9 +32,10 @@
   "MB": {
     "name": "Manitoba",
     "sbd": {
-      "rate": 0.00,
+      "rate": 0,
       "limit": 500000,
-      "_note": "Manitoba SBD: 0% (nil) on first $500,000 (uses federal limit)"
+      "_note": "Manitoba SBD: 0% (nil) on first $500,000 (uses federal limit)",
+      "convention": "fixed"
     },
     "general": {
       "rate": 0.12,
@@ -45,7 +48,8 @@
     "sbd": {
       "rate": 0.025,
       "limit": 500000,
-      "_note": "NB SBD: 2.5% on first $500,000 (uses federal limit)"
+      "_note": "NB SBD: 2.5% on first $500,000 (uses federal limit)",
+      "convention": "fixed"
     },
     "general": {
       "rate": 0.14,
@@ -56,22 +60,43 @@
   "NL": {
     "name": "Newfoundland and Labrador",
     "sbd": {
-      "rate": 0.025,
+      "rate": 0.02,
       "limit": 500000,
-      "_note": "NL SBD: 2.5% on first $500,000 (reduced from 3% effective January 1, 2024, uses federal limit)"
+      "_note": "NL small-business rate 2.0% effective 1 January 2026. Day-count proration applies when a taxation year includes a rate-change date. Later enacted rates: 1.5% on 1 January 2027 and 1.0% on 1 January 2028.",
+      "convention": "day-count",
+      "rateSchedule": [
+        {
+          "effectiveFrom": "2024-01-01",
+          "rate": 0.025
+        },
+        {
+          "effectiveFrom": "2026-01-01",
+          "rate": 0.02
+        },
+        {
+          "effectiveFrom": "2027-01-01",
+          "rate": 0.015
+        },
+        {
+          "effectiveFrom": "2028-01-01",
+          "rate": 0.01
+        }
+      ]
     },
     "general": {
       "rate": 0.15,
       "_note": "NL general corporate rate: 15%"
     },
-    "_source": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-tax-rates.html"
+    "_source": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/provincial-territorial-corporation-tax/newfoundland-labrador-provincial-corporation-tax.html",
+    "_statute": "https://www.assembly.nl.ca/Legislation/sr/Annualstatutes/2026/2614.chp.htm"
   },
   "NS": {
     "name": "Nova Scotia",
     "sbd": {
       "rate": 0.015,
       "limit": 700000,
-      "_note": "NS SBD: 1.5% on first $700,000 (reduced from 2.5% effective April 1, 2025, limit increased from $500,000 effective April 1, 2025)"
+      "_note": "NS SBD: 1.5% on first $700,000 (reduced from 2.5% effective April 1, 2025, limit increased from $500,000 effective April 1, 2025)",
+      "convention": "fixed"
     },
     "general": {
       "rate": 0.14,
@@ -85,7 +110,8 @@
     "sbd": {
       "rate": 0.02,
       "limit": 500000,
-      "_note": "NT SBD: 2% on first $500,000 (uses federal limit)"
+      "_note": "NT SBD: 2% on first $500,000 (uses federal limit)",
+      "convention": "fixed"
     },
     "general": {
       "rate": 0.115,
@@ -98,7 +124,8 @@
     "sbd": {
       "rate": 0.03,
       "limit": 500000,
-      "_note": "NU SBD: 3% on first $500,000 (uses federal limit)"
+      "_note": "NU SBD: 3% on first $500,000 (uses federal limit)",
+      "convention": "fixed"
     },
     "general": {
       "rate": 0.12,
@@ -109,22 +136,34 @@
   "ON": {
     "name": "Ontario",
     "sbd": {
-      "rate": 0.032,
+      "rate": 0.022,
       "limit": 500000,
-      "_note": "Ontario SBD: 3.2% on first $500,000 (uses federal limit)"
+      "_note": "Ontario small-business rate 3.2% through 30 June 2026 and 2.2% from 1 July 2026. Calendar-year and other straddling taxation years use day-count proration. The stored 2.2% figure is the post-change table rate, not the calendar-2026 effective rate.",
+      "convention": "day-count",
+      "rateSchedule": [
+        {
+          "effectiveFrom": "2020-01-01",
+          "rate": 0.032
+        },
+        {
+          "effectiveFrom": "2026-07-01",
+          "rate": 0.022
+        }
+      ]
     },
     "general": {
       "rate": 0.115,
       "_note": "Ontario general corporate rate: 11.5%"
     },
-    "_source": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-tax-rates.html"
+    "_source": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/provincial-territorial-corporation-tax/ontario-provincial-corporation-tax.html"
   },
   "PE": {
     "name": "Prince Edward Island",
     "sbd": {
       "rate": 0.01,
       "limit": 600000,
-      "_note": "PE SBD: 1% on first $600,000 (limit increased from $500,000 effective July 1, 2025)"
+      "_note": "PE SBD: 1% on first $600,000 (limit increased from $500,000 effective July 1, 2025)",
+      "convention": "fixed"
     },
     "general": {
       "rate": 0.15,
@@ -138,7 +177,8 @@
     "sbd": {
       "rate": 0.01,
       "limit": 600000,
-      "_note": "Saskatchewan SBD: 1% on first $600,000 (provincial limit differs from federal)"
+      "_note": "Saskatchewan SBD: 1% on first $600,000 (provincial limit differs from federal)",
+      "convention": "fixed"
     },
     "general": {
       "rate": 0.12,
@@ -163,7 +203,8 @@
           "_note": "For taxation years beginning after April 29, 2026, Revenu Quebec increased the SBD rate to 9.3%, reducing the minimum small business rate to 2.2%."
         }
       ],
-      "_note": "Quebec small business rate depends on taxation year start date in 2026. Combined with federal 9% SBD rate = 12.20% before April 30 starts, or 11.20% for starts after April 29."
+      "_note": "Quebec small-business rate depends on taxation-year start date: 3.2% for years beginning on or before 29 April 2026; 2.2% for years beginning after 29 April 2026. Ontario-style day-count proration is not applied. Eligibility conditions such as remunerated hours remain assumed and out of scope.",
+      "convention": "taxation-year-start"
     },
     "general": {
       "rate": 0.115,
@@ -176,9 +217,10 @@
   "YT": {
     "name": "Yukon",
     "sbd": {
-      "rate": 0.00,
+      "rate": 0,
       "limit": 500000,
-      "_note": "Yukon SBD: 0% on first $500,000 (uses federal limit)"
+      "_note": "Yukon SBD: 0% on first $500,000 (uses federal limit)",
+      "convention": "fixed"
     },
     "general": {
       "rate": 0.12,
@@ -187,6 +229,6 @@
     "_source": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-tax-rates.html"
   },
   "_source": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-tax-rates.html",
-  "_lastVerified": "2026-05-16",
-  "_note": "Provincial/territorial lower (small business) and higher (general) rates and business limits reconciled against the CRA ‘Corporation tax rates’ table (May 2026 page review). Alberta: alberta.ca corporate rates. Quebec: combined with Revenu Québec / public 2026 budget summaries (no announced rate change to these parameters as of review). Dual-rate provinces: if a rate changed mid-year, CRA requires day-count proration — this calculator applies the current table rates for arithmetic illustration."
+  "_lastVerified": "2026-12-20",
+  "_note": "2026 provincial corporate rates. NL and ON use day-count schedules. Quebec uses a taxation-year-start convention. 2025 NS/PE day-count remains a disclosed historical convention pending owner review."
 }

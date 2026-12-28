@@ -15,15 +15,16 @@
   
 
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <script src="/assets/js/i18n.e9994b5f88.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.32c579450e.css">
-  <script defer src="/assets/js/site.9a3c008ae4.js"></script>
+  <script src="/assets/js/gtag-privacy-bootstrap.e11eaf2576.js"></script>
+  <script src="/assets/js/i18n.d1b7173a68.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css">
+  <script defer src="/assets/js/site.945b62d627.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KPJPTHY30"></script>
   <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
   
   <link rel="stylesheet" href="/assets/css/calc-mobile.b65b13bb36.css">
@@ -102,7 +103,7 @@
   <section class="card panel panel--results">
     <div class="results-panel-header">
       <h2 class="section-title">Résultats calculés</h2>
-      <a href="/calculators/advisor-fee/methodology/" class="inspect-arithmetic-btn" target="_blank" rel="noopener noreferrer">Voir le détail des calculs</a>
+      <a href="/fr/calculators/advisor-fee/methodology/" class="inspect-arithmetic-btn" target="_blank" rel="noopener noreferrer">Voir le détail des calculs</a>
     </div>
     <p id="advisor_calc_engine_error" class="shared-scenario-banner" hidden role="alert" style="border-color:rgba(220,90,90,.45);background:rgba(220,90,90,.1);color:var(--text);"></p>
     <p id="shared_scenario_banner" class="shared-scenario-banner" hidden>Scénario de calculateur partagé chargé. Vérifiez les hypothèses ci-dessous et lancez vos propres simulations.</p>
@@ -229,7 +230,8 @@
   </div>
   
 <script defer src="/assets/js/calculator.engine.a07301bca3.js"></script>
-<script defer src="/assets/js/calculator.ui.8b2a5c812f.js"></script>
+<script defer src="/assets/js/calculator-share.25a6d0c237.js"></script>
+<script defer src="/assets/js/calculator.ui.4a90d68e31.js"></script>
 <script src="/assets/js/theme.1fe3de3841.js"></script>
 
   <div id="footerMount"></div>

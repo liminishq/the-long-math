@@ -8,8 +8,9 @@
   <link rel="canonical" href="https://www.thelongmath.com/calculators/active-vs-passive-break-even/methodology/" />
 
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.a9bfe05385.css" />
-  <script defer src="/assets/js/site.4fbf708cdd.js"></script>
+  <script src="/assets/js/gtag-privacy-bootstrap.e11eaf2576.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css" />
+  <script defer src="/assets/js/site.945b62d627.js"></script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KPJPTHY30"></script>
@@ -17,7 +18,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 
@@ -136,11 +137,11 @@
       <h2>Implementation Notes</h2>
       <ul>
         <li>
-          All future values are computed via <code>TLM_FeeMath.endingValueWithFee()</code> in <code>/assets/js/fee-math.38dee80455.js</code>, using the
+          All future values are computed via <code>TLM_FeeMath.endingValueWithFee()</code> in <code>/assets/js/fee-math.0738f6133a.js</code>, using the
           specified gross return and fee pair for each path. Optional <code>contribFreq</code> of <code>"monthly"</code> or <code>"weekly"</code> selects periodic compounding; otherwise contributions are treated as annual end-of-year cash flows.
         </li>
         <li>
-          The page-specific logic in <code>initActiveVsPassivePage()</code> inside <code>/assets/js/fee-ui.328c2c1822.js</code> computes
+          The page-specific logic in <code>initActiveVsPassivePage()</code> inside <code>/assets/js/fee-ui.0db6f95321.js</code> computes
           α<sub>break</sub>, r<sub>active,break</sub>, and the three ending values, then formats them for display.
         </li>
         <li>

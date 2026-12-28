@@ -15,15 +15,16 @@
   
 
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <script src="/assets/js/i18n.e9994b5f88.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.a9bfe05385.css">
-  <script defer src="/assets/js/site.4fbf708cdd.js"></script>
+  <script src="/assets/js/gtag-privacy-bootstrap.e11eaf2576.js"></script>
+  <script src="/assets/js/i18n.d1b7173a68.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css">
+  <script defer src="/assets/js/site.945b62d627.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KPJPTHY30"></script>
   <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
   
   <link rel="stylesheet" href="/assets/css/calc-mobile.b65b13bb36.css">
@@ -58,19 +59,19 @@
     <div class="fee-cost-input-fields">
       <div class="fee-cost-field">
         <label for="starting_balance">Starting balance ($)</label>
-        <input id="starting_balance" type="number" value="1000000" />
+        <input id="starting_balance" type="number" inputmode="decimal" step="any" value="1000000" />
       </div>
       <div class="fee-cost-field">
         <label for="monthly_contribution">Monthly contribution ($/mo)</label>
-        <input id="monthly_contribution" type="number" value="5000" />
+        <input id="monthly_contribution" type="number" inputmode="decimal" step="any" value="5000" />
       </div>
       <div class="fee-cost-field">
         <label for="horizon_years">Time horizon (years)</label>
-        <input id="horizon_years" type="number" value="15" />
+        <input id="horizon_years" type="number" inputmode="decimal" step="any" value="15" />
       </div>
       <div class="fee-cost-field">
         <label for="annual_return">Expected annual return (%)</label>
-        <input id="annual_return" type="text" value="7" placeholder="e.g. 7 or 4.5" />
+        <input id="annual_return" type="text" inputmode="decimal" value="7" placeholder="e.g. 7 or 4.5" />
       </div>
       <div class="slider-block">
         <div class="slider-top">
@@ -86,7 +87,7 @@
       <p class="helper">If unchecked, a flat annual advisor fee entered below is applied instead.</p>
       <div class="fee-cost-field">
         <label for="custom_advisor_fee">Advisor fee (%/yr)</label>
-        <input id="custom_advisor_fee" type="text" placeholder="e.g. 1.0" />
+        <input id="custom_advisor_fee" type="text" inputmode="decimal" placeholder="e.g. 1.0" />
       </div>
       <div class="toggle">
         <input id="include_mer" type="checkbox" checked />
@@ -95,7 +96,7 @@
       <p class="helper">Typical mutual funds ~2%+. Broad index ETFs often ≤0.30%.</p>
       <div class="fee-cost-field">
         <label for="mer_pct">MER (%/yr)</label>
-        <input id="mer_pct" type="text" placeholder="e.g. 2.0" />
+        <input id="mer_pct" type="text" inputmode="decimal" placeholder="e.g. 2.0" />
       </div>
     </div>
   </section>
@@ -217,14 +218,20 @@
     </div>
   </div>
 </section>
-<div class="disclaimer">
+<aside class="article-calc-callout calc-article-callout" aria-labelledby="calc-article-callout-heading">
+  <h2 id="calc-article-callout-heading" class="article-calc-callout__heading">Want the walkthrough?</h2>
+  <p class="article-calc-callout__action">Read <a href="/articles/investing-and-financial-literacy/the-true-cost-of-financial-advisor-fees/">The True Cost of Financial Advisor Fees</a>.</p>
+</aside>
+
+      <div class="disclaimer">
   <p>Disclaimer: All content on The Long Math — including articles, essays, calculators, tools, or any other material — is provided solely for educational and informational purposes and does not constitute financial, tax, legal, or investment advice. Any results or projections are based on simplified models, assumptions, and user-supplied inputs and may not reflect real-world outcomes. You are responsible for evaluating the accuracy and applicability of the information provided and for conducting your own due diligence. Before making financial decisions, consult a qualified professional.</p>
 </div>
 
   </div>
   
 <script defer src="/assets/js/calculator.engine.a07301bca3.js"></script>
-<script defer src="/assets/js/calculator.ui.21608883f0.js"></script>
+<script defer src="/assets/js/calculator-share.25a6d0c237.js"></script>
+<script defer src="/assets/js/calculator.ui.4a90d68e31.js"></script>
 <script src="/assets/js/theme.1fe3de3841.js"></script>
 
   <div id="footerMount"></div>

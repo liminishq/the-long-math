@@ -184,6 +184,33 @@
     return p === "/fr" || p.indexOf("/fr/") === 0;
   }
 
+  function pathIsCalculatorRoute(p) {
+    return p === "/calculators" || p === "/calculators/" || p.indexOf("/calculators/") === 0;
+  }
+
+  var FRENCH_CALCULATOR_SLUGS = {
+    "advisor-fee": true,
+    "cost-of-waiting-to-invest": true,
+    "rrsp-deduction-timing": true,
+    "investment-return-to-reach-goal": true
+  };
+  var FRENCH_CALCULATOR_SUBPATHS = { "": true, methodology: true };
+
+  function frenchCalculatorHrefFromEnglishPath(path) {
+    if (path === "/calculators" || path === "/calculators/") return "/fr/calculators/";
+    var m = path.match(/^\/calculators\/([^/]+)(\/(.*))?$/);
+    if (!m || !FRENCH_CALCULATOR_SLUGS[m[1]]) return null;
+    var rest = (m[3] || "").replace(/\/$/, "");
+    if (rest && !FRENCH_CALCULATOR_SUBPATHS[rest]) return null;
+    var tail = m[2] || "/";
+    return "/fr/calculators/" + m[1] + (tail.charAt(tail.length - 1) === "/" ? tail : tail + "/");
+  }
+
+  function defaultFrenchHrefForPath(p) {
+    if (p === "/" || p === "") return "/fr/";
+    return "/fr" + p;
+  }
+
   function getPartialLang() {
     return pathIsFrenchLocale(normalizedPathname()) ? "fr" : "en";
   }
@@ -205,7 +232,21 @@
       }
     }
     if (frLink) {
-      frLink.href = onFr ? path : "/fr" + (path === "/" ? "" : path);
+      if (onFr) {
+        frLink.href = path;
+      } else if (pathIsCalculatorRoute(path)) {
+        var frCalc = null;
+        if (window.TLM && window.TLM.i18n && window.TLM.i18n.frenchCalculatorHrefFromEnglishPath) {
+          frCalc = window.TLM.i18n.frenchCalculatorHrefFromEnglishPath(path);
+        } else {
+          frCalc = frenchCalculatorHrefFromEnglishPath(path);
+        }
+        frLink.href = frCalc || "/fr/calculators/";
+      } else if (window.TLM && window.TLM.i18n && window.TLM.i18n.defaultFrenchHrefForPath) {
+        frLink.href = window.TLM.i18n.defaultFrenchHrefForPath(path);
+      } else {
+        frLink.href = defaultFrenchHrefForPath(path);
+      }
     }
     document.querySelectorAll("[data-locale-path]").forEach(function (node) {
       var localePath = node.getAttribute("data-locale-path");
@@ -633,6 +674,9 @@
       if (String(val).length > 64) return;
       scenario[id] = String(val);
     });
+    if (scenario.loanPrincipal != null && scenario.principal == null) {
+      scenario.principal = scenario.loanPrincipal;
+    }
     return scenario;
   }
 
@@ -649,19 +693,29 @@
       document.querySelector(".wrap");
     if (!targetPanel) return false;
 
+    var onFr = pathIsFrenchLocale(normalizedPathname());
     var section = document.createElement("section");
     section.className = "result-share-block";
     section.setAttribute("aria-labelledby", "generic-share-heading");
-    section.innerHTML =
-      '<h3 id="generic-share-heading" class="result-share-title">Share scenario</h3>' +
-      '<p class="result-share-copy">Snapshot your estimate as a shareable image.</p>' +
-      '<p class="result-share-helper">Shares an image plus a link to this calculator scenario.</p>' +
-      '<div class="result-share-actions">' +
-      '<button type="button" id="share_result_btn">Share scenario</button>' +
-      '<button type="button" id="download_result_btn">Save this calculation</button>' +
-      '<button type="button" id="copy_result_link_btn">Copy shareable link</button>' +
-      "</div>" +
-      '<p class="result-share-status" id="result_share_status" aria-live="polite"></p>';
+    section.innerHTML = onFr
+      ? '<h3 id="generic-share-heading" class="result-share-title">Partager le scénario</h3>' +
+        '<p class="result-share-copy">Capturez votre estimation sous forme d’image partageable.</p>' +
+        '<p class="result-share-helper">Partager une image et un lien vers ce scénario de calculateur.</p>' +
+        '<div class="result-share-actions">' +
+        '<button type="button" id="share_result_btn">Partager le scénario</button>' +
+        '<button type="button" id="download_result_btn">Enregistrer ce calcul</button>' +
+        '<button type="button" id="copy_result_link_btn">Copier le lien partageable</button>' +
+        "</div>" +
+        '<p class="result-share-status" id="result_share_status" aria-live="polite"></p>'
+      : '<h3 id="generic-share-heading" class="result-share-title">Share scenario</h3>' +
+        '<p class="result-share-copy">Snapshot your estimate as a shareable image.</p>' +
+        '<p class="result-share-helper">Shares an image plus a link to this calculator scenario.</p>' +
+        '<div class="result-share-actions">' +
+        '<button type="button" id="share_result_btn">Share scenario</button>' +
+        '<button type="button" id="download_result_btn">Save this calculation</button>' +
+        '<button type="button" id="copy_result_link_btn">Copy shareable link</button>' +
+        "</div>" +
+        '<p class="result-share-status" id="result_share_status" aria-live="polite"></p>';
 
     targetPanel.appendChild(section);
     return true;
@@ -722,6 +776,24 @@
     document.head.appendChild(s);
   }
 
+  // -------------------------
+  // Calculator numeric inputs (decimal keypad + 2-decimal entry)
+  // -------------------------
+  function loadCalcInputsHelper() {
+    var path = (location.pathname || "");
+    if (path.indexOf("/calculators/") === -1) return;
+    if (window.TLM && window.TLM.calcInputs) {
+      window.TLM.calcInputs.initCalculatorInputs();
+      return;
+    }
+    if (document.querySelector('script[data-tlm-calc-inputs]')) return;
+    var s = document.createElement("script");
+    s.src = "/assets/js/calc-inputs.js";
+    s.async = true;
+    s.setAttribute("data-tlm-calc-inputs", "1");
+    document.head.appendChild(s);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initThemeToggle();
     initMenu();
@@ -732,5 +804,6 @@
     initNewsletterDoubleOptInNote();
     loadCalculatorExportScript();
     loadCalculatorShareScriptAndWireFallback();
+    loadCalcInputsHelper();
   });
 })();

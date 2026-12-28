@@ -1,18 +1,37 @@
 {
   "year": 2026,
   "brackets": [
-    { "threshold": 0, "rate": 0.14 },
-    { "threshold": 58523, "rate": 0.205 },
-    { "threshold": 117045, "rate": 0.26 },
-    { "threshold": 181440, "rate": 0.29 },
-    { "threshold": 258482, "rate": 0.33 }
+    {
+      "threshold": 0,
+      "rate": 0.14
+    },
+    {
+      "threshold": 58523,
+      "rate": 0.205
+    },
+    {
+      "threshold": 117045,
+      "rate": 0.26
+    },
+    {
+      "threshold": 181440,
+      "rate": 0.29
+    },
+    {
+      "threshold": 258482,
+      "rate": 0.33
+    }
   ],
   "credits": {
     "lowestRateForCredits": 0.14,
     "_noteLowestRate": "Schedule 1: federal non-refundable credits use the statutory lowest rate for 2026 (14% first bracket).",
     "basicPersonalAmount": {
       "amount": 16452,
-      "_note": "2026 CRA-indexed BPA (CRA indexation table). Credit = amount × lowestRateForCredits. Enhanced BPA phase-out is not implemented here."
+      "maximum": 16452,
+      "minimum": 14829,
+      "phaseOutStart": 181440,
+      "phaseOutEnd": 258482,
+      "_note": "2026 CRA indexation table. Maximum BPA when net income ≤ start of 29% bracket; minimum when net income ≥ start of 33% bracket; linear phase-out between. Credit = amount × lowestRateForCredits."
     },
     "canadaEmploymentAmount": {
       "amount": 1501,
@@ -21,7 +40,32 @@
     "cppEiCredit": {
       "rate": 0.14,
       "_note": "CPP/EI non-refundable credit rate matches statutory lowest federal rate for 2026."
+    },
+    "ageAmount": {
+      "amount": 9208,
+      "phaseOutStart": 46432,
+      "phaseOutRate": 0.15,
+      "minimumAge": 65,
+      "_note": "CRA indexation table 2026: Age amount $9,208; net income threshold $46,432. Phase-out 15% (ITA 118(2))."
+    },
+    "pensionIncomeAmount": {
+      "amount": 2000,
+      "_note": "Federal pension income amount remains $2,000 for 2026 (Finance Canada credit table; not CPI-indexed)."
+    },
+    "topUpTaxCredit": {
+      "enabled": true,
+      "firstBracketThreshold": 58523,
+      "maintainedRate": 0.15,
+      "applicableFromYear": 2025,
+      "applicableThroughYear": 2030,
+      "_note": "Finance Canada June 2026: the top-up tax credit applies for 2025 through 2030 and maintains 15% on ordinary credit amounts above the first-bracket threshold. The 2026 CRA Federal Worksheet was not published as of 20 December 2026. Implemented as max(0, ordinary credit base − $58,523) × 1%. Current supported credit bases cannot exceed $58,523."
     }
+  },
+  "oasRecovery": {
+    "rate": 0.15,
+    "threshold": 95323,
+    "_source": "CRA indexation table: Old age security repayment threshold 2026. canada.ca/en/services/benefits/publicpensions/old-age-security/recovery-tax.html",
+    "_note": "Repay 15% of line 23400 above the threshold, not exceeding OAS received."
   },
   "rrspRoomRate": 0.18,
   "rrspDollarMax": 33810,

@@ -233,15 +233,35 @@ function collectIncomeKinkPoints(taxData, province, year) {
       return p.taxAfterDividendCredits ?? p.taxAfterSurtax ?? p.taxAfterCredits ?? 0;
     },
     searchUpTo: 400000
-  }).map((row) => row.income);
+  });
 }
 
-function taxableIncomeBeforeDeduction(year, province, employmentIncome, taxData) {
+function taxBasesBeforeDeduction(year, province, employmentIncome, taxData) {
   const base = computePersonalTax(
     { year, province, employmentIncome, rrspDeduction: 0 },
     { dataOverride: taxData, roundToDollar: false }
   );
-  return Number(base.totals?.taxableIncome);
+  const federalTaxableIncome = Number(base.totals?.taxableIncome);
+  const quebecTaxableIncome = Number(base.totals?.quebecTaxableIncome);
+  return {
+    federalTaxableIncome,
+    provincialTaxableIncome:
+      String(province || "").toUpperCase() === "QC" && Number.isFinite(quebecTaxableIncome)
+        ? quebecTaxableIncome
+        : federalTaxableIncome
+  };
+}
+
+function taxableIncomeBeforeDeduction(year, province, employmentIncome, taxData) {
+  return taxBasesBeforeDeduction(year, province, employmentIncome, taxData).federalTaxableIncome;
+}
+
+function kinkTaxableBases(kink, bases) {
+  if (kink?.base === "provincial") return [bases.provincialTaxableIncome];
+  if (kink?.base === "both") {
+    return [bases.federalTaxableIncome, bases.provincialTaxableIncome];
+  }
+  return [bases.federalTaxableIncome];
 }
 
 function taxRowAtNetIncome(year, province, employmentIncome, ti0, ni, taxData) {
@@ -255,18 +275,27 @@ function taxRowAtNetIncome(year, province, employmentIncome, ti0, ni, taxData) {
 /**
  * Lowest net income where predicate(ni) is true, under fixed employment income.
  */
-function invertNetIncomePredicate(year, province, employmentIncome, taxData, predicate) {
+function invertNetIncomePredicate(year, province, employmentIncome, taxData, predicate, baseKind = "federal") {
   const code = String(province || "").toUpperCase();
-  const ti0 = taxableIncomeBeforeDeduction(year, code, employmentIncome, taxData);
+  const bases = taxBasesBeforeDeduction(year, code, employmentIncome, taxData);
+  const ti0 = baseKind === "provincial" ? bases.provincialTaxableIncome : bases.federalTaxableIncome;
+  const federalTi0 = bases.federalTaxableIncome;
   if (!(ti0 > 0)) return null;
-  if (!predicate(taxRowAtNetIncome(year, code, employmentIncome, ti0, ti0, taxData), ti0)) {
+
+  const rowAtBaseIncome = (baseNi) => {
+    const deduction = Math.max(0, ti0 - baseNi);
+    const federalNi = Math.max(0, federalTi0 - deduction);
+    return taxRowAtNetIncome(year, code, employmentIncome, federalTi0, federalNi, taxData);
+  };
+
+  if (!predicate(rowAtBaseIncome(ti0), ti0)) {
     return null;
   }
   let low = 0;
   let high = ti0;
   for (let i = 0; i < 56; i++) {
     const mid = (low + high) / 2;
-    if (predicate(taxRowAtNetIncome(year, code, employmentIncome, ti0, mid, taxData), mid)) {
+    if (predicate(rowAtBaseIncome(mid), mid)) {
       high = mid;
     } else {
       low = mid;
@@ -305,16 +334,17 @@ function findProvincialReductionFullWipeNetIncome(year, province, employmentInco
     const p = row.breakdown?.provincial || {};
     const taxBefore = Number(p.taxAfterDividendCredits ?? p.taxAfterSurtax ?? p.taxAfterCredits) || 0;
     return taxBefore > rawReduction(ni);
-  });
+  }, "provincial");
 }
 
 /** Net income where federal (or provincial) net tax becomes positive under fixed employment. */
 function findJurisdictionTaxOnsetNetIncome(year, province, employmentIncome, taxData, which) {
+  const baseKind = which === "provincial" ? "provincial" : "federal";
   return invertNetIncomePredicate(year, province, employmentIncome, taxData, (row) => {
     if (which === "federal") return Number(row.totals?.federalTax) > 0;
     if (which === "provincial") return Number(row.totals?.provTax) > 0;
     return Number(row.totals?.totalIncomeTax) > 0;
-  });
+  }, baseKind);
 }
 
 /**
@@ -351,33 +381,40 @@ function uniqueSortedAmounts(values, maxDeduction) {
  *
  * @returns {{ claimNow: number, targetThreshold: number|null, neededClaim: number }}
  */
-function claimAmountToExitCurrentBracket(taxableIncome, taxData, province, maxDeduction) {
+function claimAmountToExitCurrentBracket(taxableIncome, taxData, province, maxDeduction, provincialTaxableIncome) {
   const ti = Number(taxableIncome);
   const D = Math.max(0, Number(maxDeduction) || 0);
   if (!Number.isFinite(ti) || !(ti > 0) || !(D > 0)) {
     return { claimNow: 0, targetThreshold: null, neededClaim: 0 };
   }
 
-  const floors = [];
+  const candidates = [];
   for (const b of taxData?.federal?.brackets || []) {
     const t = Number(b.threshold);
-    if (Number.isFinite(t) && t > 0 && t < ti) floors.push(t);
+    if (Number.isFinite(t) && t > 0 && t < ti) {
+      candidates.push({ threshold: t, neededClaim: ti - t });
+    }
   }
   const code = String(province || "").toUpperCase();
+  const provincialTi = Number.isFinite(Number(provincialTaxableIncome))
+    ? Number(provincialTaxableIncome)
+    : ti;
   for (const b of taxData?.provinces?.[code]?.brackets || []) {
     const t = Number(b.threshold);
-    if (Number.isFinite(t) && t > 0 && t < ti) floors.push(t);
+    if (Number.isFinite(t) && t > 0 && t < provincialTi) {
+      candidates.push({ threshold: t, neededClaim: provincialTi - t });
+    }
   }
-  if (!floors.length) {
+  if (!candidates.length) {
     return { claimNow: 0, targetThreshold: null, neededClaim: 0 };
   }
 
-  const targetThreshold = Math.max(...floors);
-  const neededClaim = Math.max(0, ti - targetThreshold);
+  candidates.sort((a, b) => a.neededClaim - b.neededClaim);
+  const chosen = candidates[0];
   return {
-    claimNow: Math.min(D, neededClaim),
-    targetThreshold,
-    neededClaim
+    claimNow: Math.min(D, chosen.neededClaim),
+    targetThreshold: chosen.threshold,
+    neededClaim: chosen.neededClaim
   };
 }
 
@@ -436,34 +473,40 @@ function optimizeDeductionSplit({
 
   const currentTI = currentBase.before.totals.taxableIncome;
   const futureTI = futureBase.before.totals.taxableIncome;
+  const currentBases = taxBasesBeforeDeduction(currentYear, province, currentIncome, currentData);
+  const futureBases = taxBasesBeforeDeduction(futureYear, province, futureIncome, futureData);
 
   const candidates = [];
   for (const kink of collectIncomeKinkPoints(currentData, province, currentYear)) {
-    const x = deductionToReachIncome(currentTI, kink, D);
-    if (x != null) candidates.push(x);
+    for (const taxableBase of kinkTaxableBases(kink, currentBases)) {
+      const x = deductionToReachIncome(taxableBase, kink.income, D);
+      if (x != null) candidates.push(x);
+    }
   }
   for (const kink of collectIncomeKinkPoints(futureData, province, futureYear)) {
-    const later = deductionToReachIncome(futureTI, kink, D);
-    if (later != null) candidates.push(D - later);
+    for (const taxableBase of kinkTaxableBases(kink, futureBases)) {
+      const later = deductionToReachIncome(taxableBase, kink.income, D);
+      if (later != null) candidates.push(D - later);
+    }
   }
 
   // Employment-path credit / reduction full-wipe points (CPP/EI credits fixed with E).
-  const addEmploymentPathKinks = (year, income, ti, data, toClaimNow) => {
+  const addEmploymentPathKinks = (year, income, bases, data, toClaimNow) => {
     const extras = [
-      findProvincialReductionFullWipeNetIncome(year, province, income, data),
-      findJurisdictionTaxOnsetNetIncome(year, province, income, data, "federal"),
-      findJurisdictionTaxOnsetNetIncome(year, province, income, data, "provincial"),
-      findJurisdictionTaxOnsetNetIncome(year, province, income, data, "total")
+      { income: findProvincialReductionFullWipeNetIncome(year, province, income, data), base: "provincial" },
+      { income: findJurisdictionTaxOnsetNetIncome(year, province, income, data, "federal"), base: "federal" },
+      { income: findJurisdictionTaxOnsetNetIncome(year, province, income, data, "provincial"), base: "provincial" },
+      { income: findJurisdictionTaxOnsetNetIncome(year, province, income, data, "total"), base: "federal" }
     ];
     for (const kink of extras) {
-      if (kink == null) continue;
-      const amount = deductionToReachIncome(ti, kink, D);
+      if (kink.income == null) continue;
+      const amount = deductionToReachIncome(kinkTaxableBases(kink, bases)[0], kink.income, D);
       if (amount == null) continue;
       candidates.push(toClaimNow ? amount : D - amount);
     }
   };
-  addEmploymentPathKinks(currentYear, currentIncome, currentTI, currentData, true);
-  addEmploymentPathKinks(futureYear, futureIncome, futureTI, futureData, false);
+  addEmploymentPathKinks(currentYear, currentIncome, currentBases, currentData, true);
+  addEmploymentPathKinks(futureYear, futureIncome, futureBases, futureData, false);
 
   // Dense safety net for large deductions crossing many bands (still deterministic).
   if (D > 0) {
@@ -622,7 +665,13 @@ function optimizeDeductionSplit({
   // Illustrative row for the comparison table when the result is a corner:
   // claim just enough to exit the current top federal/provincial bracket.
   let bracketExitSplit = null;
-  const exitPlan = claimAmountToExitCurrentBracket(currentTI, currentData, province, D);
+  const exitPlan = claimAmountToExitCurrentBracket(
+    currentTI,
+    currentData,
+    province,
+    D,
+    currentBases.provincialTaxableIncome
+  );
   const bracketExitClaim = roundMoney(exitPlan.claimNow);
   const bracketExitCarry = Math.max(0, roundMoney(D - bracketExitClaim));
   const bracketExitInfo = {

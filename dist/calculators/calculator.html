@@ -6,15 +6,16 @@
   <title>Financial Advisor Cost Calculator – The Long Math</title>
 
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.a9bfe05385.css" />
-  <script defer src="/assets/js/site.4fbf708cdd.js"></script>
+  <script src="/assets/js/gtag-privacy-bootstrap.e11eaf2576.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css" />
+  <script defer src="/assets/js/site.945b62d627.js"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KPJPTHY30"></script>
   <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 
@@ -75,22 +76,22 @@
 
         <div class="row">
           <label for="starting_balance">Starting balance ($)</label>
-          <input id="starting_balance" type="number" />
+          <input id="starting_balance" type="number" inputmode="decimal" step="any" />
         </div>
 
         <div class="row">
           <label for="monthly_contribution">Monthly contribution ($/mo)</label>
-          <input id="monthly_contribution" type="number" />
+          <input id="monthly_contribution" type="number" inputmode="decimal" step="any" />
         </div>
 
         <div class="row">
           <label for="horizon_years">Time horizon (years)</label>
-          <input id="horizon_years" type="number" />
+          <input id="horizon_years" type="number" inputmode="decimal" step="any" />
         </div>
 
         <div class="row">
           <label for="annual_return">Expected annual return (%)</label>
-          <input id="annual_return" type="text" placeholder="e.g. 7 or 4.5" />
+          <input id="annual_return" type="text" inputmode="decimal" placeholder="e.g. 7 or 4.5" />
         </div>
 
         <div class="slider-block">
@@ -113,7 +114,7 @@
 
         <div class="row">
           <label for="custom_advisor_fee">Advisor fee (%/yr)</label>
-          <input id="custom_advisor_fee" type="text" placeholder="e.g. 1.0" />
+          <input id="custom_advisor_fee" type="text" inputmode="decimal" placeholder="e.g. 1.0" />
         </div>
 
         <!-- MER -->
@@ -128,7 +129,7 @@
 
         <div class="row">
           <label for="mer_pct">MER (%/yr)</label>
-          <input id="mer_pct" type="text" placeholder="e.g. 2.0" />
+          <input id="mer_pct" type="text" inputmode="decimal" placeholder="e.g. 2.0" />
         </div>
       </section>
 
@@ -294,7 +295,7 @@
 
   <!-- Logic -->
   <script src="/assets/js/calculator.engine.a07301bca3.js"></script>
-  <script src="/assets/js/calculator.ui.21608883f0.js"></script>
+  <script src="/assets/js/calculator.ui.4a90d68e31.js"></script>
 
   <div id="footerMount"></div>
 

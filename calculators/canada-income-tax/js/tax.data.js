@@ -253,6 +253,28 @@ function validatePayroll(data) {
     assert(isFiniteNumber(data.cpp2.maxAdditionalEarnings) && data.cpp2.maxAdditionalEarnings >= 0, "payroll.json: cpp2.maxAdditionalEarnings must be >= 0");
     assert(isFiniteNumber(data.cpp2.maxAdditionalContribution) && data.cpp2.maxAdditionalContribution >= 0, "payroll.json: cpp2.maxAdditionalContribution must be >= 0");
   }
+
+  // Quebec payroll blocks are optional so historical CPP/EI files still load.
+  // The Quebec calculation path throws if a selected Quebec year is missing them.
+  if (data.qpp) {
+    assert(isFiniteNumber(data.qpp.rate) && data.qpp.rate >= 0 && data.qpp.rate <= 1, "payroll.json: qpp.rate must be 0..1");
+    assert(isFiniteNumber(data.qpp.baseRate) && data.qpp.baseRate >= 0 && data.qpp.baseRate <= 1, "payroll.json: qpp.baseRate must be 0..1");
+    assert(isFiniteNumber(data.qpp.firstAdditionalRate) && data.qpp.firstAdditionalRate >= 0 && data.qpp.firstAdditionalRate <= 1, "payroll.json: qpp.firstAdditionalRate must be 0..1");
+    assert(isFiniteNumber(data.qpp.basicExemption) && data.qpp.basicExemption >= 0, "payroll.json: qpp.basicExemption must be >= 0");
+    assert(isFiniteNumber(data.qpp.maxPensionableEarnings) && data.qpp.maxPensionableEarnings >= 0, "payroll.json: qpp.maxPensionableEarnings must be >= 0");
+    assert(isFiniteNumber(data.qpp.maxContribution) && data.qpp.maxContribution >= 0, "payroll.json: qpp.maxContribution must be >= 0");
+  }
+  if (data.eiQuebec) {
+    assert(isFiniteNumber(data.eiQuebec.rate) && data.eiQuebec.rate >= 0 && data.eiQuebec.rate <= 1, "payroll.json: eiQuebec.rate must be 0..1");
+    assert(isFiniteNumber(data.eiQuebec.maxInsurableEarnings) && data.eiQuebec.maxInsurableEarnings >= 0, "payroll.json: eiQuebec.maxInsurableEarnings must be >= 0");
+    assert(isFiniteNumber(data.eiQuebec.maxPremium) && data.eiQuebec.maxPremium >= 0, "payroll.json: eiQuebec.maxPremium must be >= 0");
+  }
+  if (data.qpip) {
+    assert(isFiniteNumber(data.qpip.employeeRate) && data.qpip.employeeRate >= 0 && data.qpip.employeeRate <= 1, "payroll.json: qpip.employeeRate must be 0..1");
+    assert(isFiniteNumber(data.qpip.selfEmployedRate) && data.qpip.selfEmployedRate >= 0 && data.qpip.selfEmployedRate <= 1, "payroll.json: qpip.selfEmployedRate must be 0..1");
+    assert(isFiniteNumber(data.qpip.maxInsurableEarnings) && data.qpip.maxInsurableEarnings >= 0, "payroll.json: qpip.maxInsurableEarnings must be >= 0");
+    assert(isFiniteNumber(data.qpip.maxEmployeePremium) && data.qpip.maxEmployeePremium >= 0, "payroll.json: qpip.maxEmployeePremium must be >= 0");
+  }
 }
 
 /**

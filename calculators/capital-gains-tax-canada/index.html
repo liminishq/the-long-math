@@ -141,7 +141,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 <body>
@@ -188,8 +188,8 @@
           <div class="field" data-mode-panel="progressive">
             <label for="tax_year">Tax year</label>
             <select id="tax_year" aria-label="Tax year">
-              <option value="2025" selected>2025</option>
               <option value="2026">2026</option>
+              <option value="2025">2025</option>
             </select>
           </div>
 

@@ -20,7 +20,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 <body>
@@ -78,7 +78,7 @@
           <label for="selfEmploymentIncome">Self-Employment Income</label>
           <input type="text" id="selfEmploymentIncome" placeholder="0" value="" inputmode="decimal">
           <div class="field-help">
-            Included in income for federal and provincial tax. Outside Quebec, the calculator models self-employed CPP cash contributions and the related lines 22200 / 31000 deduction-and-credit split. Quebec QPP/QPIP remains outside the current version.
+            Included in income for federal and provincial tax. Outside Quebec, the calculator models self-employed CPP cash contributions and the related lines 22200 / 31000 deduction-and-credit split. In Quebec, the calculator models self-employed QPP cash contributions and the federal deduction-and-credit split, plus the Quebec line 248 deduction. Self-employed QPIP is included.
           </div>
         </div>
 
@@ -122,7 +122,7 @@
         <div class="field">
           <label for="taxPaid">Income tax already paid (federal + provincial or territorial only)</label>
           <input type="text" id="taxPaid" placeholder="0" value="" inputmode="decimal">
-          <div class="helper" style="margin-top: 6px;">Enter the sum of <strong>federal</strong> and <strong>provincial or territorial income tax</strong> you have already paid for this year—for example from income tax amounts on your T4, RL-1, or other slips, or from instalments you remitted. <strong>Do not include CPP or EI</strong>; those are estimated separately and count only toward <strong>Total tax burden</strong>. Do not enter RRSP/FHSA amounts here (those are deductions above, not tax paid).</div>
+          <div class="helper" id="taxPaidHelper" style="margin-top: 6px;">Enter the sum of <strong>federal</strong> and <strong>provincial or territorial income tax</strong> you have already paid for this year—for example from income tax amounts on your T4, RL-1, or other slips, or from instalments you remitted. <strong>Do not include CPP or EI</strong>; those are estimated separately and count only toward <strong>Total tax burden</strong>. Do not enter RRSP/FHSA amounts here (those are deductions above, not tax paid).</div>
         </div>
 
         <div style="margin-top: 20px; padding: 14px; border: 1px solid rgba(217,180,106,.35); border-radius: 12px; background: linear-gradient(180deg, rgba(217,180,106,.10), rgba(217,180,106,.04));">
@@ -204,13 +204,13 @@
           <div class="result prominent">
             <p class="k">Total Tax Burden</p>
             <p class="v" id="totalBurden">$–</p>
-            <p class="subl">Income tax + CPP + EI</p>
+            <p class="subl" id="totalBurdenNote">Income tax + CPP + EI</p>
           </div>
 
           <div class="result" id="refundOrOwingResult">
             <p class="k" id="refundOrOwingLabel">Tax balance (income tax)</p>
             <p class="v" id="refundOrOwing">$–</p>
-            <p class="subl">(Federal income tax + provincial or territorial income tax) − income tax already paid (the field above). CPP and EI are not included; see <strong>Total tax burden</strong> for income tax plus CPP and EI.</p>
+            <p class="subl" id="refundOrOwingNote">(Federal income tax + provincial or territorial income tax) − income tax already paid (the field above). CPP and EI are not included; see <strong>Total tax burden</strong> for income tax plus CPP and EI.</p>
           </div>
 
           <div class="result">
@@ -224,19 +224,34 @@
           </div>
 
           <div class="result">
-            <p class="k">CPP Contributions</p>
+            <p class="k" id="cppLabel">CPP Contributions</p>
             <p class="v" id="cpp">$–</p>
           </div>
 
           <div class="result">
-            <p class="k">EI Contributions</p>
+            <p class="k" id="eiLabel">EI Contributions</p>
             <p class="v" id="ei">$–</p>
+          </div>
+
+          <div class="result" id="qpipRow" hidden>
+            <p class="k">QPIP premiums</p>
+            <p class="v" id="qpip">$–</p>
+          </div>
+
+          <div class="result" id="hsfRow" hidden>
+            <p class="k">Quebec health services fund</p>
+            <p class="v" id="hsf">$–</p>
+          </div>
+
+          <div class="result" id="abatementRow" hidden>
+            <p class="k">Federal Quebec abatement</p>
+            <p class="v" id="quebecAbatement">$–</p>
           </div>
 
           <div class="result prominent">
             <p class="k">Total Take-Home Pay</p>
             <p class="v" id="takeHomeAfterPayroll">$–</p>
-            <p class="subl">Total income minus federal and provincial income tax, CPP, and EI</p>
+            <p class="subl" id="takeHomeNote">Total income minus federal and provincial income tax, CPP, and EI</p>
           </div>
 
           <div class="result">
@@ -293,7 +308,8 @@
 
         <section class="result-share-block" id="tax_share_block" aria-labelledby="tax-share-heading">
           <h3 id="tax-share-heading" class="result-share-title">Save, export &amp; share scenario</h3>
-          <p class="result-share-copy">Download structured results (CSV), save a snapshot image, or copy a link that restores your inputs and outputs.</p>
+          <p class="result-share-copy">Download structured results (CSV), save a snapshot image, or copy a link that restores your inputs on this page.</p>
+          <p class="result-share-helper">Copying or sharing a link voluntarily sends the encoded financial inputs to anyone who opens that URL. New links store inputs in the address fragment (<code>#s=…</code>). Older query-string links may still work and can appear in server logs or referrers.</p>
           <div class="result-share-actions">
             <button type="button" id="tax_export_csv_btn">Download CSV</button>
             <button type="button" id="tax_share_result_btn">Share scenario</button>
@@ -353,7 +369,7 @@
           </details>
 
           <details class="method-item">
-            <summary><strong>CPP and EI Calculations</strong></summary>
+            <summary><strong id="payrollBreakdownTitle">CPP and EI Calculations</strong></summary>
             <div id="payrollBreakdown" class="breakdown-content"></div>
           </details>
 

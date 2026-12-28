@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>RRSP Contribution Room &amp; Tax Refund Calculator – The Long Math</title>
-  <meta name="description" content="Estimate your available RRSP contribution room, deductible contribution amount, estimated tax refund, after-tax cost, and remaining room using explicit assumptions." />
+  <meta name="description" content="Estimate available RRSP contribution room, the deductible contribution, and the estimated income-tax reduction from that deduction. The tax figure is not a CRA refund cheque." />
   <link rel="canonical" href="https://www.thelongmath.com/calculators/rrsp-contribution-room-tax-refund/" />
 
   <!-- Site-wide theme + styles -->
@@ -22,7 +22,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 
@@ -33,10 +33,10 @@
     <header>
       <h1>RRSP Contribution Room &amp; Tax Refund Calculator</h1>
       <p class="lead">
-        Estimate your available RRSP room, deductible contribution, tax refund, and after-tax contribution cost using explicit assumptions.
+        Estimate available RRSP room, the deductible contribution, the estimated income-tax reduction from that deduction, and the after-tax contribution cost using explicit assumptions.
       </p>
       <p class="lead">
-        This calculator models contribution room, deduction limits, and the tax impact of an RRSP contribution based on simplified CRA-style rules.
+        The page title keeps the familiar RRSP refund calculator name. The headline tax result is an estimated reduction in personal income tax, not the refund cheque CRA may issue after withholding, instalments, and other return items.
       </p>
       <p class="lead" style="margin-top: 12px; font-weight: 600;">
         <strong>No opinions. No hidden assumptions. Just arithmetic.</strong>
@@ -56,10 +56,10 @@
           <button type="button" class="mode-btn" id="mode_btn_advanced" role="tab" aria-selected="false" data-mode="advanced">Advanced</button>
         </div>
         <p class="mode-helper" id="mode_helper_simple">
-          Simple mode shows the core inputs only. Advanced mode adds pension adjustments, CRA override, and refund method controls.
+          Simple mode shows the core inputs only. Advanced mode adds pension adjustments and CRA deduction-limit override.
         </p>
         <p class="mode-helper hidden" id="mode_helper_advanced">
-          Advanced mode exposes pension adjustments, CRA deduction limit override, and refund method choices. Simple mode keeps those at defaults.
+          Advanced mode exposes pension adjustments and CRA RRSP deduction limit override. Simple mode keeps those at defaults.
         </p>
       </div>
 
@@ -74,19 +74,19 @@
             <div class="field">
               <label for="tax_year">Tax year being evaluated</label>
               <select id="tax_year">
+                <option value="2026" selected>2026</option>
                 <option value="2025">2025</option>
-                <option value="2026">2026</option>
               </select>
-              <div class="help-text">Year for which you want to estimate RRSP room and refund.</div>
+              <div class="help-text">Year for which you want to estimate RRSP room and the income-tax reduction from the deduction.</div>
             </div>
 
             <div class="field">
               <label for="unused_room">Unused RRSP room carried forward (CAD)</label>
               <input id="unused_room" type="text" inputmode="decimal" placeholder="0" />
               <div class="help-text">
-                Total RRSP room carried forward into this year from past contribution room. Check your CRA Notice of Assessment or
+                Total RRSP room carried forward into this year from past contribution room. This model assumes you have no previously made RRSP contributions that remain undeducted. If you contributed in an earlier year without claiming the deduction, reduce the room you use here or consult your
                 <a href="https://www.canada.ca/en/revenue-agency/services/e-services/e-services-individuals/account-individuals.html" target="_blank" rel="noopener noreferrer">CRA My Account</a>
-                to verify.
+                available contribution room.
               </div>
             </div>
           </section>
@@ -97,7 +97,7 @@
             <div class="field">
               <label for="taxable_before">This year’s taxable income before this RRSP deduction (CAD)</label>
               <input id="taxable_before" type="text" inputmode="decimal" placeholder="0" />
-              <div class="help-text">Best estimate of your taxable income for this tax year before claiming this RRSP deduction. Required for the refund estimate.</div>
+              <div class="help-text">Best estimate of taxable income for this tax year before claiming this RRSP deduction. This is not treated as employment income. The tax estimate also assumes net income equals taxable income before this deduction. Required for the income-tax reduction estimate.</div>
             </div>
 
             <div class="field">
@@ -112,13 +112,14 @@
                 <option value="">Select...</option>
               </select>
               <div id="province_error" class="error-text" aria-live="polite"></div>
-              <div class="help-text">Province or territory of residence for tax purposes.</div>
+              <div class="help-text">Province or territory of residence for tax purposes. The entered amount is treated as other income, so Quebec QPP, EI, QPIP, and the deduction for workers are not applied. The federal Quebec abatement and, where Schedule F applies, the health services fund can still affect the result.</div>
+              <div id="calc_error" class="error-text" aria-live="polite"></div>
             </div>
 
             <div class="field">
               <label for="planned_contribution">Planned RRSP contribution for this tax year (CAD)</label>
               <input id="planned_contribution" type="text" inputmode="decimal" placeholder="0" />
-              <div class="help-text">Amount you plan to contribute for the selected tax year. This is what the calculator tests against your room and refund.</div>
+              <div class="help-text">Amount you plan to contribute for the selected tax year. The deductible amount is the contribution capped by available room. Tax is reduced by the deduction, not by the contribution itself.</div>
             </div>
           </section>
 
@@ -146,7 +147,7 @@
                 <label for="cra_override_toggle">Use CRA deduction limit override</label>
               </div>
               <div class="help-text">
-                This estimate is not your official CRA deduction limit. Use your Notice of Assessment amount if you want to start from CRA’s recorded figure.
+                Enter the RRSP deduction limit shown on your Notice of Assessment if you want that figure to cap the deductible amount. The deduction limit is not always the same as your available contribution room when prior contributions remain undeducted. Always confirm how much new contribution room you have before contributing.
               </div>
             </div>
 
@@ -155,16 +156,6 @@
               <input id="cra_limit" type="text" inputmode="decimal" placeholder="0" />
             </div>
 
-            <div class="field">
-              <label>Refund method</label>
-              <div class="refund-toggle" role="radiogroup" aria-label="Refund estimation method">
-                <button type="button" class="refund-btn active" data-method="progressive">Progressive tax estimate</button>
-                <button type="button" class="refund-btn" data-method="marginal">Simple marginal-rate estimate</button>
-              </div>
-              <div class="help-text">
-                Progressive mode recalculates tax before and after the RRSP deduction using combined federal and provincial brackets.
-              </div>
-            </div>
           </section>
         </article>
 
@@ -195,10 +186,10 @@
             </div>
 
             <div class="result-card">
-              <h3 class="result-title">Estimated income-tax saving</h3>
+              <h3 class="result-title">Estimated income-tax reduction</h3>
               <p class="result-value" id="out_refund">$–</p>
               <p class="result-note" id="out_refund_method_note">
-                Estimated by recalculating income tax before and after the RRSP deduction — not a CRA refund cheque amount.
+                Estimated income-tax reduction = income tax without this RRSP deduction minus income tax with this RRSP deduction, using the shared personal tax engine. This is not a CRA refund cheque.
               </p>
             </div>
 
@@ -223,11 +214,27 @@
               <div class="value" id="out_excess_contribution">$–</div>
             </div>
             <div class="secondary-row">
-              <div class="label">Marginal tax rate used (simple mode)</div>
+              <div class="label">Income tax before this RRSP deduction</div>
+              <div class="value" id="out_tax_before">$–</div>
+            </div>
+            <div class="secondary-row">
+              <div class="label">Income tax after this RRSP deduction</div>
+              <div class="value" id="out_tax_after">$–</div>
+            </div>
+            <div class="secondary-row">
+              <div class="label">Federal income-tax reduction</div>
+              <div class="value" id="out_federal_reduction">$–</div>
+            </div>
+            <div class="secondary-row">
+              <div class="label">Provincial or territorial income-tax reduction</div>
+              <div class="value" id="out_provincial_reduction">$–</div>
+            </div>
+            <div class="secondary-row">
+              <div class="label">Marginal tax rate at starting taxable income</div>
               <div class="value" id="out_marginal_rate">–%</div>
             </div>
             <div class="secondary-row">
-              <div class="label">Effective tax saving % of contribution</div>
+              <div class="label">Effective tax reduction as % of planned contribution</div>
               <div class="value" id="out_effective_refund">–%</div>
             </div>
           </div>
@@ -235,12 +242,33 @@
           <div class="explainer-box">
             <p><strong>About this estimate:</strong></p>
             <p>
-              This tool estimates RRSP contribution room and tax refund using simplified rules. Your official CRA RRSP deduction limit may differ and always controls how much you can deduct.
+              This tool estimates RRSP contribution room and the income-tax reduction from an RRSP deduction. Your official CRA RRSP deduction limit and available contribution room may differ from this estimate and always control what you can contribute and deduct.
             </p>
             <p>
-              Refunds are estimated using combined federal and provincial income tax brackets for the selected year and province. CPP, EI, and all other credits and deductions beyond this RRSP deduction are not modelled here.
+              This model assumes no previously made undeducted RRSP contributions. If you contributed in a prior year without deducting the amount, available contribution room is lower than the RRSP deduction limit alone would suggest.
+            </p>
+            <p>
+              The headline tax figure is income tax without the deduction minus income tax with the deduction. It uses the shared personal tax engine for the selected year and province, treating the entered taxable income as other income and assuming net income equals taxable income before this deduction. CPP and EI are not reduced by an RRSP deduction and are not inferred from taxable income. Canada Employment Amount, age, pension, spouse, dependant, donation, withholding, and income-tested benefit amounts are not collected and are not modelled.
+            </p>
+            <p>
+              The marginal tax rate shown is informational only. It is not multiplied by the deduction to produce the headline result.
+            </p>
+            <p>
+              An actual CRA refund depends on tax already withheld, instalments, and other return items that this calculator does not collect.
             </p>
           </div>
+
+          <section class="result-share-block" id="rrsp_refund_share_block" aria-labelledby="rrsp-refund-share-heading">
+            <h3 id="rrsp-refund-share-heading" class="result-share-title">Save &amp; share scenario</h3>
+            <p class="result-share-copy">Copy a link that restores your inputs on this page, or save a snapshot image of the current estimate.</p>
+            <p class="result-share-helper">Sharing a link voluntarily sends encoded financial inputs to the recipient. New links use an address fragment (<code>#s=…</code>).</p>
+            <div class="result-share-actions">
+              <button type="button" id="rrsp_share_result_btn">Share scenario</button>
+              <button type="button" id="rrsp_download_result_btn">Save this calculation</button>
+              <button type="button" id="rrsp_copy_result_link_btn">Copy shareable link</button>
+            </div>
+            <p class="result-share-status" id="rrsp_result_share_status" aria-live="polite"></p>
+          </section>
         </article>
       </div>
     </div>
@@ -299,6 +327,7 @@
   <div id="footerMount"></div>
 
   <!-- Scripts -->
+  <script defer src="/assets/js/calculator-share.js?v=20260426"></script>
   <script type="module" src="/calculators/rrsp-contribution-room-tax-refund/ui.js"></script>
 </body>
 </html>

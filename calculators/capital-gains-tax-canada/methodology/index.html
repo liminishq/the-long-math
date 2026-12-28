@@ -17,7 +17,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 
@@ -113,6 +113,7 @@
         <code>computePersonalTax</code> as source-neutral <code>otherIncome</code> (not employment income),
         with employment and self-employment incomes set to 0. The shared engine therefore does not generate
         CPP or EI premiums/credits or the Canada Employment Amount from I<sub>before</sub> alone.
+        For Quebec, the same other-income mapping means QPP, Quebec EI, QPIP, and the deduction for workers are not generated from I<sub>before</sub>. The federal Quebec abatement still applies to income tax. The health services fund can change when the capital gain changes Schedule F income; that contribution is not included in the additional income-tax figure.
         Ordinary federal/provincial brackets, the basic personal amount, and other generally applicable mechanics still apply.
       </p>
       <p>

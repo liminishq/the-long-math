@@ -6,15 +6,16 @@
   <title>Flat-Fee or Hourly Advisor Cost Calculator – The Long Math</title>
 
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.a9bfe05385.css">
-  <script defer src="/assets/js/site.4fbf708cdd.js"></script>
+  <script src="/assets/js/gtag-privacy-bootstrap.e11eaf2576.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css">
+  <script defer src="/assets/js/site.945b62d627.js"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KPJPTHY30"></script>
   <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 
@@ -55,22 +56,22 @@
         <div class="fee-cost-input-fields">
         <div class="fee-cost-field">
           <label for="starting_balance">Starting balance ($)</label>
-          <input id="starting_balance" type="number" />
+          <input id="starting_balance" type="number" inputmode="decimal" step="any" />
         </div>
 
         <div class="fee-cost-field">
           <label for="monthly_contribution">Monthly contribution ($/mo)</label>
-          <input id="monthly_contribution" type="number" />
+          <input id="monthly_contribution" type="number" inputmode="decimal" step="any" />
         </div>
 
         <div class="fee-cost-field">
           <label for="horizon_years">Time horizon (years)</label>
-          <input id="horizon_years" type="number" />
+          <input id="horizon_years" type="number" inputmode="decimal" step="any" />
         </div>
 
         <div class="fee-cost-field">
           <label for="annual_return">Expected annual return (%)</label>
-          <input id="annual_return" type="text" placeholder="e.g. 7 or 4.5" />
+          <input id="annual_return" type="text" inputmode="decimal" placeholder="e.g. 7 or 4.5" />
         </div>
 
         <div class="slider-block">
@@ -108,7 +109,7 @@
         <div id="fields_flat" class="fee-model-fields">
           <div class="fee-cost-field">
             <label for="flat_fee">Flat fee per year ($)</label>
-            <input id="flat_fee" type="number" />
+            <input id="flat_fee" type="number" inputmode="decimal" step="any" />
           </div>
 
           <div class="toggle">
@@ -119,7 +120,7 @@
           <div id="fields_fee_increase" class="fee-increase-fields" style="display: none;">
             <div class="fee-cost-field">
               <label for="fee_increase_pct">Annual fee increase (%)</label>
-              <input id="fee_increase_pct" type="text" placeholder="e.g. 2.0" />
+              <input id="fee_increase_pct" type="text" inputmode="decimal" placeholder="e.g. 2.0" />
             </div>
           </div>
         </div>
@@ -128,12 +129,12 @@
         <div id="fields_hourly" class="fee-model-fields" style="display: none;">
           <div class="fee-cost-field">
             <label for="hourly_rate">Hourly rate ($/hr)</label>
-            <input id="hourly_rate" type="number" />
+            <input id="hourly_rate" type="number" inputmode="decimal" step="any" />
           </div>
 
           <div class="fee-cost-field">
             <label for="hours_per_year">Hours per year</label>
-            <input id="hours_per_year" type="number" />
+            <input id="hours_per_year" type="number" inputmode="decimal" step="any" />
           </div>
 
           <div class="toggle">
@@ -144,7 +145,7 @@
           <div id="fields_fee_increase_hourly" class="fee-increase-fields" style="display: none;">
             <div class="fee-cost-field">
               <label for="fee_increase_pct_hourly">Annual fee increase (%)</label>
-              <input id="fee_increase_pct_hourly" type="text" placeholder="e.g. 2.0" />
+              <input id="fee_increase_pct_hourly" type="text" inputmode="decimal" placeholder="e.g. 2.0" />
             </div>
           </div>
         </div>
@@ -153,7 +154,7 @@
         <div id="fields_aum" class="fee-model-fields" style="display: none;">
           <div class="fee-cost-field">
             <label for="aum_fee_pct">AUM fee (%/yr)</label>
-            <input id="aum_fee_pct" type="text" placeholder="e.g. 1.0" />
+            <input id="aum_fee_pct" type="text" inputmode="decimal" placeholder="e.g. 1.0" />
           </div>
         </div>
 
@@ -280,7 +281,7 @@
           <div class="method-item">
             <strong>Consistency with AUM calculator</strong>
             <div>
-              When the same AUM percentage, return assumptions, and contribution schedule are used, this calculator produces the same numerical results as the AUM-based advisor cost calculator.
+              When the same AUM percentage, return assumptions, and contribution schedule are used, this calculator is designed to match the AUM-based advisor cost calculator. Contribution timing still differs: this tool applies monthly contributions at month-end, while the AUM advisor calculator applies them at month-start, so results can differ for timing alone.
             </div>
           </div>
 
@@ -323,7 +324,7 @@
 
   <!-- Logic -->
   <script defer src="./engine.js"></script>
-  <script defer src="/assets/js/calculator-share.7c41e5f4f7.js"></script>
+  <script defer src="/assets/js/calculator-share.25a6d0c237.js"></script>
   <script defer src="./ui.js"></script>
 
   <!-- Theme toggle -->

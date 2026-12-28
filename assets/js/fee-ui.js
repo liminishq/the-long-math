@@ -138,10 +138,12 @@
 
       const diff = noFee - withFee;
       const pct = noFee === 0 ? NaN : diff / noFee;
+      const noDisp = Math.round(noFee);
+      const withDisp = Math.round(withFee);
 
       setText("outNoFee", fmtMoney(noFee));
       setText("outWithFee", fmtMoney(withFee));
-      setText("outDiff", fmtMoney(diff));
+      setText("outDiff", fmtMoney(noDisp - withDisp));
       setText("outPct", fmtPctDec(pct, 1));
     }
 

@@ -6,6 +6,8 @@
 import { computePersonalTax, compareIncomeReduction } from './tax.engine.js';
 import { getTaxDataBundle, normalizeProvince } from './tax.data.js';
 import { formatCurrency, formatPercent, parseInput } from './format.js';
+import { defaultOfficialTaxYear, isOfficialTaxYear } from './tax.indexation.js';
+import { buildTaxShareScenario, parseTaxShareQuery } from './tax.share.js';
 
 const MARGINAL_DEDUCTION_PROBE = 1000;
 let taxDataLoaded = false;
@@ -66,16 +68,15 @@ export async function initUI() {
     provinceSelect.appendChild(option);
   });
 
-  // Set default year
+  const defaultYear = defaultOfficialTaxYear();
   const yearSelect = document.getElementById('year');
-  if (yearSelect) {
-    yearSelect.value = '2026';
-  }
+  if (yearSelect) yearSelect.value = String(defaultYear);
+  applyScenarioFromUrl();
 
-  // Use setTimeout to ensure DOM is updated before setting value
+  // Use setTimeout to ensure DOM is updated before applying UI defaults
   setTimeout(() => {
-    // Set default province to Ontario (after options are added and DOM is updated)
-    if (provinceSelect.options.length > 1) {
+    // Default to Ontario only when no valid province was restored from a share link.
+    if (provinceSelect.options.length > 1 && !provinceSelect.value) {
       provinceSelect.value = 'ON';
     }
     
@@ -96,10 +97,12 @@ export async function initUI() {
 
   // Load tax data
   try {
-    taxDataBundle = await getTaxDataBundle(2026);
+    const initialYear = parseInt(document.getElementById('year')?.value, 10) || defaultYear;
+    taxDataBundle = await getTaxDataBundle(initialYear);
     taxDataLoaded = true;
   } catch (error) {
     console.error('Failed to load tax data:', error);
+    clearResults();
     showError('Failed to load tax data. Please refresh the page.');
     return;
   }
@@ -142,10 +145,11 @@ function attachEventListeners() {
   const yearSelect = document.getElementById('year');
   if (yearSelect) {
     yearSelect.addEventListener('change', async () => {
-      const y = parseInt(yearSelect.value, 10) || 2026;
+      const y = parseInt(yearSelect.value, 10) || defaultOfficialTaxYear();
       const requestSeq = ++taxDataRequestSeq;
       try {
         taxDataLoaded = false;
+        clearResults();
         const bundle = await getTaxDataBundle(y);
         if (requestSeq !== taxDataRequestSeq) return;
         taxDataBundle = bundle;
@@ -154,6 +158,8 @@ function attachEventListeners() {
         calculate();
       } catch (error) {
         if (requestSeq !== taxDataRequestSeq) return;
+        taxDataLoaded = false;
+        clearResults();
         console.error('Failed to load tax data for year', y, error);
         showError('Failed to load tax data for the selected year. Please try again.');
       }
@@ -374,7 +380,7 @@ function getInputs() {
 }
 
 const QC_SCOPE_WARNING =
-  'Quebec personal tax (QPP, QPIP, TP-1) is not form-verified in this version. Figures may not match a Quebec return.';
+  'Quebec results use the shared annual-return model: federal Quebec abatement, QPP/QPP2, Quebec EI, QPIP, the deduction for workers, and the individual health services fund contribution where the inputs support it. This is not a complete TP-1. Prescription-drug premiums, solidarity and family credits, spouse or dependant amounts, and the 65–72 QPP stop-contribution election are not modelled.';
 
 /** Show v1 out-of-scope notice for Quebec; returns true if warning is displayed. */
 function setProvinceScopeWarning(province) {
@@ -496,6 +502,56 @@ function renderResults(result, marginalDeduction = null) {
   document.getElementById('provTax').textContent = formatCurrency(totals.provTax);
   document.getElementById('cpp').textContent = formatCurrency(totals.cpp);
   document.getElementById('ei').textContent = formatCurrency(totals.ei);
+  const provinceCode = normalizeProvince(document.getElementById('province')?.value);
+  const isQuebec = provinceCode === 'QC';
+  const cppLabel = document.getElementById('cppLabel');
+  const eiLabel = document.getElementById('eiLabel');
+  if (cppLabel) cppLabel.textContent = isQuebec ? 'QPP contributions' : 'CPP Contributions';
+  if (eiLabel) eiLabel.textContent = isQuebec ? 'Quebec EI premiums' : 'EI Contributions';
+  const qpipRow = document.getElementById('qpipRow');
+  const hsfRow = document.getElementById('hsfRow');
+  const abatementRow = document.getElementById('abatementRow');
+  if (qpipRow) {
+    qpipRow.hidden = !isQuebec;
+    const qpipEl = document.getElementById('qpip');
+    if (qpipEl) qpipEl.textContent = formatCurrency(totals.qpip || 0);
+  }
+  if (hsfRow) {
+    hsfRow.hidden = !isQuebec;
+    const hsfEl = document.getElementById('hsf');
+    if (hsfEl) hsfEl.textContent = formatCurrency(totals.hsf || 0);
+  }
+  if (abatementRow) {
+    abatementRow.hidden = !isQuebec;
+    const abatementEl = document.getElementById('quebecAbatement');
+    if (abatementEl) abatementEl.textContent = formatCurrency(totals.quebecAbatement || 0);
+  }
+  const burdenNote = document.getElementById('totalBurdenNote');
+  if (burdenNote) {
+    burdenNote.textContent = isQuebec
+      ? 'Income tax + QPP + Quebec EI + QPIP + health services fund'
+      : 'Income tax + CPP + EI';
+  }
+  const takeHomeNote = document.getElementById('takeHomeNote');
+  if (takeHomeNote) {
+    takeHomeNote.textContent = isQuebec
+      ? 'Total income minus federal and Quebec income tax, QPP, Quebec EI, QPIP, and health services fund'
+      : 'Total income minus federal and provincial income tax, CPP, and EI';
+  }
+  const payrollTitle = document.getElementById('payrollBreakdownTitle');
+  if (payrollTitle) payrollTitle.textContent = isQuebec ? 'QPP, Quebec EI, QPIP, and HSF Calculations' : 'CPP and EI Calculations';
+  const refundNote = document.getElementById('refundOrOwingNote');
+  if (refundNote) {
+    refundNote.innerHTML = isQuebec
+      ? '(Federal income tax + Quebec income tax) − income tax already paid (the field above). QPP, Quebec EI, QPIP, and the health services fund are not included; see <strong>Total tax burden</strong> for income tax plus those contributions.'
+      : '(Federal income tax + provincial or territorial income tax) − income tax already paid (the field above). CPP and EI are not included; see <strong>Total tax burden</strong> for income tax plus CPP and EI.';
+  }
+  const taxPaidHelper = document.getElementById('taxPaidHelper');
+  if (taxPaidHelper) {
+    taxPaidHelper.innerHTML = isQuebec
+      ? 'Enter the sum of <strong>federal</strong> and <strong>Quebec income tax</strong> you have already paid for this year—for example from income tax amounts on your T4, RL-1, or other slips, or from instalments you remitted. <strong>Do not include QPP, Quebec EI, or QPIP</strong>; those are estimated separately and count only toward <strong>Total tax burden</strong>. Do not enter RRSP/FHSA amounts here (those are deductions above, not tax paid).'
+      : 'Enter the sum of <strong>federal</strong> and <strong>provincial or territorial income tax</strong> you have already paid for this year—for example from income tax amounts on your T4, RL-1, or other slips, or from instalments you remitted. <strong>Do not include CPP or EI</strong>; those are estimated separately and count only toward <strong>Total tax burden</strong>. Do not enter RRSP/FHSA amounts here (those are deductions above, not tax paid).';
+  }
   
   // Check if values exist before formatting
   const takeHome = totals.takeHomeAfterPayroll;
@@ -617,6 +673,17 @@ function renderBreakdown(result) {
 
   // Federal brackets
   renderBrackets('federalBrackets', breakdown.federal.bracketLines, breakdown.federal.baseTax, breakdown.federal.credits, breakdown.federal.dtcApplied, breakdown.federal.netTax);
+  if (breakdown.federal.quebecAbatement > 0) {
+    const federalContainer = document.getElementById('federalBrackets');
+    const basicEl = document.createElement('div');
+    basicEl.className = 'breakdown-line';
+    basicEl.innerHTML = `<strong>Basic federal tax:</strong> ${formatCurrency(breakdown.federal.basicFederalTax ?? breakdown.federal.taxAfterDividendCredits)}`;
+    federalContainer.appendChild(basicEl);
+    const abatementEl = document.createElement('div');
+    abatementEl.className = 'breakdown-line';
+    abatementEl.innerHTML = `<strong>Federal Quebec abatement (16.5% of basic federal tax):</strong> ${formatCurrency(breakdown.federal.quebecAbatement)}`;
+    federalContainer.appendChild(abatementEl);
+  }
 
   // Provincial brackets
   renderBrackets('provincialBrackets', breakdown.provincial.bracketLines, breakdown.provincial.baseTax, breakdown.provincial.credits, breakdown.provincial.dtcApplied, breakdown.provincial.netTax, breakdown.provincial.surtaxes, breakdown.provincial.premiums);
@@ -869,7 +936,17 @@ function renderPayroll(payroll) {
   div.className = 'breakdown-section';
   
   const cpp = payroll.cpp;
-  div.innerHTML += `
+  const isQpp = cpp.plan === 'QPP';
+  div.innerHTML += isQpp ? `
+    <h4>QPP</h4>
+    <p>Pensionable earnings: ${formatCurrency(cpp.pensionableEarnings)}</p>
+    <p>Base QPP (federal line 30800 credit): ${formatCurrency(cpp.cppBaseCreditable ?? 0)}</p>
+    <p>First additional QPP (federal line 22215 deduction): ${formatCurrency(cpp.cppFirstAdditionalDeductible ?? 0)}</p>
+    ${cpp.cpp2 > 0 ? `<p>QPP2 (federal line 22215 deduction): ${formatCurrency(cpp.cpp2Deductible ?? cpp.cpp2)}</p>` : ''}
+    <p>Total QPP cash contribution: ${formatCurrency(cpp.cpp)}</p>
+    <p>Quebec line 248 QPP deduction: ${formatCurrency(cpp.quebecDeduction ?? cpp.cppDeductible ?? 0)}</p>
+    <p class="formula-meta">Quebec does not grant a separate QPP credit; the basic personal amount takes QPP into account. Enhanced QPP is deducted on both returns.</p>
+  ` : `
     <h4>CPP</h4>
     <p>Pensionable Earnings (CPP1): ${formatCurrency(cpp.pensionableEarnings)}</p>
     <p>Base CPP (line 30800 credit): ${formatCurrency(cpp.cppBaseCreditable ?? 0)}</p>
@@ -880,11 +957,27 @@ function renderPayroll(payroll) {
   `;
 
   div.innerHTML += `
-    <h4>EI</h4>
+    <h4>${isQpp ? 'Quebec EI' : 'EI'}</h4>
     <p>Insurable Earnings: ${formatCurrency(payroll.ei.insurableEarnings)}</p>
     <p>Rate: ${formatPercent(payroll.ei.inputs.rate)}</p>
     <p>Premium: ${formatCurrency(payroll.ei.ei)}</p>
   `;
+
+  if (isQpp && payroll.qpip) {
+    div.innerHTML += `
+      <h4>QPIP</h4>
+      <p>Employee premium: ${formatCurrency(payroll.qpip.employeePremium || 0)}</p>
+      <p>Self-employed premium: ${formatCurrency(payroll.qpip.selfEmployedPremium || 0)}</p>
+      <p>Total QPIP: ${formatCurrency(payroll.qpip.totalPremium || 0)}</p>
+    `;
+  }
+  if (isQpp && payroll.hsf) {
+    div.innerHTML += `
+      <h4>Health services fund</h4>
+      <p>Income subject to the contribution: ${formatCurrency(payroll.hsf.incomeSubject || 0)}</p>
+      <p>Contribution: ${formatCurrency(payroll.hsf.contribution || 0)}</p>
+    `;
+  }
 
   container.appendChild(div);
 }
@@ -900,6 +993,12 @@ function clearResults() {
   document.getElementById('provTax').textContent = '$–';
   document.getElementById('cpp').textContent = '$–';
   document.getElementById('ei').textContent = '$–';
+  const qpipClear = document.getElementById('qpip');
+  const hsfClear = document.getElementById('hsf');
+  const abatementClear = document.getElementById('quebecAbatement');
+  if (qpipClear) qpipClear.textContent = '$–';
+  if (hsfClear) hsfClear.textContent = '$–';
+  if (abatementClear) abatementClear.textContent = '$–';
   document.getElementById('takeHomeAfterPayroll').textContent = '$–';
   document.getElementById('avgRate').textContent = '–%';
   document.getElementById('marginalRate').textContent = '–%';
@@ -909,6 +1008,37 @@ function clearResults() {
   if (refundOwingResult) {
     refundOwingResult.className = 'result';
   }
+  const mde = document.getElementById('marginalDeductionEffectiveValue');
+  const mdd = document.getElementById('marginalDeductionDetail');
+  if (mde) mde.textContent = '–%';
+  if (mdd) mdd.textContent = '';
+  const clearById = (id, fallback = '$–') => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = fallback;
+  };
+  clearById('gstHstCreditAmount');
+  clearById('gstHstCreditPeriod', '');
+  clearById('cwbAmount');
+  clearById('ccbAmount');
+  clearById('ccbPeriod', '');
+  clearById('incomeTestedBenefitsTotal');
+  const projectionEl = document.getElementById('benefitsProjectionDisclosure');
+  if (projectionEl) {
+    projectionEl.textContent = '';
+    projectionEl.hidden = true;
+  }
+  const bracketIds = [
+    'federalBrackets',
+    'provincialBrackets',
+    'dividendsBreakdown',
+    'capitalGainsBreakdown',
+    'payrollBreakdown',
+    'benefitsBreakdown'
+  ];
+  bracketIds.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = '';
+  });
   latestTotals = null;
   latestSharePayload = null;
 }
@@ -920,12 +1050,101 @@ function setShareStatus(msg, isError = false) {
   el.style.color = isError ? 'var(--error)' : '';
 }
 
+function applyScenarioFromUrl() {
+  try {
+    const params =
+      window.TLM?.shareCard?.scenarioParamsFromLocation?.() ||
+      new URLSearchParams(window.location.search);
+    const hadLegacyQuery = Boolean(window.location.search) && !window.location.hash;
+    const parsed = parseTaxShareQuery(params);
+    if (!parsed) return;
+
+    if (parsed.year != null && isOfficialTaxYear(parsed.year)) {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.value = String(parsed.year);
+    }
+    if (parsed.province) {
+      const provEl = document.getElementById('province');
+      if (provEl) provEl.value = parsed.province;
+    }
+
+    const setField = (id, value) => {
+      if (value == null || !Number.isFinite(value)) return;
+      const el = document.getElementById(id);
+      if (el) el.value = String(value);
+    };
+    setField('employmentIncome', parsed.employmentIncome);
+    setField('selfEmploymentIncome', parsed.selfEmploymentIncome);
+    setField('otherIncome', parsed.otherIncome);
+    setField('eligibleDividends', parsed.eligibleDividends);
+    setField('nonEligibleDividends', parsed.nonEligibleDividends);
+    setField('capitalGains', parsed.capitalGains);
+    setField('rrspDeduction', parsed.rrspDeduction);
+    setField('fhsaDeduction', parsed.fhsaDeduction);
+    setField('estimatedDeductions', parsed.estimatedDeductions);
+    setField('taxPaid', parsed.taxPaid);
+
+    const marital = document.getElementById('maritalStatus');
+    if (marital && parsed.maritalStatus) marital.value = parsed.maritalStatus;
+    if (parsed.numberOfChildren != null) {
+      const nEl = document.getElementById('numberOfChildren');
+      if (nEl) nEl.value = String(parsed.numberOfChildren);
+      syncHouseholdDisclosure();
+      if (Array.isArray(parsed.childAges)) {
+        parsed.childAges.forEach((age, i) => {
+          const el = document.getElementById(`childAge_${i}`);
+          if (el) el.value = String(age);
+        });
+      }
+    }
+    setField('spouseNetIncome', parsed.spouseNetIncome);
+    setField('spouseWorkingIncome', parsed.spouseEmploymentIncome);
+    syncHouseholdDisclosure();
+
+    if (hadLegacyQuery && window.TLM?.shareCard?.sanitizeScenarioUrl) {
+      const scenario = buildTaxShareScenario({
+        year: parsed.year,
+        province: parsed.province,
+        employmentIncome: parsed.employmentIncome,
+        selfEmploymentIncome: parsed.selfEmploymentIncome,
+        otherIncome: parsed.otherIncome,
+        eligibleDividends: parsed.eligibleDividends,
+        nonEligibleDividends: parsed.nonEligibleDividends,
+        capitalGains: parsed.capitalGains,
+        rrspDeduction: parsed.rrspDeduction,
+        fhsaDeduction: parsed.fhsaDeduction,
+        estimatedDeductions: parsed.estimatedDeductions,
+        taxPaid: parsed.taxPaid,
+        household: {
+          maritalStatus: parsed.maritalStatus,
+          spouseNetIncome: parsed.spouseNetIncome,
+          spouseEmploymentIncome: parsed.spouseEmploymentIncome,
+          numberOfChildren: parsed.numberOfChildren,
+          childAges: parsed.childAges,
+        },
+      });
+      window.TLM.shareCard.sanitizeScenarioUrl(window.location.pathname, scenario);
+    }
+
+    if (window.TLM?.shareCard?.track) {
+      window.TLM.shareCard.track('calculator_shared_scenario_loaded', { calculator_name: 'canada-income-tax' });
+    }
+  } catch (_err) {
+    /* ignore malformed query */
+  }
+}
+
 function buildSharePayload() {
-  if (!latestTotals || !window.TLM || !window.TLM.shareCard) return null;
+  if (!latestTotals || !taxDataLoaded || !window.TLM?.shareCard) return null;
   const provinceEl = document.getElementById('province');
   const provinceLabel = (provinceEl && provinceEl.selectedOptions && provinceEl.selectedOptions[0])
     ? provinceEl.selectedOptions[0].textContent
     : 'Selected province';
+  const inputs = getInputs();
+  const scenario = buildTaxShareScenario(inputs);
+  const shareUrl = window.TLM.shareCard.buildResultUrl(window.location.pathname, scenario, undefined, {
+    useFragment: true,
+  });
   return {
     calculatorName: 'canada-income-tax',
     title: 'Canada Personal Income Tax Calculator | The Long Math',
@@ -941,12 +1160,12 @@ function buildSharePayload() {
     ],
     footer: 'Run your own numbers at TheLongMath.com',
     shareText: 'Canada personal income tax estimate: total burden ' + formatCurrency(latestTotals.totalBurden),
-    url: window.location.href
+    url: shareUrl
   };
 }
 
 function exportCsv() {
-  if (!latestTotals) return;
+  if (!latestTotals || !taxDataLoaded) return;
   const provinceEl = document.getElementById('province');
   const provinceLabel = (provinceEl && provinceEl.selectedOptions && provinceEl.selectedOptions[0])
     ? provinceEl.selectedOptions[0].textContent
@@ -962,13 +1181,26 @@ function exportCsv() {
     'Total Tax Burden,' + (latestTotals.totalBurden || 0),
     'Federal Income Tax,' + (latestTotals.federalTax || 0),
     'Provincial/Territorial Income Tax,' + (latestTotals.provTax || 0),
-    'CPP Contributions,' + (latestTotals.cpp || 0),
-    'EI Contributions,' + (latestTotals.ei || 0),
+    ((document.getElementById('cppLabel')?.textContent) || 'CPP Contributions') + ',' + (latestTotals.cpp || 0),
+    ((document.getElementById('eiLabel')?.textContent) || 'EI Contributions') + ',' + (latestTotals.ei || 0)
+  ];
+  const csvProvince = normalizeProvince(provinceEl?.value);
+  if (csvProvince === 'QC') {
+    rows.push(
+      'QPIP premiums,' + (latestTotals.qpip || 0),
+      'Quebec health services fund,' + (latestTotals.hsf || 0),
+      'Federal Quebec abatement,' + (latestTotals.quebecAbatement || 0),
+      'Quebec taxable income,' + (latestTotals.quebecTaxableIncome || latestTotals.taxableIncome || 0)
+    );
+  }
+  rows.push(
     'Take-Home Pay,' + (latestTotals.takeHomeAfterPayroll || 0),
     'Average Tax Rate,' + ((latestTotals.avgRate || 0) * 100).toFixed(3) + '%',
     'Marginal Tax Rate,' + ((latestTotals.marginalRate || 0) * 100).toFixed(3) + '%',
-    'Tax balance (income tax) [Fed + Prov-Terr income tax minus paid; excl CPP/EI],' + (latestTotals.refundOrOwing || 0)
-  ];
+    csvProvince === 'QC'
+      ? 'Tax balance (income tax) [Fed + Quebec income tax minus paid; excl QPP/Quebec EI/QPIP/HSF],' + (latestTotals.refundOrOwing || 0)
+      : 'Tax balance (income tax) [Fed + Prov-Terr income tax minus paid; excl CPP/EI],' + (latestTotals.refundOrOwing || 0)
+  );
   const blob = new Blob([rows.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -1025,8 +1257,13 @@ function wireShareButtons() {
   }
   if (copyBtn) {
     copyBtn.addEventListener('click', async () => {
+      const payload = latestSharePayload || buildSharePayload();
+      if (!payload) {
+        setShareStatus('Calculate a valid scenario before copying a link.', true);
+        return;
+      }
       try {
-        await window.TLM.shareCard.copyResultLink({ url: window.location.href, calculatorName: 'canada-income-tax' });
+        await window.TLM.shareCard.copyResultLink(payload);
         setShareStatus('Shareable link copied.');
       } catch (_e) {
         setShareStatus('Could not copy link.', true);

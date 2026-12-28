@@ -102,7 +102,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 <body>
@@ -145,7 +145,7 @@
           <div id="direct_payment_field">
             <div class="field">
               <label for="mortgage_payment">Mortgage payment amount</label>
-              <input id="mortgage_payment" type="number" inputmode="decimal" min="0" step="any" value="2806" />
+              <input id="mortgage_payment" type="number" inputmode="decimal" min="0" step="any" value="" />
             </div>
             <div class="field">
               <label for="current_balance">Current mortgage balance</label>

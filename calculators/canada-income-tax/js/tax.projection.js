@@ -113,6 +113,57 @@ function applyPath(node, parts, factor) {
   applyPath(node[head], rest, factor);
 }
 
+/**
+ * ITA 118(11): top-up applies for taxation years after 2024 and before 2031.
+ * Variable C is the indexed first-bracket dollar amount in paragraph 117(2)(b).
+ * Official 2025 and 2026 folders are not rewritten here.
+ */
+function reconcileProjectedTopUpTaxCredit(federal, targetYear) {
+  if (!federal?.credits) return;
+  const firstBracketThreshold = Number(federal.brackets?.[1]?.threshold);
+  if (targetYear < 2025 || targetYear > 2030) {
+    federal.credits.topUpTaxCredit = {
+      enabled: false,
+      applicableFromYear: 2025,
+      applicableThroughYear: 2030,
+      taxationYear: targetYear,
+      firstBracketThreshold: Number.isFinite(firstBracketThreshold) ? firstBracketThreshold : undefined,
+      _note: "ITA s. 118(11) top-up tax credit applies only to taxation years after 2024 and before 2031. Projected years after 2030 do not apply the credit unless later enacted legislation extends it."
+    };
+    return;
+  }
+
+  if (targetYear === 2025) {
+    const existing = federal.credits.topUpTaxCredit || {};
+    federal.credits.topUpTaxCredit = {
+      ...existing,
+      enabled: existing.enabled !== false,
+      applicableFromYear: 2025,
+      applicableThroughYear: 2030,
+      taxationYear: 2025,
+      firstBracketThreshold: Number.isFinite(firstBracketThreshold)
+        ? firstBracketThreshold
+        : existing.firstBracketThreshold
+    };
+    if (typeof existing.line33800Threshold === "number" && Number.isFinite(firstBracketThreshold)) {
+      const lowest = Number(federal.credits.lowestRateForCredits) || 0.145;
+      federal.credits.topUpTaxCredit.line33800Threshold = Math.round(firstBracketThreshold * lowest * 100) / 100;
+    }
+    return;
+  }
+
+  federal.credits.topUpTaxCredit = {
+    enabled: true,
+    applicableFromYear: 2025,
+    applicableThroughYear: 2030,
+    taxationYear: targetYear,
+    firstBracketThreshold: firstBracketThreshold,
+    maintainedRate: 0.15,
+    lowestRate: Number(federal.credits.lowestRateForCredits) || 0.14,
+    _note: "Projected top-up uses the projected federal first-bracket threshold and remains available through 2030. Implemented as max(0, ordinary credit base − projected first-bracket threshold) × 1%."
+  };
+}
+
 function recomputePayrollMaxima(payroll) {
   const cpp = payroll.cpp;
   if (cpp && Number.isFinite(cpp.baseRate) && Number.isFinite(cpp.firstAdditionalRate)) {
@@ -133,6 +184,43 @@ function recomputePayrollMaxima(payroll) {
 
   if (payroll.ei && Number.isFinite(payroll.ei.rate)) {
     payroll.ei.maxPremium = roundCents(payroll.ei.rate * (payroll.ei.maxInsurableEarnings || 0));
+  }
+
+  const qpp = payroll.qpp;
+  if (qpp && Number.isFinite(qpp.baseRate) && Number.isFinite(qpp.firstAdditionalRate)) {
+    const pensionable = Math.max(0, (qpp.maxPensionableEarnings || 0) - (qpp.basicExemption || 0));
+    qpp.maxBaseContribution = roundCents(qpp.baseRate * pensionable);
+    qpp.maxFirstAdditionalContribution = roundCents(qpp.firstAdditionalRate * pensionable);
+    qpp.maxContribution = roundCents(qpp.maxBaseContribution + qpp.maxFirstAdditionalContribution);
+  }
+  if (payroll.qpp2 && Number.isFinite(payroll.qpp2.rate)) {
+    payroll.qpp2.maxAdditionalContribution = roundCents(
+      payroll.qpp2.rate * (payroll.qpp2.maxAdditionalEarnings || 0)
+    );
+  }
+  if (payroll.eiQuebec && Number.isFinite(payroll.eiQuebec.rate)) {
+    payroll.eiQuebec.maxPremium = roundCents(
+      payroll.eiQuebec.rate * (payroll.eiQuebec.maxInsurableEarnings || 0)
+    );
+    if (Number.isFinite(payroll.eiQuebec.employerRate)) {
+      payroll.eiQuebec.maxEmployerPremium = roundCents(
+        payroll.eiQuebec.employerRate * (payroll.eiQuebec.maxInsurableEarnings || 0)
+      );
+    }
+  }
+  if (payroll.qpip && Number.isFinite(payroll.qpip.employeeRate)) {
+    const mie = payroll.qpip.maxInsurableEarnings || 0;
+    payroll.qpip.maxEmployeePremium = roundCents(payroll.qpip.employeeRate * mie);
+    if (Number.isFinite(payroll.qpip.employerRate)) {
+      payroll.qpip.maxEmployerPremium = roundCents(payroll.qpip.employerRate * mie);
+    }
+    if (Number.isFinite(payroll.qpip.selfEmployedRate)) {
+      payroll.qpip.maxSelfEmployedPremium = roundCents(payroll.qpip.selfEmployedRate * mie);
+      payroll.qpip.selfEmployedDeductibleShare =
+        payroll.qpip.selfEmployedRate > 0
+          ? (payroll.qpip.selfEmployedRate - payroll.qpip.employeeRate) / payroll.qpip.selfEmployedRate
+          : 0;
+    }
   }
 }
 
@@ -198,6 +286,7 @@ export function projectTaxData(baseData, opts = {}) {
     federal.credits.basicPersonalAmount.amount = federal.credits.basicPersonalAmount.maximum;
   }
   federal.year = targetYear;
+  reconcileProjectedTopUpTaxCredit(federal, targetYear);
   federal._projection = {
     projected: true,
     baseYear,
@@ -263,7 +352,14 @@ export function projectTaxData(baseData, opts = {}) {
       federalInflationRate,
       defaultProvincialInflationRate: defaultProvincial,
       provincialInflationRates: provincialRatesUsed,
-      federalFactor: fedFactor
+      federalFactor: fedFactor,
+      topUpTaxCredit: {
+        applicableFromYear: 2025,
+        applicableThroughYear: 2030,
+        enabled: federal.credits?.topUpTaxCredit?.enabled === true,
+        firstBracketThreshold: federal.credits?.topUpTaxCredit?.firstBracketThreshold ?? null,
+        reconciledToProjectedFirstBracket: true
+      }
     }
   });
 }

@@ -23,7 +23,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 
@@ -254,6 +254,8 @@
       </ul>
     </section>
 
+    <div data-calculator-share-mount></div>
+
     <!-- Disclaimer -->
 
 <div class="disclaimer">
@@ -265,6 +267,7 @@
 
   <div id="footerMount"></div>
 
+  <script defer src="/assets/js/calculator-share.js?v=20260426"></script>
   <script defer src="/calculators/loan-repayment/engine.js"></script>
   <script defer src="/calculators/loan-repayment/ui.js"></script>
 </body>

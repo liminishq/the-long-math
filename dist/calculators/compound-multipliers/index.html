@@ -10,12 +10,13 @@
 
   <!-- Site-wide theme + styles -->
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.a9bfe05385.css" />
-  <script defer src="/assets/js/site.4fbf708cdd.js"></script>
+  <script src="/assets/js/gtag-privacy-bootstrap.e11eaf2576.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css" />
+  <script defer src="/assets/js/site.945b62d627.js"></script>
 
   <!-- Tool-specific -->
   <link rel="stylesheet" href="/calculators/compound-multipliers/styles.css" />
-  <script defer src="/assets/js/calculator-share.7c41e5f4f7.js"></script>
+  <script defer src="/assets/js/calculator-share.25a6d0c237.js"></script>
   <script defer src="/calculators/compound-multipliers/script.js"></script>
 
   <script type="application/ld+json">
@@ -33,7 +34,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 
@@ -85,12 +86,11 @@
     </header>
 
     <section class="tool-card">
-      <div class="tool-card__top">
-        <h2 class="tool-card__title">Table</h2>
-        <div class="tool-card__meta">
-          <span id="tableSummary" class="muted"></span>
-        </div>
+      <div class="tool-card__top results-panel-header">
+        <h2 class="tool-card__title section-title">Table</h2>
+        <a href="/calculators/compound-multipliers/methodology/" class="inspect-arithmetic-btn">Inspect the Arithmetic</a>
       </div>
+      <p id="tableSummary" class="muted"></p>
 
       <div class="table-wrap" role="region" aria-label="Compound interest multipliers table" tabindex="0">
         <table id="multTable" class="mult-table">

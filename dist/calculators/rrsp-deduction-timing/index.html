@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RRSP Deduction Timing Calculator: Claim Now or Later? | The Long Math</title>
+  <meta name="description" content="Compare claiming an RRSP deduction now versus saving it for a higher-income year using Canadian income tax math and the compounded value of today's refund." />
+  <link rel="canonical" href="https://www.thelongmath.com/calculators/rrsp-deduction-timing/" />
+  <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/rrsp-deduction-timing/" />
+  <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/calculators/rrsp-deduction-timing/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.thelongmath.com/calculators/rrsp-deduction-timing/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="RRSP Deduction Timing Calculator: Claim Now or Later?" />
+  <meta property="og:description" content="Use Canadian tax brackets to compare an RRSP deduction claimed now with the same deduction saved for a future higher-income year." />
+  <meta property="og:url" content="https://www.thelongmath.com/calculators/rrsp-deduction-timing/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="RRSP Deduction Timing Calculator: Claim Now or Later?" />
+  <meta name="twitter:description" content="Compare current tax savings, future tax savings, and the opportunity cost of waiting." />
+
+  <script src="/assets/js/theme-init.40fc21015f.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css" />
+  <link rel="stylesheet" href="/assets/css/calc-mobile.b65b13bb36.css" />
+  <link rel="stylesheet" href="/calculators/rrsp-deduction-timing/styles.css" />
+  <script defer src="/assets/js/site.945b62d627.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "RRSP Deduction Timing Calculator",
+    "url": "https://www.thelongmath.com/calculators/rrsp-deduction-timing/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "Compare claiming an RRSP deduction now versus saving it for a future higher-income year using Canadian personal income tax calculations and refund opportunity cost."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Should I claim my RRSP deduction now or save it for later?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Claiming now is favoured when the compounded value of today's refund is greater than the future tax saving. Saving the deduction is favoured when the future tax saving is larger than the compounded value of using the refund now."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does an RRSP contribution have to be deducted in the same year?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. In Canada, making an RRSP contribution and claiming the RRSP deduction are separate decisions. A contribution uses RRSP room when made, while the deduction can be claimed in the current year or carried forward if properly reported."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What tax rate matters for RRSP deduction timing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The useful rate is the blended tax saving on the whole deduction, not only the marginal rate on the last dollar. A large deduction can cross more than one federal or provincial bracket."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <div id="site-header"></div>
+
+  <main class="wrap" data-tlm-decimal-inputs>
+    <header class="deduction-hero">
+      <p class="hero-kicker">Canadian RRSP tax planning calculator</p>
+      <h1>RRSP Deduction Timing Calculator: Claim Now or Save It for Later?</h1>
+      <p class="lead">
+        Compare claiming an RRSP deduction this year with carrying it forward. The question is whether a larger future tax saving beats what today’s refund could earn or pay down while you wait.
+      </p>
+      <p class="lead"><strong>No opinions. No hidden assumptions. Just arithmetic.</strong></p>
+      <div class="hero-actions">
+        <a class="inspect-arithmetic-btn" href="/calculators/rrsp-deduction-timing/methodology/">Inspect the Arithmetic</a>
+        <a class="ghost-btn" href="/articles/investing-and-financial-literacy/rrsp-deduction-timing/">Read the RRSP deduction timing article</a>
+      </div>
+    </header>
+
+    <section class="calc-shell" aria-label="RRSP deduction timing calculator">
+      <article class="calc-panel" aria-labelledby="inputs-heading">
+        <h2 id="inputs-heading" class="panel-heading">Inputs</h2>
+
+        <div class="input-group">
+          <h3 class="input-group-title">Your RRSP deduction</h3>
+          <div class="input-grid">
+            <div class="field">
+              <label for="tax_year">Tax year</label>
+              <select id="tax_year" aria-describedby="tax_year_help"></select>
+              <p id="tax_year_help" class="help-text">Year you could claim the deduction now.</p>
+            </div>
+            <div class="field">
+              <label for="province">Province or territory</label>
+              <select id="province"></select>
+            </div>
+            <div class="field">
+              <label for="deduction_amount">RRSP deduction available</label>
+              <input id="deduction_amount" type="text" inputmode="decimal" value="8500" />
+              <p class="help-text">Amount already contributed to your RRSP that you can choose to deduct now or carry forward.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <h3 class="input-group-title">Your income</h3>
+          <div class="input-grid">
+            <div class="field">
+              <label for="current_income" id="label_current_income">Employment income this year</label>
+              <input id="current_income" type="text" inputmode="decimal" value="84000" />
+            </div>
+            <div class="field">
+              <label for="future_income" id="label_future_income">Expected employment income in future year</label>
+              <input id="future_income" type="text" inputmode="decimal" value="96000" />
+              <p class="help-text">Enter expected employment income in that year’s dollars (modelled as employment income for CPP/EI).</p>
+            </div>
+            <div class="field">
+              <label for="years_to_wait">Years until future claim</label>
+              <input id="years_to_wait" type="number" inputmode="numeric" min="1" max="40" step="1" value="1" />
+              <p class="help-text">Enter a whole number of years (1–40).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <h3 class="input-group-title">Assumptions</h3>
+          <div class="input-grid">
+            <div class="field">
+              <label for="inflation_rate">Expected inflation (%)</label>
+              <input id="inflation_rate" type="number" inputmode="decimal" min="-5" max="20" step="any" value="2.3" />
+              <p class="help-text">Used only to project future tax thresholds when official tables are unavailable.</p>
+            </div>
+            <div class="field">
+              <label for="refund_use">What would you do with a refund received now?</label>
+              <select id="refund_use">
+                <option value="invest">Invest it</option>
+                <option value="debt">Pay down debt</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="annual_rate" id="label_annual_rate">Expected annual return (%)</label>
+              <input id="annual_rate" type="number" inputmode="decimal" step="any" value="7.5" />
+              <p id="help_annual_rate" class="help-text">Use the annual return you expect to retain after fees and applicable investment taxes.</p>
+            </div>
+          </div>
+        </div>
+
+
+        <p class="calc-actions">
+          <button id="calculate_btn" type="button" class="primary-btn">Recalculate</button>
+        </p>
+      </article>
+
+      <article class="calc-panel" aria-labelledby="results-heading">
+        <p class="result-kicker" id="results-heading">Result</p>
+
+        <section id="verdict_card" class="verdict-card neutral" aria-live="polite">
+          <h2 id="verdict_label" class="verdict-label">Calculating…</h2>
+          <p id="verdict_advantage" class="verdict-advantage" hidden></p>
+          <p id="verdict_sentence" class="verdict-copy">Enter your assumptions to compare claiming now with carrying the deduction forward.</p>
+          <ul id="verdict_allocation" class="verdict-allocation" hidden></ul>
+          <p id="verdict_why" class="verdict-why" hidden></p>
+        </section>
+
+        <section class="compare-block" aria-labelledby="compare-heading">
+          <h3 id="compare-heading" class="block-heading">Compare your options</h3>
+          <div class="table-wrap">
+            <table class="calc-table" id="compare_table">
+              <thead>
+                <tr>
+                  <th scope="col">Strategy</th>
+                  <th scope="col">Deduction now</th>
+                  <th scope="col" id="compare_later_heading">Deduction later</th>
+                  <th scope="col" id="compare_value_heading">Value later</th>
+                </tr>
+              </thead>
+              <tbody id="compare_table_body"></tbody>
+            </table>
+          </div>
+          <p id="optimal_note" class="optimal-note" hidden></p>
+        </section>
+
+        <section class="why-block" aria-labelledby="why-heading">
+          <h3 id="why-heading" class="block-heading">Why this result</h3>
+          <div class="why-grid">
+            <dl class="why-list">
+              <div class="why-row">
+                <dt id="why_tax_now_label">Tax saved if claimed now</dt>
+                <dd id="out_claim_now_tax_saved">$–</dd>
+              </div>
+              <div class="why-row">
+                <dt id="why_tax_later_label">Tax saved if claimed later</dt>
+                <dd id="out_defer_tax_saved">$–</dd>
+              </div>
+              <div class="why-row">
+                <dt id="why_fv_label">Value of today’s tax savings later</dt>
+                <dd id="out_claim_now_future_value">$–</dd>
+              </div>
+              <div class="why-row is-total">
+                <dt id="why_advantage_label">Advantage</dt>
+                <dd id="out_advantage">$–</dd>
+              </div>
+            </dl>
+            <dl class="why-list">
+              <div class="why-row">
+                <dt id="rate_now_label">Effective deduction rate, now</dt>
+                <dd id="out_current_blended_rate">–</dd>
+              </div>
+              <div class="why-row">
+                <dt id="rate_later_label">Effective deduction rate, later</dt>
+                <dd id="out_future_blended_rate">–</dd>
+              </div>
+              <div class="why-row">
+                <dt>Break-even annual return</dt>
+                <dd id="out_break_even_return">–</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <div class="notice-list">
+          <p id="tax_only_notice" class="notice">Tax-only comparison. Income-tested benefits and clawbacks are not included.</p>
+          <p id="projection_warning" class="notice" hidden></p>
+          <p id="quebec_notice" class="notice qc" hidden>Quebec limitation: results use the shared annual-return model, including the federal Quebec abatement, QPP, Quebec EI, QPIP, and the deduction for workers on employment income. This is not a complete TP-1.</p>
+        </div>
+
+        <section id="warning_box" class="warning-box" hidden>
+          <h3>Check these assumptions</h3>
+          <ul id="warning_list"></ul>
+        </section>
+      </article>
+    </section>
+
+    <details class="assumptions-details detail-section">
+      <summary>Assumptions &amp; tax methodology</summary>
+      <div class="assumptions-body">
+        <ul class="detail-list">
+          <li>Employment-income path using the shared Canadian personal income tax engine (brackets, non-refundable credits including the federal enhanced BPA phase-out, and modeled provincial reductions such as Ontario Tax Reduction and B.C. tax reduction where applicable).</li>
+          <li>The effective deduction rate is the tax saving divided by the deduction—a blended rate across every bracket the deduction crosses.</li>
+          <li>When official future-year tax tables are unavailable, indexed thresholds are projected mechanically from the latest official year using the inflation input. Rates and non-indexed parameters stay unchanged.</li>
+          <li>Income-tested benefits and clawbacks (CCB, GST/HST credit, OAS recovery, GIS, and similar) are not modelled.</li>
+          <li>The RRSP contribution is assumed already made. This calculator compares deduction timing, not contribution room.</li>
+          <li>Strategy values are compared at the future claim date in nominal dollars. CPP, EI, QPP, Quebec EI, and QPIP are excluded because an RRSP deduction does not reduce those contributions.</li>
+          <li>Quebec uses the shared annual-return model, including the federal Quebec abatement and distinct Quebec taxable income after the deduction for workers. It is not a complete TP-1: prescription-drug premiums, solidarity and family credits, and spouse or dependant amounts are not modelled.</li>
+        </ul>
+        <p class="help-text"><a href="/calculators/rrsp-deduction-timing/methodology/">Full methodology page</a></p>
+        <h3 class="block-heading">Break-even arithmetic</h3>
+        <p class="help-text">
+          The <span id="formula_use_label">investment return</span> is applied to the refund you could receive now. The future tax saving is not compounded because it is received only in the future year.
+        </p>
+        <pre id="formula_output" class="formula-box" aria-live="polite"></pre>
+        <h3 class="block-heading">Tax calculation detail</h3>
+        <div class="table-wrap">
+          <table class="calc-table">
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>Taxable income</th>
+                <th>Income tax</th>
+              </tr>
+            </thead>
+            <tbody id="tax_table_body"></tbody>
+          </table>
+        </div>
+        <p class="help-text" style="margin-top:10px;">
+          Future tax table: <span id="out_future_table_source">–</span>
+          · Year: <span id="out_future_tax_year">–</span>
+        </p>
+      </div>
+    </details>
+
+
+    
+      <aside class="article-calc-callout calc-article-callout" aria-labelledby="calc-article-callout-heading">
+  <h2 id="calc-article-callout-heading" class="article-calc-callout__heading">Want the walkthrough?</h2>
+  <p class="article-calc-callout__action">Read <a href="/articles/investing-and-financial-literacy/rrsp-deduction-timing/">RRSP Deduction Timing: Claim Now or Save It for Later?</a>.</p>
+</aside>
+
+      <section class="calc-panel detail-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="panel-heading">FAQ</h2>
+      <details>
+        <summary>Should I claim my RRSP deduction now or save it for later?</summary>
+        <p>Claim now when the compounded value of today’s refund is larger than the future tax saving. Carry the deduction forward when the higher-income year produces enough extra tax saving to beat that opportunity cost.</p>
+      </details>
+      <details>
+        <summary>Is the marginal tax rate enough for this decision?</summary>
+        <p>No. The calculator uses the full tax difference before and after the deduction—the effective deduction rate across every bracket crossed.</p>
+      </details>
+      <details>
+        <summary>Does this calculate my official CRA refund?</summary>
+        <p>No. It estimates the tax difference created by the RRSP deduction under explicit assumptions. Your actual refund also depends on withholding, credits, other deductions, benefits, and other return details.</p>
+      </details>
+    </section>
+
+    <section class="card calc-related-bottom" aria-labelledby="related-heading">
+      <h2 id="related-heading" class="section-title">Related calculators and articles</h2>
+      <ul>
+        <li><a href="/articles/investing-and-financial-literacy/rrsp-deduction-timing/">RRSP Deduction Timing: Claim Now or Save It for Later?</a></li>
+        <li><a href="/calculators/rrsp-contribution-room-tax-refund/">RRSP contribution room and tax refund calculator</a></li>
+        <li><a href="/calculators/canada-income-tax/">Canada personal income tax calculator</a></li>
+        <li><a href="/calculators/tfsa-rrsp-fhsa/">TFSA vs RRSP vs FHSA calculator</a></li>
+        <li><a href="/articles/investing-and-financial-literacy/what-is-an-rrsp/">What is an RRSP?</a></li>
+        <li><a href="/articles/investing-and-financial-literacy/rrsp-vs-tfsa-vs-fhsa/">RRSP vs TFSA vs FHSA: which account is best?</a></li>
+      </ul>
+    </section>
+
+    <div class="disclaimer">
+      <p><strong>Disclaimer:</strong> All content on The Long Math — including articles, essays, calculators, tools, or any other material — is provided solely for educational and informational purposes and does not constitute financial, tax, legal, or investment advice. Any results or projections are based on simplified models, assumptions, and user-supplied inputs and may not reflect real-world outcomes. You are responsible for evaluating the accuracy and applicability of the information provided and for conducting your own due diligence. Before making financial decisions, consult a qualified professional.</p>
+    </div>
+  </main>
+
+  <div id="footerMount"></div>
+  <script src="/assets/js/investment-growth.engine.345a5ff3c3.js"></script>
+  <script type="module" src="/calculators/rrsp-deduction-timing/ui.js"></script>
+</body>
+</html>

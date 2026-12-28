@@ -41,7 +41,7 @@
 | EI max insurable | $65,700 | $68,900 |
 | EI employee rate | 1.64% | 1.63% |
 | Max EI premium | $1,077.48 | $1,123.07 |
-| Federal 1st bracket / credit rate | 14.5% bracket / **15%** credits | **14%** bracket / **14%** credits |
+| Federal 1st bracket / credit rate | 14.5% bracket / **14.5%** credits | **14%** bracket / **14%** credits |
 | Federal BPA | $16,129 | $16,452 |
 | Federal CEA max | $1,471 | $1,501 |
 | BC 1st bracket rate | **5.06%** | **5.60%** |
@@ -98,7 +98,7 @@
 
 ## Part C — Federal tax (Schedule 1)
 
-Bracket tax: compute each bracket, **round each bracket to $1**, then sum.
+Bracket tax: compute each bracket, **round each bracket to $1**, then sum. This is the calculator’s existing display convention, not a separately verified statutory CRA requirement.
 
 ### 2025 — TI $83,926
 
@@ -108,20 +108,22 @@ Bracket tax: compute each bracket, **round each bracket to $1**, then sum.
 | 2 | $26,551 | 20.5% | 5,442.955 | **5,443** |
 | **Base tax** | | | | **13,762** |
 
-Non-refundable credits at **15%** (2025 statutory credit rate):
+Non-refundable credits at **14.5%** (2025 ordinary federal credit rate; CRA T1 line 33800):
 
-| Credit | Base | × 15% | Credit |
+| Credit | Base | × 14.5% | Credit |
 |--------|-----:|------:|-------:|
-| BPA | 16,129.00 | 0.15 | 2,419.35 |
-| CEA | 1,471.00 | 0.15 | 220.65 |
-| CPP (base) | 3,356.10 | 0.15 | 503.415 |
-| EI | 1,077.48 | 0.15 | 161.622 |
-| **Total** | | | **3,305.037** |
+| BPA | 16,129.00 | 0.145 | 2,338.705 |
+| CEA | 1,471.00 | 0.145 | 213.295 |
+| CPP (base) | 3,356.10 | 0.145 | 486.6345 |
+| EI | 1,077.48 | 0.145 | 156.2346 |
+| **Total** | | | **3,194.8691** |
+
+Top-up tax credit (line 34990): credit bases $22,033.58 are below $57,375, so the top-up is **$0**.
 
 | | $ |
 |--|---:|
-| Net federal (unrounded) | 13,762 − 3,305.037 = **10,456.963** |
-| **Display federal** | **10,457** |
+| Net federal (unrounded) | 13,762.33 − 3,194.8691 = **10,567.4609** |
+| **Display federal** | **10,567** |
 
 ### 2026 — TI $83,873
 
@@ -205,12 +207,12 @@ BC tax reduction 2026: net income $83,873 ≫ $44,952 max — **$0**.
 | Output | 2025 | 2026 |
 |--------|-----:|-----:|
 | Taxable income | 83,926 | 83,873 |
-| Federal income tax (display) | **10,457** | **10,227** |
+| Federal income tax (display) | **10,567** | **10,227** |
 | BC income tax (display) | **4,283** | **4,400** |
-| **Total income tax (display)** | **14,740** | **14,627** |
+| **Total income tax (display)** | **14,850** | **14,627** |
 | Employee CPP | 4,430.10 | 4,646.45 |
 | EI | 1,077.48 | 1,123.07 |
-| Total burden (tax + CPP + EI, unrounded sum) | 20,247.58 | 20,396.52 |
+| Total burden (tax + CPP + EI, unrounded sum) | 20,357.68 | 20,396.52 |
 
 ---
 
@@ -224,7 +226,7 @@ BC tax reduction 2026: net income $83,873 ≫ $44,952 max — **$0**.
 | Deduct only CPP2 ($416), not $1,127 | **Incorrect** — CRA line 22215 max = first additional + second additional |
 | 2025 deductible only $396 | **Incorrect** — 2025 line 22215 = $678 + $396 = **$1,074** at this income |
 | Federal 14% for 2026 | **Correct** for brackets and credits in this scenario |
-| Federal 2025 credits at 15% | **Correct** (statutory credit rate; bracket 14.5% is separate) |
+| Federal 2025 credits at 15% | **Incorrect** — CRA 2025 T1 line 33800 uses 14.5%. The top-up credit is a separate line and is $0 in this scenario. |
 | BC “tax reduction” changes 2026 result at $85k | **No** — income too high for reduction credit |
 
 ---
@@ -233,7 +235,7 @@ BC tax reduction 2026: net income $83,873 ≫ $44,952 max — **$0**.
 
 1. **`data/2026/provinces.json` BC:** Change first bracket rate `0.0506` → `0.056`; set `basicPersonalAmount.rate` and `cppEiCredit.rate` to `0.056`.
 2. **`data/2025/payroll.json`:** Fix `cpp2.maxAdditionalEarnings` to **9900** (not 73000).
-3. **Tests:** Lock 2026 BC display **4400**, total tax **14627**; 2025 BC **4283**, total **14740**.
+3. **Tests:** Lock 2026 BC display **4400**, total tax **14627**; 2025 BC **4283**, federal **10567**, total **14850**.
 4. **Optional v2:** BC tax reduction credit (not material at $85k employment-only).
 
 ---

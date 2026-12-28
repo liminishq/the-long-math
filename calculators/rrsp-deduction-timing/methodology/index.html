@@ -70,7 +70,7 @@ resolveTaxDataForYear(year, { loadOfficialYear, federalInflationRate, ... })</co
         <h2>4. Tax saving</h2>
         <pre><code>TaxSaving(income, deduction) =
   tax(income, RRSP = 0) − tax(income, RRSP = deduction)</code></pre>
-        <p>The comparison uses federal plus provincial or territorial income tax. CPP and EI are excluded because an RRSP deduction does not reduce payroll contributions.</p>
+        <p>The comparison uses federal plus provincial or territorial income tax. CPP, EI, QPP, Quebec EI, and QPIP are excluded because an RRSP deduction does not reduce those contributions. For Quebec, the shared engine applies the federal Quebec abatement and computes Quebec tax from Quebec taxable income after the deduction for workers.</p>
       </section>
 
       <section>
@@ -81,6 +81,9 @@ resolveTaxDataForYear(year, { loadOfficialYear, federalInflationRate, ... })</co
             <ul>
               <li>indexed dollar parameters grow by the inflation factor;</li>
               <li>tax rates and non-indexed parameters stay fixed;</li>
+              <li>the federal top-up tax credit remains available only for projected years 2027 through 2030, and its threshold is reconciled to the projected federal first-bracket threshold;</li>
+              <li>the top-up credit is disabled after 2030 unless later enacted legislation extends it;</li>
+              <li>the Saskatchewan senior supplementary amount is indexed with other Saskatchewan credit amounts; remaining Affordability Act $500 increments for 2027–2028 are not invented by mechanical projection;</li>
               <li>payroll maxima are recomputed from rates × indexed bases where applicable;</li>
               <li>Ontario Health Premium statutory bands in the engine stay fixed.</li>
             </ul>

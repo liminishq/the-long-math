@@ -491,13 +491,13 @@ function render() {
   if (inputs.manualRateOverride) {
     $("derivedRateSummary").textContent =
       `Contribution-year refunds use progressive tax on employment income ${fmtMoney(inputs.currentTaxableIncome)} ` +
-      `(${inputs.taxProvince}, tax year ${inputs.taxYear}; CPP/EI path). ` +
+      `(${inputs.taxProvince}, tax year ${inputs.taxYear}; ${inputs.taxProvince === "QC" ? "QPP/Quebec EI/QPIP" : "CPP/EI"} path). ` +
       `Manual override: t_now ${fmtPct(inputs.t_now)} is display-only (does not set the refund); ` +
       `t_ret ${fmtPct(inputs.t_ret)} still taxes RRSP (and non-qualified FHSA) withdrawals.`;
   } else {
     $("derivedRateSummary").textContent =
       `Contribution-year refunds use progressive tax on employment income ${fmtMoney(inputs.currentTaxableIncome)} ` +
-      `(${inputs.taxProvince}, tax year ${inputs.taxYear}; CPP/EI path) — not contribution × one marginal rate. ` +
+      `(${inputs.taxProvince}, tax year ${inputs.taxYear}; ${inputs.taxProvince === "QC" ? "QPP/Quebec EI/QPIP" : "CPP/EI"} path) — not contribution × one marginal rate. ` +
       `Displayed next-dollar rates: t_now ${fmtPct(inputs.t_now)} from that income; ` +
       `t_ret ${fmtPct(inputs.t_ret)} from ${fmtMoney(inputs.retirementTaxableIncome)} (withdrawal assumption).`;
   }
@@ -697,7 +697,11 @@ function wireTfsaShare() {
 
 function applyScenarioFromUrl() {
   try {
-    const parsed = parseTfsaShareQuery(new URLSearchParams(window.location.search || ""));
+    const shareParams =
+      (window.TLM && window.TLM.shareCard && window.TLM.shareCard.scenarioParamsFromLocation
+        ? window.TLM.shareCard.scenarioParamsFromLocation()
+        : null) || new URLSearchParams(window.location.search || "");
+    const parsed = parseTfsaShareQuery(shareParams);
     if (!parsed) return;
 
     const setVal = (id, value) => {
@@ -769,7 +773,11 @@ export function initTfsaRrspFhsaUI() {
 async function bootTfsaRrspFhsa() {
   try {
     // Apply URL tax year before first bundle load when present
-    const parsed = parseTfsaShareQuery(new URLSearchParams(window.location.search || ""));
+    const shareParams =
+      (window.TLM && window.TLM.shareCard && window.TLM.shareCard.scenarioParamsFromLocation
+        ? window.TLM.shareCard.scenarioParamsFromLocation()
+        : null) || new URLSearchParams(window.location.search || "");
+    const parsed = parseTfsaShareQuery(shareParams);
     if (parsed?.taxYear != null && document.getElementById("taxYear")) {
       document.getElementById("taxYear").value = String(parsed.taxYear);
     }

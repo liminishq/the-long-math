@@ -9,21 +9,37 @@
 
   <!-- Site-wide theme + styles -->
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.a9bfe05385.css" />
+  <script src="/assets/js/gtag-privacy-bootstrap.e11eaf2576.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css" />
   <link rel="stylesheet" href="/assets/css/calc-mobile.b65b13bb36.css" />
-  <script defer src="/assets/js/site.4fbf708cdd.js"></script>
+  <script defer src="/assets/js/site.945b62d627.js"></script>
 
   <style>
     .account-grid {
       display: grid;
-      grid-template-columns: 9fr 11fr;
+      grid-template-columns: 3fr 3fr 4fr;
       gap: 16px;
       margin-top: 18px;
+      align-items: start;
     }
-    @media (max-width: 980px) {
+    @media (max-width: 1199px) {
+      .account-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .account-grid-col--results {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 720px) {
       .account-grid {
         grid-template-columns: 1fr;
       }
+      .account-grid-col--results {
+        grid-column: auto;
+      }
+    }
+    .account-grid-col {
+      min-width: 0;
     }
     .section-title {
       margin-bottom: 12px;
@@ -266,6 +282,31 @@
       max-width: 170px;
       justify-self: end;
     }
+    /* In the 3-column layout, stack labels above controls in each narrow panel */
+    .account-grid .inputs-compact .field:not(.checkbox) {
+      grid-template-columns: 1fr;
+    }
+    .account-grid .inputs-compact .field:not(.checkbox) > input,
+    .account-grid .inputs-compact .field:not(.checkbox) > select,
+    .account-grid .inputs-compact .field:not(.checkbox) > .inline,
+    .account-grid .inputs-compact .field:not(.checkbox) > .input-with-unit {
+      grid-column: 1;
+      max-width: 100%;
+      width: 100%;
+      justify-self: stretch;
+    }
+    .account-grid .inputs-compact .field:not(.checkbox) > .help-inline,
+    .account-grid .inputs-compact .field:not(.checkbox) > .help {
+      grid-column: 1;
+    }
+    .account-grid .inputs-compact .inline {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+    }
+    .account-grid .inputs-compact .inline input {
+      width: auto;
+      flex: 1 1 80px;
+    }
     /* Primary result — accent treatment aligned with other calculators */
     .results-hero {
       margin: 0 0 14px;
@@ -397,11 +438,7 @@
        MOBILE OVERRIDES (max-width: 640px)
        ------------------------------------------------------- */
     @media (max-width: 640px) {
-      /* 1. Flatten nested panel borders inside the outer card.
-            The .account-grid collapses to 1 col at 980px; on
-            phones the two panels sit stacked. Remove their
-            individual borders so the outer .card border is the
-            only visible container. Use a top-border as divider. */
+      /* 1. Flatten nested panel borders inside the outer card when stacked on phones. */
       .account-grid .panel {
         border-left: none;
         border-right: none;
@@ -478,19 +515,21 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 
 <body>
   <div id="site-header"></div>
 
-  <div class="wrap">
+  <div class="wrap" data-tlm-decimal-inputs>
 
     <header>
       <h1>TFSA vs RRSP vs FHSA Calculator (Canada)</h1>
       <p class="lead">
         Compare TFSA, RRSP, and FHSA outcomes using explicit assumptions and after-tax results.
+        Contribution-year RRSP/FHSA tax savings use progressive personal tax on the income you model
+        (current, next year, or hypothetical). Retirement tax remains a planning assumption.
       </p>
       <p class="tagline" style="margin-top: 8px; font-size: 13px; color: var(--muted);">
         <em>No opinions. No hidden assumptions. Just arithmetic.</em>
@@ -505,8 +544,8 @@
       </div>
 
       <div class="account-grid">
-        <!-- Inputs -->
-        <section class="panel inputs-compact">
+        <!-- Column 1: core inputs + tax rate source -->
+        <section class="panel account-grid-col account-grid-col--inputs inputs-compact">
           <h2 class="section-title">Inputs</h2>
 
           <div class="field">
@@ -536,7 +575,7 @@
           <div class="field">
             <label for="horizonYears">Time horizon (years)</label>
             <div class="input-with-unit numeric-combo">
-              <input id="horizonYears" type="number" inputmode="decimal" min="1" step="1" value="25" />
+              <input id="horizonYears" type="number" inputmode="decimal" min="0.01" step="any" value="25" />
               <div class="num-stepper" role="group" aria-label="Adjust years">
                 <button type="button" class="step-btn step-up" aria-label="Increase">▲</button>
                 <button type="button" class="step-btn step-down" aria-label="Decrease">▼</button>
@@ -576,6 +615,9 @@
           <div class="field checkbox">
             <input id="realToggle" type="checkbox" />
             <label for="realToggle">Show results in real (inflation-adjusted) dollars</label>
+            <p class="help-inline">
+              Uses a real (after-inflation) return. Contribution, room, and refund dollar amounts stay at the figures you entered, so those amounts are treated as constant in today's dollars.
+            </p>
           </div>
 
           <div id="inflationWrap" class="field hidden">
@@ -593,6 +635,15 @@
           <hr class="sep" />
 
           <h2 class="section-title">Tax rate source</h2>
+
+          <div class="field">
+            <label for="taxYear">Tax year (contribution-year tables)</label>
+            <select id="taxYear">
+              <option value="2025">2025</option>
+              <option value="2026" selected>2026</option>
+            </select>
+            <p class="help-inline">Loads official federal/provincial bracket files for progressive contribution-year refunds. Defaults to the latest published year in this calculator.</p>
+          </div>
 
           <div class="field">
             <label for="taxProvince">Province/Territory of residence</label>
@@ -614,7 +665,7 @@
           </div>
 
           <div class="field">
-            <label for="currentTaxableIncome">Current taxable income (for t_now estimate)</label>
+            <label for="currentTaxableIncome">Contribution-year employment income (progressive RRSP/FHSA refund + RRSP room)</label>
             <div class="input-with-unit numeric-combo">
               <span class="unit-prefix" aria-hidden="true">$</span>
               <input id="currentTaxableIncome" type="number" inputmode="decimal" min="0" step="1000" value="120000" />
@@ -648,7 +699,7 @@
 
           <div id="manualRateFields" class="hidden">
             <div class="field">
-              <label for="tNow">Current marginal tax rate (t_now)</label>
+              <label for="tNow">Current next-dollar rate (t_now, display)</label>
               <div class="input-with-unit numeric-combo">
                 <input id="tNow" type="number" inputmode="decimal" step="0.5" value="40" />
                 <span class="unit-suffix" aria-hidden="true">%</span>
@@ -671,17 +722,38 @@
               </div>
             </div>
             <p class="help-inline">
-              Rate estimates are based on employment income and the selected province. Use manual override if you want to set custom rates directly.
+              Contribution-year refunds always use progressive tax on contribution-year income (not × t_now).
+              Manual t_now is display-only; manual t_ret still sets the retirement withdrawal rate.
+              Without override, both displayed rates are derived from the incomes above.
             </p>
           </div>
 
-          <hr class="sep" />
+        </section>
+
+        <!-- Column 2: room constraints, refund handling, FHSA -->
+        <section class="panel account-grid-col account-grid-col--constraints inputs-compact">
 
           <h2 class="section-title">Available room constraints</h2>
 
           <p class="help-inline" style="margin-bottom: 8px;">
-            Enter the <strong>total</strong> TFSA and RRSP room you have available now (including carry-forward). The model uses that space first, then each January from simulation year 2 onward adds new TFSA room (below) and new RRSP room from the 18% rule using your current taxable income (capped).
+            Enter the <strong>total</strong> TFSA and RRSP room you have available now (including carry-forward). RRSP room defaults from 18% of current taxable income (prior-year earned-income proxy) plus any unused carry-forward you enter; edit the total directly to override. Each January from simulation year 2 onward adds new TFSA room (below) and new RRSP room from the 18% rule using your current taxable income (capped).
           </p>
+
+          <div class="field">
+            <label for="rrspUnusedCarryforward">Unused RRSP room carried forward (optional)</label>
+            <div class="input-with-unit numeric-combo">
+              <span class="unit-prefix" aria-hidden="true">$</span>
+              <input id="rrspUnusedCarryforward" type="number" inputmode="decimal" min="0" step="500" value="0" />
+              <div class="num-stepper" role="group" aria-label="Adjust amount">
+                <button type="button" class="step-btn step-up" aria-label="Increase">▲</button>
+                <button type="button" class="step-btn step-down" aria-label="Decrease">▼</button>
+              </div>
+            </div>
+            <p class="help-inline">
+              Room from prior years you have not used. Same field as the
+              <a href="/calculators/rrsp-contribution-room-tax-refund/" class="inline-link">RRSP Contribution Room calculator</a>.
+            </p>
+          </div>
 
           <div class="field">
             <label for="tfsaRemainingRoom">TFSA remaining contribution room (today)</label>
@@ -699,12 +771,13 @@
             <label for="rrspRemainingRoom">RRSP remaining deduction room (today)</label>
             <div class="input-with-unit numeric-combo">
               <span class="unit-prefix" aria-hidden="true">$</span>
-              <input id="rrspRemainingRoom" type="number" inputmode="decimal" min="0" step="500" value="33810" />
+              <input id="rrspRemainingRoom" type="number" inputmode="decimal" min="0" step="500" value="21600" />
               <div class="num-stepper" role="group" aria-label="Adjust amount">
                 <button type="button" class="step-btn step-up" aria-label="Increase">▲</button>
                 <button type="button" class="step-btn step-down" aria-label="Decrease">▼</button>
               </div>
             </div>
+            <p id="rrspRoomHint" class="help-inline"></p>
           </div>
 
           <div class="field">
@@ -741,6 +814,14 @@
           </div>
 
           <div id="fhsaFields" class="hidden">
+            <div class="field checkbox">
+              <input id="fhsaHomeQualified" type="checkbox" checked />
+              <label for="fhsaHomeQualified">Assume qualifying first-home withdrawal (tax-free exit)</label>
+            </div>
+            <p class="help-inline">
+              Eligibility alone does not make withdrawals tax-free. Uncheck if you want the model to tax FHSA withdrawals at t_ret like an RRSP-style exit.
+            </p>
+
             <div class="field">
               <label for="fhsaAnnualRoom">FHSA annual contribution room</label>
               <div class="input-with-unit numeric-combo">
@@ -754,7 +835,7 @@
             </div>
 
             <p class="help-inline">
-              This model assumes FHSA savings are used for a qualifying first-home withdrawal (tax-free exit). Under current rules the FHSA allows up to <strong>$8,000</strong> per year in contributions (you can adjust the annual room input if limits change), and up to <strong>$40,000</strong> per person in lifetime contributions. Investment growth inside the FHSA does not count toward that lifetime limit.
+              Under current rules the FHSA allows up to <strong>$8,000</strong> per year in contributions (you can adjust the annual room input if limits change), and up to <strong>$40,000</strong> per person in lifetime contributions. Investment growth inside the FHSA does not count toward that lifetime limit. Qualifying home withdrawal is controlled separately above.
             </p>
           </div>
 
@@ -764,8 +845,8 @@
 
         </section>
 
-        <!-- Results -->
-        <section class="panel">
+        <!-- Column 3: results -->
+        <section class="panel account-grid-col account-grid-col--results">
           <h2 class="section-title">Results</h2>
 
           <div class="results-hero">
@@ -803,7 +884,7 @@
               <div class="kv-compact">
                 <span class="kv-k">Initial investment</span>
                 <span class="kv-v" id="year1Initial">$—</span>
-                <span class="kv-k">Est. RRSP/FHSA refund</span>
+                <span class="kv-k">Est. RRSP/FHSA refund (progressive)</span>
                 <span class="kv-v" id="year1Refund">$—</span>
                 <span class="kv-k">Refunds reinvested?</span>
                 <span class="kv-v" id="year1RefundMode">—</span>
@@ -853,7 +934,7 @@
             </table>
           </div>
           <p class="help-inline" style="margin: 0 0 14px;">
-            RRSP balances are taxed at t_ret on withdrawal; FHSA uses your home-qualified assumption; RRSP/FHSA refunds follow the reinvest toggle.
+            RRSP balances are taxed at t_ret on withdrawal; FHSA uses your home-qualified assumption; contribution-year RRSP/FHSA refunds are progressive (not × t_now) and follow the reinvest toggle.
           </p>
 
           <hr class="sep" />
@@ -898,20 +979,30 @@
       <div class="assumptions">
         <ul>
           <li><span class="muted">Refund default:</span> RRSP/FHSA refund is modeled as spent unless you toggle reinvestment.</li>
-          <li><span class="muted">Room constraints:</span> Opening TFSA/RRSP room is user-entered (carry-forward allowed). From simulation year 2, each January adds your specified new TFSA amount and RRSP room equal to min(18% of current taxable income, indexed dollar cap). Unused room carries forward until used; overflow goes to non-registered.</li>
+          <li><span class="muted">Room constraints:</span> Opening TFSA room is user-entered. Opening RRSP room defaults to 18% of current taxable income (prior-year earned-income proxy) plus optional carry-forward, using the same formula as the RRSP Contribution Room calculator; edit the total to override. From simulation year 2, each January adds your specified new TFSA amount and RRSP room equal to min(18% of current taxable income, indexed dollar cap from tax data). Unused room carries forward until used; overflow goes to non-registered.</li>
           <li><span class="muted">Returns:</span> same net return and fee structure for all accounts; no asset-location modeling.</li>
-          <li><span class="muted">Tax rates:</span> t_now and t_ret are constant over the horizon.</li>
-          <li><span class="muted">FHSA:</span> annual room (user input; default $8,000) and a $40,000 lifetime contribution cap are enforced; growth does not count toward the lifetime cap. Contribution carry-forward is not modeled.</li>
+          <li><span class="muted">Tax rates:</span> Contribution-year RRSP/FHSA refunds equal the progressive tax delta tax(income, deductions=0) − tax(income, deductions=RRSP+FHSA) from the shared personal-tax engine (cumulative within each tax year). Contribution-year income is modelled as employment income (CPP/EI, or QPP/Quebec EI/QPIP in Quebec, and Canada Employment Amount apply where the engine does). Displayed t_now is the starting next-dollar rate for information; it does not set the refund. Withdrawals still use a constant t_ret. Select the tax year above to load the matching official tables.</li>
+          <li><span class="muted">Real dollars:</span> when enabled, growth uses a real return while contribution and room amounts stay at the figures you entered (constant in today's dollars).</li>
+          <li><span class="muted">FHSA:</span> annual room (user input; default $8,000) and a $40,000 lifetime contribution cap are enforced; growth does not count toward the lifetime cap. Contribution carry-forward is not modeled. Qualifying first-home withdrawal is a separate toggle from FHSA eligibility.</li>
           <li><span class="muted">Non-registered:</span> only refund overflow can be routed to a non-registered bucket; non-registered tax drag is not modeled in this version.</li>
         </ul>
       </div>
     </div>
 
-    <div class="card calc-related">
+
+    
+      <aside class="article-calc-callout calc-article-callout" aria-labelledby="calc-article-callout-heading">
+  <h2 id="calc-article-callout-heading" class="article-calc-callout__heading">Want the walkthrough?</h2>
+  <p class="article-calc-callout__action">Read <a href="/articles/investing-and-financial-literacy/rrsp-vs-tfsa-vs-fhsa/">RRSP vs TFSA vs FHSA in Canada: Which Account Is Best?</a>.</p>
+</aside>
+
+      <div class="card calc-related">
       <h2 class="section-title">Related articles &amp; calculators</h2>
       <ul>
         <li><a href="/what-is-a-tfsa/" class="inline-link">What Is a TFSA? (Canada)</a> — how the account works and contribution room</li>
         <li><a href="/articles/investing-and-financial-literacy/rrsp-vs-tfsa-vs-fhsa/" class="inline-link">RRSP vs TFSA vs FHSA: Which Account Is Best?</a> — article-level comparison</li>
+        <li><a href="/calculators/rrsp-deduction-timing/" class="inline-link">RRSP Deduction Timing Calculator</a> — compare claiming an RRSP deduction now with saving it for later</li>
+        <li><a href="/articles/investing-and-financial-literacy/rrsp-deduction-timing/" class="inline-link">RRSP Deduction Timing: Claim Now or Save It for Later?</a> — when to claim the deduction after contributing</li>
         <li><a href="/calculators/tfsa-room/" class="inline-link">TFSA Contribution Room Calculator</a> — year-by-year room estimates</li>
         <li><a href="/tfsa-withdrawal-rules-over-contribution-penalties/" class="inline-link">TFSA withdrawal rules &amp; over-contribution penalties</a></li>
         <li><a href="/calculators/canada-income-tax/" class="inline-link">Canada Personal Income Tax Calculator</a> — marginal rates and income tax math</li>
@@ -942,7 +1033,7 @@
 
   <div id="footerMount"></div>
 
-  <script defer src="/assets/js/calculator-share.7c41e5f4f7.js"></script>
+  <script defer src="/assets/js/calculator-share.25a6d0c237.js"></script>
   <script type="module" src="/calculators/tfsa-rrsp-fhsa/ui.js"></script>
 </body>
 </html>

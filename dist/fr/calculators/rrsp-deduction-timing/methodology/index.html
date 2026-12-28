@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inspecter l'arithmétique : Calculateur de calendrier de déduction REER | The Long Math</title>
+  <meta name="description" content="Inspectez les formules, hypothèses et moteurs partagés d'impôt et de placement derrière le calculateur de calendrier de déduction REER." />
+  <link rel="canonical" href="https://www.thelongmath.com/fr/calculators/rrsp-deduction-timing/methodology/" />
+  <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/rrsp-deduction-timing/methodology/" />
+  <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/calculators/rrsp-deduction-timing/methodology/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.thelongmath.com/calculators/rrsp-deduction-timing/methodology/" />
+  <script src="/assets/js/theme-init.40fc21015f.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css" />
+  <link rel="stylesheet" href="/calculators/rrsp-deduction-timing/styles.css" />
+  <script src="/assets/js/i18n.d1b7173a68.js"></script>
+  <script defer src="/assets/js/site.945b62d627.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="wrap">
+    <header class="deduction-hero">
+      <p class="hero-kicker">Inspecter l'arithmétique</p>
+      <h1>Calculateur de calendrier de déduction REER</h1>
+      <p class="lead">Cette page documente les formules, hypothèses et moteurs partagés utilisés pour comparer une déduction REER réclamée maintenant, plus tard, ou en répartition partielle, y compris les tables fiscales projetées.</p>
+      <p class="lead"><strong>Pas d'opinions. Pas d'hypothèses cachées. Juste de l'arithmétique.</strong></p>
+      <p><a class="inspect-arithmetic-btn" href="/fr/calculators/rrsp-deduction-timing/">Retour au calculateur</a></p>
+    </header>
+
+    <article class="calc-panel methodology-content">
+      <section>
+        <h2>1. Ce que le calculateur répond</h2>
+        <p>Le calculateur compare les utilisations du même montant de déduction REER D :</p>
+        <ul>
+          <li><strong>Tout maintenant :</strong> réclamer D contre le revenu actuel, puis capitaliser l'économie d'impôt.</li>
+          <li><strong>Tout plus tard :</strong> réclamer D contre le revenu futur prévu.</li>
+          <li><strong>Répartition optimisée :</strong> réclamer x maintenant et reporter D − x, en choisissant x pour maximiser la valeur à la date future.</li>
+        </ul>
+        <pre><code>Valeur(x) = ÉconomieMaintenant(x) × (1 + r)^n + ÉconomiePlusTard(D − x)
+
+Avantage du report (coins) = ÉconomiePlusTard(D) − ÉconomieMaintenant(D) × (1 + r)^n</code></pre>
+        <p>Toutes les stratégies sont exprimées à la date future, en dollars nominaux.</p>
+      </section>
+
+      <section>
+        <h2>2. Entrées</h2>
+        <ul>
+          <li><strong>Année d'imposition actuelle :</strong> tables fiscales officielles pour la réclamation maintenant.</li>
+          <li><strong>Province ou territoire</strong></li>
+          <li><strong>Montant de déduction REER</strong></li>
+          <li><strong>Revenu d'emploi actuel</strong></li>
+          <li><strong>Revenu d'emploi futur :</strong> en dollars de l'année future.</li>
+          <li><strong>Années d'attente :</strong> années d'imposition entières seulement (entier 1–40 dans l'interface). Les valeurs fractionnaires sont refusées, sans arrondi ni troncature. L'année fiscale future = année actuelle + années (même entier pour la capitalisation). Un délai de zéro an n'est pas proposé comme entrée normale, car les deux réclamations appartiendraient à la même année d'imposition.</li>
+          <li><strong>Inflation prévue :</strong> sert seulement à projeter les paramètres indexés si la table officielle future est absente.</li>
+          <li><strong>Rendement annuel ou intérêts de dette évités :</strong> taux effectivement retenu sur le remboursement.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Moteur fiscal et projection</h2>
+        <pre><code>calculators/canada-income-tax/js/tax.engine.js
+calculators/canada-income-tax/js/tax.projection.js
+calculators/canada-income-tax/js/tax.indexation.js</code></pre>
+        <p>Si un dossier officiel <code>data/{année}/</code> existe, il est utilisé. Sinon, la dernière année officielle est projetée mécaniquement : montants indexés composés, taux et paramètres non indexés inchangés. Ce n'est pas une prédiction de politique fiscale.</p>
+      </section>
+
+      <section>
+        <h2>4. Économie d'impôt</h2>
+        <pre><code>Économie(revenu, déduction) =
+  impôt(revenu, REER = 0) − impôt(revenu, REER = déduction)</code></pre>
+        <p>La comparaison utilise l'impôt fédéral plus l'impôt provincial ou territorial. Le RPC, l'AE, le RRQ, l'assurance-emploi du Québec et le RQAP sont exclus, parce qu'une déduction REER ne réduit pas ces cotisations. Pour le Québec, le moteur partagé applique l'abattement fédéral du Québec et calcule l'impôt québécois à partir du revenu imposable québécois après la déduction pour travailleurs.</p>
+      </section>
+
+      <section>
+        <h2>5. Optimiseur de répartition</h2>
+        <p>La fonction fiscale canadienne est par morceaux. L'optimiseur évalue des points de rupture économiques (tranches, primes, coins x = 0 et x = D) avec le moteur fiscal partagé, puis ignore les micro-répartitions sans avantage significatif.</p>
+      </section>
+
+      <section>
+        <h2>6. Seuil de rentabilité</h2>
+        <pre><code>Rendement de seuil =
+  (Économie future ÷ Économie actuelle)^(1 ÷ n) − 1</code></pre>
+        <p>Défini seulement si n &gt; 0 et économie actuelle &gt; 0. À ce taux : VF(économie actuelle) ≈ économie future.</p>
+      </section>
+
+      <section>
+        <h2>7. Limites</h2>
+        <ul>
+          <li>Revenu d'emploi seulement.</li>
+          <li>Pas d'ACE, crédits TPS/TVH, récupération de la SV, SRG, ni interactions de prestations.</li>
+          <li>Pas d'allocation multi-années dans cette version.</li>
+          <li>Comparer seulement des montants à la même date et dans les mêmes unités.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>8. Sources</h2>
+        <ul>
+          <li><a href="/calculators/canada-income-tax/">Calculateur d'impôt sur le revenu des particuliers au Canada</a></li>
+          <li><a href="/fr/articles/investing-and-financial-literacy/rrsp-deduction-timing/">Calendrier de la déduction REER</a></li>
+          <li><a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032on-jan/t4032on-january-general-information.html" target="_blank" rel="noopener noreferrer">ARC T4032-ON 2026</a></li>
+        </ul>
+      </section>
+    </article>
+
+    <div class="disclaimer">
+      <p><strong>Avis de non-responsabilité :</strong> L'ensemble du contenu de The Long Math — articles, textes, calculateurs, outils ou tout autre matériel — est fourni à des fins éducatives et d'information uniquement et ne constitue pas un conseil financier, fiscal, juridique ou en placement. Les résultats ou projections reposent sur des modèles simplifiés, des hypothèses et des données fournies par l'utilisateur et peuvent ne pas refléter la réalité. Il vous appartient d'évaluer l'exactitude et la pertinence des renseignements et de faire votre propre diligence raisonnable. Avant de prendre des décisions financières, consultez un professionnel qualifié.</p>
+    </div>
+  </main>
+
+  <div id="footerMount"></div>
+</body>
+</html>

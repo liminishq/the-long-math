@@ -13,13 +13,14 @@ import {
   buildCsvRows
 } from "./engine.js";
 import { getTaxDataBundle } from "../canada-income-tax/js/tax.data.js";
+import { defaultOfficialTaxYear, isOfficialTaxYear } from "../canada-income-tax/js/tax.indexation.js";
 
 const TAX_DATA_BASE_PATH = "/calculators/canada-income-tax/data";
 const CALC_SLUG = "capital-gains-tax-canada";
 
 const DEFAULTS = Object.freeze({
   mode: CALC_MODES.PROGRESSIVE,
-  year: 2025,
+  year: defaultOfficialTaxYear(),
   province: "ON",
   incomeBeforeGain: 50000,
   capitalGain: 200000,
@@ -146,7 +147,11 @@ function scenarioFromInputs(inputs) {
 
 function applyScenarioFromUrl() {
   try {
-    const parsed = parseShareQuery(new URLSearchParams(window.location.search));
+    const params =
+      (window.TLM && window.TLM.shareCard && window.TLM.shareCard.scenarioParamsFromLocation
+        ? window.TLM.shareCard.scenarioParamsFromLocation()
+        : null) || new URLSearchParams(window.location.search);
+    const parsed = parseShareQuery(params);
     if (!parsed) return;
 
     if (parsed.mode) setMode(parsed.mode);

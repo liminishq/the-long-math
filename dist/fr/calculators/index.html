@@ -15,15 +15,16 @@
   
 
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <script src="/assets/js/i18n.e9994b5f88.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.4bb62c4d1c.css">
-  <script defer src="/assets/js/site.4fbf708cdd.js"></script>
+  <script src="/assets/js/gtag-privacy-bootstrap.e11eaf2576.js"></script>
+  <script src="/assets/js/i18n.d1b7173a68.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css">
+  <script defer src="/assets/js/site.945b62d627.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KPJPTHY30"></script>
   <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
   
   <link rel="stylesheet" href="/calculators/landing.css">
@@ -57,7 +58,12 @@
         
         <li class="calc-cat-item">
           <a href="/calculators/canada-income-tax/">Calculateur d’impôt sur le revenu des particuliers au Canada</a>
-          <span class="calc-cat-item-desc">Estime l’impôt sur le revenu des particuliers au Canada avec des ventilations transparentes. Affiche le calcul fédéral et provincial, les cotisations RPC/AE, les majorations de dividendes, l’inclusion des gains en capital et des sections « montrer le calcul » détaillées.</span>
+          <span class="calc-cat-item-desc">Estime l’impôt sur le revenu des particuliers au Canada avec des ventilations transparentes. Affiche l’impôt fédéral et provincial, le RPC/AE, les dividendes, les gains en capital et, en option, les prestations fédérales assujetties au revenu (crédit pour TPS/TVH / ACEBN, allocation canadienne pour les travailleurs, allocation canadienne pour enfants).</span>
+        </li>
+        
+        <li class="calc-cat-item">
+          <a href="/calculators/canada-income-tax-bracket/">Calculateur de tranches d’impôt sur le revenu (Canada)</a>
+          <span class="calc-cat-item-desc">Affiche votre taux marginal et votre taux moyen combinés (fédéral et provincial), la distance jusqu’au prochain seuil d’imposition et le barème progressif pour votre province.</span>
         </li>
         
         <li class="calc-cat-item">
@@ -89,6 +95,11 @@
       <ul class="calc-cat-list">
         
         <li class="calc-cat-item">
+          <a href="/fr/calculators/cost-of-waiting-to-invest/">Calculateur du coût de retarder ses investissements</a>
+          <span class="calc-cat-item-desc">Voyez ce que vaut une avance en placement en comparant un arrêt anticipé des cotisations avec un départ plus tardif, y compris le rendement ou la cotisation mensuelle nécessaires pour rattraper.</span>
+        </li>
+        
+        <li class="calc-cat-item">
           <a href="/calculators/investment-simple/">Calculateur de placement simple</a>
           <span class="calc-cat-item-desc">Estimations rapides de croissance composée avec cotisations récurrentes et ajustement d’inflation facultatif pour une première lecture.</span>
         </li>
@@ -96,6 +107,11 @@
         <li class="calc-cat-item">
           <a href="/calculators/investment-calculator-inflation-adjusted/">Calculateur de placement ajusté à l’inflation</a>
           <span class="calc-cat-item-desc">Estime la croissance du placement avec cotisations mensuelles et capitalisation, puis compare le pouvoir d’achat réel (après inflation) aux dollars nominaux.</span>
+        </li>
+        
+        <li class="calc-cat-item">
+          <a href="/fr/calculators/investment-return-to-reach-goal/">Rendement requis pour atteindre un objectif de placement</a>
+          <span class="calc-cat-item-desc">Calcule le rendement annuel requis pour atteindre un objectif en dollars d&#39;aujourd&#39;hui, avec cotisations indexées à l&#39;inflation.</span>
         </li>
         
         <li class="calc-cat-item">
@@ -189,6 +205,11 @@
           <span class="calc-cat-item-desc">Compare un remboursement hypothécaire accéléré à l’investissement du même flux monétaire mensuel selon une règle stricte de neutralité de trésorerie.</span>
         </li>
         
+        <li class="calc-cat-item">
+          <a href="/calculators/rent-vs-buy/">Calculateur louer ou acheter</a>
+          <span class="calc-cat-item-desc">Compare les liquidités mensuelles requises pour louer ou acheter, projette la valeur nette à long terme et indique quand une stratégie dépasse l’autre selon des hypothèses explicites.</span>
+        </li>
+        
       </ul>
     </section>
     
@@ -199,7 +220,12 @@
         
         <li class="calc-cat-item">
           <a href="/calculators/rrsp-contribution-room-tax-refund/">Calculateur d’espace de cotisation REER et de remboursement d’impôt</a>
-          <span class="calc-cat-item-desc">Estime l’espace REER disponible, la cotisation déductible, le remboursement, le coût après impôt de la cotisation et l’espace restant à partir d’hypothèses explicites.</span>
+          <span class="calc-cat-item-desc">Estime l’espace REER disponible, la cotisation déductible, la réduction estimée d’impôt sur le revenu, le coût après impôt de la cotisation et l’espace restant à partir d’hypothèses explicites.</span>
+        </li>
+        
+        <li class="calc-cat-item">
+          <a href="/fr/calculators/rrsp-deduction-timing/">Calculateur de calendrier de déduction REER</a>
+          <span class="calc-cat-item-desc">Compare la réclamation d&#39;une déduction REER maintenant avec son report à une année à revenu plus élevé, à partir de l&#39;impôt canadien et du coût d&#39;opportunité du remboursement.</span>
         </li>
         
         <li class="calc-cat-item">

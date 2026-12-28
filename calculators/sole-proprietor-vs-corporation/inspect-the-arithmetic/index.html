@@ -45,7 +45,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 <body>
@@ -103,7 +103,7 @@
             </tr>
             <tr>
               <td>Corporate tax rate</td>
-              <td>Defaults to statutory federal + provincial <em>small-business</em> combined rates from JSON; income above the small-business limit blends to <em>general</em> federal + provincial rates. Optional flat override replaces the split model.</td>
+              <td>Defaults to the shared corporate engine’s resolved federal + provincial <em>small-business</em> rates for a calendar taxation year (1 January to 31 December). Income above the small-business limit blends to <em>general</em> federal + provincial rates. Optional flat override replaces the split model. Ontario calendar-2026 uses day-count proration; Quebec 2026 uses the 1 January start-date rule.</td>
             </tr>
             <tr>
               <td>Withdrawal type</td>
@@ -122,7 +122,7 @@
         <li><strong>Taxable income after RRSP:</strong> <code>taxableIncome = grossIncome − rrspContribution</code> (plus dividend gross-ups only if applicable — here business income is modeled as self-employment).</li>
         <li><strong>Personal tax with RRSP:</strong> federal + provincial net tax from the shared engine.</li>
         <li><strong>Personal tax without RRSP:</strong> same inputs with <code>rrspDeduction = 0</code>.</li>
-        <li><strong>RRSP refund (incremental):</strong> <code>rrspRefund = taxWithoutRRSP − taxWithRRSP</code> on income tax (not CPP/EI timing).</li>
+        <li><strong>RRSP refund (incremental):</strong> <code>rrspRefund = taxWithoutRRSP − taxWithRRSP</code> on income tax (not CPP/EI or QPP/QPIP timing).</li>
         <li><strong>Wallet after RRSP cash contribution:</strong> <code>takeHomeAfterPayroll − rrspContribution</code>, where take-home uses taxes computed <em>with</em> the RRSP deduction.</li>
         <li><strong>Non-registered surplus invested:</strong> max(0, wallet after RRSP − spending need), optional toggle.</li>
         <li><strong>Total invested capital:</strong>
@@ -163,7 +163,7 @@
         <li>Dividend integration is implemented via the site’s dividend gross-up / credit tables—reasonable for education, not a substitute for professional integration planning.</li>
         <li>Passive investment income inside corporations has Part I / Part IV rules not modeled except via the optional drag field.</li>
         <li>RRSP withdrawals are taxable later; corporate distributions are taxable later.</li>
-        <li>CPP on self-employment and other payroll nuances may differ from your notice of assessment.</li>
+        <li>Outside Quebec, CPP on self-employment follows the shared Schedule 8-style cash contribution. In Quebec, self-employed QPP and QPIP are modelled; employer EI, employer QPIP, employer HSF, and CNESST are not. Payroll nuances may still differ from a notice of assessment.</li>
         <li>Accounting, legal, and compliance costs are excluded unless you treat them implicitly by adjusting inputs.</li>
       </ul>
 

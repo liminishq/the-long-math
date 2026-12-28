@@ -23,6 +23,10 @@ function sumCompensationCorporateDeductions(salaries, personalTaxOpts = {}) {
   return { salaryExpense, employerCppExpense };
 }
 
+function employeeStatutoryContributions(totals = {}) {
+  return (totals.cpp || 0) + (totals.ei || 0) + (totals.qpip || 0) + (totals.hsf || 0);
+}
+
 /**
  * Map user-entered RRSP contribution to the personal engine's RRSP deduction.
  * Assumption: the full contribution is claimed as a deduction in the current tax year
@@ -134,12 +138,13 @@ export function computeCCPCTax(input, personalTaxOpts = {}) {
     province,
     grossRevenue = 0,
     expenses = 0,
-    corporateTaxYearStart = `${year}-01-01`,
+    corporateTaxYearStart,
     incomeSplitting = false
   } = input;
 
   const personalProv = input.personalProvince || province;
   const corporateOpts = { taxationYearStartDate: corporateTaxYearStart };
+  personalTaxOpts = { ...personalTaxOpts, province: personalProv };
 
   if (incomeSplitting) {
     const shareholderInputs = normalizeShareholderInputs(input);
@@ -177,7 +182,7 @@ export function computeCCPCTax(input, personalTaxOpts = {}) {
     const effectiveTaxRate = grossRevenue > 0 ? totalTaxBurden / grossRevenue : 0;
     const netPersonalTakeHome = shareholders.reduce((sum, sh) => sum + sh.takeHomeAfterPayroll, 0);
     const employeeCppEi = shareholders.reduce(
-      (sum, sh) => sum + (sh.cpp || 0) + (sh.ei || 0),
+      (sum, sh) => sum + employeeStatutoryContributions(sh),
       0
     );
     const fundingNotes = compensationFundingNotes({
@@ -259,7 +264,7 @@ export function computeCCPCTax(input, personalTaxOpts = {}) {
   const netPersonalTakeHome = personal.totals.takeHomeAfterPayroll;
   const dividendDistributions = eligibleDividends + nonEligibleDividends;
   const retainedEarnings = Math.max(0, afterTaxCorporateCash - dividendDistributions);
-  const employeeCppEi = (personal.totals.cpp || 0) + (personal.totals.ei || 0);
+  const employeeCppEi = employeeStatutoryContributions(personal.totals);
   const fundingNotes = compensationFundingNotes({
     salaryExpense,
     employerCppExpense,

@@ -229,7 +229,7 @@
         <div class="notice-list">
           <p id="tax_only_notice" class="notice">Tax-only comparison. Income-tested benefits and clawbacks are not included.</p>
           <p id="projection_warning" class="notice" hidden></p>
-          <p id="quebec_notice" class="notice qc" hidden>Quebec calculation limitation: this calculator uses a simplified Quebec income-tax model and does not reproduce the complete Quebec tax return. Results should be treated as estimates.</p>
+          <p id="quebec_notice" class="notice qc" hidden>Quebec limitation: results use the shared annual-return model, including the federal Quebec abatement, QPP, Quebec EI, QPIP, and the deduction for workers on employment income. This is not a complete TP-1.</p>
         </div>
 
         <section id="warning_box" class="warning-box" hidden>
@@ -248,8 +248,8 @@
           <li>When official future-year tax tables are unavailable, indexed thresholds are projected mechanically from the latest official year using the inflation input. Rates and non-indexed parameters stay unchanged.</li>
           <li>Income-tested benefits and clawbacks (CCB, GST/HST credit, OAS recovery, GIS, and similar) are not modelled.</li>
           <li>The RRSP contribution is assumed already made. This calculator compares deduction timing, not contribution room.</li>
-          <li>Strategy values are compared at the future claim date in nominal dollars. CPP and EI are excluded because an RRSP deduction does not reduce payroll contributions.</li>
-          <li>Quebec uses a simplified provincial model and is not a full TP-1 form trace.</li>
+          <li>Strategy values are compared at the future claim date in nominal dollars. CPP, EI, QPP, Quebec EI, and QPIP are excluded because an RRSP deduction does not reduce those contributions.</li>
+          <li>Quebec uses the shared annual-return model, including the federal Quebec abatement and distinct Quebec taxable income after the deduction for workers. It is not a complete TP-1: prescription-drug premiums, solidarity and family credits, and spouse or dependant amounts are not modelled.</li>
         </ul>
         <p class="help-text"><a href="/calculators/rrsp-deduction-timing/methodology/">Full methodology page</a></p>
         <h3 class="block-heading">Break-even arithmetic</h3>

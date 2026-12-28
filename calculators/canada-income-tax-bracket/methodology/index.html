@@ -15,7 +15,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 <body>
@@ -146,7 +146,7 @@
         <li>Input I is taxable income after deductions, not necessarily gross employment or business income.</li>
         <li>Income is ordinary (non-dividend, non-gain). Dividend gross-up and capital-gains inclusion are out of scope on this page.</li>
         <li>Supported years are the years present under <code>calculators/canada-income-tax/data/</code>.</li>
-        <li>Quebec personal tax (QPP, QPIP, TP-1, federal Quebec abatement) is not form-verified in the shared engine. Figures follow the engine’s current Quebec parameters.</li>
+        <li>Quebec income tax uses the shared annual-return model, including the federal Quebec abatement and Quebec taxable income after the deduction for workers where the engine can apply it. This page remains income-tax only and is not a complete TP-1.</li>
         <li>Ontario Health Premium and surtaxes are included where the engine models them. They can change the combined next-dollar rate without matching a published statutory bracket line.</li>
         <li>This is an educational estimate. It is not a tax return.</li>
       </ol>

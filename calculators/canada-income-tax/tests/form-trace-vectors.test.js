@@ -52,9 +52,9 @@ function compute(overrides) {
 export function test_BC_2025_employment_85k() {
   const r = compute({ year: 2025, province: 'BC', employmentIncome: 85000 });
   assertApprox(r.totals.taxableIncome, 83926, TOL, 'taxableIncome');
-  assertApprox(r.totals.federalTax, 10457, TOL, 'federalTax');
+  assertApprox(r.totals.federalTax, 10567, TOL, 'federalTax');
   assertApprox(r.totals.provTax, 4283, TOL, 'provTax');
-  assertApprox(r.totals.totalIncomeTax, 14740, TOL, 'totalIncomeTax');
+  assertApprox(r.totals.totalIncomeTax, 14850, TOL, 'totalIncomeTax');
 }
 
 export function test_BC_2026_employment_85k() {
@@ -70,9 +70,9 @@ export function test_ON_2025_employment_160k() {
   const r = compute({ year: 2025, province: 'ON', employmentIncome: 160000 });
   assertApprox(r.totals.taxableIncome, 158926, TOL, 'taxableIncome');
   assertApprox(r.totals.cppDeductible, 1074, TOL, 'cppDeductible');
-  assertApprox(r.totals.federalTax, 28262, TOL, 'federalTax');
+  assertApprox(r.totals.federalTax, 28372, TOL, 'federalTax');
   assertApprox(r.totals.provTax, 16732, TOL, 'provTax');
-  assertApprox(r.totals.totalIncomeTax, 44994, TOL, 'totalIncomeTax');
+  assertApprox(r.totals.totalIncomeTax, 45104, TOL, 'totalIncomeTax');
 }
 
 export function test_ON_2026_employment_160k() {
@@ -88,9 +88,9 @@ export function test_ON_2026_employment_160k() {
 export function test_ON_2025_eligible_dividends_160k() {
   const r = compute({ year: 2025, province: 'ON', eligibleDividends: 160000 });
   assertApprox(r.totals.taxableIncome, 220800, TOL, 'taxableIncome');
-  assertApprox(r.totals.federalTax, 13494, TOL, 'federalTax');
+  assertApprox(r.totals.federalTax, 13570, TOL, 'federalTax');
   assertApprox(r.totals.provTax, 6902, TOL, 'provTax');
-  assertApprox(r.totals.totalIncomeTax, 20396, TOL, 'totalIncomeTax');
+  assertApprox(r.totals.totalIncomeTax, 20472, TOL, 'totalIncomeTax');
   assertApprox(r.totals.cpp, 0, 0, 'cpp');
 }
 
@@ -99,7 +99,7 @@ export function test_AB_2025_eligible_dividends_100k() {
   const r = compute({ year: 2025, province: 'AB', eligibleDividends: 100000 });
   assertApprox(r.totals.taxableIncome, 138000, TOL, 'taxableIncome');
   assertApprox(r.totals.provTax, 0, 0, 'provTax');
-  assertApprox(r.totals.federalTax, 2979, TOL, 'federalTax');
+  assertApprox(r.totals.federalTax, 3060, TOL, 'federalTax');
 }
 
 // --- Capital gains + employment BC 2025 ---

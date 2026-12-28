@@ -8,8 +8,9 @@
   <link rel="canonical" href="https://www.thelongmath.com/calculators/ccpc-tax/methodology/" />
 
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.5e4b64579a.css" />
-  <script defer src="/assets/js/site.9a3c008ae4.js"></script>
+  <script src="/assets/js/gtag-privacy-bootstrap.e11eaf2576.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css" />
+  <script defer src="/assets/js/site.945b62d627.js"></script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KPJPTHY30"></script>
@@ -17,7 +18,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 
@@ -47,8 +48,8 @@
       <ul>
         <li>Corporate taxable income and corporate tax (federal and provincial) on active business income.</li>
         <li>After-tax cash inside the corporation and retained earnings after distributions.</li>
-        <li>Personal income tax, CPP, and EI for one or two shareholders receiving salary and/or dividends.</li>
-        <li>The combined corporate + personal income tax and an effective income-tax rate on gross corporate revenue. Employee CPP/EI and employer CPP are shown separately.</li>
+        <li>Personal income tax and employee statutory contributions for one or more shareholders receiving salary and/or dividends. Outside Quebec those contributions are CPP and EI. In Quebec they are QPP, Quebec EI, QPIP, and, where Schedule F applies, the individual health services fund contribution.</li>
+        <li>The combined corporate + personal income tax and an effective income-tax rate on gross corporate revenue. Employee statutory contributions and employer CPP or QPP are shown separately.</li>
       </ul>
 
       <h2>Definitions</h2>
@@ -59,9 +60,9 @@
         <li>P<sub>pers</sub> = province/territory of residence for shareholders (for personal tax; assumed equal to P<sub>corp</sub> unless overridden later)</li>
         <li>R = gross corporate revenue</li>
         <li>X = deductible business expenses (exclude shareholder salary; salary is entered separately)</li>
-        <li>P<sub>pre</sub> = max(0, R − X), corporate income before owner compensation (salary and employer CPP)</li>
-        <li>CPP<sub>emp</sub> = employer CPP on T4 salary (matched to employee CPP in the payroll model, per employment)</li>
-        <li>I<sub>corp</sub> = corporate taxable income after salary and employer CPP</li>
+        <li>P<sub>pre</sub> = max(0, R − X), corporate income before owner compensation (salary and employer CPP or QPP)</li>
+        <li>CPP<sub>emp</sub> = employer CPP on T4 salary outside Quebec, or employer QPP on T4 salary in Quebec (matched to the employee pension contribution in the payroll model, per employment)</li>
+        <li>I<sub>corp</sub> = corporate taxable income after salary and employer CPP or QPP</li>
         <li>FedSBDLimit = federal small business deduction limit (typically $500,000)</li>
         <li>ProvSBDLimit = provincial or territorial small business deduction limit from the corporate tax data files</li>
         <li>r<sub>fed,SBD</sub>, r<sub>fed,gen</sub> = federal SBD and general corporate tax rates</li>
@@ -92,7 +93,7 @@
           <li>R<sub>FHSA,1</sub>, R<sub>FHSA,2</sub> = FHSA deduction claimed this year for each shareholder</li>
           <li>D<sub>pers,1</sub>, D<sub>pers,2</sub> = personal deductions</li>
         </ul>
-        <li>CPP, EI = employee CPP contributions and EI premiums on salary (per shareholder)</li>
+        <li>CPP, EI = employee CPP contributions and EI premiums on salary outside Quebec. In Quebec the corresponding employee amounts are QPP, Quebec EI, and QPIP. The health services fund contribution is included when Schedule F can be computed from the collected inputs.</li>
         <li>Tax<sub>pers</sub> = total personal income tax (federal + provincial) for a given shareholder</li>
         <li>Tax<sub>pers,1</sub>, Tax<sub>pers,2</sub> = total personal tax for shareholders 1 and 2</li>
         <li>Burden<sub>total</sub> = combined corporate tax + personal income tax for all shareholders</li>
@@ -102,8 +103,9 @@
 
       <h2>Corporate Tax Arithmetic</h2>
       <p>
-        Corporate tax is computed by the pure engine function <code>calculateCorporateTax(taxableIncome, province)</code> in <code>corporate.engine.js</code>,
-        using corporate tax data from <code>federal-corporate.json</code> and <code>provinces-corporate.json</code>.
+        Corporate tax is computed by the shared engine function <code>calculateCorporateTax(taxableIncome, province, { taxationYearStartDate })</code> in <code>corporate.engine.js</code>.
+        Rate resolution is performed by <code>corporate.rates.js</code> from the year-specific <code>federal-corporate.json</code> and <code>provinces-corporate.json</code> schedules.
+        The sole-proprietor comparison calculator uses this same pathway and assumes a calendar taxation year.
       </p>
 
       <h3 id="corp-taxable-income">1. Corporate Taxable Income</h3>
@@ -186,18 +188,18 @@
       </ul>
       <p>
         The personal engine then follows the methodology documented on the <a href="/calculators/canada-income-tax/methodology/" target="_blank" rel="noopener">Canada Personal Income Tax Calculator methodology</a> page:
-        it computes taxable income, federal and provincial tax, dividend gross‑up and DTC, CPP/EI, and marginal/average rates.
+        it computes taxable income, federal and provincial tax, dividend gross‑up and DTC, CPP/EI or the Quebec QPP/EI/QPIP pathway, and marginal/average rates. For Quebec residence, federal tax includes the 16.5% Quebec abatement.
       </p>
 
       <h3 id="personal-outputs">6. Personal Outputs Used by the CCPC Calculator</h3>
       <p>From each personal tax run, the bridge reads:</p>
       <ul>
         <li>Total income tax (federal + provincial) for each shareholder.</li>
-        <li>CPP and EI contributions (employee amounts). These are shown separately and are subtracted in take‑home pay. They are not added into the headline total income tax.</li>
-        <li>Take‑home income after income tax + CPP + EI.</li>
+        <li>Employee statutory contributions. Outside Quebec these are CPP and EI. In Quebec these are QPP, Quebec EI, QPIP, and HSF where applicable. These are shown separately and are subtracted in take‑home pay. They are not added into the headline total income tax.</li>
+        <li>Take‑home income after income tax and those employee statutory contributions.</li>
       </ul>
       <p>
-        The CCPC UI surfaces a simplified summary for each shareholder: personal income tax, employee CPP/EI, and net take‑home pay.
+        The CCPC UI surfaces a simplified summary for each shareholder: personal income tax, employee statutory contributions, and net take‑home pay.
       </p>
 
       <h2>Combined Income Tax and Effective Rate</h2>
@@ -218,7 +220,7 @@
         NetPersonalTakeHome = take‑home income from personal engine
       </div>
       <p>
-        The headline combined figure is corporate plus personal <strong>income tax</strong>. Employee CPP and EI are payroll deductions, not income tax; they appear as their own result rows and in take‑home. Employer CPP is a deductible corporate expense and is also shown separately. The effective rate is income tax divided by gross corporate revenue (R), not corporate profit.
+        The headline combined figure is corporate plus personal <strong>income tax</strong>. Employee statutory contributions are not income tax; they appear as their own result rows and in take‑home. Employer CPP, or employer QPP in Quebec, is a deductible corporate expense and is also shown separately. Employer EI, employer QPIP, employer health-services-fund contributions, and CNESST are not modelled, matching the rest-of-Canada omission of employer EI. The effective rate is income tax divided by gross corporate revenue (R), not corporate profit.
       </p>
 
       <h3 id="combined-split">8. Two‑Shareholder Combined View</h3>
@@ -243,8 +245,12 @@
 
       <h2>Assumptions and Limitations</h2>
       <ol>
-        <li>Tax year can be 2025 or 2026; corporate and personal parameters are loaded from year-specific JSON data files.</li>
-        <li>For 2025 Nova Scotia and Prince Edward Island, the stored provincial corporate rates are the post-change rates applied to the entire tax year. The calculator does not prorate those mid-year changes by days. Corporate tax year start is used for Quebec-style effective-rate selection where encoded; it is not a day-count proration engine.</li>
+        <li>Personal tax year can be 2025 or 2026 and selects only the personal tax tables. Corporate tax tables are selected independently from the calendar year of the corporate taxation-year start date.</li>
+        <li>Supported corporate taxation-year start dates are 1 January 2025 through 31 December 2026 inclusive, matching the available 2025 and 2026 corporate datasets. Dates outside that range, invalid dates, and malformed date strings are rejected. The corporate taxation year is the 12-month period beginning on the entered start date and ending on the day before the anniversary of that date. Short taxation years are not supported.</li>
+        <li>Newfoundland and Labrador small-business rates: 2.5% from 1 January 2024, 2.0% from 1 January 2026, 1.5% from 1 January 2027, and 1.0% from 1 January 2028. If a rate change falls inside the taxation year, the rate is day-count prorated.</li>
+        <li>Ontario small-business rates: 3.2% through 30 June 2026 and 2.2% from 1 July 2026. A taxation year that straddles 1 July 2026 uses day-count proration. A calendar-2026 year therefore uses (181 × 3.2% + 184 × 2.2%) / 365.</li>
+        <li>Quebec small-business rates use the taxation-year start date only: 3.2% for years beginning on or before 29 April 2026, and 2.2% for years beginning after 29 April 2026. Ontario-style day-count proration is not applied to this Quebec rule. The calculator assumes the income qualifies for the applicable small-business deduction; remunerated-hour and sector tests are not modeled.</li>
+        <li>For 2025 Nova Scotia and Prince Edward Island, mid-year changes to the small-business rate, general corporate rate (PEI), and/or provincial business limit are day-count prorated across the corporation’s 12-month taxation year when that year straddles the effective date. The weighting uses the corporate taxation-year start date you enter, not the personal tax year selector.</li>
         <li>Eligible vs non-eligible dividend treatment is a user assumption. GRIP and general-rate income capacity are not tracked.</li>
         <li>Salary and dividends are not constrained to this year’s modeled corporate cash. Amounts above current-year income or after-tax cash imply other resources (for example prior cash) and are flagged in the UI.</li>
         <li>The calculator models active business income only; investment income, passive income rules, and refundable taxes on investment income are not included.</li>
@@ -275,7 +281,7 @@
         <li>Part I / Part IV refundable tax on aggregate investment income and RDTOH pools.</li>
         <li>GRIP / eligible-dividend capacity ledgers.</li>
         <li>Opening corporate cash or a multi-year balance sheet.</li>
-        <li>Day-count proration of mid-year provincial corporate rate changes (including 2025 Nova Scotia and Prince Edward Island).</li>
+        <li>Short corporate taxation years.</li>
         <li>Associated corporations, SBD grind-downs, and complex corporate groups.</li>
         <li>Quebec-specific corporate tax schedules beyond the encoded provincial data.</li>
         <li>AMT, trust rules, and professional corporation governance nuances.</li>

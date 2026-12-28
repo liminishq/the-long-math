@@ -25,7 +25,7 @@ async function loadYear(year) {
   const data = join(CCPC_DATA_ROOT, String(year));
   const federalCorp = JSON.parse(readFileSync(join(data, 'federal-corporate.json'), 'utf8'));
   const provincesCorp = JSON.parse(readFileSync(join(data, 'provinces-corporate.json'), 'utf8'));
-  applyCorporateTaxDataSnapshot({ federal: federalCorp, provinces: provincesCorp });
+  applyCorporateTaxDataSnapshot({ federal: federalCorp, provinces: provincesCorp, year });
 }
 
 before(async () => {
@@ -262,7 +262,8 @@ test('Income splitting: shareholder personal tax matches canonical personal engi
   assert.equal(Math.round(ccpc.personal1.totalIncomeTax), 69_910);
 });
 
-test('RRSP contribution reduces personal taxable income and personal tax', () => {
+test('RRSP contribution reduces personal taxable income and personal tax', async () => {
+  await loadYear(2025);
   const base = {
     province: ON,
     grossRevenue: 400_000,

@@ -15,15 +15,16 @@
   
 
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <script src="/assets/js/i18n.e9994b5f88.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.4bb62c4d1c.css">
-  <script defer src="/assets/js/site.4fbf708cdd.js"></script>
+  <script src="/assets/js/gtag-privacy-bootstrap.e11eaf2576.js"></script>
+  <script src="/assets/js/i18n.d1b7173a68.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css">
+  <script defer src="/assets/js/site.945b62d627.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KPJPTHY30"></script>
   <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
   
   <link rel="stylesheet" href="/calculators/landing.css">
@@ -57,7 +58,12 @@
         
         <li class="calc-cat-item">
           <a href="/calculators/canada-income-tax/">Canada Personal Income Tax Calculator</a>
-          <span class="calc-cat-item-desc">Estimates Canadian personal income tax with transparent breakdowns. Shows federal and provincial tax calculations, CPP/EI contributions, dividend gross-ups, capital gains inclusion, and detailed &quot;show the math&quot; sections.</span>
+          <span class="calc-cat-item-desc">Estimates Canadian personal income tax with transparent breakdowns. Shows federal and provincial tax, CPP/EI, dividends, capital gains, and optional federal income-tested benefits (GST/HST credit / CGEB, Canada workers benefit, Canada child benefit).</span>
+        </li>
+        
+        <li class="calc-cat-item">
+          <a href="/calculators/canada-income-tax-bracket/">Canadian Income Tax Bracket Calculator</a>
+          <span class="calc-cat-item-desc">See your combined federal and provincial marginal and average tax rates, how far you are from the next tax threshold, and the progressive ordinary-income schedule for your province.</span>
         </li>
         
         <li class="calc-cat-item">
@@ -68,6 +74,11 @@
         <li class="calc-cat-item">
           <a href="/calculators/ccpc-tax/">CCPC Income Tax Calculator</a>
           <span class="calc-cat-item-desc">Estimates corporate and personal tax for Canadian Controlled Private Corporations (CCPCs), showing the combined tax burden of corporate income and distributions to shareholders.</span>
+        </li>
+        
+        <li class="calc-cat-item">
+          <a href="/calculators/sole-proprietor-vs-corporation/">Sole Proprietor vs Corporation Calculator</a>
+          <span class="calc-cat-item-desc">Compare after-tax cash for a sole proprietorship versus incorporating, using the same corporate and personal tax engines as the CCPC calculator with explicit salary and distribution inputs.</span>
         </li>
         
         <li class="calc-cat-item">
@@ -87,6 +98,11 @@
       <h2>Investing &amp; Compounding</h2>
       <p class="calc-cat-desc">See how money grows over time — in nominal dollars or inflation-adjusted buying power.</p>
       <ul class="calc-cat-list">
+        
+        <li class="calc-cat-item">
+          <a href="/calculators/cost-of-waiting-to-invest/">Cost of Waiting to Invest Calculator</a>
+          <span class="calc-cat-item-desc">See what an investing head start is worth by comparing an early-stop investor with a later-start investor, including the return or monthly contribution needed to catch up.</span>
+        </li>
         
         <li class="calc-cat-item">
           <a href="/calculators/investment-simple/">Simple Investment Calculator</a>
@@ -194,6 +210,11 @@
           <span class="calc-cat-item-desc">Compare paying down a mortgage faster versus investing the same monthly cash under a strict cash-flow-neutral rule.</span>
         </li>
         
+        <li class="calc-cat-item">
+          <a href="/calculators/rent-vs-buy/">Rent vs. Buy Calculator</a>
+          <span class="calc-cat-item-desc">Compare monthly cash required to rent or buy, project long-term net worth, and see when one strategy overtakes the other under explicit assumptions.</span>
+        </li>
+        
       </ul>
     </section>
     
@@ -204,7 +225,7 @@
         
         <li class="calc-cat-item">
           <a href="/calculators/rrsp-contribution-room-tax-refund/">RRSP Contribution Room &amp; Tax Refund Calculator</a>
-          <span class="calc-cat-item-desc">Estimate available RRSP room, deductible contribution amount, refund, after-tax contribution cost, and remaining room using explicit assumptions.</span>
+          <span class="calc-cat-item-desc">Estimate available RRSP room, deductible contribution amount, estimated income-tax reduction, after-tax contribution cost, and remaining room using explicit assumptions.</span>
         </li>
         
         <li class="calc-cat-item">

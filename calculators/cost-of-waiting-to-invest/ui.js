@@ -364,7 +364,10 @@ import { computeCostOfWaiting } from "./engine.js";
 
   function applyScenarioFromUrl() {
     try {
-      const params = new URLSearchParams(window.location.search);
+      const params =
+        (window.TLM && window.TLM.shareCard && window.TLM.shareCard.scenarioParamsFromLocation
+          ? window.TLM.shareCard.scenarioParamsFromLocation()
+          : null) || new URLSearchParams(window.location.search);
       const known = SCENARIO_FIELDS.flatMap(([shortKey, id]) => [shortKey, id]).concat([
         "lock",
         "laterMatchEarlyContribution"

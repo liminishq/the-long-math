@@ -17,7 +17,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 
@@ -343,7 +343,7 @@
 
       <h2>What This Calculator Does Not Include</h2>
       <ul>
-        <li>Quebec-specific account labels and some provincial program interactions.</li>
+        <li>Quebec-specific account labels. Contribution-year refunds use the shared Quebec annual-return pathway, including the federal Quebec abatement, QPP, Quebec EI, QPIP, and the deduction for workers on employment income. This is not a complete TP-1.</li>
         <li>Spousal attribution, estate, and successor-holder rules for registered accounts.</li>
         <li>Detailed FHSA first-home withdrawal conditions beyond the simplified qualified toggle.</li>
         <li>US persons, non-residents, and cross-border tax treaties.</li>

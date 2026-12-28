@@ -10,6 +10,8 @@ import {
   employerCppForT4Employment,
 } from "../canada-income-tax/js/tax.engine.js";
 import { getTaxDataBundle } from "../canada-income-tax/js/tax.data.js";
+import { applyCorporateTaxDataSnapshot } from "../ccpc-tax/js/corporate.data.js";
+import { calculateCorporateTax } from "../ccpc-tax/js/corporate.engine.js";
 
 const TAX_BASE = "/calculators/canada-income-tax/data";
 const CORP_BASE = "/calculators/ccpc-tax/data";
@@ -46,9 +48,27 @@ export async function loadCorporateTaxTables(year) {
   return CORP_CACHE[y];
 }
 
+function calendarTaxationYearStart(opts, fed) {
+  if (typeof opts.taxationYearStartDate === "string" && opts.taxationYearStartDate.trim()) {
+    return opts.taxationYearStartDate;
+  }
+  const year = Number(opts.taxYear ?? fed?.year);
+  if (Number.isInteger(year)) return `${year}-01-01`;
+  return undefined;
+}
+
+function applySharedCorporateTables(fed, provObj, opts = {}) {
+  applyCorporateTaxDataSnapshot({
+    federal: fed,
+    provinces: provObj,
+    year: opts.taxYear ?? fed?.year,
+  });
+}
+
 /**
- * Combined federal + provincial corporate tax on active business income,
- * splitting small-business vs general pools using each jurisdiction's SBD limit.
+ * Combined federal + provincial corporate tax on active business income.
+ * Uses the shared CCPC corporate engine and its statutory rate-resolution pathway.
+ * This comparator assumes a calendar taxation year unless a start date is supplied.
  */
 export function computeCorporateTaxAmount(activeIncomeAfterSalary, fed, provObj, provinceCode, opts = {}) {
   const income = Math.max(0, activeIncomeAfterSalary);
@@ -58,22 +78,21 @@ export function computeCorporateTaxAmount(activeIncomeAfterSalary, fed, provObj,
   }
   const p = provObj[provinceCode];
   if (!p || !p.sbd || !p.general) throw new Error(`Corporate data missing for ${provinceCode}`);
-  const federalLimit = fed.sbd.limit;
-  const provincialLimit = p.sbd.limit ?? federalLimit;
-  const federalTax =
-    Math.min(income, federalLimit) * fed.sbd.rate +
-    Math.max(0, income - federalLimit) * fed.general.rate;
-  const provincialTax =
-    Math.min(income, provincialLimit) * p.sbd.rate +
-    Math.max(0, income - provincialLimit) * p.general.rate;
-  return federalTax + provincialTax;
+  applySharedCorporateTables(fed, provObj, opts);
+  return calculateCorporateTax(income, provinceCode, {
+    taxationYearStartDate: calendarTaxationYearStart(opts, fed),
+  }).totalCorporateTax;
 }
 
-/** Display default: combined small-business rate (first dollar) for province. */
-export function defaultSmallBusinessCombinedRatePct(fed, provObj, provinceCode) {
+/** Display default: combined small-business rate for the resolved calendar taxation year. */
+export function defaultSmallBusinessCombinedRatePct(fed, provObj, provinceCode, opts = {}) {
   const p = provObj[provinceCode];
   if (!p || !p.sbd) return null;
-  return (fed.sbd.rate + p.sbd.rate) * 100;
+  applySharedCorporateTables(fed, provObj, opts);
+  const resolved = calculateCorporateTax(0, provinceCode, {
+    taxationYearStartDate: calendarTaxationYearStart(opts, fed),
+  });
+  return (resolved.resolvedRates.federalSbdRate + resolved.resolvedRates.provincialSbdRate) * 100;
 }
 
 function roundMoney(x) {
@@ -208,13 +227,13 @@ function solveNonEligibleDividendWithdrawal({ province, taxYear, taxData, spendi
   };
 }
 
-function maximumAffordableSalary(grossCorpIncome, taxData) {
+function maximumAffordableSalary(grossCorpIncome, taxData, province) {
   const G = Math.max(0, grossCorpIncome);
   let lo = 0;
   let hi = G;
   for (let i = 0; i < 60; i++) {
     const mid = (lo + hi) / 2;
-    if (mid + employerCppForT4Employment(mid, { taxData }) <= G) lo = mid;
+    if (mid + employerCppForT4Employment(mid, { taxData, province }) <= G) lo = mid;
     else hi = mid;
   }
   return lo;
@@ -222,7 +241,7 @@ function maximumAffordableSalary(grossCorpIncome, taxData) {
 
 function solveSalaryWithdrawal({ province, taxYear, taxData, spendingNeed, grossCorpIncome }) {
   const S = Math.max(0, spendingNeed);
-  const maxSal = maximumAffordableSalary(grossCorpIncome, taxData);
+  const maxSal = maximumAffordableSalary(grossCorpIncome, taxData, province);
 
   const net = (sal) =>
     personalNetTakeHome(
@@ -266,7 +285,7 @@ function solveSalaryWithdrawal({ province, taxYear, taxData, spendingNeed, gross
       netTakeHome: netMax,
       feasible: false,
       shortfall: S - netMax,
-      employerCpp: employerCppForT4Employment(maxSal, { taxData }),
+      employerCpp: employerCppForT4Employment(maxSal, { taxData, province }),
       taxOnWithdrawal: taxMax,
     };
   }
@@ -305,7 +324,7 @@ function solveSalaryWithdrawal({ province, taxYear, taxData, spendingNeed, gross
     netTakeHome: net(salary),
     feasible: true,
     shortfall: 0,
-    employerCpp: employerCppForT4Employment(salary, { taxData }),
+    employerCpp: employerCppForT4Employment(salary, { taxData, province }),
     taxOnWithdrawal,
   };
 }
@@ -362,7 +381,7 @@ function solveBlendWithdrawal({ province, taxYear, taxData, spendingNeed, grossC
   const evalState = (W, includeNet = true) => {
     const sal = k * W;
     const div = (1 - k) * W;
-    const employerCpp = employerCppForT4Employment(sal, { taxData });
+    const employerCpp = employerCppForT4Employment(sal, { taxData, province });
     const corpTI = Math.max(0, G - sal - employerCpp);
     const tc = computeCorporateTaxAmount(corpTI, fed, provinces, provinceCode, corpOpts);
     const cashAfter = G - sal - employerCpp - tc;
@@ -664,7 +683,11 @@ export async function runComparison(raw) {
       : null;
   if (corpOverridePct != null && !Number.isFinite(corpOverridePct)) corpOverridePct = null;
 
-  const corpOpts = { overrideEffectiveRatePct: corpOverridePct };
+  const corpOpts = {
+    overrideEffectiveRatePct: corpOverridePct,
+    taxYear: corpYear,
+    taxationYearStartDate: `${corpYear}-01-01`,
+  };
 
   const withdrawalMode = raw.withdrawalMode || "dividend"; // dividend | salary | blend
   const salaryBlendFrac = Math.min(1, Math.max(0, Number(raw.salaryBlendFraction) ?? 0.5));
@@ -782,7 +805,7 @@ export async function runComparison(raw) {
   const effectivePersonalPerDollar = G > 0 ? personalInvested / G : 0;
   const effectiveCorpPerDollar = G > 0 ? corpInvested / G : 0;
 
-  const defaultSbRate = defaultSmallBusinessCombinedRatePct(fedCorp, provCorp, province);
+  const defaultSbRate = defaultSmallBusinessCombinedRatePct(fedCorp, provCorp, province, corpOpts);
 
   return {
     inputs: {

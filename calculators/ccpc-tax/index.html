@@ -19,7 +19,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 <body>
@@ -32,7 +32,7 @@
       <h1>CCPC Income Tax Calculator</h1>
 
       <div class="lede">
-        <p>Select tax year 2025 or 2026 in Inputs (default 2026). Corporate and personal parameters load from year-specific data tables.</p>
+        <p>Select a personal tax year of 2025 or 2026. Corporate tax uses the corporate taxation-year start date, which may be any supported date from 1 January 2025 through 31 December 2026.</p>
         <p><strong>Educational arithmetic. Not tax advice.</strong></p>
         <p>This calculator estimates corporate and personal tax for Canadian Controlled Private Corporations (CCPCs), showing the combined tax burden of corporate income and distributions to shareholders.</p>
       </div>
@@ -50,18 +50,21 @@
         </div>
 
         <div class="field">
-          <label for="year">Tax Year</label>
+          <label for="year">Personal Tax Year</label>
           <select id="year">
             <option value="2026">2026</option>
             <option value="2025">2025</option>
           </select>
+          <div class="helper" style="margin-top: 6px; font-size: 11px; color: var(--muted);">Used only for personal income tax. Corporate tax follows the corporate taxation-year start date.</div>
         </div>
 
         <div class="field">
           <label for="corporateTaxYearStart">Corporate Tax Year Start</label>
-          <input type="date" id="corporateTaxYearStart" value="2026-01-01">
-          <div class="helper" style="margin-top: 6px; font-size: 11px; color: var(--muted);">Used for corporate rates that changed during 2026, including Quebec's small business deduction change for taxation years beginning after April 29, 2026.</div>
+          <input type="date" id="corporateTaxYearStart" value="2026-01-01" min="2025-01-01" max="2026-12-31">
+          <div class="helper" style="margin-top: 6px; font-size: 11px; color: var(--muted);">Supported start dates are 1 January 2025 through 31 December 2026. The taxation year is the 12-month period beginning on this date. Corporate tables are selected from the calendar year of this start date. Ontario, Newfoundland and Labrador, Nova Scotia, and Prince Edward Island use CRA day-count proration when a rate or provincial business limit changes during that taxation year. Quebec uses the taxation-year start date: 3.2% on or before 29 April 2026, 2.2% after 29 April 2026.</div>
         </div>
+
+        <div id="ccpc_error" role="alert" hidden style="margin: 8px 0 16px; padding: 12px; border: 1px solid rgba(180,70,70,.45); border-radius: 10px; font-size: 13px;"></div>
 
         <div class="field">
           <label for="province">Province/Territory of Incorporation</label>
@@ -74,7 +77,7 @@
           <strong style="color: var(--text);">Note:</strong> Alberta and Quebec administer corporate tax separately from the CRA. Rates used in this calculator are based on official provincial sources and provided for arithmetic comparison only.
         </div>
         <div id="midYearRateNote" style="display: none; margin-top: 8px; padding: 12px; border: 1px solid rgba(217,180,106,.35); border-radius: 10px; background: linear-gradient(180deg, rgba(217,180,106,.10), rgba(217,180,106,.04)); font-size: 12px; color: var(--muted);">
-          <strong style="color: var(--text);">2025 rate timing:</strong> Nova Scotia (April 1, 2025) and Prince Edward Island (July 1, 2025) changed some corporate rates mid-year. This calculator applies the post-change rates to the entire 2025 tax year and does not prorate by days. A calendar-year corporation would use a day-count blend under CRA rules.
+          <strong style="color: var(--text);">2025 rate timing:</strong> For a corporation whose <strong>corporate taxation-year start date</strong> falls in calendar 2025, Nova Scotia (April 1, 2025) and Prince Edward Island (July 1, 2025) mid-year changes to small-business rates, general rates, and/or provincial business limits are weighted by the number of days each rate or limit applies within that 12-month taxation year (CRA day-count proration). This notice follows the corporate start date, not the personal tax year selector above.
         </div>
 
         <div class="field">
@@ -86,7 +89,7 @@
         <div class="field">
           <label for="expenses">Total Business Expenses</label>
           <input type="text" inputmode="decimal" id="expenses" placeholder="0" value="">
-          <div class="helper" style="margin-top: 6px; font-size: 11px; color: var(--muted);">Deductible business expenses excluding shareholder salary and employer CPP (those follow from the salary fields and payroll rules).</div>
+          <div class="helper" style="margin-top: 6px; font-size: 11px; color: var(--muted);">Deductible business expenses excluding shareholder salary and employer CPP or QPP (those follow from the salary fields and payroll rules).</div>
         </div>
 
         <div class="field field-toggle">
@@ -428,7 +431,7 @@
             </div>
 
             <div class="result result-subcard result-inline" id="employerCppRow" hidden>
-              <p class="k">Employer CPP</p>
+              <p class="k" id="employerCppLabel">Employer CPP</p>
               <p class="v" id="employerCpp">$–</p>
             </div>
 
@@ -438,7 +441,7 @@
             </div>
 
             <div class="result result-subcard result-inline" id="employeeCppEiRow" hidden>
-              <p class="k">Employee CPP and EI</p>
+              <p class="k" id="employeeCppEiLabel">Employee CPP and EI</p>
               <p class="v" id="employeeCppEi">$–</p>
             </div>
           </div>
@@ -453,13 +456,13 @@
             <div class="result prominent">
               <p class="k">Total income tax (corporate + personal)</p>
               <p class="v" id="totalTaxBurden">$–</p>
-              <p class="helper summary-helper">Income tax only. Does not include employee CPP/EI or employer CPP.</p>
+              <p class="helper summary-helper" data-payroll-helper="income-tax-only">Income tax only. Does not include employee CPP/EI or employer CPP.</p>
             </div>
 
             <div class="result prominent">
               <p class="k">Total take-home</p>
               <p class="v" id="summaryTotalTakeHome">$–</p>
-              <p class="helper summary-helper">Net personal take-home after income tax and employee CPP/EI.</p>
+              <p class="helper summary-helper" data-payroll-helper="take-home">Net personal take-home after income tax and employee CPP/EI.</p>
             </div>
           </div>
         </div>
@@ -483,7 +486,7 @@
               <p class="v" id="splitRetainedEarnings">$–</p>
             </div>
             <div class="result result-subcard result-inline" id="splitEmployerCppRow" hidden>
-              <p class="k">Employer CPP</p>
+              <p class="k" id="splitEmployerCppLabel">Employer CPP</p>
               <p class="v" id="splitEmployerCpp">$–</p>
             </div>
           </div>
@@ -497,12 +500,12 @@
             <div class="result prominent">
               <p class="k">Total income tax (corporate + personal)</p>
               <p class="v" id="splitTotalTaxBurden">$–</p>
-              <p class="helper summary-helper">Income tax only. Does not include employee CPP/EI or employer CPP.</p>
+              <p class="helper summary-helper" data-payroll-helper="income-tax-only">Income tax only. Does not include employee CPP/EI or employer CPP.</p>
             </div>
             <div class="result prominent">
               <p class="k">Total take-home</p>
               <p class="v" id="splitSummaryTotalTakeHome">$–</p>
-              <p class="helper summary-helper">Combined net personal take-home after income tax and employee CPP/EI.</p>
+              <p class="helper summary-helper" data-payroll-helper="split-take-home">Combined net personal take-home after income tax and employee CPP/EI.</p>
             </div>
           </div>
 
@@ -512,6 +515,7 @@
         <section class="result-share-block" id="ccpc_share_block" aria-labelledby="ccpc-share-heading">
           <h3 id="ccpc-share-heading" class="result-share-title">Save, export &amp; share scenario</h3>
           <p class="result-share-copy">Download structured results (CSV), save a snapshot image, or copy a link that restores this CCPC estimate.</p>
+          <p class="result-share-helper">Sharing a link voluntarily sends encoded financial inputs to the recipient. New links use an address fragment (<code>#s=…</code>); legacy query-string links may still restore and can be logged by servers or referrers.</p>
           <div class="result-share-actions">
             <button type="button" id="ccpc_export_csv_btn">Download CSV</button>
             <button type="button" id="ccpc_share_result_btn">Share scenario</button>

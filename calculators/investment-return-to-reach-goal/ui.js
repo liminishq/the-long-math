@@ -116,7 +116,10 @@
 
   function applyScenarioFromUrl() {
     try {
-      var params = new URLSearchParams(window.location.search);
+      var params =
+        (window.TLM && window.TLM.shareCard && window.TLM.shareCard.scenarioParamsFromLocation
+          ? window.TLM.shareCard.scenarioParamsFromLocation()
+          : null) || new URLSearchParams(window.location.search);
       if (!params.toString()) return;
       if (params.has("sa")) startingAmount.value = params.get("sa");
       if (params.has("tg")) targetBalance.value = params.get("tg");

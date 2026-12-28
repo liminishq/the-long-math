@@ -264,6 +264,31 @@ function loadAboutPage(root, lang) {
 }
 
 /**
+ * Paths that must never be copied into dist/ (internal audit, tooling, or unpublished calculators).
+ */
+const DIST_COPY_EXCLUDED_PREFIXES = [
+  "audits",
+  ".analysis-worktrees",
+  ".cursor",
+];
+
+const DIST_COPY_EXCLUDED_CALCULATOR_PREFIXES = [
+  "calculators/rrsp-withdrawal",
+  "calculators/vehicle-ownership-cost",
+];
+
+function isExcludedFromDistCopy(relPosix) {
+  for (const prefix of DIST_COPY_EXCLUDED_PREFIXES) {
+    if (relPosix === prefix || relPosix.startsWith(prefix + "/")) return true;
+  }
+  for (const prefix of DIST_COPY_EXCLUDED_CALCULATOR_PREFIXES) {
+    if (relPosix === prefix || relPosix.startsWith(prefix + "/")) return true;
+  }
+  if (/^calculators\/historical-[^/]+/.test(relPosix)) return true;
+  return false;
+}
+
+/**
  * Skip static HTML for sections we generate from i18n JSON.
  */
 function shouldCopyToDist(srcPath) {
@@ -386,6 +411,93 @@ function fingerprintAssetsAndRewriteHtml() {
   fs.writeFileSync(path.join(DIST, "assets", "data", "asset-manifest.json"), JSON.stringify(manifest, null, 2), "utf8");
 }
 
+function rewriteDistHtmlToExistingFingerprints() {
+  const assetRoots = [path.join(DIST, "assets", "js"), path.join(DIST, "assets", "css")];
+  const map = new Map();
+  for (const root of assetRoots) {
+    const ext = root.endsWith(path.sep + "js") ? ".js" : ".css";
+    for (const file of walkFiles(root)) {
+      if (!file.endsWith(ext)) continue;
+      const base = path.basename(file);
+      if (/\.[0-9a-f]{10}\.(js|css)$/.test(base)) continue;
+      const content = fs.readFileSync(file);
+      const hash = shortHash(content);
+      const parsed = path.parse(file);
+      const hashedName = `${parsed.name}.${hash}${parsed.ext}`;
+      const hashedFile = path.join(parsed.dir, hashedName);
+      if (!fs.existsSync(hashedFile)) continue;
+      const origWebPath = "/" + toPosixPath(path.relative(DIST, file));
+      const hashedWebPath = "/" + toPosixPath(path.relative(DIST, hashedFile));
+      map.set(origWebPath, hashedWebPath);
+    }
+  }
+  const htmlFiles = walkFiles(DIST).filter((f) => f.endsWith(".html"));
+  for (const htmlPath of htmlFiles) {
+    let html = fs.readFileSync(htmlPath, "utf8");
+    let changed = false;
+    for (const [orig, hashed] of map.entries()) {
+      const escaped = orig.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re = new RegExp(`${escaped}(?:\\?[^"'\\s>]*)?`, "g");
+      const next = html.replace(re, hashed);
+      if (next !== html) {
+        html = next;
+        changed = true;
+      }
+      const parsed = path.posix.parse(orig);
+      const staleRe = new RegExp(
+        `${parsed.dir.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/${parsed.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\.[0-9a-f]{10}${parsed.ext.replace(".", "\\.")}(?:\\?[^"'\\s>]*)?`,
+        "g"
+      );
+      const staleNext = html.replace(staleRe, hashed);
+      if (staleNext !== html) {
+        html = staleNext;
+        changed = true;
+      }
+    }
+    if (changed) writeUtf8HtmlWithRetry(htmlPath, html);
+  }
+}
+
+const GTAG_PRIVACY_BOOTSTRAP_TAG =
+  '<script src="/assets/js/gtag-privacy-bootstrap.js"></script>';
+
+const GTAG_SANITIZED_CONFIG =
+  "gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') })";
+
+function injectGtagPrivacyBootstrapIntoHtml(html) {
+  if (!html.includes("googletagmanager.com/gtag/js")) return html;
+  if (html.includes("gtag-privacy-bootstrap")) return html;
+  if (/<script[^>]+theme-init[^>]*><\/script>/i.test(html)) {
+    return html.replace(
+      /(<script[^>]+theme-init[^>]*><\/script>)/i,
+      "$1\n  " + GTAG_PRIVACY_BOOTSTRAP_TAG
+    );
+  }
+  return html.replace(
+    /(<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js[^>]+><\/script>)/i,
+    GTAG_PRIVACY_BOOTSTRAP_TAG + "\n  $1"
+  );
+}
+
+function injectSanitizedGtagConfigIntoHtml(html) {
+  if (!html.includes("googletagmanager.com/gtag/js")) return html;
+  if (html.includes("sanitizedPageLocation")) return html;
+  return html.replace(
+    /gtag\(\s*['"]config['"]\s*,\s*['"]G-4KPJPTHY30['"]\s*,\s*\{\s*['"]anonymize_ip['"]\s*:\s*true\s*\}\s*\)/g,
+    GTAG_SANITIZED_CONFIG
+  );
+}
+
+function injectGtagPrivacyBootstrapIntoTree(rootDir) {
+  if (!fs.existsSync(rootDir)) return;
+  for (const file of walkFiles(rootDir)) {
+    if (!file.endsWith(".html")) continue;
+    const html = fs.readFileSync(file, "utf8");
+    const next = injectSanitizedGtagConfigIntoHtml(injectGtagPrivacyBootstrapIntoHtml(html));
+    if (next !== html) fs.writeFileSync(file, next, "utf8");
+  }
+}
+
 function emitCacheHeaders() {
   // Works on static hosts that support Netlify/Cloudflare Pages style _headers.
   // HTML revalidates; fingerprinted assets can be cached long-term.
@@ -486,11 +598,13 @@ function build() {
   }
   copyRecursive(ROOT, DIST, (src) => {
     const rel = path.relative(ROOT, src);
+    const relPosix = rel.split(path.sep).join("/");
     if (rel === "dist" || rel.startsWith("dist" + path.sep)) return false;
     if (rel === "node_modules" || rel.startsWith("node_modules" + path.sep)) return false;
     if (rel === ".git" || rel.startsWith(".git" + path.sep)) return false;
     if (rel === "build" || rel.startsWith("build" + path.sep)) return false;
     if (rel === "fr" || rel.startsWith("fr" + path.sep)) return false;
+    if (isExcludedFromDistCopy(relPosix)) return false;
     return shouldCopyToDist(src);
   });
 
@@ -683,9 +797,14 @@ function build() {
   }
 
   emitFrenchStaticMirrors();
-  emitFrenchCalculatorStaticPages();
   injectCalculatorArticleCallouts(dictEn);
+  console.log("Injecting gtag privacy bootstrap into HTML...");
+  injectGtagPrivacyBootstrapIntoTree(DIST);
   fingerprintAssetsAndRewriteHtml();
+  emitFrenchCalculatorStaticPages();
+  copyStandaloneFrenchCalculatorHtml();
+  injectGtagPrivacyBootstrapIntoTree(path.join(DIST, "fr", "calculators"));
+  rewriteDistHtmlToExistingFingerprints();
   emitCacheHeaders();
   syncFingerprintedAssetsToSource();
 
@@ -751,10 +870,25 @@ function emitFrenchStaticMirrors() {
   }
 }
 
+function copyStandaloneFrenchCalculatorHtml() {
+  const files = [
+    path.join("fr", "calculators", "advisor-fee", "methodology", "index.html"),
+  ];
+  for (const rel of files) {
+    const src = path.join(ROOT, rel);
+    if (!fs.existsSync(src)) continue;
+    const out = path.join(DIST, rel);
+    ensureDir(path.dirname(out));
+    fs.copyFileSync(src, out);
+    console.log("  " + out);
+  }
+}
+
 function emitFrenchCalculatorStaticPages() {
   const rels = [
     path.join("fr", "calculators", "rrsp-deduction-timing"),
     path.join("fr", "calculators", "cost-of-waiting-to-invest"),
+    path.join("fr", "calculators", "investment-return-to-reach-goal"),
   ];
   for (const rel of rels) {
     const src = path.join(ROOT, rel);
@@ -823,6 +957,7 @@ function syncFrenchStaticHtmlToSource() {
     path.join("fr", "contact", "index.html"),
     path.join("fr", "calculators", "index.html"),
     path.join("fr", "calculators", "advisor-fee", "index.html"),
+    path.join("fr", "calculators", "advisor-fee", "methodology", "index.html"),
     path.join("fr", "calculators", "rrsp-deduction-timing", "index.html"),
     path.join("fr", "calculators", "rrsp-deduction-timing", "methodology", "index.html"),
     path.join("fr", "calculators", "cost-of-waiting-to-invest", "index.html"),

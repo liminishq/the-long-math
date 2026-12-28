@@ -77,7 +77,7 @@
 
 ### Part I — Tax on taxable income
 
-Bracket tax (Schedule 1 style: tax each bracket, **round each bracket to nearest dollar**, then sum):
+Bracket tax (calculator display convention: tax each bracket, **round each bracket to nearest dollar**, then sum; this is not presented as a statutory CRA requirement):
 
 | Bracket | Income in bracket | Rate | Tax (unrounded) | Rounded $ |
 |---------|------------------:|-----:|----------------:|----------:|

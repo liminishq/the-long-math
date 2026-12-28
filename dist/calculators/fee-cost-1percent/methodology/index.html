@@ -8,8 +8,9 @@
   <link rel="canonical" href="https://www.thelongmath.com/calculators/fee-cost-1percent/methodology/" />
 
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.a9bfe05385.css" />
-  <script defer src="/assets/js/site.4fbf708cdd.js"></script>
+  <script src="/assets/js/gtag-privacy-bootstrap.e11eaf2576.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css" />
+  <script defer src="/assets/js/site.945b62d627.js"></script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KPJPTHY30"></script>
@@ -17,7 +18,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 
@@ -51,7 +52,7 @@
       <ul>
         <li>P = starting balance (initial principal, CAD)</li>
         <li>c = annual contribution (CAD), applied at the end of each year</li>
-        <li>t = investment horizon in years</li>
+        <li>t = investment horizon in years (the closed-form annual formula accepts fractional t; contribution value then scales continuously with t rather than as whole year-end deposits)</li>
         <li>r<sub>gross</sub> = gross annual return (decimal)</li>
         <li>f = annual fee rate (decimal)</li>
         <li>r<sub>net</sub> = net annual return after fee (decimal)</li>
@@ -108,8 +109,8 @@
       <ul>
         <li>
           The core arithmetic is implemented in <code>TLM_FeeMath.fvAnnual</code> and
-          <code>TLM_FeeMath.endingValueWithFee()</code> inside <code>/assets/js/fee-math.38dee80455.js</code>, and is wired to the page by
-          <code>initFeeCostPage()</code> in <code>/assets/js/fee-ui.328c2c1822.js</code>.
+          <code>TLM_FeeMath.endingValueWithFee()</code> inside <code>/assets/js/fee-math.0738f6133a.js</code>, and is wired to the page by
+          <code>initFeeCostPage()</code> in <code>/assets/js/fee-ui.0db6f95321.js</code>.
         </li>
         <li>
           Inputs are parsed from the fields <code>P</code>, <code>years</code>, <code>rGrossPct</code>, <code>feePct</code>, and
@@ -119,6 +120,11 @@
         <li>
           All calculations use JavaScript’s standard floating-point arithmetic. Display formatting (rounding to whole dollars and formatted
           percentages) occurs only in the UI layer.
+        </li>
+        <li>
+          <strong>Displayed dollar difference:</strong> Ending values are rounded to whole dollars for display. The reported fee drag in dollars
+          is the difference of those <em>displayed</em> rounded endings (not the rounded difference of unrounded endings), so it can differ by up
+          to $1 from subtracting the two rounded headline figures you read left to right. Internal FV math retains full precision.
         </li>
       </ul>
 

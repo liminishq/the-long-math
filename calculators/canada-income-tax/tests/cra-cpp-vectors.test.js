@@ -64,10 +64,10 @@ export function test_BC_2025_employment_85k() {
   assertApprox(breakdown.payroll.cpp.cpp2Deductible, 396, TOL, 'cpp2 deductible');
   assertApprox(totals.ei, 1077.48, TOL, 'ei');
   assertApprox(breakdown.federal.baseTax, 13762, TOL, 'federal tax before credits');
-  assertApprox(totals.federalTax, 10457, TOL, 'federal tax after credits');
+  assertApprox(totals.federalTax, 10567, TOL, 'federal tax after credits');
   assertApprox(totals.provTax, 4283, TOL, 'BC tax after credits (BC428; 5.06% 2025)');
-  assertApprox(totals.totalIncomeTax, 14740, TOL, 'combined income tax');
-  assertApprox(totals.totalBurden, 20247.58, TOL, 'total burden incl. CPP/EI');
+  assertApprox(totals.totalIncomeTax, 14850, TOL, 'combined income tax');
+  assertApprox(totals.totalBurden, 20357.58, TOL, 'total burden incl. CPP/EI');
 }
 
 /** BC 2026 employment $85,000 — primary audit vector (Schedule 1 + line 22215 + BC428). */

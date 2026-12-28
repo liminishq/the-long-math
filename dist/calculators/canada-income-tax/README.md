@@ -182,13 +182,14 @@ Contains:
 - Provincial/territorial tax authority websites
 
 **Calculation Precision:**
-- All calculations maintain **full precision** throughout (no upstream rounding)
-- Final display is rounded to 2 decimal places for currency
-- This ensures accuracy and prevents rounding errors from accumulating
+- Default tax calculations round each bracket tax to the nearest dollar, then round net federal and provincial tax to the nearest dollar. This is the calculator’s existing numerical convention, not a separately verified statutory CRA requirement.
+- Callers can request unrounded values with `roundToDollar: false`.
+- Currency display is rounded to 2 decimal places.
 
 **Key Calculation Notes:**
-- **Basic Personal Amount (BPA) credit** = BPA amount × lowest tax rate (15% federal, varies by province)
-- **Canada Employment Amount credit** = $1,500 × lowest tax rate (15% federal)
+- **Basic Personal Amount (BPA) credit** = BPA amount × ordinary federal credit rate (14.5% for 2025; 14% for 2026; provincial rates vary)
+- **Canada Employment Amount credit** = indexed CEA × ordinary federal credit rate
+- **2025/2026 top-up tax credit** maintains 15% only on ordinary credit amounts above the first-bracket threshold; current supported inputs keep that top-up at $0
 - **Dividend Tax Credits** are applied as non-refundable credits against tax payable
 - **CPP/EI** calculated with exact rates and maximums (no rounding until final display)
 
@@ -234,7 +235,7 @@ Run tests by opening `tests/test.html` in a browser. The test suite includes:
 
 - Taxable income floor at 0
 - Basic tax calculations
-- Marginal rate finite difference verification
+- Marginal rate finite-difference verification ($100 bump; shared with dependent calculators)
 - Dividend gross-up calculations
 - Capital gains inclusion
 - Refund/owing sign convention

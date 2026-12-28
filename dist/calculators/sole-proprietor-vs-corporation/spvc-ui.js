@@ -286,7 +286,7 @@ async function refresh() {
       const hint = $("corpRateHint");
       if (hint) {
         hint.textContent =
-          `Table combined small-business rate on first dollar (before override): ${fmtPctOne(result.meta.defaultSmallBusinessCombinedRatePct)}. Income above the small-business limit blends to general corporate rates (see Inspect the arithmetic).`;
+          `Resolved calendar-year combined small-business rate on first dollar (before override): ${Number(result.meta.defaultSmallBusinessCombinedRatePct).toFixed(4)}%. Income above the small-business limit blends to general corporate rates (see Inspect the arithmetic).`;
       }
     }
 

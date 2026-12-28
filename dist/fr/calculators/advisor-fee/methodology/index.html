@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Arithmétique vérifiable – Calculateur du coût d’un conseiller | The Long Math</title>
+  <meta name="description" content="Formules, structure de calcul et hypothèses du calculateur du coût d’un conseiller (modèle AUM)." />
+  <link rel="canonical" href="https://www.thelongmath.com/fr/calculators/advisor-fee/methodology/" />
+  <script src="/assets/js/theme-init.40fc21015f.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css" />
+  <script defer src="/assets/js/site.945b62d627.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <div class="wrap">
+    <div class="methodology-content">
+      <h1>Arithmétique vérifiable – Calculateur du coût d’un conseiller</h1>
+      <p class="methodology-meta">Version 1.1 (FR)<br>Dernière vérification : mai 2026</p>
+      <p>Cette page décrit en français les formules et hypothèses du calculateur. Elle ne remplace pas la version anglaise détaillée, mais constitue une destination méthodologique française valide pour le calculateur <a href="/fr/calculators/advisor-fee/">Calculateur du coût d’un conseiller financier</a>.</p>
+
+      <h2>Objectif</h2>
+      <p>Modéliser l’effet à long terme des frais de conseil (et, en option, des FGR des fonds) prélevés en pourcentage des actifs sous gestion, à rendement brut et cotisations mensuelles constants.</p>
+
+      <h2>Simulation mensuelle</h2>
+      <p>Chaque mois : solde après cotisation et croissance brute, puis déduction des frais de conseil (échelle par défaut ou taux forfaitaire saisi) et des FGR proportionnels à l’encours.</p>
+      <p class="formula-block">B<sub>t</sub><sup>brut</sup> = (B<sub>t−1</sub> + C)(1 + r<sub>m</sub>)<br> Frais<sub>t</sub> = Frais<sub>conseil,t</sub> + Frais<sub>FGR,t</sub><br> B<sub>t</sub> = B<sub>t</sub><sup>brut</sup> − Frais<sub>t</sub></p>
+
+      <h2>Échelle de frais conseiller par défaut</h2>
+      <p>Les tranches marginales en dollars (par année, appliquées mensuellement) sont les mêmes que sur la page du calculateur, y compris la tranche <strong>Plus de 2 000 000 $</strong> à 1,00 %.</p>
+
+      <h2>Limites</h2>
+      <p>Rendement constant, pas de fiscalité des frais, pas de volatilité ni de risque de séquence. Pas un conseil financier.</p>
+
+      <p><a href="/calculators/advisor-fee/methodology/">English methodology (full detail)</a></p>
+    </div>
+  </div>
+  <div id="footerMount"></div>
+</body>
+</html>

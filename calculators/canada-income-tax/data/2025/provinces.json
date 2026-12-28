@@ -544,30 +544,43 @@
   },
   "QC": {
     "name": "Quebec",
-    "_note": "Quebec tax calculated by Revenu Québec rules; amounts may differ from other provinces. Source: Revenu Québec.",
+    "_note": "2025 Quebec brackets and BPA from Revenu Québec income-tax rates and line 350, matching Finances Québec Parameters of the Personal Income Tax System for 2025. BPA takes into account QPP, HSF, QPIP, and EI; those amounts are not credited separately on the TP-1.",
     "brackets": [
       {
         "threshold": 0,
         "rate": 0.14
       },
       {
-        "threshold": 51480,
+        "threshold": 53255,
         "rate": 0.19
       },
       {
-        "threshold": 102970,
+        "threshold": 106495,
         "rate": 0.24
       },
       {
-        "threshold": 119910,
+        "threshold": 129590,
         "rate": 0.2575
       }
     ],
     "credits": {
       "basicPersonalAmount": {
-        "amount": 18056,
+        "amount": 18571,
         "rate": 0.14
       }
+    },
+    "workerDeduction": {
+      "rate": 0.06,
+      "maximum": 1420,
+      "_source": "Revenu Québec line 201 / Work Chart 201; Finances Québec 2025 maximum $1,420."
+    },
+    "healthServicesFund": {
+      "firstThreshold": 18130,
+      "secondThreshold": 63060,
+      "rate": 0.01,
+      "firstBandMax": 150,
+      "maximum": 1000,
+      "_source": "TP-1 Schedule F 2025; Finances Québec 2025 HSF thresholds."
     },
     "surtaxes": [],
     "premiums": []
@@ -607,6 +620,12 @@
       "pensionIncomeAmount": {
         "amount": 1000,
         "_note": "CRA line 30100 / 31400 pages for 2025 Form 428 amounts. Age amount phases out at 15% of net income above the threshold."
+      },
+      "seniorSupplementaryAmount": {
+        "amount": 2028,
+        "minimumAge": 65,
+        "phaseOut": false,
+        "_note": "CRA 2025 Form SK428 line 58220 senior supplementary amount $2,028. Claimable at age 65 or older regardless of net income. TD1SK 2025 line 3 matches. Saskatchewan indexes this credit; The Saskatchewan Affordability Act also adds $500 in each of 2025 through 2028, in addition to indexation. Mechanical projection indexes the stored amount and does not invent remaining $500 increments."
       }
     },
     "surtaxes": [],

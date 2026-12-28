@@ -41,7 +41,7 @@ function assertApprox(actual, expected, tolerance, msg) {
 
 /**
  * 2025 ON: $160,000 eligible dividends only, all else zero.
- * Expected (CRA form trace): federal 13,358, Ontario 6,902, total 20,260.
+ * Expected (independent 2025 reconstruction at the 14.5% credit rate): federal 13,570, Ontario 6,902, total 20,472.
  */
 export function test_ON_2025_eligible_dividends_only_160k() {
   const data = getDataOverride();
@@ -64,9 +64,9 @@ export function test_ON_2025_eligible_dividends_only_160k() {
   assertApprox(result.totals.taxableIncome, 220800, TOLERANCE, 'taxableIncome (160000 * 1.38)');
   // Federal tax includes enhanced BPA phase-out at net income $220,800 (between
   // the 29% and 33% bracket thresholds). Older snapshots used the maximum BPA only.
-  assertApprox(result.totals.federalTax, 13494, TOLERANCE, 'federalTax');
+  assertApprox(result.totals.federalTax, 13570, TOLERANCE, 'federalTax');
   assertApprox(result.totals.provTax, 6902, TOLERANCE, 'provTax');
-  assertApprox(result.totals.totalIncomeTax, 20396, TOLERANCE, 'totalIncomeTax');
+  assertApprox(result.totals.totalIncomeTax, 20472, TOLERANCE, 'totalIncomeTax');
   assertApprox(result.totals.takeHomeAfterPayroll, 139530, 2500, 'takeHomeAfterPayroll'); // 160000 - totalTax; tighten when methodology locked
   if (result.totals.totalIncome !== 160000) {
     throw new Error(`totalIncome: expected 160000, got ${result.totals.totalIncome}`);

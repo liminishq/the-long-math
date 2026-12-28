@@ -7,9 +7,66 @@
   var HEIGHT = 1350;
   var FONT_STACK = 'Inter, "Segoe UI", Arial, sans-serif';
 
+  function scrubAnalyticsUrl(raw) {
+    if (window.TLM && typeof window.TLM.scrubAnalyticsUrl === "function") {
+      return window.TLM.scrubAnalyticsUrl(raw);
+    }
+    try {
+      var u = new URL(String(raw || ""), window.location.origin);
+      u.search = "";
+      if (u.hash && u.hash.indexOf("#s=") === 0) u.hash = "";
+      return u.origin + u.pathname;
+    } catch (_e) {
+      return window.location.pathname || "/";
+    }
+  }
+
+  function installGtagPrivacyShim() {
+    if (window.__tlmGtagPrivacyShim) return;
+    window.__tlmGtagPrivacyShim = true;
+    var tries = 0;
+    function wrap() {
+      if (typeof window.gtag !== "function") {
+        if (tries++ < 80) return setTimeout(wrap, 50);
+        return;
+      }
+      if (window.gtag.__tlmPrivacyWrapped) return;
+      var orig = window.gtag;
+      function wrappedGtag() {
+        var args = Array.prototype.slice.call(arguments);
+        if ((args[0] === "config" || args[0] === "event") && args[2] && typeof args[2] === "object") {
+          args[2] = Object.assign({}, args[2]);
+          args[2].page_location = scrubAnalyticsUrl(args[2].page_location || window.location.href);
+          args[2].page_referrer = args[2].page_referrer
+            ? scrubAnalyticsUrl(args[2].page_referrer)
+            : (document.referrer ? scrubAnalyticsUrl(document.referrer) : "");
+        } else if (args[0] === "config" || args[0] === "event") {
+          args[2] = {
+            page_location: scrubAnalyticsUrl(window.location.href),
+            page_referrer: document.referrer ? scrubAnalyticsUrl(document.referrer) : "",
+          };
+        }
+        return orig.apply(this, args);
+      }
+      wrappedGtag.__tlmPrivacyWrapped = true;
+      window.gtag = wrappedGtag;
+    }
+    wrap();
+  }
+
+  installGtagPrivacyShim();
+
   function track(eventName, params) {
     if (typeof window.gtag !== "function") return;
-    window.gtag("event", eventName, params || {});
+    var safe = params || {};
+    var scrubbed = {};
+    Object.keys(safe).forEach(function (key) {
+      if (/income|amount|principal|revenue|salary|dividend|contribution|deduction|balance|payment|rate|tax|share|scenario/i.test(key)) {
+        return;
+      }
+      scrubbed[key] = safe[key];
+    });
+    window.gtag("event", eventName, scrubbed);
   }
 
   function isFiniteNumber(n) {
@@ -134,17 +191,66 @@
     });
   }
 
-  function buildResultUrl(baseUrl, scenarioOrResultCents, horizonYears) {
+  function encodeScenarioFragment(scenario) {
+    var p = new URLSearchParams();
+    Object.keys(scenario || {}).forEach(function (key) {
+      var val = scenario[key];
+      if (val === null || val === undefined || val === "") return;
+      p.set(key, String(val));
+    });
+    return "s=" + p.toString();
+  }
+
+  function parseScenarioFragment(hash) {
+    var h = String(hash || "").replace(/^#/, "");
+    if (!h || h.indexOf("s=") !== 0) return null;
+    return new URLSearchParams(h.slice(2));
+  }
+
+  /**
+   * Prefer fragment scenario params; fall back to legacy query string.
+   */
+  function scenarioParamsFromLocation(loc) {
+    loc = loc || window.location;
+    var fromHash = parseScenarioFragment(loc.hash);
+    if (fromHash && fromHash.toString()) return fromHash;
+    return new URLSearchParams(loc.search || "");
+  }
+
+  /**
+   * Replace legacy query-string scenario with fragment-only URL (no navigation).
+   */
+  function sanitizeScenarioUrl(basePathname, scenario) {
+    try {
+      var url = new URL(basePathname || window.location.pathname, window.location.origin);
+      url.search = "";
+      url.hash = encodeScenarioFragment(scenario || {});
+      window.history.replaceState(null, "", url.pathname + url.hash);
+      return url.pathname + url.hash;
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  function buildResultUrl(baseUrl, scenarioOrResultCents, horizonYears, opts) {
+    opts = opts || {};
     try {
       var url = new URL(baseUrl, window.location.origin);
-      url.hash = "";
       if (scenarioOrResultCents && typeof scenarioOrResultCents === "object") {
-        Object.keys(scenarioOrResultCents).forEach(function (key) {
-          var val = scenarioOrResultCents[key];
-          if (val === null || val === undefined || val === "") return;
-          url.searchParams.set(key, String(val));
-        });
+        var useFragment = opts.useFragment === true;
+        if (useFragment) {
+          url.search = "";
+          url.hash = encodeScenarioFragment(scenarioOrResultCents);
+        } else {
+          url.hash = "";
+          Object.keys(scenarioOrResultCents).forEach(function (key) {
+            var val = scenarioOrResultCents[key];
+            if (val === null || val === undefined || val === "") return;
+            url.searchParams.set(key, String(val));
+          });
+        }
       } else {
+      url.hash = "";
         // Backward compatibility with older calls.
         var dollars = Math.round((scenarioOrResultCents || 0) / 100);
         url.searchParams.set("result", String(dollars));
@@ -404,7 +510,9 @@
     function buildPayload() {
       var b = getBundle();
       if (!b || !b.scenario || !b.card) return null;
-      var url = buildResultUrl(window.location.href, b.scenario);
+      var url = buildResultUrl(window.location.href, b.scenario, undefined, {
+        useFragment: opts.useFragmentScenario === true,
+      });
       var c = b.card;
       return {
         calculatorName: slug,
@@ -485,6 +593,10 @@
     downloadResultCard: downloadResultCard,
     copyResultLink: copyResultLink,
     buildResultUrl: buildResultUrl,
+    encodeScenarioFragment: encodeScenarioFragment,
+    parseScenarioFragment: parseScenarioFragment,
+    scenarioParamsFromLocation: scenarioParamsFromLocation,
+    sanitizeScenarioUrl: sanitizeScenarioUrl,
     track: track,
     isFiniteNumber: isFiniteNumber,
     wireCalculatorShare: wireCalculatorShare,

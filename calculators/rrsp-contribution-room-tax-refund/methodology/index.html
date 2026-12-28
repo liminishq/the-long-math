@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Inspect the Arithmetic: RRSP Contribution Room &amp; Tax Refund Calculator – The Long Math</title>
-  <meta name="description" content="Inspect the formulas and assumptions behind the RRSP Contribution Room &amp; Tax Refund Calculator. See contribution room, deduction, refund, and after-tax cost arithmetic step by step." />
+  <meta name="description" content="Inspect the formulas and assumptions behind the RRSP Contribution Room &amp; Tax Refund Calculator. See contribution room, deduction, income-tax reduction, and after-tax cost arithmetic step by step." />
   <link rel="canonical" href="https://www.thelongmath.com/calculators/rrsp-contribution-room-tax-refund/methodology/" />
 
   <script src="/assets/js/theme-init.js"></script>
@@ -37,33 +37,36 @@
         <p>This calculator estimates, for a selected tax year and province:</p>
         <ul>
           <li>Estimated RRSP contribution room based on prior-year earned income, annual caps, unused room, and pension adjustments.</li>
-          <li>Deductible RRSP contribution amount, capped by available room (or an optional CRA deduction limit override).</li>
-          <li>Estimated tax refund or tax savings from the RRSP deduction.</li>
-          <li>After-tax cost of the RRSP contribution (contribution minus estimated refund).</li>
-          <li>Remaining RRSP room after the contribution.</li>
+          <li>Deductible RRSP amount, capped by available room (or an optional CRA deduction limit override).</li>
+          <li>Estimated reduction in personal income tax caused by that RRSP deduction.</li>
+          <li>After-tax cost of the planned contribution (contribution minus the estimated income-tax reduction).</li>
+          <li>Remaining RRSP room after the deductible amount.</li>
           <li>Any excess contribution relative to available room in this model.</li>
         </ul>
+        <p>
+          The familiar calculator name is retained for navigation. The headline tax result is an estimated income-tax reduction, not the refund cheque CRA may issue.
+        </p>
       </section>
 
       <section>
         <h2>2. Variable definitions</h2>
         <ul>
           <li><strong>Tax Year</strong>: Calendar tax year being modelled (2025 or 2026).</li>
-          <li><strong>Prior-Year Earned Income</strong>: RRSP-eligible earned income from the prior tax year (employment and similar income).</li>
+          <li><strong>Prior-Year Earned Income</strong>: RRSP-eligible earned income from the prior tax year. Used only for room.</li>
           <li><strong>Unused Carryforward Room</strong>: RRSP room carried forward into the selected tax year.</li>
           <li><strong>PA (Pension Adjustment)</strong>: Pension adjustment that reduces RRSP room.</li>
           <li><strong>PAR (Pension Adjustment Reversal)</strong>: Pension adjustment reversal that restores RRSP room.</li>
           <li><strong>PSPA (Past Service Pension Adjustment)</strong>: Past service pension adjustment that reduces RRSP room.</li>
-          <li><strong>CRA Deduction Limit Override</strong>: Optional input for the official RRSP deduction limit from your CRA Notice of Assessment.</li>
-          <li><strong>Planned Contribution</strong>: Amount you plan to contribute for the selected tax year.</li>
+          <li><strong>CRA Deduction Limit Override</strong>: Optional RRSP deduction limit from a CRA Notice of Assessment, used only to cap the deductible amount in this model.</li>
+          <li><strong>Planned Contribution</strong>: Amount planned for the selected tax year. A contribution is not itself a deduction.</li>
           <li><strong>Province / Territory</strong>: Province or territory of residence for tax purposes.</li>
-          <li><strong>Taxable Income Before RRSP Deduction</strong>: Your taxable income before applying this RRSP deduction.</li>
+          <li><strong>Taxable Income Before RRSP Deduction</strong>: Taxable income before applying this RRSP deduction. This is not treated as employment income.</li>
         </ul>
       </section>
 
       <section>
         <h2>3. Contribution room formula</h2>
-        <p>Annual RRSP caps are hard-coded as:</p>
+        <p>Annual RRSP caps are:</p>
         <pre><code>RRSP_LIMITS = {
   2025: 32,490
   2026: 33,810
@@ -80,29 +83,47 @@
 + Pension Adjustment Reversal (PAR)
 − Past Service Pension Adjustment (PSPA)</code></pre>
 
-        <p>If the CRA deduction limit override is not used, the available room for deduction equals this estimate. If the override is enabled, the official CRA deduction limit replaces the estimated room for deduction while the estimate is still shown for comparison.</p>
+        <p>
+          If the CRA deduction limit override is not used, the deductible cap equals this estimate under the assumption that you have no previously made undeducted RRSP contributions.
+          If the override is enabled, the official CRA RRSP deduction limit replaces the estimated cap while the estimate is still shown for comparison.
+        </p>
+        <p>
+          CRA distinguishes the RRSP deduction limit from available contribution room. If you made RRSP contributions in an earlier year without claiming the deduction, those dollars reduce how much new contribution room is available even though the deduction limit on your Notice of Assessment may look higher.
+          This calculator does not collect previously made undeducted contributions as a separate input.
+        </p>
       </section>
 
       <section>
-        <h2>4. Refund and cost formulas</h2>
+        <h2>4. Deduction, income-tax reduction, and cost formulas</h2>
 
-        <p>The deductible contribution is:</p>
-        <pre><code>Deductible Contribution = min(Planned Contribution, Available RRSP Room)</code></pre>
+        <p>The deductible amount is:</p>
+        <pre><code>Deductible Amount = min(Planned Contribution, Available RRSP Room)</code></pre>
 
         <p>New taxable income after the RRSP deduction is:</p>
-        <pre><code>New Taxable Income = max(0, Taxable Income Before RRSP Deduction − Deductible Contribution)</code></pre>
+        <pre><code>New Taxable Income = max(0, Taxable Income Before RRSP Deduction − Deductible Amount)</code></pre>
 
-        <p>In progressive mode, the calculator estimates income tax before and after the deduction using federal and provincial brackets, then takes the difference:</p>
-        <pre><code>Estimated Refund = Tax Before RRSP Deduction − Tax After RRSP Deduction</code></pre>
+        <p>The calculator uses the shared personal tax engine twice:</p>
+        <pre><code>Estimated income-tax reduction =
+    Income tax without the RRSP deduction
+  − Income tax with the RRSP deduction</code></pre>
 
-        <p>In simple marginal-rate mode, the calculator multiplies the deductible contribution by the combined federal + provincial bracket rate at the starting taxable income (statutory stacks, before non-refundable credits). This uses the same bracket lookup as <code>calculators/canada-income-tax/js/marginal-tax.js</code>, shared with the personal tax engine’s fallback when finite-difference estimation is unavailable:</p>
-        <pre><code>Estimated Refund = Deductible Contribution × Marginal Tax Rate</code></pre>
+        <p>
+          The entered taxable income is supplied to the engine as other income. Employment income is left at zero. That mapping keeps the user’s taxable-income input intact, prevents the RRSP deduction from changing CPP or EI, and avoids assuming Canada Employment Amount.
+          The estimate also assumes net income equals taxable income before this RRSP deduction. Real returns can differ when other amounts cause net income and taxable income to diverge.
+        </p>
+        <p>
+          The shared engine applies federal and provincial brackets, basic personal amounts, income-dependent federal and Yukon basic personal amounts, provincial surtaxes where configured, Ontario Health Premium, provincial tax reductions, and the federal top-up credit where it applies. Unrounded engine values are used for the difference. The page then displays currency to the nearest dollar.
+        </p>
+
+        <p>
+          The marginal tax rate at the starting taxable income is shown for reference only. It is not multiplied by the deduction to produce the headline result.
+        </p>
 
         <p>The after-tax cost of the contribution is:</p>
-        <pre><code>After-Tax Cost = Planned Contribution − Estimated Refund</code></pre>
+        <pre><code>After-Tax Cost = Planned Contribution − Estimated income-tax reduction</code></pre>
 
-        <p>Remaining room after the contribution is:</p>
-        <pre><code>Remaining Room = Available RRSP Room − Deductible Contribution</code></pre>
+        <p>Remaining room after the deductible amount is:</p>
+        <pre><code>Remaining Room = Available RRSP Room − Deductible Amount</code></pre>
 
         <p>Any excess contribution relative to available room in this model is:</p>
         <pre><code>Excess Contribution = max(0, Planned Contribution − Available RRSP Room)</code></pre>
@@ -131,7 +152,6 @@
 New RRSP Room = min(27,000, 32,490) = 27,000</code></pre>
 
         <h3>Step 2 – Available RRSP room</h3>
-        <p>With no pension adjustments in this example:</p>
         <pre><code>Available RRSP Room =
   8,000 (Unused Carryforward Room)
 + 27,000 (New RRSP Room)
@@ -141,10 +161,10 @@ New RRSP Room = min(27,000, 32,490) = 27,000</code></pre>
 
 Available RRSP Room = 35,000</code></pre>
 
-        <h3>Step 3 – Deductible contribution</h3>
-        <pre><code>Deductible Contribution = min(Planned Contribution, Available RRSP Room)
-                        = min(20,000, 35,000)
-                        = 20,000</code></pre>
+        <h3>Step 3 – Deductible amount</h3>
+        <pre><code>Deductible Amount = min(Planned Contribution, Available RRSP Room)
+                  = min(20,000, 35,000)
+                  = 20,000</code></pre>
 
         <h3>Step 4 – New taxable income</h3>
         <pre><code>Taxable Income Before RRSP Deduction = 210,000
@@ -152,55 +172,78 @@ Available RRSP Room = 35,000</code></pre>
 New Taxable Income = max(0, 210,000 − 20,000)
                    = 190,000</code></pre>
 
-        <h3>Step 5 – Progressive refund estimate (federal + Ontario)</h3>
-        <p>The calculator applies 2025 federal and Ontario brackets to taxable income of 210,000 and 190,000.</p>
+        <h3>Step 5 – Income tax without and with the deduction</h3>
+        <p>
+          Independent reconstruction of the shared-engine path, using 2025 federal and Ontario rules, produces:
+        </p>
+        <pre><code>Income tax at taxable income 210,000 = 70,489.34387213578
+Income tax at taxable income 190,000 = 60,684.33850434465
 
-        <p>At a high level (numbers rounded for illustration):</p>
-        <pre><code>Tax Before RRSP Deduction  ≈  Tax on 210,000 (federal + Ontario)
-Tax After RRSP Deduction   ≈  Tax on 190,000 (federal + Ontario)
+Estimated income-tax reduction
+  = 70,489.34387213578 − 60,684.33850434465
+  = 9,805.00536779113</code></pre>
 
-Estimated Refund = Tax Before RRSP Deduction − Tax After RRSP Deduction</code></pre>
+        <p>The same reduction decomposes as:</p>
+        <pre><code>Federal bracket-tax reduction                         5,800.00000000000
+Ontario bracket-tax reduction                         2,432.00000000000
+Ontario surtax reduction                              1,361.92000000000
+Ontario Health Premium reduction                        150.00000000000
+Increase in the federal basic-personal-amount credit     61.08536779113
+Federal top-up credit change                              0.00000000000
+                                                      ------------------
+Total                                                     9,805.00536779113</code></pre>
 
-        <p>Because the 20,000 deduction sits near the upper brackets, the combined marginal rate is relatively high. For example, if the combined marginal rate around this income range is approximately 50% (exact combined rate depends on the precise bracket thresholds), then a 20,000 deduction would generate a refund on the order of:</p>
-        <pre><code>Approximate Refund ≈ 20,000 × 0.50 = 10,000</code></pre>
-
-        <p>The calculator uses the actual 2025 bracket thresholds for Canada and Ontario to compute this more precisely, then reports:</p>
-        <ul>
-          <li>Estimated refund in dollars.</li>
-          <li>Effective refund % of the full 20,000 contribution.</li>
-        </ul>
+        <p>
+          A bracket-only calculation of the same deduction is 8,232. That figure omits Ontario surtax, Ontario Health Premium, and the federal basic-personal-amount phase-out. Those omitted items are not constant when taxable income falls from 210,000 to 190,000.
+        </p>
+        <p>
+          The calculator displays the unrounded reduction 9,805.00536779113 as $9,805.
+        </p>
+        <p>
+          The shared-engine marginal rate on other income at 210,000 is 48.27502683896455%. Multiplying that rate by the full deduction would overstate the saving because credits, surtaxes, and premiums do not change at the marginal rate on every dollar of the deduction.
+        </p>
 
         <h3>Step 6 – After-tax cost and remaining room</h3>
-        <p>Using an illustrative refund of 10,000:</p>
-        <pre><code>After-Tax Cost = Planned Contribution − Estimated Refund
-               = 20,000 − 10,000
-               = 10,000</code></pre>
+        <pre><code>After-Tax Cost = 20,000 − 9,805.00536779113
+               = 10,194.99463220887
 
-        <p>Remaining room after deducting 20,000 from 35,000:</p>
-        <pre><code>Remaining Room = Available RRSP Room − Deductible Contribution
-               = 35,000 − 20,000
+Displayed after-tax cost = $10,195</code></pre>
+
+        <pre><code>Remaining Room = 35,000 − 20,000
                = 15,000</code></pre>
+
+        <p>
+          Effective tax reduction as a percentage of the planned contribution:
+        </p>
+        <pre><code>9,805.00536779113 / 20,000 = 0.4902502683895564
+Displayed effective rate = 49%</code></pre>
       </section>
 
       <section>
         <h2>6. Assumptions and limitations</h2>
         <ul>
-          <li><strong>Official CRA deduction limit</strong>: The calculator’s estimated RRSP room may differ from your official CRA deduction limit. CRA’s records always control how much you can deduct. Use the CRA deduction limit override if you want to start from your Notice of Assessment value.</li>
-          <li><strong>Refund is an estimate</strong>: Refunds are estimated using combined federal and provincial brackets for the selected year and province. Many other credits, deductions, and special rules are not modelled.</li>
-          <li><strong>HBP and LLP not modelled</strong>: Home Buyers’ Plan (HBP) and Lifelong Learning Plan (LLP) repayments are not included in this version. Those can change your actual RRSP room and deduction behaviour.</li>
-          <li><strong>Contribution vs deduction timing</strong>: In practice, contribution timing and deduction timing can differ (e.g., contributions made in the first 60 days of the year). This calculator assumes the contribution and deduction apply to the same tax year.</li>
-          <li><strong>Special pension and historical cases</strong>: Complex pension arrangements, historical adjustments, and CRA corrections are not modelled. These can materially change actual room.</li>
-          <li><strong>Simplified tax model</strong>: The progressive tax estimate uses brackets only and ignores most credits except where they are constant with respect to this RRSP deduction. The goal is to estimate the change in tax, not to reproduce a full T1 return.</li>
+          <li><strong>RRSP deduction limit versus contribution room</strong>: Estimated RRSP room may differ from CRA’s official deduction limit and from your actual available contribution room. CRA records control what you can contribute and deduct. The optional deduction-limit override starts from a Notice of Assessment value but does not by itself model previously made undeducted contributions.</li>
+          <li><strong>No previously made undeducted contributions</strong>: Unless you adjust inputs manually, this model assumes contribution room and the deductible cap are equivalent. If you contributed in a prior year without deducting the amount, subtract those dollars from the room you enter or confirm your CRA available contribution room.</li>
+          <li><strong>Contribution versus deduction</strong>: The planned contribution is capped by room to produce a deductible amount. Income tax is reduced by that deductible amount. This calculator assumes the contribution and the deduction apply to the same tax year.</li>
+          <li><strong>Taxable income, not employment income</strong>: The tax input is taxable income before this RRSP deduction. The engine treats that amount as other income. CPP, EI, and Canada Employment Amount are not inferred. Net income is assumed to equal taxable income before this deduction.</li>
+          <li><strong>Income-tax reduction, not a CRA refund cheque</strong>: Withholding, instalments, and other return items are not collected. The headline figure is the modelled change in income tax.</li>
+          <li><strong>Credits and amounts not collected</strong>: Age, pension income, spouse or dependant amounts, donations, disability amounts, and income-tested benefits are not modelled. Family circumstances are not assumed.</li>
+          <li><strong>Quebec</strong>: the income-tax reduction is tax without the RRSP deduction minus tax with the deduction, using the shared Quebec annual-return pathway. Because this calculator maps the entered amount to other income, QPP, Quebec EI, QPIP, and the deduction for workers are not applied. The federal Quebec abatement is included. The health services fund can apply to other income and is a contribution, not income tax; an RRSP deduction does not reduce the Schedule F base.</li>
+          <li><strong>HBP and LLP not modelled</strong>: Home Buyers’ Plan and Lifelong Learning Plan repayments are not included.</li>
+          <li><strong>Special pension and historical cases</strong>: Complex pension arrangements, historical adjustments, and CRA corrections are not modelled.</li>
         </ul>
       </section>
 
       <section>
         <h2>Sources and References</h2>
         <ul class="methodology-sources">
-          <li><a href="https://www.canada.ca/en/revenue-agency.html" target="_blank" rel="noopener noreferrer">Canada Revenue Agency (CRA)</a> — RRSP room, pension adjustment, and deduction rules.</li>
-          <li><a href="https://www.canada.ca/en.html" target="_blank" rel="noopener noreferrer">Government of Canada</a> — program and account context.</li>
-          <li>RRSP annual limits: CRA announcements for 2025 and 2026 (same limits as used in the live calculator).</li>
-          <li>Federal and provincial brackets: same JSON data set as the <a href="/calculators/canada-income-tax/" target="_blank" rel="noopener">Canada Personal Income Tax Calculator</a>.</li>
+          <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html" target="_blank" rel="noopener noreferrer">CRA MP, DB, RRSP, DPSP, TFSA limits</a> — RRSP dollar maxima.</li>
+          <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html" target="_blank" rel="noopener noreferrer">CRA 2026 tax rates and income brackets</a>.</li>
+          <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/last-year.html" target="_blank" rel="noopener noreferrer">CRA 2025 tax rates and income brackets</a>.</li>
+          <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html" target="_blank" rel="noopener noreferrer">CRA indexation adjustment for personal income tax and benefit amounts</a>.</li>
+          <li><a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables-previous-years/t4032on-january-2025/t4032on-january-general-information.html" target="_blank" rel="noopener noreferrer">CRA T4032-ON January 2025</a> — Ontario rates, surtax, health premium, and tax reduction.</li>
+          <li><a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables-previous-years/t4032on-jan-2026/t4032on-january-general-information.html" target="_blank" rel="noopener noreferrer">CRA T4032-ON January 2026</a> — Ontario rates, surtax, health premium, and tax reduction.</li>
+          <li>Federal and provincial tax tables: the same approved shared personal-tax data used by the <a href="/calculators/canada-income-tax/" target="_blank" rel="noopener">Canada Personal Income Tax Calculator</a>.</li>
         </ul>
         <p style="font-size: 12px; color: var(--muted); margin-top: 8px;">
           This page is for educational use only. It simplifies some rules to keep the arithmetic inspectable. Always rely on CRA records and professional advice for filing decisions.
@@ -218,4 +261,3 @@ Estimated Refund = Tax Before RRSP Deduction − Tax After RRSP Deduction</code>
   <div id="footerMount"></div>
 </body>
 </html>
-

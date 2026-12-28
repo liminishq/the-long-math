@@ -1,11 +1,26 @@
 {
   "year": 2026,
   "brackets": [
-    { "threshold": 0, "rate": 0.14 },
-    { "threshold": 58523, "rate": 0.205 },
-    { "threshold": 117045, "rate": 0.26 },
-    { "threshold": 181440, "rate": 0.29 },
-    { "threshold": 258482, "rate": 0.33 }
+    {
+      "threshold": 0,
+      "rate": 0.14
+    },
+    {
+      "threshold": 58523,
+      "rate": 0.205
+    },
+    {
+      "threshold": 117045,
+      "rate": 0.26
+    },
+    {
+      "threshold": 181440,
+      "rate": 0.29
+    },
+    {
+      "threshold": 258482,
+      "rate": 0.33
+    }
   ],
   "credits": {
     "lowestRateForCredits": 0.14,
@@ -36,6 +51,14 @@
     "pensionIncomeAmount": {
       "amount": 2000,
       "_note": "Federal pension income amount remains $2,000 for 2026 (Finance Canada credit table; not CPI-indexed)."
+    },
+    "topUpTaxCredit": {
+      "enabled": true,
+      "firstBracketThreshold": 58523,
+      "maintainedRate": 0.15,
+      "applicableFromYear": 2025,
+      "applicableThroughYear": 2030,
+      "_note": "Finance Canada June 2026: the top-up tax credit applies for 2025 through 2030 and maintains 15% on ordinary credit amounts above the first-bracket threshold. The 2026 CRA Federal Worksheet was not published as of 20 December 2026. Implemented as max(0, ordinary credit base − $58,523) × 1%. Current supported credit bases cannot exceed $58,523."
     }
   },
   "oasRecovery": {

@@ -7,8 +7,9 @@
 
   <!-- Site-wide theme + styles (same stack as advisor calculator) -->
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.4bb62c4d1c.css">
-  <script defer src="/assets/js/site.4fbf708cdd.js"></script>
+  <script src="/assets/js/gtag-privacy-bootstrap.e11eaf2576.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css">
+  <script defer src="/assets/js/site.945b62d627.js"></script>
 
   <!-- Page-local layout only (keeps your global colors/fonts untouched) -->
   <style>
@@ -92,7 +93,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 
@@ -133,7 +134,7 @@
 
       <p><strong>No opinions</strong> about whether the fee is justified.</p>
       <p><strong>No assumptions</strong> about market outperformance or the availability of additional capital.</p>
-      <p><strong>Just arithmetic</strong> showing long-term fee drag in real dollars.</p>
+      <p><strong>Just arithmetic</strong> showing long-term fee drag in nominal (model) dollars.</p>
       </section>
 
       <!-- CALCULATOR GRID (2 columns: inputs left, results right) -->

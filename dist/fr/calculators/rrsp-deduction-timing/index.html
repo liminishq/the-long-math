@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculateur de calendrier de déduction REER : réclamer maintenant ou plus tard? | The Long Math</title>
+  <meta name="description" content="Comparez la réclamation d'une déduction REER maintenant avec son report à une année de revenu plus élevé, à partir de l'impôt canadien et du coût d'opportunité du remboursement." />
+  <link rel="canonical" href="https://www.thelongmath.com/fr/calculators/rrsp-deduction-timing/" />
+  <link rel="alternate" hreflang="en" href="https://www.thelongmath.com/calculators/rrsp-deduction-timing/" />
+  <link rel="alternate" hreflang="fr" href="https://www.thelongmath.com/fr/calculators/rrsp-deduction-timing/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.thelongmath.com/calculators/rrsp-deduction-timing/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Calculateur de calendrier de déduction REER" />
+  <meta property="og:description" content="Comparez une déduction REER réclamée maintenant avec la même déduction gardée pour une année future à revenu plus élevé." />
+  <meta property="og:url" content="https://www.thelongmath.com/fr/calculators/rrsp-deduction-timing/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Calculateur de calendrier de déduction REER" />
+  <meta name="twitter:description" content="Comparez l'économie d'impôt actuelle, l'économie future et le coût d'opportunité de l'attente." />
+
+  <script src="/assets/js/theme-init.40fc21015f.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css" />
+  <link rel="stylesheet" href="/assets/css/calc-mobile.b65b13bb36.css" />
+  <link rel="stylesheet" href="/calculators/rrsp-deduction-timing/styles.css" />
+  <script src="/assets/js/i18n.d1b7173a68.js"></script>
+  <script defer src="/assets/js/site.945b62d627.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculateur de calendrier de déduction REER",
+    "url": "https://www.thelongmath.com/fr/calculators/rrsp-deduction-timing/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "Compare la réclamation d'une déduction REER maintenant avec son report à une année future à revenu plus élevé, à partir de l'impôt canadien et du coût d'opportunité du remboursement."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Devrais-je réclamer ma déduction REER maintenant ou la garder pour plus tard?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Réclamer maintenant est favorisé lorsque la valeur capitalisée du remboursement d'aujourd'hui dépasse l'économie d'impôt future. Garder la déduction est favorisé lorsque l'économie d'impôt future dépasse cette valeur capitalisée."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Une cotisation REER doit-elle être déduite la même année?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Au Canada, cotiser à un REER et réclamer la déduction sont deux décisions distinctes. La cotisation utilise le droit de cotisation lorsqu'elle est faite; la déduction peut être réclamée dans l'année courante ou reportée si elle est correctement déclarée."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quel taux d'impôt compte pour le calendrier de déduction REER?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Le taux utile est l'économie d'impôt mixte sur l'ensemble de la déduction, et non seulement le taux marginal du dernier dollar. Une grande déduction peut traverser plus d'une tranche fédérale ou provinciale."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <div id="site-header"></div>
+
+  <main class="wrap" data-tlm-decimal-inputs>
+    <header class="deduction-hero">
+      <p class="hero-kicker">Calculateur fiscal canadien REER</p>
+      <h1>Calculateur de calendrier de déduction REER : réclamer maintenant ou plus tard?</h1>
+      <p class="lead">
+        Comparez une déduction REER réclamée cette année avec un report. La question est de savoir si une économie d'impôt future plus élevée dépasse ce que le remboursement d'aujourd'hui pourrait rapporter ou rembourser pendant l'attente.
+      </p>
+      <p class="lead"><strong>Pas d'opinions. Pas d'hypothèses cachées. Juste de l'arithmétique.</strong></p>
+      <div class="hero-actions">
+        <a class="inspect-arithmetic-btn" href="/fr/calculators/rrsp-deduction-timing/methodology/">Inspecter l'arithmétique</a>
+        <a class="ghost-btn" href="/fr/articles/investing-and-financial-literacy/rrsp-deduction-timing/">Lire l'article sur le calendrier de la déduction REER</a>
+      </div>
+    </header>
+
+    <section class="calc-shell" aria-label="Calculateur de calendrier de déduction REER">
+      <article class="calc-panel" aria-labelledby="inputs-heading">
+        <h2 id="inputs-heading" class="panel-heading">Entrées</h2>
+
+        <div class="input-group">
+          <h3 class="input-group-title">Votre déduction REER</h3>
+          <div class="input-grid">
+            <div class="field">
+              <label for="tax_year">Année d'imposition</label>
+              <select id="tax_year" aria-describedby="tax_year_help"></select>
+              <p id="tax_year_help" class="help-text">Année où la déduction pourrait être réclamée maintenant.</p>
+            </div>
+            <div class="field">
+              <label for="province">Province ou territoire</label>
+              <select id="province"></select>
+            </div>
+            <div class="field">
+              <label for="deduction_amount">Déduction REER disponible</label>
+              <input id="deduction_amount" type="text" inputmode="decimal" value="8500" />
+              <p class="help-text">Montant déjà cotisé à votre REER que vous pouvez déduire maintenant ou reporter.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <h3 class="input-group-title">Votre revenu</h3>
+          <div class="input-grid">
+            <div class="field">
+              <label for="current_income" id="label_current_income">Revenu cette année</label>
+              <input id="current_income" type="text" inputmode="decimal" value="84000" />
+            </div>
+            <div class="field">
+              <label for="future_income" id="label_future_income">Revenu prévu l'année future</label>
+              <input id="future_income" type="text" inputmode="decimal" value="96000" />
+              <p class="help-text">Entrez le revenu prévu en dollars de cette année-là.</p>
+            </div>
+            <div class="field">
+              <label for="years_to_wait">Années avant la réclamation future</label>
+              <input id="years_to_wait" type="number" inputmode="numeric" min="1" max="40" step="1" value="1" />
+              <p class="help-text">Entrez un nombre entier d'années (1–40).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <h3 class="input-group-title">Hypothèses</h3>
+          <div class="input-grid">
+            <div class="field">
+              <label for="inflation_rate">Inflation prévue (%)</label>
+              <input id="inflation_rate" type="number" inputmode="decimal" min="-5" max="20" step="any" value="2.3" />
+              <p class="help-text">Sert seulement à projeter les seuils fiscaux futurs lorsque les tables officielles sont absentes.</p>
+            </div>
+            <div class="field">
+              <label for="refund_use">Que feriez-vous d'un remboursement reçu maintenant?</label>
+              <select id="refund_use">
+                <option value="invest">L'investir</option>
+                <option value="debt">Rembourser une dette</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="annual_rate" id="label_annual_rate">Rendement annuel prévu (%)</label>
+              <input id="annual_rate" type="number" inputmode="decimal" step="any" value="7.5" />
+              <p id="help_annual_rate" class="help-text">Utilisez le rendement annuel que vous prévoyez conserver après frais et impôts de placement applicables.</p>
+            </div>
+          </div>
+        </div>
+
+
+        <p class="calc-actions">
+          <button id="calculate_btn" type="button" class="primary-btn">Recalculer</button>
+        </p>
+      </article>
+
+      <article class="calc-panel" aria-labelledby="results-heading">
+        <p class="result-kicker" id="results-heading">Résultat</p>
+
+        <section id="verdict_card" class="verdict-card neutral" aria-live="polite">
+          <h2 id="verdict_label" class="verdict-label">Calcul…</h2>
+          <p id="verdict_advantage" class="verdict-advantage" hidden></p>
+          <p id="verdict_sentence" class="verdict-copy">Entrez vos hypothèses pour comparer la réclamation maintenant avec le report de la déduction.</p>
+          <ul id="verdict_allocation" class="verdict-allocation" hidden></ul>
+          <p id="verdict_why" class="verdict-why" hidden></p>
+        </section>
+
+        <section class="compare-block" aria-labelledby="compare-heading">
+          <h3 id="compare-heading" class="block-heading">Comparer vos options</h3>
+          <div class="table-wrap">
+            <table class="calc-table" id="compare_table">
+              <thead>
+                <tr>
+                  <th scope="col">Stratégie</th>
+                  <th scope="col">Déduction maintenant</th>
+                  <th scope="col" id="compare_later_heading">Déduction plus tard</th>
+                  <th scope="col" id="compare_value_heading">Valeur plus tard</th>
+                </tr>
+              </thead>
+              <tbody id="compare_table_body"></tbody>
+            </table>
+          </div>
+          <p id="optimal_note" class="optimal-note" hidden></p>
+        </section>
+
+        <section class="why-block" aria-labelledby="why-heading">
+          <h3 id="why-heading" class="block-heading">Pourquoi ce résultat</h3>
+          <div class="why-grid">
+            <dl class="why-list">
+              <div class="why-row">
+                <dt id="why_tax_now_label">Impôt économisé si réclamé maintenant</dt>
+                <dd id="out_claim_now_tax_saved">$–</dd>
+              </div>
+              <div class="why-row">
+                <dt id="why_tax_later_label">Impôt économisé si réclamé plus tard</dt>
+                <dd id="out_defer_tax_saved">$–</dd>
+              </div>
+              <div class="why-row">
+                <dt id="why_fv_label">Valeur ultérieure de l'économie d'aujourd'hui</dt>
+                <dd id="out_claim_now_future_value">$–</dd>
+              </div>
+              <div class="why-row is-total">
+                <dt id="why_advantage_label">Avantage</dt>
+                <dd id="out_advantage">$–</dd>
+              </div>
+            </dl>
+            <dl class="why-list">
+              <div class="why-row">
+                <dt id="rate_now_label">Taux effectif de déduction, maintenant</dt>
+                <dd id="out_current_blended_rate">–</dd>
+              </div>
+              <div class="why-row">
+                <dt id="rate_later_label">Taux effectif de déduction, plus tard</dt>
+                <dd id="out_future_blended_rate">–</dd>
+              </div>
+              <div class="why-row">
+                <dt>Rendement annuel de seuil</dt>
+                <dd id="out_break_even_return">–</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <div class="notice-list">
+          <p id="tax_only_notice" class="notice">Comparaison fiscale seulement. Les prestations et récupérations fondées sur le revenu ne sont pas incluses.</p>
+          <p id="projection_warning" class="notice" hidden></p>
+          <p id="quebec_notice" class="notice qc" hidden>Limitation pour le Québec : les résultats utilisent le modèle annuel partagé, y compris l'abattement fédéral du Québec, le RRQ, l'assurance-emploi du Québec, le RQAP et la déduction pour travailleurs sur le revenu d'emploi. Ce n'est pas une déclaration TP-1 complète.</p>
+        </div>
+
+        <section id="warning_box" class="warning-box" hidden>
+          <h3>Vérifiez ces hypothèses</h3>
+          <ul id="warning_list"></ul>
+        </section>
+      </article>
+    </section>
+
+    <details class="assumptions-details detail-section">
+      <summary>Hypothèses et méthodologie fiscale</summary>
+      <div class="assumptions-body">
+        <ul class="detail-list">
+          <li>Chemin revenu d'emploi via le moteur fiscal canadien partagé (tranches, crédits non remboursables y compris le BPA fédéral majoré, et réductions provinciales modélisées comme la réduction d'impôt de l'Ontario et la réduction d'impôt de la C.-B. le cas échéant).</li>
+          <li>Le taux effectif de déduction est l'économie d'impôt divisée par la déduction — un taux mixte sur toutes les tranches traversées.</li>
+          <li>Lorsque les tables officielles de l'année future sont absentes, les seuils indexés sont projetés mécaniquement à partir de la dernière année officielle avec l'inflation saisie.</li>
+          <li>Les prestations et récupérations fondées sur le revenu (ACE, crédits de TPS/TVH, récupération de la SV, SRG, etc.) ne sont pas modélisées.</li>
+          <li>La cotisation REER est supposée déjà faite. Ce calculateur compare le calendrier de déduction, pas l'espace de cotisation.</li>
+          <li>Les stratégies sont comparées à la date de réclamation future, en dollars nominaux. Le RPC, l'AE, le RRQ, l'assurance-emploi du Québec et le RQAP sont exclus, parce qu'une déduction REER ne réduit pas ces cotisations.</li>
+          <li>Le Québec utilise le modèle annuel partagé, y compris l'abattement fédéral du Québec et un revenu imposable québécois distinct après la déduction pour travailleurs. Ce n'est pas une TP-1 complète : la prime d'assurance médicaments, le crédit de solidarité, l'allocation famille et les montants pour conjoint ou personnes à charge ne sont pas modélisés.</li>
+        </ul>
+        <p class="help-text"><a href="/fr/calculators/rrsp-deduction-timing/methodology/">Page de méthodologie complète</a></p>
+        <h3 class="block-heading">Arithmétique du seuil de rentabilité</h3>
+        <p class="help-text">
+          Le <span id="formula_use_label">rendement du placement</span> s'applique au remboursement qui pourrait être reçu aujourd'hui. L'économie d'impôt future n'est pas capitalisée.
+        </p>
+        <pre id="formula_output" class="formula-box" aria-live="polite"></pre>
+        <h3 class="block-heading">Détail du calcul fiscal</h3>
+        <div class="table-wrap">
+          <table class="calc-table">
+            <thead>
+              <tr>
+                <th>Scénario</th>
+                <th>Revenu imposable</th>
+                <th>Impôt sur le revenu</th>
+              </tr>
+            </thead>
+            <tbody id="tax_table_body"></tbody>
+          </table>
+        </div>
+        <p class="help-text" style="margin-top:10px;">
+          Table fiscale future : <span id="out_future_table_source">–</span>
+          · Année : <span id="out_future_tax_year">–</span>
+        </p>
+      </div>
+    </details>
+
+
+    
+      <aside class="article-calc-callout calc-article-callout" aria-labelledby="calc-article-callout-heading">
+  <h2 id="calc-article-callout-heading" class="article-calc-callout__heading">Vous voulez l'explication?</h2>
+  <p class="article-calc-callout__action">Lisez <a href="/fr/articles/investing-and-financial-literacy/rrsp-deduction-timing/">Calendrier de la déduction REER : réclamer maintenant ou plus tard?</a>.</p>
+</aside>
+
+      <section class="calc-panel detail-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="panel-heading">FAQ</h2>
+      <details>
+        <summary>Devrais-je réclamer ma déduction REER maintenant ou la garder pour plus tard?</summary>
+        <p>Réclamez maintenant lorsque la valeur capitalisée du remboursement d'aujourd'hui dépasse l'économie d'impôt future. Reportez la déduction lorsque l'année à revenu plus élevé produit assez d'économie supplémentaire pour battre ce coût d'opportunité.</p>
+      </details>
+      <details>
+        <summary>Le taux marginal suffit-il pour cette décision?</summary>
+        <p>Non. Le calculateur utilise la différence complète d'impôt avant et après la déduction — le taux effectif de déduction sur toutes les tranches traversées.</p>
+      </details>
+      <details>
+        <summary>Ce calculateur prédit-il mon remboursement officiel de l'ARC?</summary>
+        <p>Non. Il estime la différence d'impôt créée par la déduction REER selon des hypothèses explicites. Votre remboursement réel dépend aussi des retenues, crédits, autres déductions, prestations et détails de votre déclaration.</p>
+      </details>
+    </section>
+
+    <section class="card calc-related-bottom" aria-labelledby="related-heading">
+      <h2 id="related-heading" class="section-title">Calculateurs et articles connexes</h2>
+      <ul>
+        <li><a href="/fr/articles/investing-and-financial-literacy/rrsp-deduction-timing/">Calendrier de la déduction REER : réclamer maintenant ou plus tard?</a></li>
+        <li><a href="/calculators/rrsp-contribution-room-tax-refund/">Calculateur d'espace de cotisation REER et de remboursement d'impôt</a></li>
+        <li><a href="/calculators/canada-income-tax/">Calculateur d'impôt sur le revenu des particuliers au Canada</a></li>
+        <li><a href="/calculators/tfsa-rrsp-fhsa/">Calculateur CELI vs REER vs CELIAPP</a></li>
+        <li><a href="/fr/articles/investing-and-financial-literacy/what-is-an-rrsp/">Qu'est-ce qu'un REER?</a></li>
+        <li><a href="/fr/articles/investing-and-financial-literacy/rrsp-vs-tfsa-vs-fhsa/">REER, CELI et CELIAPP : quel compte est le meilleur?</a></li>
+      </ul>
+    </section>
+
+    <div class="disclaimer">
+      <p><strong>Avis de non-responsabilité :</strong> L'ensemble du contenu de The Long Math — articles, textes, calculateurs, outils ou tout autre matériel — est fourni à des fins éducatives et d'information uniquement et ne constitue pas un conseil financier, fiscal, juridique ou en placement. Les résultats ou projections reposent sur des modèles simplifiés, des hypothèses et des données fournies par l'utilisateur et peuvent ne pas refléter la réalité. Il vous appartient d'évaluer l'exactitude et la pertinence des renseignements et de faire votre propre diligence raisonnable. Avant de prendre des décisions financières, consultez un professionnel qualifié.</p>
+    </div>
+  </main>
+
+  <div id="footerMount"></div>
+  <script src="/assets/js/investment-growth.engine.345a5ff3c3.js"></script>
+  <script type="module" src="/calculators/rrsp-deduction-timing/ui.js"></script>
+</body>
+</html>

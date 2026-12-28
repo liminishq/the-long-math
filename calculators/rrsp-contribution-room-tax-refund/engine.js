@@ -1,56 +1,138 @@
 // RRSP Contribution Room & Tax Refund Calculator - arithmetic engine
-// Keeps pure calculation logic separate from the UI.
+// Contribution-room arithmetic stays local. Income-tax reduction uses the
+// approved shared personal tax engine.
 
 import {
   RRSP_LIMITS,
   parseRrspNumber as parseNumber,
   computeRrspContributionRoom as computeContributionRoom
 } from "../canada-income-tax/js/rrsp-room.js";
-import { computeTaxFromBrackets } from "../canada-income-tax/js/marginal-tax.js";
+import { computePersonalTax } from "../canada-income-tax/js/tax.engine.js";
+import { getTaxDataBundle } from "../canada-income-tax/js/tax.data.js";
 
-const TAX_DATA_CACHE = {};
+const TAX_DATA_BASE_PATH = "/calculators/canada-income-tax/data";
 
-async function loadTaxDataForYear(year) {
-  const key = year;
-  if (TAX_DATA_CACHE[key]) return TAX_DATA_CACHE[key];
-
-  const basePath = "/calculators/canada-income-tax/data";
-  const [federal, provinces] = await Promise.all([
-    fetch(`${basePath}/${key}/federal.json`).then((r) => r.json()),
-    fetch(`${basePath}/${key}/provinces.json`).then((r) => r.json())
-  ]);
-
-  TAX_DATA_CACHE[key] = { federal, provinces };
-  return TAX_DATA_CACHE[key];
+function resolveTaxYear(taxYear) {
+  const year = typeof taxYear === "string" ? parseInt(taxYear, 10) : Number(taxYear);
+  return year === 2026 ? 2026 : 2025;
 }
 
-async function computeProgressiveTax(year, provinceCode, taxableIncome) {
-  const yearNum = typeof year === "string" ? parseInt(year, 10) || 2025 : year;
-  const { federal, provinces } = await loadTaxDataForYear(yearNum);
+function nonNegativeAmount(value) {
+  const n = parseNumber(value);
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
 
-  const provKey = provinceCode && provinces[provinceCode] ? provinceCode : null;
-  if (!provKey) {
-    return {
-      totalTax: 0,
-      marginalRate: 0
-    };
-  }
-
-  const fedRes = computeTaxFromBrackets(taxableIncome, federal.brackets || []);
-  const provRes = computeTaxFromBrackets(taxableIncome, provinces[provKey].brackets || []);
-
+function taxInput({ year, province, taxableIncomeBefore, rrspDeduction }) {
+  // The calculator collects taxable income before this RRSP deduction, not
+  // employment income. Map that amount to other income so the deduction cannot
+  // change CPP or EI, and so Canada Employment Amount is not silently assumed.
   return {
-    totalTax: fedRes.tax + provRes.tax,
-    marginalRate: fedRes.marginalRate + provRes.marginalRate
+    year,
+    province,
+    employmentIncome: 0,
+    selfEmploymentIncome: 0,
+    otherIncome: taxableIncomeBefore,
+    eligibleDividends: 0,
+    nonEligibleDividends: 0,
+    capitalGains: 0,
+    rrspDeduction,
+    fhsaDeduction: 0,
+    estimatedDeductions: 0,
+    taxPaid: 0
   };
 }
 
-async function computeScenario(rawInputs) {
-  const taxYear = rawInputs.taxYear || 2025;
+async function loadBundle(year, opts = {}) {
+  if (opts.taxData) return opts.taxData;
+  return getTaxDataBundle(year, {
+    basePath: opts.basePath || TAX_DATA_BASE_PATH,
+    fsDataRoot: opts.fsDataRoot
+  });
+}
+
+function computeTaxSnapshot(input, taxData) {
+  return computePersonalTax(input, {
+    taxData,
+    roundToDollar: false,
+    skipBenefits: true
+  });
+}
+
+async function computeIncomeTaxReduction({
+  year,
+  province,
+  taxableIncomeBefore,
+  deductibleContribution,
+  opts
+}) {
+  if (!province) {
+    return {
+      available: false,
+      reason: "province-required",
+      taxBefore: null,
+      taxAfter: null,
+      incomeTaxReduction: 0,
+      marginalRate: 0,
+      federalReduction: 0,
+      provincialReduction: 0
+    };
+  }
+
+  const taxData = await loadBundle(year, opts);
+  const before = computeTaxSnapshot(
+    taxInput({
+      year,
+      province,
+      taxableIncomeBefore,
+      rrspDeduction: 0
+    }),
+    taxData
+  );
+  const after = computeTaxSnapshot(
+    taxInput({
+      year,
+      province,
+      taxableIncomeBefore,
+      rrspDeduction: deductibleContribution
+    }),
+    taxData
+  );
+
+  const taxBefore = before.totals.totalIncomeTax;
+  const taxAfter = after.totals.totalIncomeTax;
+  const incomeTaxReduction = taxBefore - taxAfter;
+  const marginalRate =
+    before.breakdown?.marginalRates?.otherIncome ??
+    before.totals.marginalRate ??
+    0;
+
+  return {
+    available: true,
+    reason: null,
+    taxBefore,
+    taxAfter,
+    taxableIncomeBeforeEngine: before.totals.taxableIncome,
+    taxableIncomeAfterEngine: after.totals.taxableIncome,
+    incomeTaxReduction,
+    marginalRate,
+    federalTaxBefore: before.totals.federalTax,
+    federalTaxAfter: after.totals.federalTax,
+    provincialTaxBefore: before.totals.provTax,
+    provincialTaxAfter: after.totals.provTax,
+    federalReduction: before.totals.federalTax - after.totals.federalTax,
+    provincialReduction: before.totals.provTax - after.totals.provTax,
+    cppBefore: before.totals.cpp,
+    cppAfter: after.totals.cpp,
+    eiBefore: before.totals.ei,
+    eiAfter: after.totals.ei
+  };
+}
+
+async function computeScenario(rawInputs, opts = {}) {
+  const taxYear = resolveTaxYear(rawInputs.taxYear || 2025);
   const province = rawInputs.province || "";
-  const plannedContribution = parseNumber(rawInputs.plannedContribution);
-  const taxableBefore = parseNumber(rawInputs.taxableBefore);
-  const refundMethod = rawInputs.refundMethod === "marginal" ? "marginal" : "progressive";
+  const plannedContribution = nonNegativeAmount(rawInputs.plannedContribution);
+  const taxableBefore = nonNegativeAmount(rawInputs.taxableBefore);
 
   const room = computeContributionRoom({
     taxYear,
@@ -64,29 +146,30 @@ async function computeScenario(rawInputs) {
   });
 
   const availableRoom = room.availableRoomForDeduction;
-  // Usable room for deduction/excess: never invent room when the estimate is negative.
   const usableRoom =
     room.usableRoomForContribution != null
       ? room.usableRoomForContribution
       : Math.max(0, availableRoom);
   const deductibleContribution = Math.max(0, Math.min(plannedContribution, usableRoom));
-
   const newTaxable = Math.max(0, taxableBefore - deductibleContribution);
 
-  const taxBefore = await computeProgressiveTax(taxYear, province, taxableBefore);
-  const taxAfter = await computeProgressiveTax(taxYear, province, newTaxable);
+  const tax = await computeIncomeTaxReduction({
+    year: taxYear,
+    province,
+    taxableIncomeBefore: taxableBefore,
+    deductibleContribution,
+    opts
+  });
 
-  const progressiveRefund = Math.max(0, taxBefore.totalTax - taxAfter.totalTax);
-  const marginalRate = taxBefore.marginalRate || 0;
-
-  const simpleRefund = deductibleContribution * marginalRate;
-  const chosenRefund = refundMethod === "marginal" ? simpleRefund : progressiveRefund;
-
-  const afterTaxCost = plannedContribution - chosenRefund;
+  const incomeTaxReduction = tax.available ? tax.incomeTaxReduction : null;
+  const afterTaxCost =
+    incomeTaxReduction == null ? null : plannedContribution - incomeTaxReduction;
   const remainingRoom = Math.max(0, usableRoom - deductibleContribution);
   const excessContribution = Math.max(0, plannedContribution - usableRoom);
-
-  const effectiveRefundRate = plannedContribution > 0 ? chosenRefund / plannedContribution : 0;
+  const effectiveRefundRate =
+    incomeTaxReduction != null && plannedContribution > 0
+      ? incomeTaxReduction / plannedContribution
+      : 0;
 
   return {
     taxYear: room.year,
@@ -94,8 +177,7 @@ async function computeScenario(rawInputs) {
     inputs: {
       plannedContribution,
       taxableBefore,
-      province,
-      refundMethod
+      province
     },
     room: {
       newRoom: room.newRoom,
@@ -107,12 +189,23 @@ async function computeScenario(rawInputs) {
       newTaxableIncome: newTaxable
     },
     tax: {
-      progressiveRefund,
-      simpleRefund,
-      marginalRate
+      available: tax.available,
+      unavailableReason: tax.reason,
+      incomeTaxReduction,
+      marginalRate: tax.marginalRate,
+      taxBefore: tax.taxBefore,
+      taxAfter: tax.taxAfter,
+      federalReduction: tax.federalReduction,
+      provincialReduction: tax.provincialReduction,
+      cppBefore: tax.cppBefore,
+      cppAfter: tax.cppAfter,
+      eiBefore: tax.eiBefore,
+      eiAfter: tax.eiAfter
     },
     outputs: {
-      chosenRefund,
+      incomeTaxReduction,
+      // Legacy export field retained for existing test harnesses.
+      chosenRefund: incomeTaxReduction,
       afterTaxCost,
       remainingRoom,
       excessContribution,
@@ -121,4 +214,10 @@ async function computeScenario(rawInputs) {
   };
 }
 
-export { RRSP_LIMITS, parseNumber, computeContributionRoom, computeScenario };
+export {
+  RRSP_LIMITS,
+  parseNumber,
+  computeContributionRoom,
+  computeScenario,
+  computeIncomeTaxReduction
+};

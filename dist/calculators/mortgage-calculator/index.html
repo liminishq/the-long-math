@@ -9,9 +9,10 @@
 
   <!-- Site-wide theme + styles -->
   <script src="/assets/js/theme-init.40fc21015f.js"></script>
-  <link rel="stylesheet" href="/assets/css/styles.a9bfe05385.css">
+  <script src="/assets/js/gtag-privacy-bootstrap.e11eaf2576.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.41025b1bd3.css">
   <link rel="stylesheet" href="/assets/css/calc-mobile.b65b13bb36.css">
-  <script defer src="/assets/js/site.4fbf708cdd.js"></script>
+  <script defer src="/assets/js/site.945b62d627.js"></script>
 
   <style>
     /* Calculator-specific styles for 3-column layout */
@@ -336,7 +337,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true });
+  gtag('config', 'G-4KPJPTHY30', { 'anonymize_ip': true, 'page_location': (window.TLM && window.TLM.sanitizedPageLocation ? window.TLM.sanitizedPageLocation() : (window.location.origin + window.location.pathname)), 'page_referrer': (window.TLM && window.TLM.sanitizedPageReferrer ? window.TLM.sanitizedPageReferrer() : '') });
   </script>
 </head>
 
@@ -383,7 +384,7 @@
 
         <div class="row">
           <label for="home_price">Home price ($)</label>
-          <input id="home_price" type="number" min="50000" max="3000000" step="1000" value="500000" />
+          <input id="home_price" type="number" inputmode="decimal" min="50000" max="3000000" step="any" value="500000" />
         </div>
 
         <div class="row">
@@ -396,22 +397,22 @@
 
         <div class="row" id="down_payment_amount_row">
           <label for="down_payment_amount">Down payment amount ($)</label>
-          <input id="down_payment_amount" type="number" min="0" step="1000" value="100000" />
+          <input id="down_payment_amount" type="number" inputmode="decimal" min="0" step="any" value="100000" />
         </div>
 
         <div class="row" id="down_payment_percent_row" style="display: none;">
           <label for="down_payment_percent">Down payment (%)</label>
-          <input id="down_payment_percent" type="number" min="0" max="100" step="0.1" value="20" />
+          <input id="down_payment_percent" type="number" inputmode="decimal" min="0" max="100" step="any" value="20" />
         </div>
 
         <div class="row">
           <label for="interest_rate">Interest rate (annual %)</label>
-          <input id="interest_rate" type="number" min="0.5" max="15" step="0.05" value="5.5" />
+          <input id="interest_rate" type="number" inputmode="decimal" min="0.5" max="15" step="any" value="5.5" />
         </div>
 
         <div class="row">
           <label for="amortization_years">Amortization period (years)</label>
-          <input id="amortization_years" type="number" min="5" max="40" step="1" value="25" />
+          <input id="amortization_years" type="number" inputmode="decimal" min="5" max="40" step="any" value="25" />
         </div>
 
         <div class="row">
@@ -545,7 +546,7 @@
     <!-- Accordion Sections -->
     <div class="accordion">
       <button class="accordion-button" id="accordion_12months" aria-expanded="false">
-        ▼ First 12 months — monthly amortization
+        ▼ First 12 payments — amortization
       </button>
       <div class="accordion-content" id="accordion_12months_content">
         <table class="accordion-table" id="table_12months">
@@ -583,7 +584,14 @@
       </div>
     </div>
 
-    <section class="card calc-related-bottom" aria-labelledby="calc-related-heading">
+
+    
+      <aside class="article-calc-callout calc-article-callout" aria-labelledby="calc-article-callout-heading">
+  <h2 id="calc-article-callout-heading" class="article-calc-callout__heading">Want the walkthrough?</h2>
+  <p class="article-calc-callout__action">Read <a href="/articles/investing-and-financial-literacy/how-does-a-mortgage-work-in-canada/">How Does a Mortgage Work in Canada?</a>.</p>
+</aside>
+
+      <section class="card calc-related-bottom" aria-labelledby="calc-related-heading">
       <h2 id="calc-related-heading" class="section-title">Related calculators and articles</h2>
       <ul>
         <li><a href="/calculators/pay-off-mortgage-vs-invest/">Pay off mortgage vs invest</a></li>

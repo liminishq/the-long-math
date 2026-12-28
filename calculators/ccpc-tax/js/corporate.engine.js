@@ -1,25 +1,49 @@
 /**
  * Pure corporate tax calculation engine
  * No DOM dependencies - deterministic, unit-testable
+ *
+ * Rate resolution is delegated to corporate.rates.js so CCPC and
+ * sole-proprietor consumers share one statutory pathway.
  */
 
-import { getFederalCorporateData, getProvincialCorporateData } from './corporate.data.js';
+import { getFederalCorporateData, getProvincialCorporateData, getLoadedCorporateYear } from './corporate.data.js';
+import { resolveCorporateTaxRates } from './corporate.rates.js';
 
-function effectiveRate(config, fallbackRate, taxationYearStartDate) {
-  const entries = Array.isArray(config?.effectiveRates) ? config.effectiveRates : [];
-  const startDate = typeof taxationYearStartDate === 'string' ? taxationYearStartDate.slice(0, 10) : '';
-
-  if (!entries.length || !/^\d{4}-\d{2}-\d{2}$/.test(startDate)) {
-    return fallbackRate;
+function taxOnIncome(taxableIncome, sbdLimit, sbdRate, generalRate) {
+  const brackets = [];
+  if (taxableIncome <= sbdLimit) {
+    const tax = taxableIncome * sbdRate;
+    brackets.push({
+      type: 'SBD',
+      threshold: 0,
+      rate: sbdRate,
+      incomeInBracket: taxableIncome,
+      tax
+    });
+    return { tax, brackets };
   }
 
-  let selectedRate = fallbackRate;
-  for (const entry of entries) {
-    if (entry?.start && entry.start <= startDate && typeof entry.rate === 'number') {
-      selectedRate = entry.rate;
-    }
-  }
-  return selectedRate;
+  const sbdIncome = sbdLimit;
+  const sbdTax = sbdIncome * sbdRate;
+  brackets.push({
+    type: 'SBD',
+    threshold: 0,
+    rate: sbdRate,
+    incomeInBracket: sbdIncome,
+    tax: sbdTax
+  });
+
+  const generalIncome = taxableIncome - sbdLimit;
+  const generalTax = generalIncome * generalRate;
+  brackets.push({
+    type: 'General',
+    threshold: sbdLimit,
+    rate: generalRate,
+    incomeInBracket: generalIncome,
+    tax: generalTax
+  });
+
+  return { tax: sbdTax + generalTax, brackets };
 }
 
 /**
@@ -36,92 +60,30 @@ export function calculateCorporateTax(taxableIncome, province, opts = {}) {
 
   const federal = getFederalCorporateData();
   const prov = getProvincialCorporateData(province);
+  const resolved = resolveCorporateTaxRates({
+    federal,
+    provincial: prov,
+    taxationYearStartDate: opts.taxationYearStartDate,
+    tableYear: getLoadedCorporateYear()
+  });
 
-  const federalSbdLimit = federal.sbd.limit;
-  const provincialSbdLimit = prov.sbd.limit || federalSbdLimit;
-  const federalSbdRate = effectiveRate(federal.sbd, federal.sbd.rate, opts.taxationYearStartDate);
-  const provincialSbdRate = effectiveRate(prov.sbd, prov.sbd.rate, opts.taxationYearStartDate);
-  
-  // Calculate federal corporate tax
-  let federalTax = 0;
-  const federalBrackets = [];
-  
-  if (taxableIncome <= federalSbdLimit) {
-    // All income at SBD rate
-    federalTax = taxableIncome * federalSbdRate;
-    federalBrackets.push({
-      type: 'SBD',
-      threshold: 0,
-      rate: federalSbdRate,
-      incomeInBracket: taxableIncome,
-      tax: federalTax
-    });
-  } else {
-    // Income up to SBD limit at SBD rate
-    const sbdIncome = federalSbdLimit;
-    const sbdTax = sbdIncome * federalSbdRate;
-    federalBrackets.push({
-      type: 'SBD',
-      threshold: 0,
-      rate: federalSbdRate,
-      incomeInBracket: sbdIncome,
-      tax: sbdTax
-    });
-    
-    // Income above SBD limit at general rate
-    const generalIncome = taxableIncome - federalSbdLimit;
-    const generalTax = generalIncome * federal.general.rate;
-    federalBrackets.push({
-      type: 'General',
-      threshold: federalSbdLimit,
-      rate: federal.general.rate,
-      incomeInBracket: generalIncome,
-      tax: generalTax
-    });
-    
-    federalTax = sbdTax + generalTax;
-  }
+  const federalSbdLimit = resolved.federal.sbdLimit;
+  const provincialSbdLimit = resolved.provincial.sbdLimit || federalSbdLimit;
+  const federalCalc = taxOnIncome(
+    taxableIncome,
+    federalSbdLimit,
+    resolved.federal.sbdRate,
+    resolved.federal.generalRate
+  );
+  const provincialCalc = taxOnIncome(
+    taxableIncome,
+    provincialSbdLimit,
+    resolved.provincial.sbdRate,
+    resolved.provincial.generalRate
+  );
 
-  // Calculate provincial corporate tax
-  let provincialTax = 0;
-  const provincialBrackets = [];
-  
-  if (taxableIncome <= provincialSbdLimit) {
-    // All income at provincial SBD rate
-    provincialTax = taxableIncome * provincialSbdRate;
-    provincialBrackets.push({
-      type: 'SBD',
-      threshold: 0,
-      rate: provincialSbdRate,
-      incomeInBracket: taxableIncome,
-      tax: provincialTax
-    });
-  } else {
-    // Income up to SBD limit at provincial SBD rate
-    const sbdIncome = provincialSbdLimit;
-    const sbdTax = sbdIncome * provincialSbdRate;
-    provincialBrackets.push({
-      type: 'SBD',
-      threshold: 0,
-      rate: provincialSbdRate,
-      incomeInBracket: sbdIncome,
-      tax: sbdTax
-    });
-    
-    // Income above SBD limit at provincial general rate
-    const generalIncome = taxableIncome - provincialSbdLimit;
-    const generalTax = generalIncome * prov.general.rate;
-    provincialBrackets.push({
-      type: 'General',
-      threshold: provincialSbdLimit,
-      rate: prov.general.rate,
-      incomeInBracket: generalIncome,
-      tax: generalTax
-    });
-    
-    provincialTax = sbdTax + generalTax;
-  }
-
+  const federalTax = federalCalc.tax;
+  const provincialTax = provincialCalc.tax;
   const totalCorporateTax = federalTax + provincialTax;
   const afterTaxCash = taxableIncome - totalCorporateTax;
 
@@ -132,17 +94,43 @@ export function calculateCorporateTax(taxableIncome, province, opts = {}) {
     totalCorporateTax,
     afterTaxCash,
     retainedEarnings: afterTaxCash,
+    taxationYear: {
+      startDate: resolved.taxationYear.startDate,
+      endDate: resolved.taxationYear.endDate,
+      days: resolved.taxationYear.days,
+      assumedDefaultStart: resolved.taxationYear.assumedDefaultStart,
+      assumedFullYearMonths: 12,
+      shortTaxationYearsSupported: false
+    },
+    resolvedRates: {
+      federalSbdRate: resolved.federal.sbdRate,
+      federalGeneralRate: resolved.federal.generalRate,
+      provincialSbdRate: resolved.provincial.sbdRate,
+      provincialGeneralRate: resolved.provincial.generalRate,
+      provincialConvention: resolved.provincial.convention,
+      provincialSegments: resolved.provincial.segments
+    },
     breakdown: {
       federal: {
-        brackets: federalBrackets,
+        brackets: federalCalc.brackets,
         totalTax: federalTax,
         sbdLimit: federalSbdLimit
       },
       provincial: {
-        brackets: provincialBrackets,
+        brackets: provincialCalc.brackets,
         totalTax: provincialTax,
         sbdLimit: provincialSbdLimit
       }
     }
   };
 }
+
+export {
+  resolveCorporateTaxRates,
+  resolveTaxationYear,
+  resolveCorporateDataYearFromStartDate,
+  assertSupportedCorporateStartDate,
+  SUPPORTED_CORPORATE_START_MIN,
+  SUPPORTED_CORPORATE_START_MAX,
+  SUPPORTED_CORPORATE_TABLE_YEARS
+} from './corporate.rates.js';

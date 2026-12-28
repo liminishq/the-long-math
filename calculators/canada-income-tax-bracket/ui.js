@@ -30,7 +30,7 @@ import {
   ];
 
   const QC_WARNING =
-    "Quebec personal tax (QPP, QPIP, TP-1, federal Quebec abatement) is not form-verified in the shared engine. Figures follow the engine’s current Quebec parameters and may not match a Quebec return.";
+    "Quebec figures use the shared annual-return model, including the federal Quebec abatement and distinct Quebec taxable income. Payroll contributions are excluded on this page. This is not a complete TP-1.";
 
   const $ = (id) => document.getElementById(id);
 
