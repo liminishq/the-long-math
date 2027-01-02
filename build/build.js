@@ -284,6 +284,7 @@ const DIST_COPY_EXCLUDED_PREFIXES = [
 const DIST_COPY_EXCLUDED_CALCULATOR_PREFIXES = [
   "calculators/rrsp-withdrawal",
   "calculators/vehicle-ownership-cost",
+  "calculators/vehicle-deal-comparison",
 ];
 
 function isExcludedFromDistCopy(relPosix) {

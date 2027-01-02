@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-CA" data-tlm-local-calculator>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vehicle Deal Comparison Calculator — Cash vs Finance vs Lease on One Worksheet | The Long Math</title>
+  <meta name="description" content="Decode one vehicle worksheet: cash, finance, and lease offers. See payment, cash out over each contract term, and the terminal value of cash paid at a rate you enter — no ranking." />
+  <meta name="keywords" content="cash vs finance vs lease calculator Canada, dealer incentive vs zero percent financing, car deal comparison, lease buyout vs return" />
+  <link rel="canonical" href="https://www.thelongmath.com/calculators/vehicle-deal-comparison/" />
+
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/calc-mobile.css" />
+  <link rel="stylesheet" href="/calculators/vehicle-deal-comparison/styles.css" />
+  <script defer src="/assets/js/site.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <div class="wrap vdc-wrap">
+    <header class="vdc-page-header">
+      <h1>Vehicle Deal Comparison Calculator</h1>
+      <p class="lead">One vehicle. Several worksheet offers. Each offer keeps <strong>its own term</strong>. This page reports payment, cash out, and where you stand at that contract’s end — it does not pick a winner.</p>
+      <p>No opinions. No hidden assumptions. Just arithmetic.</p>
+      <div class="inspect-bar">
+        <a class="inspect-arithmetic-btn" href="/calculators/vehicle-deal-comparison/methodology/">Inspect the arithmetic</a>
+      </div>
+    </header>
+
+    <div class="storage-bar">
+      <div class="field vehicle-name-field">
+        <label for="vehicle_name">Vehicle nickname (optional)</label>
+        <input id="vehicle_name" type="text" placeholder="e.g. Rav 4 or F150" />
+      </div>
+      <span id="save_status" aria-live="polite">Data stays in your browser.</span>
+      <button type="button" class="btn-secondary" id="example_btn">Load example worksheet</button>
+      <button type="button" class="btn-secondary" id="reset_btn">Start from scratch</button>
+    </div>
+
+    <p class="field-hint offers-intro">Enter prices and payments <strong>tax included</strong>, as quoted. Fields start empty. There is no provincial tax engine. Each column is one offer on the same worksheet. Use <strong>Load example worksheet</strong> to see a labeled demo — it is not a typical deal.</p>
+
+    <div class="offers-box" id="offers_box">
+      <div class="offers-row" id="offers_row_primary">
+        <div class="offer-columns" id="offer_row_primary"></div>
+      </div>
+      <div class="offers-row hidden" id="offers_row_extra">
+        <div class="offer-columns" id="offer_row_extra"></div>
+      </div>
+    </div>
+
+    <div class="scenario-toolbar">
+      <button type="button" class="btn-secondary" id="add_offer_btn">Add another option</button>
+      <p class="field-hint add-offer-hint">Optional. Three is the default; six is the maximum.</p>
+    </div>
+
+    <article class="panel shared-panel">
+      <h2 class="section-title">Opportunity cost and trade-in</h2>
+      <p class="field-hint shared-intro">These apply to every offer.</p>
+      <div class="field-grid shared-fields">
+        <div class="field">
+          <label for="opportunity_rate">Opportunity-cost rate (% / year)</label>
+          <input id="opportunity_rate" type="text" inputmode="decimal" aria-describedby="opportunity_rate_hint" />
+          <p class="field-hint" id="opportunity_rate_hint">What this cash could earn elsewhere each year. Leave blank to hide terminal value.</p>
+        </div>
+        <div class="field">
+          <label for="trade_allowance">Trade-in allowance (tax-in, if quoted that way)</label>
+          <input id="trade_allowance" type="text" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="trade_debt">Outstanding trade-in debt</label>
+          <input id="trade_debt" type="text" inputmode="decimal" />
+        </div>
+      </div>
+    </article>
+
+    <div id="blocking_messages" class="error-banner hidden" role="alert"></div>
+    <div id="warning_messages" class="warning-banner hidden" role="status"></div>
+
+    <article class="panel">
+      <h2 class="section-title">Where each offer stands at its own term</h2>
+      <p class="field-hint" id="comparison_caption">Not a ranking. A 24-month special and a 96-month 0% loan end on different dates. Cash out is money that leaves. Terminal value grows those outflows to that offer’s maturity at your rate. For ownership cost over one clock you choose, use the <a href="/calculators/vehicle-ownership-cost/">Vehicle Purchase &amp; Ownership Cost Calculator</a>.</p>
+      <div class="compare-table-wrap">
+        <table class="compare-table" id="comparison_table" aria-describedby="comparison_caption"></table>
+      </div>
+    </article>
+
+    <article class="panel">
+      <h2>How this comparison works</h2>
+      <p>Dealers often pair a cash incentive with a different financed price, or a subvented rate with a shorter term. This calculator keeps those packages intact.</p>
+      <h3>Cash out over the term</h3>
+      <p class="formula-box">Cash out = signing cash + contractual payments through maturity + buyout (if you buy) + return charges − deposits returned</p>
+      <h3>Terminal value of cash paid</h3>
+      <p class="formula-box">Each outflow is grown to that offer’s maturity at your annual effective rate, compounded monthly.</p>
+      <p>A cash purchase has no contract term, so its own-maturity terminal value equals cash out. When other offers have a longer term, a second row grows every offer’s outflows to the longest term on the page so the dates match — still not a ranking.</p>
+      <h3>Lease</h3>
+      <p>Choose return or buy at the residual. Return means you own nothing; the buyout is the price to keep it. Buy means that residual is cash out at term, and you own the vehicle.</p>
+      <h3>Limitations</h3>
+      <ul>
+        <li>Tax-included inputs only. No provincial vehicle-tax engine.</li>
+        <li>Lease payments are quoted. The engine does not derive a payment from money factor, residual, and cap cost.</li>
+        <li>No insurance, fuel, or maintenance — those belong on the ownership-cost calculator.</li>
+        <li>No balloon/residual loans unless the quoted payment happens to describe one; a payment that disagrees with amortization leaves remaining balance undetermined.</li>
+      </ul>
+      <p><strong>Educational only.</strong> This tool does not provide buying, financing, or leasing advice.</p>
+      <p class="site-footer-signature">No opinions. No hidden assumptions. Just arithmetic.</p>
+    </article>
+  </div>
+
+  <div id="footerMount"></div>
+  <script src="/calculators/vehicle-deal-comparison/engine.js"></script>
+  <script src="/calculators/vehicle-deal-comparison/ui.js"></script>
+</body>
+</html>

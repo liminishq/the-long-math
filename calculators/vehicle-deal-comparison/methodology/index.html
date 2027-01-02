@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inspectable Arithmetic — Vehicle Deal Comparison Calculator | The Long Math</title>
+  <meta name="description" content="Formulae for cash out over a contract term, projected finance payments, lease return vs buy, and the terminal value of cash paid at a user-entered rate." />
+  <link rel="canonical" href="https://www.thelongmath.com/calculators/vehicle-deal-comparison/methodology/" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/calculators/vehicle-deal-comparison/styles.css" />
+  <script defer src="/assets/js/site.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <div class="wrap vdc-wrap">
+    <header>
+      <h1>Inspectable arithmetic</h1>
+      <p>Vehicle Deal Comparison Calculator — methodology (V1)</p>
+      <p><a class="inspect-arithmetic-btn" href="/calculators/vehicle-deal-comparison/">Back to calculator</a></p>
+    </header>
+
+    <article class="panel">
+      <h2>What this page measures</h2>
+      <p>Each offer is a package on one vehicle worksheet. Offers are <strong>not ranked</strong>. Cash out and terminal value are reported at that offer’s own maturity. Different terms are different clocks.</p>
+      <p>The calculator starts empty. <strong>Load example worksheet</strong> fills a labeled demo so the output is readable; it is not a typical deal and is not a recommendation.</p>
+      <p>Source: <code>calculators/vehicle-deal-comparison/engine.js</code>. Tests: <code>tests/vehicle-deal-comparison.golden.test.mjs</code>.</p>
+    </article>
+
+    <article class="panel">
+      <h2>Tax-included inputs</h2>
+      <p>V1 takes the numbers as quoted, tax included. There is no provincial tax engine. If a quote is pre-tax, add tax before entering it.</p>
+    </article>
+
+    <article class="panel">
+      <h2>Trade-in (shared)</h2>
+      <pre class="formula-box">trade equity = allowance − outstanding debt
+amount due (cash or finance) = tax-included price − trade equity</pre>
+      <p>Negative equity increases the amount due. Lease offers do not subtract positive trade equity automatically; enter signing cash after trade as on the worksheet. Negative lease equity is either paid at signing or already inside the quoted payment, as you specify.</p>
+    </article>
+
+    <article class="panel">
+      <h2>Finance payment</h2>
+      <p>Nominal annual rate <em>r</em>, periodic rate <em>i = r / m</em>, <em>N = round(termMonths × m / 12)</em>. At <em>r = 0</em>, payment = principal / N. Otherwise the ordinary annuity formula. This is <strong>not</strong> Canadian mortgage semi-annual compounding.</p>
+      <p>If you paste a quoted payment within $0.50 of the modeled installment, cash out uses that schedule and the loan is modeled to $0 at maturity. If the quote differs by more than $0.50, cash out uses the quoted payment × N plus signing cash, and remaining balance is not determined.</p>
+    </article>
+
+    <article class="panel">
+      <h2>Cash out over the term</h2>
+      <pre class="formula-box">Cash out = Σ cash flows through contractual maturity</pre>
+      <p>Cash: signing cash only (price after trade plus separate fees). Finance: down + fees + every contractual payment. Lease return: signing extras + payments + return charges − deposits returned. Lease buy: that lease path plus the buyout at term.</p>
+    </article>
+
+    <article class="panel">
+      <h2>Terminal value of cash paid</h2>
+      <p>Annual effective rate <em>d</em> that you type (no default forecast). Monthly equivalent from <em>(1+d)^(1/12) − 1</em>. A flow of amount <em>A</em> at month <em>t</em>, grown to maturity <em>M</em>:</p>
+      <pre class="formula-box">TV = A × (1+d)^((M − t) / 12)</pre>
+      <p>Sum over actual cash flows (not noncash trade equity). A cash purchase has <em>M = 0</em>, so own-term TV equals cash out. When offers have different terms, a second line grows every offer’s flows to the longest term on the page so the dates match. That line is still not a ranking.</p>
+    </article>
+
+    <article class="panel">
+      <h2>Lease return vs buy</h2>
+      <p>Return: you hold no vehicle; residual/buyout is shown as the price to keep it. Buy: residual is a cash outflow at term and you own the vehicle. If a refundable deposit is applied to the buyout on the worksheet, enter the net buyout.</p>
+      <p>Lease payments are quoted. V1 does not compute a payment from cap cost, residual, and money factor.</p>
+    </article>
+  </div>
+  <div id="footerMount"></div>
+</body>
+</html>
