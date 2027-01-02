@@ -284,7 +284,6 @@ const DIST_COPY_EXCLUDED_PREFIXES = [
 const DIST_COPY_EXCLUDED_CALCULATOR_PREFIXES = [
   "calculators/rrsp-withdrawal",
   "calculators/vehicle-ownership-cost",
-  "calculators/vehicle-deal-comparison",
 ];
 
 function isExcludedFromDistCopy(relPosix) {
@@ -296,6 +295,7 @@ function isExcludedFromDistCopy(relPosix) {
   }
   if (/^calculators\/historical-[^/]+/.test(relPosix)) return true;
   if (/^fr\/calculators\/historical-[^/]+/.test(relPosix)) return true;
+  if (relPosix.endsWith(".zip") && /review|audit|integration|remediation|backup/i.test(relPosix)) return true;
   return false;
 }
 
