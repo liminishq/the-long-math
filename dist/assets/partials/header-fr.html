@@ -1,11 +1,22 @@
 <header class="sitehead">
   <div class="sitehead-top">
-    <a href="/fr/" class="brandstack" aria-label="Accueil The Long Math">
-      <div class="brand">The Long Math</div>
+    <a href="/fr/" class="brandstack" data-locale-path="/" aria-label="Accueil The Long Math" data-i18n-attr="aria-label:common.brand.homeAria">
+      <div class="brand" data-i18n="common.brand.name">The Long Math</div>
       <div class="sigil">$ = P(1 + r/n)<sup>nt</sup></div>
     </a>
 
     <div class="sitehead-right">
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="primary-nav-list">
+          <li><a href="/fr/" data-locale-path="/" data-i18n="common.nav.home">Accueil</a></li>
+          <li><a href="/fr/calculators/" data-locale-path="/calculators/">Calculateurs</a></li>
+          <li><a href="/fr/articles/investing-and-financial-literacy/" data-locale-path="/articles/investing-and-financial-literacy/">Investissement</a></li>
+          <li><a href="/fr/essays/" data-locale-path="/essays/">Au-delà des chiffres</a></li>
+          <li><a href="/fr/about/" data-locale-path="/about/" data-i18n="common.nav.about">À propos</a></li>
+          <li><a href="/fr/contact/" data-locale-path="/contact/" data-i18n="common.nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
       <div class="sitehead-search-row">
         <button type="button" id="searchBtn" class="nav-search-btn" aria-label="Ouvrir la recherche">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -19,8 +30,8 @@
 
       <div class="head-actions sitehead-meta">
         <div class="themebox">
-          <div class="tlabel" id="theme_label">Sombre</div>
-          <label class="switch" aria-label="Basculer mode clair/sombre">
+          <div class="tlabel" id="theme_label" data-i18n="common.theme.dark">Sombre</div>
+          <label class="switch" aria-label="Basculer mode clair/sombre" data-i18n-attr="aria-label:common.theme.toggle">
             <input id="theme_toggle" type="checkbox" />
             <span class="knob"></span>
           </label>
@@ -30,7 +41,7 @@
           <a id="lang-link-en" href="#">English</a><span class="lang-sep" aria-hidden="true"> | </span><a id="lang-link-fr" href="#">Français</a>
         </div>
 
-        <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="menuPanel" aria-label="Ouvrir le menu">
+        <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="menuPanel" aria-label="Ouvrir le menu" data-i18n-attr="aria-label:common.nav.openMenu">
           ☰
         </button>
       </div>
@@ -40,13 +51,16 @@
 
 <div id="menuOverlay" class="menu-overlay"></div>
 
-<nav id="menuPanel" class="menu-panel" aria-label="Menu">
+<nav id="menuPanel" class="menu-panel" aria-label="Menu" data-i18n-attr="aria-label:common.nav.menu">
   <div class="menu-top">
-    <div class="menu-title">Menu</div>
-    <button id="menuClose" class="menu-close" aria-label="Fermer le menu">×</button>
+    <div class="menu-title" data-i18n="common.nav.menu">Menu</div>
+    <button id="menuClose" class="menu-close" aria-label="Fermer le menu" data-i18n-attr="aria-label:common.nav.closeMenu">×</button>
   </div>
 
-  <a class="menu-link" href="/fr/">Accueil</a>
-  <a class="menu-link" href="/fr/about/">À propos</a>
-  <a class="menu-link" href="/fr/contact/">Contact</a>
+  <a class="menu-link" href="/fr/" data-locale-path="/" data-i18n="common.nav.home">Accueil</a>
+  <a class="menu-link" href="/fr/calculators/" data-locale-path="/calculators/">Calculateurs</a>
+  <a class="menu-link" href="/fr/articles/investing-and-financial-literacy/" data-locale-path="/articles/investing-and-financial-literacy/">Investissement</a>
+  <a class="menu-link" href="/fr/essays/" data-locale-path="/essays/">Au-delà des chiffres</a>
+  <a class="menu-link" href="/fr/about/" data-locale-path="/about/" data-i18n="common.nav.about">À propos</a>
+  <a class="menu-link" href="/fr/contact/" data-locale-path="/contact/" data-i18n="common.nav.contact">Contact</a>
 </nav>

@@ -1,11 +1,22 @@
 <header class="sitehead">
   <div class="sitehead-top">
-    <a href="{{ pathPrefix or '' }}/" class="brandstack" aria-label="{{ t('common.brand.homeAria') }}">
-      <div class="brand">{{ t('common.brand.name') }}</div>
+    <a href="{{ pathPrefix or '' }}/" class="brandstack" data-locale-path="/" aria-label="{{ t('common.brand.homeAria') }}" data-i18n-attr="aria-label:common.brand.homeAria">
+      <div class="brand" data-i18n="common.brand.name">{{ t('common.brand.name') }}</div>
       <div class="sigil">$ = P(1 + r/n)<sup>nt</sup></div>
     </a>
 
     <div class="sitehead-right">
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="primary-nav-list">
+          <li><a href="{{ pathPrefix or '' }}/" data-locale-path="/" data-i18n="common.nav.home">{{ t('common.nav.home') }}</a></li>
+          <li><a href="{{ pathPrefix or '' }}/calculators/" data-locale-path="/calculators/">{% if lang == "fr" %}Calculateurs{% else %}Calculators{% endif %}</a></li>
+          <li><a href="{{ pathPrefix or '' }}/articles/investing-and-financial-literacy/" data-locale-path="/articles/investing-and-financial-literacy/">{% if lang == "fr" %}Investissement{% else %}Understanding{% endif %}</a></li>
+          <li><a href="{{ pathPrefix or '' }}/essays/" data-locale-path="/essays/">{% if lang == "fr" %}Au-delà des chiffres{% else %}Beyond the Numbers{% endif %}</a></li>
+          <li><a href="{{ pathPrefix or '' }}/about/" data-locale-path="/about/" data-i18n="common.nav.about">{{ t('common.nav.about') }}</a></li>
+          <li><a href="{{ pathPrefix or '' }}/contact/" data-locale-path="/contact/" data-i18n="common.nav.contact">{{ t('common.nav.contact') }}</a></li>
+        </ul>
+      </nav>
+
       <div class="sitehead-search-row">
         <button type="button" id="searchBtn" class="nav-search-btn" aria-label="{{ t('common.search.openAria') }}">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -19,8 +30,8 @@
 
       <div class="head-actions sitehead-meta">
         <div class="themebox">
-          <div class="tlabel" id="theme_label">{{ t('common.theme.dark') }}</div>
-          <label class="switch" aria-label="{{ t('common.theme.toggle') }}">
+          <div class="tlabel" id="theme_label" data-i18n="common.theme.dark">{{ t('common.theme.dark') }}</div>
+          <label class="switch" aria-label="{{ t('common.theme.toggle') }}" data-i18n-attr="aria-label:common.theme.toggle">
             <input id="theme_toggle" type="checkbox" />
             <span class="knob"></span>
           </label>
@@ -30,7 +41,7 @@
           <a id="lang-link-en" href="#">English</a><span class="lang-sep" aria-hidden="true"> | </span><a id="lang-link-fr" href="#">Français</a>
         </div>
 
-        <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="menuPanel" aria-label="{{ t('common.nav.openMenu') }}">
+        <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="menuPanel" aria-label="{{ t('common.nav.openMenu') }}" data-i18n-attr="aria-label:common.nav.openMenu">
           ☰
         </button>
       </div>
@@ -40,13 +51,16 @@
 
 <div id="menuOverlay" class="menu-overlay"></div>
 
-<nav id="menuPanel" class="menu-panel" aria-label="{{ t('common.nav.menu') }}">
+<nav id="menuPanel" class="menu-panel" aria-label="{{ t('common.nav.menu') }}" data-i18n-attr="aria-label:common.nav.menu">
   <div class="menu-top">
-    <div class="menu-title">{{ t('common.nav.menu') }}</div>
-    <button id="menuClose" class="menu-close" aria-label="{{ t('common.nav.closeMenu') }}">×</button>
+    <div class="menu-title" data-i18n="common.nav.menu">{{ t('common.nav.menu') }}</div>
+    <button id="menuClose" class="menu-close" aria-label="{{ t('common.nav.closeMenu') }}" data-i18n-attr="aria-label:common.nav.closeMenu">×</button>
   </div>
 
-  <a class="menu-link" href="{{ pathPrefix or '' }}/">{{ t('common.nav.home') }}</a>
-  <a class="menu-link" href="{{ pathPrefix or '' }}/about/">{{ t('common.nav.about') }}</a>
-  <a class="menu-link" href="{{ pathPrefix or '' }}/contact/">{{ t('common.nav.contact') }}</a>
+  <a class="menu-link" href="{{ pathPrefix or '' }}/" data-locale-path="/" data-i18n="common.nav.home">{{ t('common.nav.home') }}</a>
+  <a class="menu-link" href="{{ pathPrefix or '' }}/calculators/" data-locale-path="/calculators/">{% if lang == "fr" %}Calculateurs{% else %}Calculators{% endif %}</a>
+  <a class="menu-link" href="{{ pathPrefix or '' }}/articles/investing-and-financial-literacy/" data-locale-path="/articles/investing-and-financial-literacy/">{% if lang == "fr" %}Investissement{% else %}Understanding{% endif %}</a>
+  <a class="menu-link" href="{{ pathPrefix or '' }}/essays/" data-locale-path="/essays/">{% if lang == "fr" %}Au-delà des chiffres{% else %}Beyond the Numbers{% endif %}</a>
+  <a class="menu-link" href="{{ pathPrefix or '' }}/about/" data-locale-path="/about/" data-i18n="common.nav.about">{{ t('common.nav.about') }}</a>
+  <a class="menu-link" href="{{ pathPrefix or '' }}/contact/" data-locale-path="/contact/" data-i18n="common.nav.contact">{{ t('common.nav.contact') }}</a>
 </nav>
