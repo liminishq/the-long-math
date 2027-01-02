@@ -15,6 +15,7 @@ const FORBIDDEN_DIST_PREFIXES = [
   ".cursor",
   "calculators/rrsp-withdrawal",
   "calculators/vehicle-ownership-cost",
+  "calculators/vehicle-deal-comparison",
 ];
 
 const FORBIDDEN_DIST_GLOBS = [/^calculators\/historical-[^/]+/];
